@@ -75,16 +75,19 @@ jobs:
       - name: Phase D - per-class transients
         run: python pdk_validation/regression/run_transients.py
 
-      - name: P2.2 - corner-sanity check (9 family probes x 5 corners)
+      - name: P2.2 - corner-sanity check (9 family probes, modular presets, set-not-sum)
         run: python pdk_validation/regression/run_corners.py
 
-      # Phase E is the Monte Carlo *flow* validation, not a regression
-      # gate. It involves a statistical comparison (measured sigma vs.
-      # intended sigma), so it can occasionally land outside tolerance
-      # due to small-N noise. Run it for visibility but never fail the
-      # build on it. Use a smaller N to keep CI fast.
-      - name: Phase E - Monte Carlo flow (informational)
-        continue-on-error: true
-        run: |
-          python pdk_validation/regression/run_mc.py --axis mm -n 80 --tol 0.40
-          python pdk_validation/regression/run_mc.py --axis proc -n 80
+      # Phase E gates the Monte Carlo flow. It was informational
+      # (continue-on-error) until 2026-12-21, which hid two defects: the
+      # mismatch check had gone stale on the 1-sigma convention, and the
+      # process check WARNED but passed on a 0.52 % spread between identical
+      # devices. The mismatch tolerance is now 4 standard errors of a sample
+      # sigma at N = 200 (20 %; a correct model fails about once in 4,000 runs
+      # across its four comparisons), with every intended sigma taken from
+      # the deterministic knobs. The process check is an exact zero test.
+      - name: Phase E - Monte Carlo, local mismatch
+        run: python pdk_validation/regression/run_mc.py --axis mm -n 200
+
+      - name: Phase E - Monte Carlo, process (identical devices must stay identical)
+        run: python pdk_validation/regression/run_mc.py --axis proc -n 20

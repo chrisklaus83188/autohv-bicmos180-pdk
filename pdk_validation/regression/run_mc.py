@@ -26,27 +26,28 @@ ngspice incantation (verified on 45.2):
 
 AGAUSS convention in ngspice 45.2 (HSPICE-style, empirically verified):
 
-  AGAUSS(mean, X, N) draws a Gaussian truncated at +/-X, with true
-  sigma = X / N. That is, X is the bound at N sigmas, not the 1-sigma
-  value. A 200-sample probe of AGAUSS(0, 1, 3) gives sigma ~ 0.34,
-  range +/-1.0, confirming the X/N = 1/3 interpretation.
-
-  Concretely: a .param like AGAUSS(0, 0.0135, 3) has true sigma 4.5 mV,
-  not 13.5 mV. The numbers in autohv_bicmos180_case.lib are written
-  as 3-sigma bounds; divide by 3 when reasoning about 1-sigma.
+  AGAUSS(mean, X, N) has true sigma = X / N: X is the deviation at N
+  sigmas. Since Phase 3b every wrapper writes 1-sigma coefficients with
+  N = 1, so X IS the 1-sigma value. N is read from the .lib, never assumed
+  (this check hard-coded N = 3 after the convention changed and reported a
+  66 % deviation against a correct model until 2026-12-21).
 
 Testbench: two identical NMOS5V0 in saturation (Vds=3 V, Vgs=2 V),
-W=10u, L=1u. Per iteration we capture i(Vd1), i(Vd2) and gm via
-@m.xm1.m0[gm] / @m.xm2.m0[gm], and form log(I1/I2). Expected sigma at
-this size:
+W=10u, L=1u. Per iteration we capture i(Vd1), i(Vd2) and gm and form
+log(I1/I2).
 
-  sigma(DVTH_MM, per device) = A_VT / sqrt(W*L_um2) / 3, with A_VT read
-                               from the NMOS5V0 wrapper in the .lib
-  sigma(delta_Vth, pair)     = sqrt(2) x above
-  gm/ID at this bias (empirical, BSIM3) ~ 1.7 V^-1
-  Vth-only contribution to sigma(log(I1/I2)) ~ 0.34 %
-  W/L mismatch contribution (from DWREL_MM, DLREL_MM)  ~ 0.13 %
-  combined (RSS)                                       ~ 0.37 %
+What the expected sigma is, and why it is not circular: each mismatch term
+has a deterministic knob (Z_VT, Z_BETA, Z_W, Z_L) that applies exactly
+z x the same coefficient the AGAUSS draw uses. Measuring d lnI per unit z
+for each knob on the bench gives the per-device 1-sigma contribution of
+that term with no assumed sensitivity and no assumed sigma convention:
+
+  expected sigma(log I1/I2) = sqrt(2) x RSS over terms of |d lnI / d z|
+
+The MC sigma then tests the RANDOM path against the DETERMINISTIC one. A
+wrong AGAUSS scale argument, a draw shared between instances, or a term
+missing from the draw each shows up as a mismatch. The coefficients
+themselves are checked against stat_model.json by the liveness gate.
 
 Usage:
   python run_mc.py                 # MM_ON=1, N=200, ~15 s wall
@@ -87,9 +88,20 @@ XM1 d1 g1 0 0 NMOS5V0 W=10u L=1u M=1
 XM2 d2 g2 0 0 NMOS5V0 W=10u L=1u M=1
 
 .control
+option numdgt=12
 op
+let i1 = -i(Vd1)
+let i2 = -i(Vd2)
+let gm1 = @m.xm1.m0[gm]
+let gm2 = @m.xm2.m0[gm]
+let vth1 = @m.xm1.m0[vth]
+let vth2 = @m.xm2.m0[vth]
+let w1 = @m.xm1.m0[w]
+let w2 = @m.xm2.m0[w]
+let l1 = @m.xm1.m0[l]
+let l2 = @m.xm2.m0[l]
 echo MC_BEGIN
-print i(Vd1) i(Vd2) @m.xm1.m0[gm] @m.xm2.m0[gm]
+print i1 i2 gm1 gm2 vth1 vth2 w1 w2 l1 l2
 echo MC_END
 quit
 .endc
@@ -100,15 +112,16 @@ quit
 # not constants here: commit dc7de19 widened A_VT from 0.0135 to 0.033 V.um and
 # this check kept the old value, so it reported a 179 % deviation against a
 # correct model until 2026-09-16.
-# AGAUSS(mean, X, N) uses the HSPICE convention: true sigma = X / N.
-AGAUSS_CLIP_N = 3
+# AGAUSS(mean, X, N) uses the HSPICE convention: true sigma = X / N. N is read
+# from the wrapper alongside X (it was hard-coded to 3 here, and went stale when
+# Phase 3b moved the wrappers to 1-sigma coefficients with N = 1).
 W_UM, L_UM = 10.0, 1.0        # testbench geometry
 WL_UM2 = W_UM * L_UM          # W * L in um^2 for the testbench
 VGS = 2.0
 VDS = 3.0
 
 SENS_TEMPLATE = """\
-* sensitivity probe: one NMOS5V0, deterministic Z_VT knob (MM_ON=0)
+* sensitivity probe: one NMOS5V0, one deterministic Z_* knob (MM_ON=0)
 .include "{lib}"
 .param case=0
 .param PROC_ON=0
@@ -117,13 +130,18 @@ SENS_TEMPLATE = """\
 Vd1 d1 0 {vds}
 Vg1 g1 0 {vgs}
 
-XM1 d1 g1 0 0 NMOS5V0 W={w}u L={l}u M=1 Z_VT={z} Z_W={z} Z_L={z}
+XM1 d1 g1 0 0 NMOS5V0 W={w}u L={l}u M=1 {knob}={z}
 
 .control
 option numdgt=12
 op
+let i1 = -i(Vd1)
+let gm1 = @m.xm1.m0[gm]
+let vth1 = @m.xm1.m0[vth]
+let w1 = @m.xm1.m0[w]
+let l1 = @m.xm1.m0[l]
 echo MC_BEGIN
-print i(Vd1) @m.xm1.m0[gm]
+print i1 gm1 vth1 w1 l1
 echo MC_END
 quit
 .endc
@@ -131,20 +149,28 @@ quit
 """
 
 
-def read_nmos50_coefficients() -> dict[str, float]:
-    """3-sigma Pelgrom coefficients from the NMOS5V0 wrapper in the .lib."""
-    text = LIB_PATH.read_text(encoding="utf-8")
+# term -> (wrapper .param carrying the draw, deterministic knob)
+TERMS = {"vth": ("DVTH_MM", "Z_VT"), "beta": ("DBETA_MM", "Z_BETA"),
+         "w": ("DWREL_MM", "Z_W"), "l": ("DLREL_MM", "Z_L")}
+
+
+def read_nmos50_coefficients(lib: Path) -> dict[str, tuple[float, float]]:
+    """{term: (X, N)} from the NMOS5V0 wrapper: AGAUSS(0, X/sqrt(AUM2), N)."""
+    text = lib.read_text(encoding="utf-8")
     m = re.search(r"^\.subckt\s+NMOS5V0\b(.*?)^\.ends", text, re.S | re.M | re.I)
     if not m:
-        raise RuntimeError(f"NMOS5V0 wrapper not found in {LIB_PATH}")
+        raise RuntimeError(f"NMOS5V0 wrapper not found in {lib}")
     body, out = m.group(1), {}
-    for key, param in (("vth", "DVTH_MM"), ("w", "DWREL_MM"), ("l", "DLREL_MM")):
+    for key, (param, knob) in TERMS.items():
         mm = re.search(
-            r"\.param\s+%s\s*=\s*\{[^}]*AGAUSS\(\s*0\s*,\s*([-\d.eE+]+)\s*/\s*sqrt" % param,
+            r"\.param\s+%s\s*=\s*\{[^}]*AGAUSS\(\s*0\s*,\s*([-\d.eE+]+)\s*/\s*sqrt"
+            r"\([^)]*\)\s*,\s*([\d.eE+]+)\s*\)" % param,
             body, re.IGNORECASE)
         if not mm:
             raise RuntimeError(f"could not read {param} from the NMOS5V0 wrapper")
-        out[key] = float(mm.group(1))
+        if not re.search(r"\b%s\s*\*" % knob, body):
+            raise RuntimeError(f"{param} in the NMOS5V0 wrapper has no {knob} knob")
+        out[key] = (float(mm.group(1)), float(mm.group(2)))
     return out
 
 
@@ -169,18 +195,12 @@ def find_ngspice() -> str | None:
     return None
 
 
-PRINT_RE_I = re.compile(
-    r"^i\(vd([12])\)\s*=\s*(-?\d+\.\d+e[+-]?\d+)\s*$",
-    re.IGNORECASE | re.MULTILINE,
-)
-PRINT_RE_GM = re.compile(
-    r"^@m\.xm([12])\.m0\[gm\]\s*=\s*(-?\d+\.\d+e[+-]?\d+)\s*$",
-    re.IGNORECASE | re.MULTILINE,
-)
+MC_FIELDS = ("i1", "i2", "gm1", "gm2", "vth1", "vth2", "w1", "w2", "l1", "l2")
+FIELD_RE = re.compile(r"^(\w+)\s*=\s*(-?[\d.]+(?:e[+-]?\d+)?)\s*$", re.I | re.M)
 
 
-def run_one(ngspice: str, deck: str) -> tuple[float, float, float, float]:
-    """Returns (I_d1, I_d2, gm1, gm2) (currents as positive magnitudes)."""
+def run_one(ngspice: str, deck: str) -> dict[str, float]:
+    """One MC iteration: the MC_FIELDS read off both inner devices."""
     with tempfile.NamedTemporaryFile(
         mode="w", suffix=".cir", delete=False, encoding="utf-8"
     ) as f:
@@ -204,20 +224,17 @@ def run_one(ngspice: str, deck: str) -> tuple[float, float, float, float]:
         raise RuntimeError(f"ngspice errored: {out[-300:]!r}")
     if "MC_BEGIN" not in out or "MC_END" not in out:
         raise RuntimeError(f"missing MC markers: {out[-400:]!r}")
-
-    i_found = {m.group(1): float(m.group(2)) for m in PRINT_RE_I.finditer(out)}
-    gm_found = {m.group(1): float(m.group(2)) for m in PRINT_RE_GM.finditer(out)}
-    if "1" not in i_found or "2" not in i_found:
-        raise RuntimeError(f"could not parse i(Vd1)/i(Vd2): {out!r}")
-    if "1" not in gm_found or "2" not in gm_found:
-        raise RuntimeError(f"could not parse gm: {out!r}")
-    # i(Vdx) is current into the Vdx '+' terminal; the drain current
-    # is the load current = -i(Vdx). Return positive magnitudes.
-    return -i_found["1"], -i_found["2"], gm_found["1"], gm_found["2"]
+    block = out[out.index("MC_BEGIN"):out.index("MC_END")]
+    found = {m.group(1).lower(): float(m.group(2)) for m in FIELD_RE.finditer(block)}
+    missing = [k for k in MC_FIELDS if k not in found]
+    if missing:
+        raise RuntimeError(f"could not parse {missing}: {block!r}")
+    return {k: found[k] for k in MC_FIELDS}
 
 
-def run_probe(ngspice: str, deck: str) -> tuple[float, float]:
-    """One op point of the single-device sensitivity bench: (Id, gm)."""
+def run_probe(ngspice: str, deck: str) -> dict[str, float]:
+    """One op point of the single-device bench: Id, gm and the inner device's
+    vth, w and l."""
     with tempfile.NamedTemporaryFile(
         mode="w", suffix=".cir", delete=False, encoding="utf-8"
     ) as f:
@@ -232,58 +249,47 @@ def run_probe(ngspice: str, deck: str) -> tuple[float, float]:
             os.unlink(deck_path)
         except OSError:
             pass
-    i_m = re.search(r"^i\(vd1\)\s*=\s*(-?[\d.]+e[+-]?\d+)\s*$", out,
-                    re.IGNORECASE | re.MULTILINE)
-    gm_m = re.search(r"^@m\.xm1\.m0\[gm\]\s*=\s*(-?[\d.]+e[+-]?\d+)\s*$", out,
-                     re.IGNORECASE | re.MULTILINE)
-    if not i_m or not gm_m:
-        raise RuntimeError(f"sensitivity probe did not return Id/gm: {out[-400:]!r}")
-    return -float(i_m.group(1)), float(gm_m.group(1))
+    if "MC_BEGIN" not in out or "MC_END" not in out:
+        raise RuntimeError(f"sensitivity probe failed: {out[-400:]!r}")
+    block = out[out.index("MC_BEGIN"):out.index("MC_END")]
+    found = {m.group(1).lower(): float(m.group(2)) for m in FIELD_RE.finditer(block)}
+    keys = ("i1", "gm1", "vth1", "w1", "l1")
+    if any(k not in found for k in keys):
+        raise RuntimeError(f"sensitivity probe did not return {keys}: {block!r}")
+    return {k: found[k] for k in keys}
 
 
-def measure_sensitivities(ngspice: str, lib_uri: str,
-                          sig: dict[str, float]) -> dict[str, float]:
-    """Measure d lnI/d(term) on the testbench instead of assuming it.
+def measure_sensitivities(ngspice: str, lib_uri: str) -> dict[str, float]:
+    """Each knob's 1-sigma effect, measured on the bench at z = +-1.
 
-    This check used to assume the textbook first-order values: gm/Id for the
-    threshold term and +-1 for W and L. On this card they are 9-17 % low, which
-    is real model behaviour, not a modelling error:
-      * mobility degradation puts Vth explicitly in the effective field, so a
-        Vth shift costs more current than gm x dVth (zeroing ua/ub/uc restores
-        the ratio to exactly 1.000);
-      * BSIM3's default k3 = 80 narrow-width Vth term is active, because the
-        card declares no k3/k3b/w0 (setting k3 = 0 takes d lnI/d lnW from
-        1.096 to 1.004);
-      * dvt0 rolls Vth off with L (with k3 and mobility off, d lnI/d lnL goes
-        from -1.117 to -1.005).
-
-    The Z_* knob drives all three terms together, so the W and L
-    sensitivities are measured by perturbing the drawn dimensions and the Vth
-    sensitivity is solved from the knob. Seven op points, about 0.6 s.
+    A knob applies exactly z x the coefficient the AGAUSS draw uses, so its
+    measured effect IS that term's intended per-device 1-sigma, with no
+    sensitivity, coefficient or sigma convention assumed:
+      * "<term>"     d lnI / d z, the term's contribution to sigma(ln Id);
+      * "d_vth"      the vth shift per unit Z_VT, read off the inner device;
+      * "d_w", "d_l" the relative W, L shift per unit Z_W, Z_L.
+    The random path is then checked against these, so a wrong AGAUSS scale
+    argument or a term missing from the draw cannot hide behind a coefficient
+    read from the same library. On this card the current sensitivities differ
+    from textbook first-order values (mobility degradation carries Vth apart
+    from Vgs; BSIM3 k3 and dvt0 are active), which is model behaviour that an
+    assumed gm/Id would misattribute. Nine op points.
     """
-    eps = 0.002
-
-    def probe(w: float, l: float, z: float) -> float:
+    def probe(knob: str, z: float) -> dict[str, float]:
         return run_probe(ngspice, SENS_TEMPLATE.format(
-            lib=lib_uri, w=f"{w:.10g}", l=f"{l:.10g}", z=f"{z:.17g}",
-            vgs=VGS, vds=VDS))[0]
+            lib=lib_uri, w=f"{W_UM:.10g}", l=f"{L_UM:.10g}", knob=knob,
+            z=f"{z:.17g}", vgs=VGS, vds=VDS))
 
-    i0, gm0 = run_probe(ngspice, SENS_TEMPLATE.format(
-        lib=lib_uri, w=f"{W_UM:.10g}", l=f"{L_UM:.10g}", z="0", vgs=VGS, vds=VDS))
-    span = math.log(1 + eps) - math.log(1 - eps)
-    dlnw = (math.log(probe(W_UM * (1 + eps), L_UM, 0.0))
-            - math.log(probe(W_UM * (1 - eps), L_UM, 0.0))) / span
-    dlnl = (math.log(probe(W_UM, L_UM * (1 + eps), 0.0))
-            - math.log(probe(W_UM, L_UM * (1 - eps), 0.0))) / span
-    dz = (math.log(probe(W_UM, L_UM, +1.0))
-          - math.log(probe(W_UM, L_UM, -1.0))) / 2.0
-    return {
-        "Id": i0,
-        "gm_over_id": gm0 / i0,
-        "dlnI_dVth": (dz - dlnw * sig["w"] - dlnl * sig["l"]) / sig["vth"],
-        "dlnI_dlnW": dlnw,
-        "dlnI_dlnL": dlnl,
-    }
+    r0 = probe("Z_VT", 0.0)
+    out = {"Id": r0["i1"], "gm_over_id": r0["gm1"] / r0["i1"]}
+    resp = {}
+    for key, (_, knob) in TERMS.items():
+        resp[key] = (probe(knob, +1.0), probe(knob, -1.0))
+        out[key] = (math.log(resp[key][0]["i1"]) - math.log(resp[key][1]["i1"])) / 2.0
+    out["d_vth"] = (resp["vth"][0]["vth1"] - resp["vth"][1]["vth1"]) / 2.0
+    out["d_w"] = (resp["w"][0]["w1"] - resp["w"][1]["w1"]) / 2.0 / r0["w1"]
+    out["d_l"] = (resp["l"][0]["l1"] - resp["l"][1]["l1"]) / 2.0 / r0["l1"]
+    return out
 
 
 def parse_args(argv: list[str]) -> argparse.Namespace:
@@ -300,11 +306,17 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
         help="statistical axis: 'mm' = MM_ON=1, 'proc' = PROC_ON=1",
     )
     p.add_argument(
-        "--tol", type=float, default=0.30,
+        "--lib", type=Path, default=LIB_PATH,
+        help="library to test (default: the repo's). Used for negative controls.",
+    )
+    p.add_argument(
+        "--tol", type=float, default=None,
         help=(
-            "max relative deviation of measured sigma from intended sigma "
-            "for the MM 'sanity' gate (default 0.30 = 30%%). Generous; "
-            "this is statistical, not a tight match."
+            "max relative deviation of each measured sigma from its intended "
+            "sigma. Default: 4 standard errors of a sample sigma, 4/sqrt(2(N-1)) "
+            "(20 %% at N = 200), so a correct model fails about once in 16,000 "
+            "runs per comparison while a missing term or a wrong AGAUSS scale "
+            "does not pass."
         ),
     )
     return p.parse_args(argv)
@@ -317,11 +329,16 @@ def main(argv: list[str] | None = None) -> int:
     if ngspice is None:
         print("ERROR: ngspice_con not found", file=sys.stderr)
         return 2
-    if not LIB_PATH.exists():
-        print(f"ERROR: lib not found at {LIB_PATH}", file=sys.stderr)
+    lib = args.lib.resolve()
+    if not lib.exists():
+        print(f"ERROR: lib not found at {lib}", file=sys.stderr)
         return 2
 
-    lib_uri = str(LIB_PATH).replace("\\", "/")
+    # ngspice resolves the .lib's relative `.include "..._models.inc"` against the
+    # CURRENT DIRECTORY, not the .lib's folder. Run from the library's folder, or a
+    # --lib negative control silently loads the repo's .inc instead of its own.
+    os.chdir(args.lib.resolve().parent)
+    lib_uri = str(lib).replace("\\", "/")
     if args.axis == "mm":
         deck = DECK_TEMPLATE.format(lib=lib_uri, proc=0, mm=1, axis="mm")
         axis_label = "MM_ON=1, PROC_ON=0"
@@ -330,7 +347,7 @@ def main(argv: list[str] | None = None) -> int:
         axis_label = "PROC_ON=1, MM_ON=0"
 
     print(f"ngspice    : {ngspice}")
-    print(f"lib        : {LIB_PATH}")
+    print(f"lib        : {lib}")
     print(f"testbench  : NMOS5V0, W=10u L=1u, Vds=3 V, Vgs=2 V")
     print(f"axis       : {axis_label}")
     print(f"iterations : {args.iterations}")
@@ -341,14 +358,15 @@ def main(argv: list[str] | None = None) -> int:
     # default RNG re-seeds between processes; if they match exactly
     # there's a problem (e.g. AGAUSS is being constant-folded or the
     # default seed is fixed).
-    a1, a2, _, _ = run_one(ngspice, deck)
-    b1, b2, _, _ = run_one(ngspice, deck)
+    ra, rb = run_one(ngspice, deck), run_one(ngspice, deck)
+    a1, a2, b1, b2 = ra["i1"], ra["i2"], rb["i1"], rb["i2"]
     same_in_run = (a1 == a2) and (b1 == b2)
     same_between_runs = (a1 == b1) and (a2 == b2)
     print(f"probe iter 0 : I1={a1*1e6:.3f} uA  I2={a2*1e6:.3f} uA  delta={(a1-a2)*1e6:+.3f} uA")
     print(f"probe iter 1 : I1={b1*1e6:.3f} uA  I2={b2*1e6:.3f} uA  delta={(b1-b2)*1e6:+.3f} uA")
     if same_in_run and args.axis == "mm":
-        print("  WARN: M1 and M2 got identical draws in a single run -- per-instance mismatch broken?")
+        print("  ERR: M1 and M2 got identical draws in a single run -- per-instance mismatch broken")
+        return 1
     if same_between_runs:
         print("  ERR: two back-to-back runs gave IDENTICAL draws -- AGAUSS not re-randomizing")
         return 1
@@ -357,22 +375,21 @@ def main(argv: list[str] | None = None) -> int:
     print()
 
     # --- Full MC sweep
-    samples: list[tuple[float, float, float, float]] = []
+    samples: list[dict[str, float]] = []
     started = time.monotonic()
     progress_every = max(1, args.iterations // 10)
     for i in range(args.iterations):
-        i1, i2, g1, g2 = run_one(ngspice, deck)
-        samples.append((i1, i2, g1, g2))
+        samples.append(run_one(ngspice, deck))
         if (i + 1) % progress_every == 0:
             elapsed = time.monotonic() - started
             print(f"  ... {i+1}/{args.iterations} done in {elapsed:.0f}s", flush=True)
     elapsed = time.monotonic() - started
 
-    I1 = [s[0] for s in samples]
-    I2 = [s[1] for s in samples]
-    GM1 = [s[2] for s in samples]
-    GM2 = [s[3] for s in samples]
-    log_ratios = [math.log(s[0] / s[1]) for s in samples]
+    I1 = [s["i1"] for s in samples]
+    I2 = [s["i2"] for s in samples]
+    GM1 = [s["gm1"] for s in samples]
+    GM2 = [s["gm2"] for s in samples]
+    log_ratios = [math.log(s["i1"] / s["i2"]) for s in samples]
 
     mean_I1 = statistics.mean(I1)
     mean_I2 = statistics.mean(I2)
@@ -386,23 +403,16 @@ def main(argv: list[str] | None = None) -> int:
     sigma_I1_rel = statistics.stdev(I1) / mean_I1
     sigma_I2_rel = statistics.stdev(I2) / mean_I2
 
-    # --- Intended sigma for the MM axis, from coefficients read out of the
-    # .lib and sensitivities measured on the bench (see measure_sensitivities).
-    coef = read_nmos50_coefficients()
-    sig = {k: v / math.sqrt(WL_UM2) / AGAUSS_CLIP_N for k, v in coef.items()}
-    sigma_dvth_dev = sig["vth"]
-    sigma_dvth_pair = math.sqrt(2) * sigma_dvth_dev
-
-    # Empirical gm/ID from this run (averages out per-iteration jitter).
+    # --- Intended sigma for the MM axis: per-term 1-sigma responses measured
+    # with the deterministic knobs (see measure_sensitivities and the module
+    # docstring), so neither a sensitivity nor a sigma convention is assumed.
+    coef = read_nmos50_coefficients(lib)
+    sig = {k: x / n / math.sqrt(WL_UM2) for k, (x, n) in coef.items()}
+    sens = measure_sensitivities(ngspice, lib_uri)
+    parts = {k: sens[k] for k in TERMS}
+    expected_dev = math.sqrt(sum(v * v for v in parts.values()))
+    expected_sigma_lr_mm = math.sqrt(2) * expected_dev
     gm_over_id_emp = ((mean_gm1 / mean_I1) + (mean_gm2 / mean_I2)) / 2
-
-    sens = measure_sensitivities(ngspice, lib_uri, sig)
-    parts = {"vth": sens["dlnI_dVth"] * sig["vth"],
-             "w": sens["dlnI_dlnW"] * sig["w"],
-             "l": sens["dlnI_dlnL"] * sig["l"]}
-    expected_sigma_lr_mm = math.sqrt(2) * math.sqrt(sum(v * v for v in parts.values()))
-    first_order_sigma_lr = math.sqrt(2) * math.sqrt(
-        (gm_over_id_emp * sig["vth"]) ** 2 + sig["w"] ** 2 + sig["l"] ** 2)
 
     print()
     print(f"Wall: {elapsed:.1f}s for {args.iterations} iterations  "
@@ -418,34 +428,52 @@ def main(argv: list[str] | None = None) -> int:
     print()
 
     if args.axis == "mm":
-        print("Intended sigma for MM axis (coefficients from the .lib, 1-sigma = X/3):")
-        print(f"  A_VT / A_W / A_L (3-sigma)                         = "
-              f"{coef['vth']*1000:.1f} mV.um / {coef['w']*100:.2f} %.um / "
-              f"{coef['l']*100:.2f} %.um")
-        print(f"  sigma(DVTH_MM, per device) at W*L = {WL_UM2:g} um^2      = "
-              f"{sigma_dvth_dev*1000:.3f} mV")
-        print(f"  sigma(delta_Vth, pair)     = sqrt(2) x above       = "
-              f"{sigma_dvth_pair*1000:.3f} mV")
-        print(f"  measured d lnI/dVth                                = "
-              f"{sens['dlnI_dVth']:+.3f} V^-1   (gm/ID = {gm_over_id_emp:.3f} V^-1)")
-        print(f"  measured d lnI/dlnW, d lnI/dlnL                    = "
-              f"{sens['dlnI_dlnW']:+.3f}, {sens['dlnI_dlnL']:+.3f}   (first order: +1, -1)")
-        print(f"  Vth-only contribution to sigma(log I1/I2)          = "
-              f"{abs(parts['vth'])*math.sqrt(2)*100:.3f} %")
-        print(f"  W/L-mismatch contribution                          = "
-              f"{math.sqrt(2)*math.sqrt(parts['w']**2 + parts['l']**2)*100:.3f} %")
-        print(f"  intended sigma(log I1/I2)  (RSS)                   ~ "
+        print("Intended sigma for MM axis (1-sigma coefficients read from the .lib):")
+        print("  term   AGAUSS X     N   1-sigma at W*L=%g um^2   knob response d lnI/dz" % WL_UM2)
+        units = {"vth": ("V.um", 1e3, "mV"), "beta": ("rel.um", 1e2, "%"),
+                 "w": ("rel.um", 1e2, "%"), "l": ("rel.um", 1e2, "%")}
+        for k, (x, n) in coef.items():
+            u, scale, su = units[k]
+            print(f"  {k:<5} {x:10.5g} {u:<6} {n:3g}   {sig[k]*scale:9.4f} {su:<3}"
+                  f"             {parts[k]*100:+8.4f} %")
+        print(f"  gm/ID at the bench (context only, not used)        = {gm_over_id_emp:.3f} V^-1")
+        print(f"  expected per-device sigma(ln I)  = RSS             = {expected_dev*100:.3f} %"
+              f"   measured {sigma_I1_rel*100:.3f} / {sigma_I2_rel*100:.3f} %")
+        print(f"  expected sigma(log I1/I2) = sqrt(2) x RSS          = "
               f"{expected_sigma_lr_mm*100:.3f} %")
-        print(f"  first-order estimate (gm/ID, +-1 on W/L)           ~ "
-              f"{first_order_sigma_lr*100:.3f} %  "
-              f"[{(expected_sigma_lr_mm/first_order_sigma_lr-1)*100:+.0f} %]")
-        deviation = abs(sigma_lr - expected_sigma_lr_mm) / expected_sigma_lr_mm
-        print(f"  measured sigma             = {sigma_lr*100:.3f} %  "
-              f"(deviation {deviation*100:.1f} %)")
-        if deviation > args.tol:
-            print(f"  FAIL: deviation > {args.tol*100:.0f} % tolerance")
+        tol = args.tol if args.tol is not None else 4.0 / math.sqrt(2 * (len(samples) - 1))
+        # Intended values come from the deterministic knobs (measure_sensitivities),
+        # never from the AGAUSS arguments being tested.
+        # Per-term readback, off the inner devices: the pair difference removes
+        # the common nominal, so sd(x1 - x2)/sqrt(2) is one instance's draw. vth
+        # carries a ~1e-4 relative crosstalk from the L draw (dvt0 roll-off).
+        # beta has no readable instance quantity; the total below covers it.
+        def rel_sd(a: str, b: str, nominal: float) -> float:
+            return statistics.stdev([(x[a] - x[b]) / nominal for x in samples]) / math.sqrt(2)
+        w_nom = statistics.mean([x["w1"] for x in samples])
+        l_nom = statistics.mean([x["l1"] for x in samples])
+        checks = [
+            ("vth draw [V]", statistics.stdev([x["vth1"] - x["vth2"] for x in samples])
+             / math.sqrt(2), abs(sens["d_vth"])),
+            ("W draw [rel]", rel_sd("w1", "w2", w_nom), abs(sens["d_w"])),
+            ("L draw [rel]", rel_sd("l1", "l2", l_nom), abs(sens["d_l"])),
+            ("log(I1/I2)", sigma_lr, expected_sigma_lr_mm),
+        ]
+        print()
+        print(f"  per-comparison tolerance = {tol*100:.1f} %"
+              + ("  (4 standard errors of a sample sigma at this N)" if args.tol is None else ""))
+        print("  quantity        measured sigma   intended sigma   deviation")
+        failed = []
+        for name, meas, want in checks:
+            dev = abs(meas - want) / want
+            flag = "OK" if dev <= tol else "FAIL"
+            if dev > tol:
+                failed.append(name)
+            print(f"  {name:<14} {meas:14.5g}   {want:14.5g}   {dev*100:7.1f} %  {flag}")
+        if failed:
+            print(f"  FAIL: {', '.join(failed)} outside {tol*100:.1f} %")
             return 1
-        print(f"  OK: within {args.tol*100:.0f} % of intended sigma")
+        print(f"  OK: every term and the total within {tol*100:.1f} % of intended")
     else:
         # PROC axis: both transistors get the SAME process shift, so the
         # pair log-ratio sigma should be effectively zero (only the
@@ -454,9 +482,17 @@ def main(argv: list[str] | None = None) -> int:
         print("  Per-instance current has nonzero sigma (process drift).")
         print("  Pair log-ratio sigma should be ~0 (both devices share")
         print("  one die-level draw; subckt-local mismatch draws are off).")
-        if sigma_lr > 1e-4:
-            print(f"  WARN: log-ratio sigma {sigma_lr*100:.4f}% larger than ~0 "
-                  "-- check that PROC_ON params are not also being mismatched")
+        # Two identical devices under die-level variation alone must be
+        # IDENTICAL in every sample, so this is a numerical-zero test, not a
+        # statistical one. (It was a warning until 2026-12-21, which let a
+        # 0.52 % pair spread through as "ALL PASS": ngspice re-draws a
+        # top-level AGAUSS .param at every use, so process variables read
+        # inside a wrapper became per-instance draws.)
+        if sigma_lr > 1e-9:
+            print(f"  FAIL: log-ratio sigma {sigma_lr*100:.4f}% between identical devices "
+                  "under process-only variation -- a process variable is being drawn "
+                  "per instance")
+            return 1
         else:
             print(f"  OK: log-ratio sigma {sigma_lr*100:.4f}% << per-device sigma "
                   f"{sigma_I1_rel*100:.3f}%")

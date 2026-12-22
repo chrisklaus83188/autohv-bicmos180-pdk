@@ -1,49 +1,67 @@
 * Phase D: deterministic mismatch corner check (Z_* mechanism).
 *
-* Two identical NMOS5V0 in saturation at Vds=3, Vgs=2. M1 gets Z_VT=+3 Z_W=+3 Z_L=+3,
-* M2 gets Z_VT=-3. With AGAUSS HSPICE convention (X is 3-sigma, true
-* 1-sigma = X/3), each instance's DVTH_MM lands at exactly +/-X = +/-13.5
-* mV / sqrt(W*L/um^2) = +/-13.5 mV / sqrt(10) = +/-4.27 mV at W=10u L=1u.
+* NMOS5V0 at W=10u L=1u in saturation (Vds=3, Vgs=2). M0 is the reference with no
+* knobs. M1/M2 carry Z_VT=+3/-3 only; M3/M4 carry Z_W=+3 Z_L=+3 / Z_W=-3 Z_L=-3 only.
+* They are kept apart because Z_L moves vth too (short-channel roll-off), which is not
+* exactly antisymmetric, so mixing them would blur the vth check by ~5e-5 relative.
+* The deck checks the MECHANISM, read straight off the inner device:
 *
-* For NMOS5V0 at this bias:
-*   Vth_TT_eff ~= 0.97 V (from Phase E gm probe)
-*   Vds_overdrive = 2 - 0.97 = 1.03 V
-*   gm/ID (empirical, Phase E) ~= 1.687 V^-1
+*   1. every knob reaches the device (each shift is non-zero), and
+*   2. the shifts are exactly antisymmetric (M1 - M0 = -(M2 - M0)),
+*   3. and in the expected direction (+Z_VT raises vth, +Z_W widens, +Z_L lengthens).
 *
-* Pair Vth shift: dVth(M1) - dVth(M2) = +4.27 - (-4.27) = 8.54 mV
-* Expected log(I1/I2): (gm/ID) * dVth_pair = 1.687 * 8.54e-3 = 0.03522 (3.52 %)
+* The exact MAGNITUDE (shift = z * A / sqrt(W*L)) is deliberately not typed here:
+* it depends on the stat_model.json coefficients, and a number copied into a deck
+* goes stale the first time a coefficient legitimately changes (this deck's previous
+* version did: it assumed the retired 3-sigma convention and A_VT = 13.5 mV.um).
+* The magnitude contract is checked against the JSON by the Phase 5 liveness gate.
 *
-* Sign: M1 has +3-sigma DVTH (higher Vth), so M1's current is LOWER.
-* Therefore log(I1/I2) is NEGATIVE. Magnitude ~1.44 %.
-*
-* Tolerance: +/-10 % of magnitude (allows for BSIM3 non-linear sensitivity
-* effects and quadratic terms at this bias).
+* Why the deck does not gate on the drain-current ratio: in BSIM3 a delvto shift
+* and an equal gate-voltage shift do not move Id by the same amount (the mobility
+* degradation term carries Vth separately from Vgs), so gm/Id * dVth under-predicts
+* the current ratio by ~18 % at this bias. The ratio is printed for the record only.
 .include "../../../autohv_bicmos180_case.lib"
 .param case=0
 .param PROC_ON=0
 .param MM_ON=0
 .param SH_ON=0
 
+Vd0 d0 0 3
 Vd1 d1 0 3
-Vg1 g1 0 2
 Vd2 d2 0 3
-Vg2 g2 0 2
+Vd3 d3 0 3
+Vd4 d4 0 3
+Vg  g  0 2
 
-XM1 d1 g1 0 0 NMOS5V0 W=10u L=1u M=1 Z_VT=+3 Z_W=+3 Z_L=+3
-XM2 d2 g2 0 0 NMOS5V0 W=10u L=1u M=1 Z_VT=-3 Z_W=-3 Z_L=-3
+XM0 d0 g 0 0 NMOS5V0 W=10u L=1u M=1
+XM1 d1 g 0 0 NMOS5V0 W=10u L=1u M=1 Z_VT=+3
+XM2 d2 g 0 0 NMOS5V0 W=10u L=1u M=1 Z_VT=-3
+XM3 d3 g 0 0 NMOS5V0 W=10u L=1u M=1 Z_W=+3 Z_L=+3
+XM4 d4 g 0 0 NMOS5V0 W=10u L=1u M=1 Z_W=-3 Z_L=-3
 
 .control
+option numdgt=10
 op
-let i1 = -i(Vd1)
-let i2 = -i(Vd2)
-let logr = log(i1/i2)
-print i1 i2 logr
-* Expected logr ~ -0.03522 (-1.44 %); tolerance +/- 0.0016 (= +/-10 % of 3.52 %)
-* Lower bound: -0.0429, upper bound: -0.0351.
-if (logr > -0.0429) & (logr < -0.0351)
+let dvt1 = @m.xm1.m0[vth] - @m.xm0.m0[vth]
+let dvt2 = @m.xm2.m0[vth] - @m.xm0.m0[vth]
+let dw1  = @m.xm3.m0[w]   - @m.xm0.m0[w]
+let dw2  = @m.xm4.m0[w]   - @m.xm0.m0[w]
+let dl1  = @m.xm3.m0[l]   - @m.xm0.m0[l]
+let dl2  = @m.xm4.m0[l]   - @m.xm0.m0[l]
+let logr = log(i(Vd1)/i(Vd2))
+print dvt1 dvt2
+print dw1 dw2
+print dl1 dl2
+print logr
+* antisymmetry residuals, relative to each shift
+let rv = abs(dvt1 + dvt2) / abs(dvt1)
+let rw = abs(dw1 + dw2) / abs(dw1)
+let rl = abs(dl1 + dl2) / abs(dl1)
+print rv rw rl
+if (dvt1 > 0) & (dw1 > 0) & (dl1 > 0) & (rv < 1e-6) & (rw < 1e-6) & (rl < 1e-6)
   echo TRAN_OK
 else
-  echo MM_SIGMA_DETERMINISTIC_FAIL
+  echo ZKNOB_MECHANISM_FAIL
 end
 quit
 .endc
