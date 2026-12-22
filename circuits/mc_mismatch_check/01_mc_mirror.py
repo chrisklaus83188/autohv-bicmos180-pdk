@@ -1,6 +1,6 @@
 """200-run Monte Carlo, local mismatch only, on a simple NMOS5V0 current mirror.
 
-Nominal PVT: TT (case=0), Vdd = 5.0 V, 27 C.  MM_ON=1, PROC_ON=0.
+Nominal PVT: TT (case=0), Vdd = 5.0 V, 27 C.  MM_ON=1.
 Iref = 10 uA.  Both devices NMOS5V0 W = 4.7 um, L = 1.0 um -- the sizing guide's
 own gm/Id ~ 6 entry for this device and current.
 
@@ -27,7 +27,7 @@ SEEDS = list(range(1, NRUN + 1))
 
 def deck(seed):
     return "\n".join(
-        [".title mc_mirror_seed%d" % seed] + M.mirror(mm=1, proc=0) +
+        [".title mc_mirror_seed%d" % seed] + M.mirror(mm=1) +
         [".option seed=%d" % seed,
          ".control",
          "option temp=%d" % M.TEMP,
@@ -73,7 +73,7 @@ dd = [b - a for a, b in zip(d1, d2)]          # pair threshold difference
 gmid = [r["gm"] / abs(r["id"]) for r in rows]
 
 # zero-mismatch reference point: the systematic part of the gain
-base = M.parse_res(M.run(M.deck_single(mm=0, proc=0), "mc_base"))[0]
+base = M.parse_res(M.run(M.deck_single(mm=0), "mc_base"))[0]
 gain0 = base["iout"] / M.IREF
 
 # what the wrapper's own formula predicts, independent of the simulation:
@@ -95,7 +95,7 @@ s_dd = M.stats(dd)
 s_d1 = M.stats(d1)
 
 out = {
-    "provenance": M.provenance({"nrun": NRUN, "MM_ON": 1, "PROC_ON": 0,
+    "provenance": M.provenance({"nrun": NRUN, "MM_ON": 1,
                                 "pattern": "one invocation per sample, .option seed=k"}),
     "iout": s_io,
     "gain_mean": sum(gain) / len(gain),

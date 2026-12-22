@@ -1,8 +1,8 @@
 * P0 smoke: instantiate all 11 VDMOS devices, op at T=27 and T=125 C,
-* with case=0 (TT), MM_ON=1, PROC_ON=1. Verifies the temper/agauss split.
+* with case=0 (TT), MM_ON=1. Verifies the temper/agauss split. (Native PROC_ON is
+* retired, docs/DECISIONS.md D-2026-12-21-2.)
 .include "../autohv_bicmos180_case.lib"
 .param case=0
-.param PROC_ON=1
 .param MM_ON=1
 
 * --- N-channel drains @ +3 V, gates @ +2.5 V ---

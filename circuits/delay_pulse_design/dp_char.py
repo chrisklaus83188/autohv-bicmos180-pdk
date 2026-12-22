@@ -1,6 +1,6 @@
 """Full characterization driver: for every cell (sized L_R taken from
 results.json) run the enriched PVT sweep + a 200-run Monte Carlo at the
-typical corner (PROC_ON=1, MM_ON=1). Writes char.json with PVT min/max
+typical corner (local mismatch, MM_ON=1; process MC goes through tools/mc_driver.py). Writes char.json with PVT min/max
 envelopes, MC statistics, and the raw MC delay/width samples (for histograms).
 Pure ngspice; full BSIM3 / VDMOS / behavioral-R-C models, no simplifications."""
 import dp_lib as D

@@ -12,7 +12,7 @@ That geometry is the sizing guide's own gm/Id ~ 6 entry for NMOS5V0 at 10 uA
   X2 mirrors into node `out`, held at Vdd/2 by an ideal source.
 
 Nominal PVT throughout: case=0 (TT), Vdd = 5.0 V, 27 C.
-Mismatch only: MM_ON=1, PROC_ON=0.
+Mismatch only: MM_ON=1.
 
 Why two drive patterns are tested
 ---------------------------------
@@ -98,12 +98,11 @@ def provenance(extra=None):
     return d
 
 
-def mirror(mm=1, proc=0, case=CASE, vdd=VDD, iref=IREF):
+def mirror(mm=1, case=CASE, vdd=VDD, iref=IREF):
     """The circuit itself -- identical in every deck built here."""
     return [
         '.include "%s"' % LIB,
         ".param case=%d" % case,
-        ".param PROC_ON=%d" % proc,
         ".param MM_ON=%d" % mm,
         ".option num_threads=1",
         "Vdd  dd 0 %.6g" % vdd,
@@ -114,9 +113,9 @@ def mirror(mm=1, proc=0, case=CASE, vdd=VDD, iref=IREF):
     ]
 
 
-def deck_inloop(n, mm=1, proc=0, seed=None):
+def deck_inloop(n, mm=1, seed=None):
     """Pattern A: one invocation, n iterations of `reset` + `op`."""
-    lines = [".title mc_inloop"] + mirror(mm, proc) + [".control"]
+    lines = [".title mc_inloop"] + mirror(mm) + [".control"]
     if seed is not None:
         lines.append("set rndseed=%d" % seed)
     lines += [
@@ -134,9 +133,9 @@ def deck_inloop(n, mm=1, proc=0, seed=None):
     return "\n".join(lines)
 
 
-def deck_single(seed=None, mm=1, proc=0):
+def deck_single(seed=None, mm=1):
     """Pattern B: one invocation = one Monte Carlo sample."""
-    lines = [".title mc_single"] + mirror(mm, proc) + [".control"]
+    lines = [".title mc_single"] + mirror(mm) + [".control"]
     if seed is not None:
         lines.append("set rndseed=%d" % seed)
     lines += [

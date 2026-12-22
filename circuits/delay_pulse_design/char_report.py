@@ -195,13 +195,11 @@ def report(res):
     A("| Supply (5.0 V) | 3.20, 5.00, 5.50 V |")
     A("")
     A("**Monte Carlo**: typical corner (case=0/TT, nominal supply, 27 C), "
-      f"**{res['1v8']['DLYR']['mc']['m']['n']} iterations**, with **both** "
-      "die-to-die process variation (`PROC_ON=1`) and per-device local mismatch "
-      "(`MM_ON=1`) enabled. Each iteration re-randomizes every AGAUSS draw via "
-      "`reset` (re-randomization verified: 200 distinct results from 200 runs; "
-      "the PDK's RNG is time-seeded per run). Statistics on the BSIM3 core "
-      "devices, the poly resistor (Rsh + matching) and the MIM cap (Cj + "
-      "matching) all participate.\n")
+      f"**{res['1v8']['DLYR']['mc']['m']['n']} iterations**, per-device local "
+      "mismatch (`MM_ON=1`). Each iteration re-draws every mismatch AGAUSS via "
+      "`reset` (the PDK's RNG is time-seeded per run). The BSIM3 core devices, "
+      "the poly resistor and the MIM cap all carry their matching terms. "
+      "Die-to-die process MC runs through `tools/mc_driver.py`.\n")
 
     # ------------------------------------------------------------ AREA
     A("## 3. Area\n")

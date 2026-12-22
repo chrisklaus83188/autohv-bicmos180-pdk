@@ -491,7 +491,7 @@ def _flicker_corner(freqs, vals):
 def _run_device(col: Collector, dev: str, anchors: dict) -> None:
     c = CFG[dev]
     gum_lo, gum_hi = c["gum"]
-    base_cond = dict(AREA=1, temp_C=27, corner="TT", PROC_ON=0, MM_ON=0,
+    base_cond = dict(AREA=1, temp_C=27, corner="TT", MM_ON=0,
                      reference_cell="AREA=1 is an UNDECLARED physical area "
                                     "(audit 4.3)")
 

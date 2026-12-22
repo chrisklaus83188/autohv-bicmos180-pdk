@@ -21,7 +21,7 @@ Sweeps the full corner × statistics matrix:
 | Axis     | Values                                  |
 |----------|-----------------------------------------|
 | `case`   | 0, 1, 2, 3, 4   (TT / FF / SS / FS / SF) |
-| `PROC_ON`| 0, 1                                    |
+| `ZP`     | 0, 1  (every process input `ZP_<VAR>` at +1σ by `alterparam`) |
 | `MM_ON`  | 0, 1                                    |
 
 Total: **40 × 5 × 4 = 800 ops**, ~45 s on a typical laptop.
@@ -249,7 +249,7 @@ Divide by 3 when reasoning about 1-σ behavior.
 # MM axis (local mismatch), N=200, ~12 s
 python pdk_validation/regression/run_mc.py
 
-# PROC axis (die-to-die process), N=200, ~12 s
+# PROC axis (die-to-die process, through tools/mc_driver.py)
 python pdk_validation/regression/run_mc.py --axis proc
 
 # Tighter statistics
@@ -258,21 +258,20 @@ python pdk_validation/regression/run_mc.py -n 1000
 
 ### Baseline on the current lib (ngspice-45.2)
 
-**MM axis** (PROC_ON=0, MM_ON=1):
-- Per-device σ(I): ~0.29 %
-- Pair σ(log(I1/I2)): **0.42 % measured** vs **0.36 % intended** (16 % deviation, within tolerance)
+**MM axis** (native `MM_ON=1`, 2026-12-21): pair σ(log(I1/I2)) 0.79–0.83 % against
+0.826 % intended from the deterministic knobs; vth, W and L draws each read back within
+tolerance. See docs/DECISIONS.md D-2026-12-21-1.
 
-**PROC axis** (PROC_ON=1, MM_ON=0):
-- Per-device σ(I): ~3.93 % (consistent with the combined Vth/u0/vsat/rdsw process params)
-- Pair σ(log(I1/I2)): **0.00 % exactly** (both devices share one die-level draw)
-
-Confirms both axes work end-to-end as designed.
+**PROC axis** (`tools/mc_driver.py --mode process`, N = 20, seed 0, LHS, 2026-12-21):
+per-device σ(I)/I 4.92 %; the two identical devices are **identical in every sample**
+(I, vth, W and L, relative difference exactly 0). A scratch library that re-draws
+`DL_POLY` per instance fails it (1.28 % current difference). Native `PROC_ON=1` failed
+this test at 0.52 % and is retired (docs/DECISIONS.md D-2026-12-21-2).
 
 ### Out of scope (follow-on work)
 
 - Sweep W·L → confirm σ scales as `1/√(W·L)`
 - Repeat on other device families (VDMOS, BJT, diodes, R, C)
-- Hook into Phase F CI as a non-gating informational run
 
 ## P2.2 — Corner-sanity check across all families (`run_corners.py`)
 

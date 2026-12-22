@@ -372,16 +372,18 @@ def char_pvt(arch, dom, lr, cl, cw, timeout=900):
 
 # ---------------------------------------------------------------- Monte Carlo
 def char_mc(arch, dom, lr, cl, cw, n=200, timeout=900):
-    """Monte Carlo at the typical corner (case=0/TT, nominal Vdd, 27 C) with
-    BOTH die-to-die process (PROC_ON=1) and local mismatch (MM_ON=1) enabled.
-    Each iteration does reset (re-randomizes all AGAUSS draws) + tran + meas.
+    """Monte Carlo at the typical corner (case=0/TT, nominal Vdd, 27 C), LOCAL
+    MISMATCH ONLY (MM_ON=1). Each iteration does reset (re-draws every per-instance
+    mismatch AGAUSS) + tran + meas. Die-to-die process MC is not done here: native
+    PROC_ON=1 drew each process variable once per use, not once per die, and is
+    retired (docs/DECISIONS.md D-2026-12-21-2). It runs through tools/mc_driver.py.
     Returns list of per-iteration dicts."""
     vdd = dom["vdd"]
     body = cell_netlist(arch, dom, lr, cl, cw)
     ml, keys = _loop_meas(arch)
     mlines = "".join("  " + x + "\n" for x in ml)
     deck = (HEADER.format(tag=f"mc_{arch}") +
-            f".param case=0\n.param PROC_ON=1\n.param MM_ON=1\n.option num_threads={NUM_THREADS}\n" +
+            f".param case=0\n.param MM_ON=1\n.option num_threads={NUM_THREADS}\n" +
             f"Vdd vdd 0 {vdd}\n" +
             f"Vin in 0 PULSE(0 {vdd} 20n 0.02n 0.02n 80n 400n)\n" +
             body + f"CL out 0 {CL_FF}f\n" +

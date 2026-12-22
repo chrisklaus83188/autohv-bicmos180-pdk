@@ -12,7 +12,8 @@ Goals (per handoff P1 "Monte Carlo validation"):
 
 Scope here is the "validate the flow" first cut: one device family
 (BSIM3 NMOS5V0), one bias point, one statistical axis (--axis mm or
-proc). Cross-family / W*L scaling sweeps are follow-on work.
+proc; the proc axis runs through tools/mc_driver.py). Cross-family / W*L
+scaling sweeps are follow-on work.
 
 ngspice incantation (verified on 45.2):
 
@@ -52,7 +53,7 @@ themselves are checked against stat_model.json by the liveness gate.
 Usage:
   python run_mc.py                 # MM_ON=1, N=200, ~15 s wall
   python run_mc.py -n 500          # tighter statistics
-  python run_mc.py --axis proc     # PROC_ON=1 instead of MM_ON=1
+  python run_mc.py --axis proc     # process MC through tools/mc_driver.py (ZP_*)
 """
 from __future__ import annotations
 
@@ -76,7 +77,6 @@ DECK_TEMPLATE = """\
 * MC iteration: NMOS5V0 mismatch testbench (axis={axis})
 .include "{lib}"
 .param case=0
-.param PROC_ON={proc}
 .param MM_ON={mm}
 
 Vd1 d1 0 3
@@ -124,7 +124,6 @@ SENS_TEMPLATE = """\
 * sensitivity probe: one NMOS5V0, one deterministic Z_* knob (MM_ON=0)
 .include "{lib}"
 .param case=0
-.param PROC_ON=0
 .param MM_ON=0
 
 Vd1 d1 0 {vds}
@@ -291,6 +290,78 @@ def measure_sensitivities(ngspice: str, lib_uri: str) -> dict[str, float]:
     out["d_l"] = (resp["l"][0]["l1"] - resp["l"][1]["l1"]) / 2.0 / r0["l1"]
     return out
 
+PROC_DECK = """\
+* run_mc proc axis: two identical NMOS5V0 under process variation only
+.include "{lib}"
+Vd1 d1 0 {vds}
+Vg1 g1 0 {vgs}
+Vd2 d2 0 {vds}
+Vg2 g2 0 {vgs}
+XM1 d1 g1 0 0 NMOS5V0 W={w}u L={l}u M=1
+XM2 d2 g2 0 0 NMOS5V0 W={w}u L={l}u M=1
+*@probe i1 -i(Vd1)
+*@probe i2 -i(Vd2)
+*@probe vth1 @m.xm1.m0[vth]
+*@probe vth2 @m.xm2.m0[vth]
+*@probe w1 @m.xm1.m0[w]
+*@probe w2 @m.xm2.m0[w]
+*@probe l1 @m.xm1.m0[l]
+*@probe l2 @m.xm2.m0[l]
+.end
+"""
+
+
+def proc_axis(lib: Path, n: int) -> int:
+    """Process MC through tools/mc_driver.py. Two identical devices on one die must be
+    IDENTICAL in every sample -- an exact test, not a statistical one -- while each
+    device's own current must actually move.
+
+    Native PROC_ON=1 used to run here. It drew every process variable once per USE
+    (ngspice re-evaluates a top-level AGAUSS .param at each reference), so these two
+    devices differed by 0.52 %; see docs/DECISIONS.md D-2026-12-21-2.
+    """
+    import json
+    work = Path(tempfile.mkdtemp(prefix="runmc_proc_"))
+    try:
+        deck = work / "proc.cir"
+        deck.write_text(PROC_DECK.format(lib=str(lib).replace("\\", "/"), vds=VDS, vgs=VGS,
+                                         w=W_UM, l=L_UM), encoding="utf-8")
+        out = work / "proc.json"
+        env = dict(os.environ, AUTOHV_PDK_LIB=str(lib))
+        r = subprocess.run([sys.executable, str(REPO_ROOT / "tools" / "mc_driver.py"),
+                            "--deck", str(deck), "--mode", "process", "--n", str(n),
+                            "--seed", "0", "--scheme", "lhs", "--out", str(out)],
+                           env=env, capture_output=True, text=True)
+        print(r.stdout, end="")
+        if r.returncode != 0:
+            print(r.stderr, end="")
+            print("FAIL: mc_driver exited %d" % r.returncode)
+            return 1
+        res = json.loads(out.read_text(encoding="utf-8"))
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+    v = {k: m["values"] for k, m in res["measures"].items()}
+    cols = [c["variable"] for c in res["columns"]]
+    print("process variables drawn: %s" % ", ".join(cols))
+    failed = []
+    for a, b in (("i1", "i2"), ("vth1", "vth2"), ("w1", "w2"), ("l1", "l2")):
+        worst = max(abs(x - y) / abs(x) for x, y in zip(v[a], v[b]))
+        flag = "OK" if worst <= 1e-9 else "FAIL"
+        if worst > 1e-9:
+            failed.append(a)
+        print("  %-5s vs %-5s  max relative difference %.3g  %s" % (a, b, worst, flag))
+    rel = res["measures"]["i1"]["sigma_over_mu"]
+    print("  per-device sigma(I)/I = %.3f %%" % (100 * rel))
+    if rel < 1e-4:
+        failed.append("sigma(I1)")
+        print("  FAIL: per-device current does not move -- the process inputs are dead")
+    if failed:
+        print("FAIL: %s" % ", ".join(failed))
+        return 1
+    print()
+    print("ALL PASS")
+    return 0
+
 
 def parse_args(argv: list[str]) -> argparse.Namespace:
     p = argparse.ArgumentParser(
@@ -303,7 +374,8 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     )
     p.add_argument(
         "--axis", choices=("mm", "proc"), default="mm",
-        help="statistical axis: 'mm' = MM_ON=1, 'proc' = PROC_ON=1",
+        help="statistical axis: 'mm' = MM_ON=1 (native per-instance mismatch), "
+             "'proc' = process MC through tools/mc_driver.py",
     )
     p.add_argument(
         "--lib", type=Path, default=LIB_PATH,
@@ -339,12 +411,10 @@ def main(argv: list[str] | None = None) -> int:
     # --lib negative control silently loads the repo's .inc instead of its own.
     os.chdir(args.lib.resolve().parent)
     lib_uri = str(lib).replace("\\", "/")
-    if args.axis == "mm":
-        deck = DECK_TEMPLATE.format(lib=lib_uri, proc=0, mm=1, axis="mm")
-        axis_label = "MM_ON=1, PROC_ON=0"
-    else:
-        deck = DECK_TEMPLATE.format(lib=lib_uri, proc=1, mm=0, axis="proc")
-        axis_label = "PROC_ON=1, MM_ON=0"
+    if args.axis == "proc":
+        return proc_axis(lib, args.iterations)
+    deck = DECK_TEMPLATE.format(lib=lib_uri, mm=1, axis="mm")
+    axis_label = "MM_ON=1"
 
     print(f"ngspice    : {ngspice}")
     print(f"lib        : {lib}")
@@ -364,7 +434,7 @@ def main(argv: list[str] | None = None) -> int:
     same_between_runs = (a1 == b1) and (a2 == b2)
     print(f"probe iter 0 : I1={a1*1e6:.3f} uA  I2={a2*1e6:.3f} uA  delta={(a1-a2)*1e6:+.3f} uA")
     print(f"probe iter 1 : I1={b1*1e6:.3f} uA  I2={b2*1e6:.3f} uA  delta={(b1-b2)*1e6:+.3f} uA")
-    if same_in_run and args.axis == "mm":
+    if same_in_run:
         print("  ERR: M1 and M2 got identical draws in a single run -- per-instance mismatch broken")
         return 1
     if same_between_runs:
@@ -427,79 +497,52 @@ def main(argv: list[str] | None = None) -> int:
     print(f"  sigma = {sigma_lr*100:7.4f} %")
     print()
 
-    if args.axis == "mm":
-        print("Intended sigma for MM axis (1-sigma coefficients read from the .lib):")
-        print("  term   AGAUSS X     N   1-sigma at W*L=%g um^2   knob response d lnI/dz" % WL_UM2)
-        units = {"vth": ("V.um", 1e3, "mV"), "beta": ("rel.um", 1e2, "%"),
-                 "w": ("rel.um", 1e2, "%"), "l": ("rel.um", 1e2, "%")}
-        for k, (x, n) in coef.items():
-            u, scale, su = units[k]
-            print(f"  {k:<5} {x:10.5g} {u:<6} {n:3g}   {sig[k]*scale:9.4f} {su:<3}"
-                  f"             {parts[k]*100:+8.4f} %")
-        print(f"  gm/ID at the bench (context only, not used)        = {gm_over_id_emp:.3f} V^-1")
-        print(f"  expected per-device sigma(ln I)  = RSS             = {expected_dev*100:.3f} %"
-              f"   measured {sigma_I1_rel*100:.3f} / {sigma_I2_rel*100:.3f} %")
-        print(f"  expected sigma(log I1/I2) = sqrt(2) x RSS          = "
-              f"{expected_sigma_lr_mm*100:.3f} %")
-        tol = args.tol if args.tol is not None else 4.0 / math.sqrt(2 * (len(samples) - 1))
-        # Intended values come from the deterministic knobs (measure_sensitivities),
-        # never from the AGAUSS arguments being tested.
-        # Per-term readback, off the inner devices: the pair difference removes
-        # the common nominal, so sd(x1 - x2)/sqrt(2) is one instance's draw. vth
-        # carries a ~1e-4 relative crosstalk from the L draw (dvt0 roll-off).
-        # beta has no readable instance quantity; the total below covers it.
-        def rel_sd(a: str, b: str, nominal: float) -> float:
-            return statistics.stdev([(x[a] - x[b]) / nominal for x in samples]) / math.sqrt(2)
-        w_nom = statistics.mean([x["w1"] for x in samples])
-        l_nom = statistics.mean([x["l1"] for x in samples])
-        checks = [
-            ("vth draw [V]", statistics.stdev([x["vth1"] - x["vth2"] for x in samples])
-             / math.sqrt(2), abs(sens["d_vth"])),
-            ("W draw [rel]", rel_sd("w1", "w2", w_nom), abs(sens["d_w"])),
-            ("L draw [rel]", rel_sd("l1", "l2", l_nom), abs(sens["d_l"])),
-            ("log(I1/I2)", sigma_lr, expected_sigma_lr_mm),
-        ]
-        print()
-        print(f"  per-comparison tolerance = {tol*100:.1f} %"
-              + ("  (4 standard errors of a sample sigma at this N)" if args.tol is None else ""))
-        print("  quantity        measured sigma   intended sigma   deviation")
-        failed = []
-        for name, meas, want in checks:
-            dev = abs(meas - want) / want
-            flag = "OK" if dev <= tol else "FAIL"
-            if dev > tol:
-                failed.append(name)
-            print(f"  {name:<14} {meas:14.5g}   {want:14.5g}   {dev*100:7.1f} %  {flag}")
-        if failed:
-            print(f"  FAIL: {', '.join(failed)} outside {tol*100:.1f} %")
-            return 1
-        print(f"  OK: every term and the total within {tol*100:.1f} % of intended")
-    else:
-        # PROC axis: both transistors get the SAME process shift, so the
-        # pair log-ratio sigma should be effectively zero (only the
-        # absolute current changes). Verify that.
-        print("Intended for PROC axis:")
-        print("  Per-instance current has nonzero sigma (process drift).")
-        print("  Pair log-ratio sigma should be ~0 (both devices share")
-        print("  one die-level draw; subckt-local mismatch draws are off).")
-        # Two identical devices under die-level variation alone must be
-        # IDENTICAL in every sample, so this is a numerical-zero test, not a
-        # statistical one. (It was a warning until 2026-12-21, which let a
-        # 0.52 % pair spread through as "ALL PASS": ngspice re-draws a
-        # top-level AGAUSS .param at every use, so process variables read
-        # inside a wrapper became per-instance draws.)
-        if sigma_lr > 1e-9:
-            print(f"  FAIL: log-ratio sigma {sigma_lr*100:.4f}% between identical devices "
-                  "under process-only variation -- a process variable is being drawn "
-                  "per instance")
-            return 1
-        else:
-            print(f"  OK: log-ratio sigma {sigma_lr*100:.4f}% << per-device sigma "
-                  f"{sigma_I1_rel*100:.3f}%")
-        if sigma_I1_rel < 1e-4:
-            print("  FAIL: per-device current sigma is ~0 -- PROC axis broken?")
-            return 1
-
+    print("Intended sigma for MM axis (1-sigma coefficients read from the .lib):")
+    print("  term   AGAUSS X     N   1-sigma at W*L=%g um^2   knob response d lnI/dz" % WL_UM2)
+    units = {"vth": ("V.um", 1e3, "mV"), "beta": ("rel.um", 1e2, "%"),
+             "w": ("rel.um", 1e2, "%"), "l": ("rel.um", 1e2, "%")}
+    for k, (x, n) in coef.items():
+        u, scale, su = units[k]
+        print(f"  {k:<5} {x:10.5g} {u:<6} {n:3g}   {sig[k]*scale:9.4f} {su:<3}"
+              f"             {parts[k]*100:+8.4f} %")
+    print(f"  gm/ID at the bench (context only, not used)        = {gm_over_id_emp:.3f} V^-1")
+    print(f"  expected per-device sigma(ln I)  = RSS             = {expected_dev*100:.3f} %"
+          f"   measured {sigma_I1_rel*100:.3f} / {sigma_I2_rel*100:.3f} %")
+    print(f"  expected sigma(log I1/I2) = sqrt(2) x RSS          = "
+          f"{expected_sigma_lr_mm*100:.3f} %")
+    tol = args.tol if args.tol is not None else 4.0 / math.sqrt(2 * (len(samples) - 1))
+    # Intended values come from the deterministic knobs (measure_sensitivities),
+    # never from the AGAUSS arguments being tested.
+    # Per-term readback, off the inner devices: the pair difference removes
+    # the common nominal, so sd(x1 - x2)/sqrt(2) is one instance's draw. vth
+    # carries a ~1e-4 relative crosstalk from the L draw (dvt0 roll-off).
+    # beta has no readable instance quantity; the total below covers it.
+    def rel_sd(a: str, b: str, nominal: float) -> float:
+        return statistics.stdev([(x[a] - x[b]) / nominal for x in samples]) / math.sqrt(2)
+    w_nom = statistics.mean([x["w1"] for x in samples])
+    l_nom = statistics.mean([x["l1"] for x in samples])
+    checks = [
+        ("vth draw [V]", statistics.stdev([x["vth1"] - x["vth2"] for x in samples])
+         / math.sqrt(2), abs(sens["d_vth"])),
+        ("W draw [rel]", rel_sd("w1", "w2", w_nom), abs(sens["d_w"])),
+        ("L draw [rel]", rel_sd("l1", "l2", l_nom), abs(sens["d_l"])),
+        ("log(I1/I2)", sigma_lr, expected_sigma_lr_mm),
+    ]
+    print()
+    print(f"  per-comparison tolerance = {tol*100:.1f} %"
+          + ("  (4 standard errors of a sample sigma at this N)" if args.tol is None else ""))
+    print("  quantity        measured sigma   intended sigma   deviation")
+    failed = []
+    for name, meas, want in checks:
+        dev = abs(meas - want) / want
+        flag = "OK" if dev <= tol else "FAIL"
+        if dev > tol:
+            failed.append(name)
+        print(f"  {name:<14} {meas:14.5g}   {want:14.5g}   {dev*100:7.1f} %  {flag}")
+    if failed:
+        print(f"  FAIL: {', '.join(failed)} outside {tol*100:.1f} %")
+        return 1
+    print(f"  OK: every term and the total within {tol*100:.1f} % of intended")
     print()
     print("ALL PASS")
     return 0

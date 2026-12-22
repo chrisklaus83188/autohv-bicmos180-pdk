@@ -1,7 +1,6 @@
 .title chuba14f dynamic-transient repro: slew_vin100 (FF, VIN=100, -40C)
 .include "autohv_bicmos180_case.lib"
 .param case=1
-.param PROC_ON=0
 .param MM_ON=0
 .options temp=-40
 

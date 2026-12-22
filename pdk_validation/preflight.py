@@ -216,6 +216,48 @@ def check_undeclared_instance_params() -> list:
     return bad
 
 
+# Where a PROC_ON mention is legitimate without a citation: history, frozen baselines and
+# the pristine template the generator strips. Anything else must cite the decision.
+PROC_ON_HISTORY = ("docs/backlog/", "docs/handoffs/", "docs/CHANGELOG.md", "docs/DECISIONS.md",
+                   "docs/characterization-inventory.md", "pdk_validation/baselines/",
+                   "autohv_bicmos180_case_models.inc.in")
+# Generated artifacts made with native PROC_ON that regenerate in Phase 7. Listed as
+# warnings until then; Phase 7 empties this tuple, which turns any leftover into a failure.
+PROC_ON_PHASE7 = ("pdk_validation/characterization/decks/", "pdk_validation/characterization/results/",
+                  "circuits/current_mirror_char/netlists/", "circuits/current_mirror_char/MIRROR_CHAR.md",
+                  "circuits/delay_pulse_design/decks/", "circuits/delay_pulse_design/CHARACTERIZATION.md",
+                  "circuits/mc_mismatch_check/results/")
+PROC_ON_CITE = "D-2026-12-21-2"
+
+
+def check_retired_proc_on() -> tuple[list[str], list[str]]:
+    """Native process MC (PROC_ON) is retired: the .inc no longer reads it, so a deck that
+    still sets PROC_ON=1 runs TYPICAL with no error. Every tracked mention must therefore be
+    history, a Phase 7 regeneration item, or a line within 3 lines of a citation of
+    docs/DECISIONS.md D-2026-12-21-2. Returns (failures, phase-7 warnings)."""
+    import subprocess
+    root = Path(__file__).resolve().parents[1]
+    files = subprocess.run(["git", "grep", "-l", "PROC_ON"], cwd=str(root),
+                           capture_output=True).stdout.decode().split()
+    bad, later = [], []
+    for rel in files:
+        r = rel.replace("\\", "/")
+        if r.startswith(PROC_ON_HISTORY) or r == "pdk_validation/preflight.py":
+            continue
+        if r.startswith(PROC_ON_PHASE7):
+            later.append(r)
+            continue
+        lines = (root / rel).read_bytes().decode("utf-8", "replace").splitlines()
+        for i, line in enumerate(lines):
+            if "PROC_ON" not in line:
+                continue
+            window = lines[max(0, i - 3): i + 4]
+            if not any(PROC_ON_CITE in w for w in window):
+                bad.append("%s:%d  mentions the retired PROC_ON without citing %s: %s"
+                           % (r, i + 1, PROC_ON_CITE, line.strip()[:90]))
+    return bad, later
+
+
 def preflight_report(check_rated: bool = True) -> int:
     """Read device_limits.csv, print a summary, validate. Return violation count."""
     lim = load_limits()
@@ -240,6 +282,12 @@ def preflight_report(check_rated: bool = True) -> int:
     print("[preflight] instance-parameter check: %s"
           % ("OK -- every X instance parameter is declared by its subckt"
              if not undecl else "%d UNDECLARED" % len(undecl)))
+    retired, later = check_retired_proc_on()
+    problems += retired
+    print("[preflight] retired-PROC_ON check: %s%s"
+          % ("OK" if not retired else "%d UNCITED MENTION(S)" % len(retired),
+             "; %d generated file(s) made with it regenerate in Phase 7" % len(later)
+             if later else ""))
     if problems:
         print(f"[preflight] {len(problems)} violation(s):")
         for p in problems:

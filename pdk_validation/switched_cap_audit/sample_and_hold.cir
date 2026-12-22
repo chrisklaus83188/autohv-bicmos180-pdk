@@ -20,7 +20,6 @@
 * So expect a few-hundred-microvolt offset and small gain error.
 .include "../../autohv_bicmos180_case.lib"
 .param case=0
-.param PROC_ON=0
 .param MM_ON=0
 
 * Slow ramp Vin from 0 to 1 V over 10 us, then hold.

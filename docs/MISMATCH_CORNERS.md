@@ -194,7 +194,9 @@ patterns covering the union, not just one.
 
 `Z_*` only affects per-instance mismatch (the local
 component). Global process variation is on a separate axis, controlled
-by the 5 named corners (`case=0..4`) and the `PROC_ON` flag. Worst case
+by the corner presets (`case`, see docs/corners.md) and, for Monte Carlo, by
+`tools/mc_driver.py --mode process` (the retired `PROC_ON` flag: docs/DECISIONS.md
+D-2026-12-21-2). Worst case
 is the product space:
 
 - 5 process corners × N MM corner patterns

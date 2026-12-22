@@ -1,8 +1,20 @@
 * Monte Carlo - process + mismatch on an NMOS current mirror
+*
+* ngspice has no MC directive. Run this deck through the driver:
+*
+*   python tools/mc_driver.py --deck examples/03_monte_carlo.cir --mode both --n 200 --seed 0 --out mc.json
+*
+*   --mode mismatch   per-device local mismatch only (each instance its own draw)
+*   --mode process    die-to-die process only (one draw per die, shared by every device)
+*   --mode both       both, independently
+*   --mode sensitivity  deterministic +-1 sigma per term, RSS = sigma without sampling
+*
+* The driver draws from a seeded generator, so a repeat run is byte-identical, and it
+* writes every sample's z-values into mc.json. The *@probe lines below name what it
+* reads after each operating point. Do not set MM_ON or any ZP_* here: the driver owns
+* the draws. (Native PROC_ON=1 is retired: it drew each process variable once per use,
+* not once per die -- docs/DECISIONS.md D-2026-12-21-2.)
 .include "../autohv_bicmos180_case.lib"
-.param case=0
-.param PROC_ON=1       ; die-to-die process variation on
-.param MM_ON=1         ; local mismatch on
 
 Vdd  dd 0 3.3
 Iref dd in 10u
@@ -10,14 +22,6 @@ X1 in in 0 0 NMOS3V3 W=20u L=1u      ; diode-connected reference
 X2 out in 0 0 NMOS3V3 W=20u L=1u     ; mirror output
 Vout dd out 0
 
-.control
-  let n = 200
-  let i = 0
-  dowhile i < n
-    reset
-    op
-    print abs(vout#branch)          ; mirror output current
-    let i = i + 1
-  end
-.endc
+*@probe iout abs(i(Vout))
+.op
 .end

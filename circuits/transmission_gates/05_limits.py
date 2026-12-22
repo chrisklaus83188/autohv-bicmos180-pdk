@@ -65,7 +65,7 @@ for dom, d in T.DOMAINS.items():
         for state, ven, venb in (("off", 0.0, d["vdd"]), ("on", d["vdd"], 0.0)):
             lines = [
                 ".title cnode", '.include "' + T.LIB + '"',
-                ".param case=0", ".param PROC_ON=0", ".param MM_ON=0",
+                ".param case=0", ".param MM_ON=0",
                 ".option num_threads=1",
                 "Vdd vdd 0 %.6g" % d["vdd"],
                 "Ven en 0 %.6g" % ven, "Venb enb 0 %.6g" % venb,

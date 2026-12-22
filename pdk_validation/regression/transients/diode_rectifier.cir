@@ -3,7 +3,6 @@
 * the model tt, repeated 0-crossings of the source sinewave.
 .include "../../../autohv_bicmos180_case.lib"
 .param case=0
-.param PROC_ON=0
 .param MM_ON=0
 
 Vs    s 0 SIN(0 5 1MEG)

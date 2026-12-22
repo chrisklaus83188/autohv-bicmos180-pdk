@@ -1,6 +1,6 @@
 """Does the M multiplier reduce mismatch?  (HANDOFF_monte_carlo.md section 3)
 
-NMOS5V0 mirror at 10 uA, mismatch only (MM_ON=1, PROC_ON=0), TT / 5.0 V / 27 C,
+NMOS5V0 mirror at 10 uA, mismatch only (MM_ON=1), TT / 5.0 V / 27 C,
 120 fixed-seed runs per geometry, one ngspice invocation per run.
 
 Four geometries: the baseline device, then four times its area reached three
@@ -49,7 +49,6 @@ def deck(w, l, m, seed):
         ".title m_sweep_%s_seed%d" % (key(w, l, m), seed),
         '.include "%s"' % M.LIB,
         ".param case=%d" % M.CASE,
-        ".param PROC_ON=0",
         ".param MM_ON=1",
         ".option num_threads=1",
         "Vdd  dd 0 %.6g" % M.VDD,
@@ -88,7 +87,7 @@ def one(job):
 
 
 rows_out = []
-print("M sweep -- ngspice %s, NMOS5V0 mirror, %d runs per geometry, MM_ON=1 PROC_ON=0"
+print("M sweep -- ngspice %s, NMOS5V0 mirror, %d runs per geometry, MM_ON=1"
       % (M.ngspice_version(), NRUN))
 print()
 print("  %-14s %8s %14s %14s %14s %11s" % ("geometry", "area", "sigma(delvto)",
@@ -122,7 +121,7 @@ for (w, l, m) in GEOMS:
 
 out = {
     "provenance": M.provenance({"step": "02_mc_m_sweep", "nrun_per_geometry": NRUN,
-                                "MM_ON": 1, "PROC_ON": 0,
+                                "MM_ON": 1,
                                 "pattern": "one invocation per sample, .option seed=k",
                                 "sigma_delvto_basis": "pooled over both mirror devices"}),
     "geometries": rows_out,

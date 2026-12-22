@@ -110,7 +110,7 @@ baseline = {
          "expected_after": "16.7 mV", "why": "derived from corners (rulings C6)"},
         {"quantity": "NDMOS20V kp process 1-sigma", "before": "3.33 %",
          "expected_after": "5.00 %", "why": "derived from corners (rulings C6)"},
-        {"quantity": "every PROC_ON=1 result in the repo", "before": "e.g. mirror process+mismatch 1.344 %",
+        {"quantity": "every native process-MC result in the repo (mode retired, D-2026-12-21-2)", "before": "e.g. mirror process+mismatch 1.344 %",
          "expected_after": "moves", "why": "derived process sigma (rulings section 3)"},
     ],
 }

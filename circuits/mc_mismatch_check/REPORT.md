@@ -8,7 +8,7 @@ randomize, and what does local mismatch do to a simple 10 uA mirror.
 | simulator | ngspice `ngspice-45` |
 | model tag | `v2-grounded` |
 | corner / supply / temp | TT (`case=0`) / 5 V / 27 C |
-| switches | `MM_ON=1`, `PROC_ON=0` (local mismatch only) |
+| switches | `MM_ON=1` (local mismatch only) |
 | runs | 200 |
 
 ## 1. Does Monte Carlo work?

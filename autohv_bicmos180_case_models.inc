@@ -8,7 +8,6 @@
 * ============================================================================
 
 .param case=0
-.param PROC_ON=0
 .param MM_ON=0
 * Self-heating (item #3 in parasitics roadmap; default OFF for backwards-compat).
 * When 1: each VDMOS subckt's internal TJ node tracks Pdiss * Rth steady-state,
@@ -19,10 +18,13 @@
 .param SH_ON=0
 * --- corner / MC interface (ruling AC2: corners.json is built by build_corners.py) ---
 * Every statistical parameter is one expression in a unit-normal Z_*.
-*   PROC_ON=0, case>=0 : Z from the preset
-*   PROC_ON=0, case=-1 : Z from c_<GROUP>  (0 typ, 1 fast/hi, 2 slow/lo)
-*   PROC_ON=1          : AGAUSS(0,1,1) added to the corner z, so process MC
-*                        centred on a corner is legal
+*   case>=0  : Z from the preset
+*   case=-1  : Z from c_<GROUP>  (0 typ, 1 fast/hi, 2 slow/lo)
+*   ZP_<VAR> : process-MC offset in sigma, ADDED to the corner z (so MC
+*              centred on a corner is legal). Set only by tools/mc_driver.py
+*              via alterparam; 0 otherwise. There is no in-deck process MC:
+*              ngspice re-draws a .param AGAUSS at every use (see
+*              docs/DECISIONS.md D-2026-12-21-2).
 
 .param c_CFRINGE=0
 .param c_CMIM_HI=0
@@ -65,142 +67,278 @@
 .param c_RPOLY_LO=0
 .param c_RPPLUS=0
 
-.param Z_BF_NPN_HV={((case==-1) ? (3*(c_NPN_HV==1) - 3*(c_NPN_HV==2)) : ((case==11)*-3 + (case==12)*3 + (case==13)*-3 + (case==14)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_BF_NPN_LV={((case==-1) ? (3*(c_NPN_LV==1) - 3*(c_NPN_LV==2)) : ((case==11)*-3 + (case==12)*3 + (case==13)*-3 + (case==14)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_BF_PNP_HV={((case==-1) ? (3*(c_PNP_HV==1) - 3*(c_PNP_HV==2)) : ((case==11)*-3 + (case==12)*3 + (case==13)*-3 + (case==14)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_BF_PNP_LAT={((case==-1) ? (3*(c_PNP_LAT==1) - 3*(c_PNP_LAT==2)) : ((case==11)*-3 + (case==12)*3 + (case==13)*-3 + (case==14)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_BV_DIO_FAST={((case==-1) ? (0) : (0)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_BV_DIO_PN={((case==-1) ? (0) : (0)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_BV_DIO_SCH={((case==-1) ? (0) : (0)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_BV_DNMOS20V={((case==-1) ? (0) : (0)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_BV_DZ_12V={((case==-1) ? (3*(c_DZ_12V==1) - 3*(c_DZ_12V==2)) : ((case==11)*-3 + (case==12)*3 + (case==13)*-3 + (case==14)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_BV_DZ_24V={((case==-1) ? (3*(c_DZ_24V==1) - 3*(c_DZ_24V==2)) : ((case==11)*-3 + (case==12)*3 + (case==13)*-3 + (case==14)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_BV_DZ_5V6={((case==-1) ? (3*(c_DZ_5V6==1) - 3*(c_DZ_5V6==2)) : ((case==11)*-3 + (case==12)*3 + (case==13)*-3 + (case==14)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_BV_NDMOS120V={((case==-1) ? (0) : (0)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_BV_NDMOS200V={((case==-1) ? (0) : (0)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_BV_NDMOS20V={((case==-1) ? (0) : (0)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_BV_NDMOS40V={((case==-1) ? (0) : (0)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_BV_NDMOS60V={((case==-1) ? (0) : (0)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_BV_NDMOS80V={((case==-1) ? (0) : (0)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_BV_NPN_HV={((case==-1) ? (0) : (0)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_BV_NPN_LV={((case==-1) ? (0) : (0)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_BV_PDMOS120V={((case==-1) ? (0) : (0)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_BV_PDMOS200V={((case==-1) ? (0) : (0)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_BV_PDMOS20V={((case==-1) ? (0) : (0)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_BV_PDMOS40V={((case==-1) ? (0) : (0)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_BV_PDMOS60V={((case==-1) ? (0) : (0)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_BV_PDMOS80V={((case==-1) ? (0) : (0)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_BV_PNP_HV={((case==-1) ? (0) : (0)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_BV_PNP_LAT={((case==-1) ? (0) : (0)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_CDEN_MIM={((case==-1) ? (3*(((c_CMIM_HI==1) + (c_CMIM_STD==1))>0.5)*(((c_CMIM_HI==2) + (c_CMIM_STD==2))<0.5) - 3*(((c_CMIM_HI==2) + (c_CMIM_STD==2))>0.5)*(((c_CMIM_HI==1) + (c_CMIM_STD==1))<0.5)) : ((case==9)*-3 + (case==10)*3 + (case==13)*-3 + (case==14)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_CDEN_MOM={((case==-1) ? (3*(((c_CFRINGE==1) + (c_CMOM==1))>0.5)*(((c_CFRINGE==2) + (c_CMOM==2))<0.5) - 3*(((c_CFRINGE==2) + (c_CMOM==2))>0.5)*(((c_CFRINGE==1) + (c_CMOM==1))<0.5)) : ((case==9)*-3 + (case==10)*3 + (case==13)*-3 + (case==14)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_CJ_DIO_FAST={((case==-1) ? (0) : (0)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_CJ_DIO_PN={((case==-1) ? (0) : (0)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_CJ_DIO_SCH={((case==-1) ? (0) : (0)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_CJ_DZ_12V={((case==-1) ? (0) : (0)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_CJ_DZ_24V={((case==-1) ? (0) : (0)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_CJ_DZ_5V6={((case==-1) ? (0) : (0)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_CPER_CFRINGE={((case==-1) ? (3*(c_CFRINGE==1) - 3*(c_CFRINGE==2)) : ((case==9)*-3 + (case==10)*3 + (case==13)*-3 + (case==14)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_CPER_CMIM_HI={((case==-1) ? (3*(c_CMIM_HI==1) - 3*(c_CMIM_HI==2)) : ((case==9)*-3 + (case==10)*3 + (case==13)*-3 + (case==14)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_CPER_CMIM_STD={((case==-1) ? (3*(c_CMIM_STD==1) - 3*(c_CMIM_STD==2)) : ((case==9)*-3 + (case==10)*3 + (case==13)*-3 + (case==14)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_CPER_CMOM={((case==-1) ? (3*(c_CMOM==1) - 3*(c_CMOM==2)) : ((case==9)*-3 + (case==10)*3 + (case==13)*-3 + (case==14)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_DL_POLY={((case==-1) ? (3*(((c_NMOS12V==2) + (c_NMOS1V8==2) + (c_NMOS3V3==2) + (c_NMOS5V0==2) + (c_PMOS12V==2) + (c_PMOS1V8==2) + (c_PMOS3V3==2) + (c_PMOS5V0==2) + (c_RPOLY_HI==2) + (c_RPOLY_LO==2))>0.5)*(((c_NMOS12V==1) + (c_NMOS1V8==1) + (c_NMOS3V3==1) + (c_NMOS5V0==1) + (c_PMOS12V==1) + (c_PMOS1V8==1) + (c_PMOS3V3==1) + (c_PMOS5V0==1) + (c_RPOLY_HI==1) + (c_RPOLY_LO==1))<0.5) - 3*(((c_NMOS12V==1) + (c_NMOS1V8==1) + (c_NMOS3V3==1) + (c_NMOS5V0==1) + (c_PMOS12V==1) + (c_PMOS1V8==1) + (c_PMOS3V3==1) + (c_PMOS5V0==1) + (c_RPOLY_HI==1) + (c_RPOLY_LO==1))>0.5)*(((c_NMOS12V==2) + (c_NMOS1V8==2) + (c_NMOS3V3==2) + (c_NMOS5V0==2) + (c_PMOS12V==2) + (c_PMOS1V8==2) + (c_PMOS3V3==2) + (c_PMOS5V0==2) + (c_RPOLY_HI==2) + (c_RPOLY_LO==2))<0.5)) : ((case==1)*-3 + (case==2)*3 + (case==5)*-3 + (case==6)*3 + (case==7)*3 + (case==8)*-3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_DW_ACT_HV={((case==-1) ? (3*(((c_NMOS12V==1) + (c_PMOS12V==1))>0.5)*(((c_NMOS12V==2) + (c_PMOS12V==2))<0.5) - 3*(((c_NMOS12V==2) + (c_PMOS12V==2))>0.5)*(((c_NMOS12V==1) + (c_PMOS12V==1))<0.5)) : ((case==1)*3 + (case==2)*-3 + (case==5)*3 + (case==6)*-3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_DW_ACT_LV={((case==-1) ? (3*(((c_NMOS1V8==1) + (c_NMOS3V3==1) + (c_NMOS5V0==1) + (c_PMOS1V8==1) + (c_PMOS3V3==1) + (c_PMOS5V0==1))>0.5)*(((c_NMOS1V8==2) + (c_NMOS3V3==2) + (c_NMOS5V0==2) + (c_PMOS1V8==2) + (c_PMOS3V3==2) + (c_PMOS5V0==2))<0.5) - 3*(((c_NMOS1V8==2) + (c_NMOS3V3==2) + (c_NMOS5V0==2) + (c_PMOS1V8==2) + (c_PMOS3V3==2) + (c_PMOS5V0==2))>0.5)*(((c_NMOS1V8==1) + (c_NMOS3V3==1) + (c_NMOS5V0==1) + (c_PMOS1V8==1) + (c_PMOS3V3==1) + (c_PMOS5V0==1))<0.5)) : ((case==1)*3 + (case==2)*-3 + (case==5)*3 + (case==6)*-3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_JS_MOS={((case==-1) ? (0) : (0)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_RDSW_DNMOS20V={((case==-1) ? (3*(c_DNMOS20V==2) - 3*(c_DNMOS20V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_RDSW_NDMOS120V={((case==-1) ? (3*(c_NDMOS120V==2) - 3*(c_NDMOS120V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_RDSW_NDMOS200V={((case==-1) ? (3*(c_NDMOS200V==2) - 3*(c_NDMOS200V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_RDSW_NDMOS20V={((case==-1) ? (3*(c_NDMOS20V==2) - 3*(c_NDMOS20V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_RDSW_NDMOS40V={((case==-1) ? (3*(c_NDMOS40V==2) - 3*(c_NDMOS40V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_RDSW_NDMOS60V={((case==-1) ? (3*(c_NDMOS60V==2) - 3*(c_NDMOS60V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_RDSW_NDMOS80V={((case==-1) ? (3*(c_NDMOS80V==2) - 3*(c_NDMOS80V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_RDSW_NMOS12V={((case==-1) ? (3*(c_NMOS12V==2) - 3*(c_NMOS12V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_RDSW_NMOS1V8={((case==-1) ? (3*(c_NMOS1V8==2) - 3*(c_NMOS1V8==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_RDSW_NMOS3V3={((case==-1) ? (3*(c_NMOS3V3==2) - 3*(c_NMOS3V3==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_RDSW_NMOS5V0={((case==-1) ? (3*(c_NMOS5V0==2) - 3*(c_NMOS5V0==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_RDSW_PDMOS120V={((case==-1) ? (3*(c_PDMOS120V==2) - 3*(c_PDMOS120V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*3 + (case==4)*-3 + (case==5)*3 + (case==6)*-3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_RDSW_PDMOS200V={((case==-1) ? (3*(c_PDMOS200V==2) - 3*(c_PDMOS200V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*3 + (case==4)*-3 + (case==5)*3 + (case==6)*-3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_RDSW_PDMOS20V={((case==-1) ? (3*(c_PDMOS20V==2) - 3*(c_PDMOS20V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*3 + (case==4)*-3 + (case==5)*3 + (case==6)*-3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_RDSW_PDMOS40V={((case==-1) ? (3*(c_PDMOS40V==2) - 3*(c_PDMOS40V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*3 + (case==4)*-3 + (case==5)*3 + (case==6)*-3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_RDSW_PDMOS60V={((case==-1) ? (3*(c_PDMOS60V==2) - 3*(c_PDMOS60V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*3 + (case==4)*-3 + (case==5)*3 + (case==6)*-3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_RDSW_PDMOS80V={((case==-1) ? (3*(c_PDMOS80V==2) - 3*(c_PDMOS80V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*3 + (case==4)*-3 + (case==5)*3 + (case==6)*-3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_RDSW_PMOS12V={((case==-1) ? (3*(c_PMOS12V==2) - 3*(c_PMOS12V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*3 + (case==4)*-3 + (case==5)*-3 + (case==6)*3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_RDSW_PMOS1V8={((case==-1) ? (3*(c_PMOS1V8==2) - 3*(c_PMOS1V8==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*3 + (case==4)*-3 + (case==5)*-3 + (case==6)*3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_RDSW_PMOS3V3={((case==-1) ? (3*(c_PMOS3V3==2) - 3*(c_PMOS3V3==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*3 + (case==4)*-3 + (case==5)*-3 + (case==6)*3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_RDSW_PMOS5V0={((case==-1) ? (3*(c_PMOS5V0==2) - 3*(c_PMOS5V0==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*3 + (case==4)*-3 + (case==5)*-3 + (case==6)*3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_RHEAD_RNPLUS={((case==-1) ? (0) : (0)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_RHEAD_RNWELL={((case==-1) ? (0) : (0)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_RHEAD_RPOLY_HI={((case==-1) ? (0) : (0)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_RHEAD_RPOLY_LO={((case==-1) ? (0) : (0)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_RHEAD_RPPLUS={((case==-1) ? (0) : (0)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_RPAR_NPN_HV={((case==-1) ? (3*(c_NPN_HV==2) - 3*(c_NPN_HV==1)) : ((case==11)*3 + (case==12)*-3 + (case==13)*3 + (case==14)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_RPAR_NPN_LV={((case==-1) ? (3*(c_NPN_LV==2) - 3*(c_NPN_LV==1)) : ((case==11)*3 + (case==12)*-3 + (case==13)*3 + (case==14)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_RPAR_PNP_HV={((case==-1) ? (3*(c_PNP_HV==2) - 3*(c_PNP_HV==1)) : ((case==11)*3 + (case==12)*-3 + (case==13)*3 + (case==14)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_RPAR_PNP_LAT={((case==-1) ? (3*(c_PNP_LAT==2) - 3*(c_PNP_LAT==1)) : ((case==11)*3 + (case==12)*-3 + (case==13)*3 + (case==14)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_RSH_GATE={((case==-1) ? (0) : (0)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_RSH_RNPLUS={((case==-1) ? (3*(c_RNPLUS==1) - 3*(c_RNPLUS==2)) : ((case==7)*-3 + (case==8)*3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_RSH_RNWELL={((case==-1) ? (3*(c_RNWELL==1) - 3*(c_RNWELL==2)) : ((case==7)*-3 + (case==8)*3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_RSH_RPOLY_HI={((case==-1) ? (3*(c_RPOLY_HI==1) - 3*(c_RPOLY_HI==2)) : ((case==7)*-3 + (case==8)*3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_RSH_RPOLY_LO={((case==-1) ? (3*(c_RPOLY_LO==1) - 3*(c_RPOLY_LO==2)) : ((case==7)*-3 + (case==8)*3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_RSH_RPPLUS={((case==-1) ? (3*(c_RPPLUS==1) - 3*(c_RPPLUS==2)) : ((case==7)*-3 + (case==8)*3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_RS_DIO_FAST={((case==-1) ? (3*(c_DIO_FAST==2) - 3*(c_DIO_FAST==1)) : ((case==11)*3 + (case==12)*-3 + (case==13)*3 + (case==14)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_RS_DIO_PN={((case==-1) ? (3*(c_DIO_PN==2) - 3*(c_DIO_PN==1)) : ((case==11)*3 + (case==12)*-3 + (case==13)*3 + (case==14)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_RS_DIO_SCH={((case==-1) ? (3*(c_DIO_SCH==2) - 3*(c_DIO_SCH==1)) : ((case==11)*3 + (case==12)*-3 + (case==13)*3 + (case==14)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_RS_DZ_12V={((case==-1) ? (3*(c_DZ_12V==1) - 3*(c_DZ_12V==2)) : ((case==11)*-3 + (case==12)*3 + (case==13)*-3 + (case==14)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_RS_DZ_24V={((case==-1) ? (3*(c_DZ_24V==1) - 3*(c_DZ_24V==2)) : ((case==11)*-3 + (case==12)*3 + (case==13)*-3 + (case==14)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_RS_DZ_5V6={((case==-1) ? (3*(c_DZ_5V6==1) - 3*(c_DZ_5V6==2)) : ((case==11)*-3 + (case==12)*3 + (case==13)*-3 + (case==14)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_TOX_12={((case==-1) ? (3*(((c_NMOS12V==2) + (c_PMOS12V==2))>0.5)*(((c_NMOS12V==1) + (c_PMOS12V==1))<0.5) - 3*(((c_NMOS12V==1) + (c_PMOS12V==1))>0.5)*(((c_NMOS12V==2) + (c_PMOS12V==2))<0.5)) : ((case==1)*-3 + (case==2)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_TOX_18={((case==-1) ? (3*(((c_NMOS1V8==2) + (c_PMOS1V8==2))>0.5)*(((c_NMOS1V8==1) + (c_PMOS1V8==1))<0.5) - 3*(((c_NMOS1V8==1) + (c_PMOS1V8==1))>0.5)*(((c_NMOS1V8==2) + (c_PMOS1V8==2))<0.5)) : ((case==1)*-3 + (case==2)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_TOX_33={((case==-1) ? (3*(((c_NMOS3V3==2) + (c_PMOS3V3==2))>0.5)*(((c_NMOS3V3==1) + (c_PMOS3V3==1))<0.5) - 3*(((c_NMOS3V3==1) + (c_PMOS3V3==1))>0.5)*(((c_NMOS3V3==2) + (c_PMOS3V3==2))<0.5)) : ((case==1)*-3 + (case==2)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_TOX_50={((case==-1) ? (3*(((c_NMOS5V0==2) + (c_PMOS5V0==2))>0.5)*(((c_NMOS5V0==1) + (c_PMOS5V0==1))<0.5) - 3*(((c_NMOS5V0==1) + (c_PMOS5V0==1))>0.5)*(((c_NMOS5V0==2) + (c_PMOS5V0==2))<0.5)) : ((case==1)*-3 + (case==2)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_U0_DNMOS20V={((case==-1) ? (3*(c_DNMOS20V==1) - 3*(c_DNMOS20V==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*3 + (case==4)*-3 + (case==5)*-3 + (case==6)*3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_U0_NDMOS20V={((case==-1) ? (3*(c_NDMOS20V==1) - 3*(c_NDMOS20V==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*3 + (case==4)*-3 + (case==5)*-3 + (case==6)*3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_U0_NDMOS40V={((case==-1) ? (3*(c_NDMOS40V==1) - 3*(c_NDMOS40V==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*3 + (case==4)*-3 + (case==5)*-3 + (case==6)*3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_U0_NDMOS60V={((case==-1) ? (3*(c_NDMOS60V==1) - 3*(c_NDMOS60V==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*3 + (case==4)*-3 + (case==5)*-3 + (case==6)*3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_U0_NMOS12V={((case==-1) ? (3*(c_NMOS12V==1) - 3*(c_NMOS12V==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*3 + (case==4)*-3 + (case==5)*3 + (case==6)*-3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_U0_NMOS1V8={((case==-1) ? (3*(c_NMOS1V8==1) - 3*(c_NMOS1V8==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*3 + (case==4)*-3 + (case==5)*3 + (case==6)*-3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_U0_NMOS3V3={((case==-1) ? (3*(c_NMOS3V3==1) - 3*(c_NMOS3V3==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*3 + (case==4)*-3 + (case==5)*3 + (case==6)*-3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_U0_NMOS5V0={((case==-1) ? (3*(c_NMOS5V0==1) - 3*(c_NMOS5V0==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*3 + (case==4)*-3 + (case==5)*3 + (case==6)*-3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_U0_PDMOS20V={((case==-1) ? (3*(c_PDMOS20V==1) - 3*(c_PDMOS20V==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*-3 + (case==4)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_U0_PDMOS40V={((case==-1) ? (3*(c_PDMOS40V==1) - 3*(c_PDMOS40V==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*-3 + (case==4)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_U0_PDMOS60V={((case==-1) ? (3*(c_PDMOS60V==1) - 3*(c_PDMOS60V==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*-3 + (case==4)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_U0_PDMOS80V={((case==-1) ? (3*(c_PDMOS80V==1) - 3*(c_PDMOS80V==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*-3 + (case==4)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_U0_PMOS12V={((case==-1) ? (3*(c_PMOS12V==1) - 3*(c_PMOS12V==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_U0_PMOS1V8={((case==-1) ? (3*(c_PMOS1V8==1) - 3*(c_PMOS1V8==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_U0_PMOS3V3={((case==-1) ? (3*(c_PMOS3V3==1) - 3*(c_PMOS3V3==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_U0_PMOS5V0={((case==-1) ? (3*(c_PMOS5V0==1) - 3*(c_PMOS5V0==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_VBE_NPN_HV={((case==-1) ? (3*(c_NPN_HV==1) - 3*(c_NPN_HV==2)) : ((case==11)*-3 + (case==12)*3 + (case==13)*-3 + (case==14)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_VBE_NPN_LV={((case==-1) ? (3*(c_NPN_LV==1) - 3*(c_NPN_LV==2)) : ((case==11)*-3 + (case==12)*3 + (case==13)*-3 + (case==14)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_VBE_PNP_HV={((case==-1) ? (3*(c_PNP_HV==1) - 3*(c_PNP_HV==2)) : ((case==11)*-3 + (case==12)*3 + (case==13)*-3 + (case==14)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_VBE_PNP_LAT={((case==-1) ? (3*(c_PNP_LAT==1) - 3*(c_PNP_LAT==2)) : ((case==11)*-3 + (case==12)*3 + (case==13)*-3 + (case==14)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_VF_DIO_FAST={((case==-1) ? (3*(c_DIO_FAST==1) - 3*(c_DIO_FAST==2)) : ((case==11)*-3 + (case==12)*3 + (case==13)*-3 + (case==14)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_VF_DIO_PN={((case==-1) ? (3*(c_DIO_PN==1) - 3*(c_DIO_PN==2)) : ((case==11)*-3 + (case==12)*3 + (case==13)*-3 + (case==14)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_VF_DIO_SCH={((case==-1) ? (3*(c_DIO_SCH==1) - 3*(c_DIO_SCH==2)) : ((case==11)*-3 + (case==12)*3 + (case==13)*-3 + (case==14)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_VF_DZ_12V={((case==-1) ? (0) : (0)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_VF_DZ_24V={((case==-1) ? (0) : (0)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_VF_DZ_5V6={((case==-1) ? (0) : (0)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_VTH_DNMOS20V={((case==-1) ? (3*(c_DNMOS20V==2) - 3*(c_DNMOS20V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_VTH_NDMOS120V={((case==-1) ? (3*(c_NDMOS120V==2) - 3*(c_NDMOS120V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_VTH_NDMOS200V={((case==-1) ? (3*(c_NDMOS200V==2) - 3*(c_NDMOS200V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_VTH_NDMOS20V={((case==-1) ? (3*(c_NDMOS20V==2) - 3*(c_NDMOS20V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_VTH_NDMOS40V={((case==-1) ? (3*(c_NDMOS40V==2) - 3*(c_NDMOS40V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_VTH_NDMOS60V={((case==-1) ? (3*(c_NDMOS60V==2) - 3*(c_NDMOS60V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_VTH_NDMOS80V={((case==-1) ? (3*(c_NDMOS80V==2) - 3*(c_NDMOS80V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_VTH_NMOS12V={((case==-1) ? (3*(c_NMOS12V==2) - 3*(c_NMOS12V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_VTH_NMOS1V8={((case==-1) ? (3*(c_NMOS1V8==2) - 3*(c_NMOS1V8==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_VTH_NMOS3V3={((case==-1) ? (3*(c_NMOS3V3==2) - 3*(c_NMOS3V3==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_VTH_NMOS5V0={((case==-1) ? (3*(c_NMOS5V0==2) - 3*(c_NMOS5V0==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_VTH_PDMOS120V={((case==-1) ? (3*(c_PDMOS120V==1) - 3*(c_PDMOS120V==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*-3 + (case==4)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_VTH_PDMOS200V={((case==-1) ? (3*(c_PDMOS200V==1) - 3*(c_PDMOS200V==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*-3 + (case==4)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_VTH_PDMOS20V={((case==-1) ? (3*(c_PDMOS20V==1) - 3*(c_PDMOS20V==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*-3 + (case==4)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_VTH_PDMOS40V={((case==-1) ? (3*(c_PDMOS40V==1) - 3*(c_PDMOS40V==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*-3 + (case==4)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_VTH_PDMOS60V={((case==-1) ? (3*(c_PDMOS60V==1) - 3*(c_PDMOS60V==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*-3 + (case==4)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_VTH_PDMOS80V={((case==-1) ? (3*(c_PDMOS80V==1) - 3*(c_PDMOS80V==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*-3 + (case==4)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_VTH_PMOS12V={((case==-1) ? (3*(c_PMOS12V==1) - 3*(c_PMOS12V==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_VTH_PMOS1V8={((case==-1) ? (3*(c_PMOS1V8==1) - 3*(c_PMOS1V8==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_VTH_PMOS3V3={((case==-1) ? (3*(c_PMOS3V3==1) - 3*(c_PMOS3V3==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + PROC_ON*AGAUSS(0,1,1)}
-.param Z_VTH_PMOS5V0={((case==-1) ? (3*(c_PMOS5V0==1) - 3*(c_PMOS5V0==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + PROC_ON*AGAUSS(0,1,1)}
+.param ZP_BF_NPN_HV=0
+.param Z_BF_NPN_HV={((case==-1) ? (3*(c_NPN_HV==1) - 3*(c_NPN_HV==2)) : ((case==11)*-3 + (case==12)*3 + (case==13)*-3 + (case==14)*3)) + ZP_BF_NPN_HV}
+.param ZP_BF_NPN_LV=0
+.param Z_BF_NPN_LV={((case==-1) ? (3*(c_NPN_LV==1) - 3*(c_NPN_LV==2)) : ((case==11)*-3 + (case==12)*3 + (case==13)*-3 + (case==14)*3)) + ZP_BF_NPN_LV}
+.param ZP_BF_PNP_HV=0
+.param Z_BF_PNP_HV={((case==-1) ? (3*(c_PNP_HV==1) - 3*(c_PNP_HV==2)) : ((case==11)*-3 + (case==12)*3 + (case==13)*-3 + (case==14)*3)) + ZP_BF_PNP_HV}
+.param ZP_BF_PNP_LAT=0
+.param Z_BF_PNP_LAT={((case==-1) ? (3*(c_PNP_LAT==1) - 3*(c_PNP_LAT==2)) : ((case==11)*-3 + (case==12)*3 + (case==13)*-3 + (case==14)*3)) + ZP_BF_PNP_LAT}
+.param ZP_BV_DIO_FAST=0
+.param Z_BV_DIO_FAST={((case==-1) ? (0) : (0)) + ZP_BV_DIO_FAST}
+.param ZP_BV_DIO_PN=0
+.param Z_BV_DIO_PN={((case==-1) ? (0) : (0)) + ZP_BV_DIO_PN}
+.param ZP_BV_DIO_SCH=0
+.param Z_BV_DIO_SCH={((case==-1) ? (0) : (0)) + ZP_BV_DIO_SCH}
+.param ZP_BV_DNMOS20V=0
+.param Z_BV_DNMOS20V={((case==-1) ? (0) : (0)) + ZP_BV_DNMOS20V}
+.param ZP_BV_DZ_12V=0
+.param Z_BV_DZ_12V={((case==-1) ? (3*(c_DZ_12V==1) - 3*(c_DZ_12V==2)) : ((case==11)*-3 + (case==12)*3 + (case==13)*-3 + (case==14)*3)) + ZP_BV_DZ_12V}
+.param ZP_BV_DZ_24V=0
+.param Z_BV_DZ_24V={((case==-1) ? (3*(c_DZ_24V==1) - 3*(c_DZ_24V==2)) : ((case==11)*-3 + (case==12)*3 + (case==13)*-3 + (case==14)*3)) + ZP_BV_DZ_24V}
+.param ZP_BV_DZ_5V6=0
+.param Z_BV_DZ_5V6={((case==-1) ? (3*(c_DZ_5V6==1) - 3*(c_DZ_5V6==2)) : ((case==11)*-3 + (case==12)*3 + (case==13)*-3 + (case==14)*3)) + ZP_BV_DZ_5V6}
+.param ZP_BV_NDMOS120V=0
+.param Z_BV_NDMOS120V={((case==-1) ? (0) : (0)) + ZP_BV_NDMOS120V}
+.param ZP_BV_NDMOS200V=0
+.param Z_BV_NDMOS200V={((case==-1) ? (0) : (0)) + ZP_BV_NDMOS200V}
+.param ZP_BV_NDMOS20V=0
+.param Z_BV_NDMOS20V={((case==-1) ? (0) : (0)) + ZP_BV_NDMOS20V}
+.param ZP_BV_NDMOS40V=0
+.param Z_BV_NDMOS40V={((case==-1) ? (0) : (0)) + ZP_BV_NDMOS40V}
+.param ZP_BV_NDMOS60V=0
+.param Z_BV_NDMOS60V={((case==-1) ? (0) : (0)) + ZP_BV_NDMOS60V}
+.param ZP_BV_NDMOS80V=0
+.param Z_BV_NDMOS80V={((case==-1) ? (0) : (0)) + ZP_BV_NDMOS80V}
+.param ZP_BV_NPN_HV=0
+.param Z_BV_NPN_HV={((case==-1) ? (0) : (0)) + ZP_BV_NPN_HV}
+.param ZP_BV_NPN_LV=0
+.param Z_BV_NPN_LV={((case==-1) ? (0) : (0)) + ZP_BV_NPN_LV}
+.param ZP_BV_PDMOS120V=0
+.param Z_BV_PDMOS120V={((case==-1) ? (0) : (0)) + ZP_BV_PDMOS120V}
+.param ZP_BV_PDMOS200V=0
+.param Z_BV_PDMOS200V={((case==-1) ? (0) : (0)) + ZP_BV_PDMOS200V}
+.param ZP_BV_PDMOS20V=0
+.param Z_BV_PDMOS20V={((case==-1) ? (0) : (0)) + ZP_BV_PDMOS20V}
+.param ZP_BV_PDMOS40V=0
+.param Z_BV_PDMOS40V={((case==-1) ? (0) : (0)) + ZP_BV_PDMOS40V}
+.param ZP_BV_PDMOS60V=0
+.param Z_BV_PDMOS60V={((case==-1) ? (0) : (0)) + ZP_BV_PDMOS60V}
+.param ZP_BV_PDMOS80V=0
+.param Z_BV_PDMOS80V={((case==-1) ? (0) : (0)) + ZP_BV_PDMOS80V}
+.param ZP_BV_PNP_HV=0
+.param Z_BV_PNP_HV={((case==-1) ? (0) : (0)) + ZP_BV_PNP_HV}
+.param ZP_BV_PNP_LAT=0
+.param Z_BV_PNP_LAT={((case==-1) ? (0) : (0)) + ZP_BV_PNP_LAT}
+.param ZP_CDEN_MIM=0
+.param Z_CDEN_MIM={((case==-1) ? (3*(((c_CMIM_HI==1) + (c_CMIM_STD==1))>0.5)*(((c_CMIM_HI==2) + (c_CMIM_STD==2))<0.5) - 3*(((c_CMIM_HI==2) + (c_CMIM_STD==2))>0.5)*(((c_CMIM_HI==1) + (c_CMIM_STD==1))<0.5)) : ((case==9)*-3 + (case==10)*3 + (case==13)*-3 + (case==14)*3)) + ZP_CDEN_MIM}
+.param ZP_CDEN_MOM=0
+.param Z_CDEN_MOM={((case==-1) ? (3*(((c_CFRINGE==1) + (c_CMOM==1))>0.5)*(((c_CFRINGE==2) + (c_CMOM==2))<0.5) - 3*(((c_CFRINGE==2) + (c_CMOM==2))>0.5)*(((c_CFRINGE==1) + (c_CMOM==1))<0.5)) : ((case==9)*-3 + (case==10)*3 + (case==13)*-3 + (case==14)*3)) + ZP_CDEN_MOM}
+.param ZP_CJ_DIO_FAST=0
+.param Z_CJ_DIO_FAST={((case==-1) ? (0) : (0)) + ZP_CJ_DIO_FAST}
+.param ZP_CJ_DIO_PN=0
+.param Z_CJ_DIO_PN={((case==-1) ? (0) : (0)) + ZP_CJ_DIO_PN}
+.param ZP_CJ_DIO_SCH=0
+.param Z_CJ_DIO_SCH={((case==-1) ? (0) : (0)) + ZP_CJ_DIO_SCH}
+.param ZP_CJ_DZ_12V=0
+.param Z_CJ_DZ_12V={((case==-1) ? (0) : (0)) + ZP_CJ_DZ_12V}
+.param ZP_CJ_DZ_24V=0
+.param Z_CJ_DZ_24V={((case==-1) ? (0) : (0)) + ZP_CJ_DZ_24V}
+.param ZP_CJ_DZ_5V6=0
+.param Z_CJ_DZ_5V6={((case==-1) ? (0) : (0)) + ZP_CJ_DZ_5V6}
+.param ZP_CPER_CFRINGE=0
+.param Z_CPER_CFRINGE={((case==-1) ? (3*(c_CFRINGE==1) - 3*(c_CFRINGE==2)) : ((case==9)*-3 + (case==10)*3 + (case==13)*-3 + (case==14)*3)) + ZP_CPER_CFRINGE}
+.param ZP_CPER_CMIM_HI=0
+.param Z_CPER_CMIM_HI={((case==-1) ? (3*(c_CMIM_HI==1) - 3*(c_CMIM_HI==2)) : ((case==9)*-3 + (case==10)*3 + (case==13)*-3 + (case==14)*3)) + ZP_CPER_CMIM_HI}
+.param ZP_CPER_CMIM_STD=0
+.param Z_CPER_CMIM_STD={((case==-1) ? (3*(c_CMIM_STD==1) - 3*(c_CMIM_STD==2)) : ((case==9)*-3 + (case==10)*3 + (case==13)*-3 + (case==14)*3)) + ZP_CPER_CMIM_STD}
+.param ZP_CPER_CMOM=0
+.param Z_CPER_CMOM={((case==-1) ? (3*(c_CMOM==1) - 3*(c_CMOM==2)) : ((case==9)*-3 + (case==10)*3 + (case==13)*-3 + (case==14)*3)) + ZP_CPER_CMOM}
+.param ZP_DL_POLY=0
+.param Z_DL_POLY={((case==-1) ? (3*(((c_NMOS12V==2) + (c_NMOS1V8==2) + (c_NMOS3V3==2) + (c_NMOS5V0==2) + (c_PMOS12V==2) + (c_PMOS1V8==2) + (c_PMOS3V3==2) + (c_PMOS5V0==2) + (c_RPOLY_HI==2) + (c_RPOLY_LO==2))>0.5)*(((c_NMOS12V==1) + (c_NMOS1V8==1) + (c_NMOS3V3==1) + (c_NMOS5V0==1) + (c_PMOS12V==1) + (c_PMOS1V8==1) + (c_PMOS3V3==1) + (c_PMOS5V0==1) + (c_RPOLY_HI==1) + (c_RPOLY_LO==1))<0.5) - 3*(((c_NMOS12V==1) + (c_NMOS1V8==1) + (c_NMOS3V3==1) + (c_NMOS5V0==1) + (c_PMOS12V==1) + (c_PMOS1V8==1) + (c_PMOS3V3==1) + (c_PMOS5V0==1) + (c_RPOLY_HI==1) + (c_RPOLY_LO==1))>0.5)*(((c_NMOS12V==2) + (c_NMOS1V8==2) + (c_NMOS3V3==2) + (c_NMOS5V0==2) + (c_PMOS12V==2) + (c_PMOS1V8==2) + (c_PMOS3V3==2) + (c_PMOS5V0==2) + (c_RPOLY_HI==2) + (c_RPOLY_LO==2))<0.5)) : ((case==1)*-3 + (case==2)*3 + (case==5)*-3 + (case==6)*3 + (case==7)*3 + (case==8)*-3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + ZP_DL_POLY}
+.param ZP_DW_ACT_HV=0
+.param Z_DW_ACT_HV={((case==-1) ? (3*(((c_NMOS12V==1) + (c_PMOS12V==1))>0.5)*(((c_NMOS12V==2) + (c_PMOS12V==2))<0.5) - 3*(((c_NMOS12V==2) + (c_PMOS12V==2))>0.5)*(((c_NMOS12V==1) + (c_PMOS12V==1))<0.5)) : ((case==1)*3 + (case==2)*-3 + (case==5)*3 + (case==6)*-3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + ZP_DW_ACT_HV}
+.param ZP_DW_ACT_LV=0
+.param Z_DW_ACT_LV={((case==-1) ? (3*(((c_NMOS1V8==1) + (c_NMOS3V3==1) + (c_NMOS5V0==1) + (c_PMOS1V8==1) + (c_PMOS3V3==1) + (c_PMOS5V0==1))>0.5)*(((c_NMOS1V8==2) + (c_NMOS3V3==2) + (c_NMOS5V0==2) + (c_PMOS1V8==2) + (c_PMOS3V3==2) + (c_PMOS5V0==2))<0.5) - 3*(((c_NMOS1V8==2) + (c_NMOS3V3==2) + (c_NMOS5V0==2) + (c_PMOS1V8==2) + (c_PMOS3V3==2) + (c_PMOS5V0==2))>0.5)*(((c_NMOS1V8==1) + (c_NMOS3V3==1) + (c_NMOS5V0==1) + (c_PMOS1V8==1) + (c_PMOS3V3==1) + (c_PMOS5V0==1))<0.5)) : ((case==1)*3 + (case==2)*-3 + (case==5)*3 + (case==6)*-3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + ZP_DW_ACT_LV}
+.param ZP_JS_MOS=0
+.param Z_JS_MOS={((case==-1) ? (0) : (0)) + ZP_JS_MOS}
+.param ZP_RDSW_DNMOS20V=0
+.param Z_RDSW_DNMOS20V={((case==-1) ? (3*(c_DNMOS20V==2) - 3*(c_DNMOS20V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + ZP_RDSW_DNMOS20V}
+.param ZP_RDSW_NDMOS120V=0
+.param Z_RDSW_NDMOS120V={((case==-1) ? (3*(c_NDMOS120V==2) - 3*(c_NDMOS120V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + ZP_RDSW_NDMOS120V}
+.param ZP_RDSW_NDMOS200V=0
+.param Z_RDSW_NDMOS200V={((case==-1) ? (3*(c_NDMOS200V==2) - 3*(c_NDMOS200V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + ZP_RDSW_NDMOS200V}
+.param ZP_RDSW_NDMOS20V=0
+.param Z_RDSW_NDMOS20V={((case==-1) ? (3*(c_NDMOS20V==2) - 3*(c_NDMOS20V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + ZP_RDSW_NDMOS20V}
+.param ZP_RDSW_NDMOS40V=0
+.param Z_RDSW_NDMOS40V={((case==-1) ? (3*(c_NDMOS40V==2) - 3*(c_NDMOS40V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + ZP_RDSW_NDMOS40V}
+.param ZP_RDSW_NDMOS60V=0
+.param Z_RDSW_NDMOS60V={((case==-1) ? (3*(c_NDMOS60V==2) - 3*(c_NDMOS60V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + ZP_RDSW_NDMOS60V}
+.param ZP_RDSW_NDMOS80V=0
+.param Z_RDSW_NDMOS80V={((case==-1) ? (3*(c_NDMOS80V==2) - 3*(c_NDMOS80V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + ZP_RDSW_NDMOS80V}
+.param ZP_RDSW_NMOS12V=0
+.param Z_RDSW_NMOS12V={((case==-1) ? (3*(c_NMOS12V==2) - 3*(c_NMOS12V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + ZP_RDSW_NMOS12V}
+.param ZP_RDSW_NMOS1V8=0
+.param Z_RDSW_NMOS1V8={((case==-1) ? (3*(c_NMOS1V8==2) - 3*(c_NMOS1V8==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + ZP_RDSW_NMOS1V8}
+.param ZP_RDSW_NMOS3V3=0
+.param Z_RDSW_NMOS3V3={((case==-1) ? (3*(c_NMOS3V3==2) - 3*(c_NMOS3V3==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + ZP_RDSW_NMOS3V3}
+.param ZP_RDSW_NMOS5V0=0
+.param Z_RDSW_NMOS5V0={((case==-1) ? (3*(c_NMOS5V0==2) - 3*(c_NMOS5V0==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + ZP_RDSW_NMOS5V0}
+.param ZP_RDSW_PDMOS120V=0
+.param Z_RDSW_PDMOS120V={((case==-1) ? (3*(c_PDMOS120V==2) - 3*(c_PDMOS120V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*3 + (case==4)*-3 + (case==5)*3 + (case==6)*-3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + ZP_RDSW_PDMOS120V}
+.param ZP_RDSW_PDMOS200V=0
+.param Z_RDSW_PDMOS200V={((case==-1) ? (3*(c_PDMOS200V==2) - 3*(c_PDMOS200V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*3 + (case==4)*-3 + (case==5)*3 + (case==6)*-3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + ZP_RDSW_PDMOS200V}
+.param ZP_RDSW_PDMOS20V=0
+.param Z_RDSW_PDMOS20V={((case==-1) ? (3*(c_PDMOS20V==2) - 3*(c_PDMOS20V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*3 + (case==4)*-3 + (case==5)*3 + (case==6)*-3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + ZP_RDSW_PDMOS20V}
+.param ZP_RDSW_PDMOS40V=0
+.param Z_RDSW_PDMOS40V={((case==-1) ? (3*(c_PDMOS40V==2) - 3*(c_PDMOS40V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*3 + (case==4)*-3 + (case==5)*3 + (case==6)*-3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + ZP_RDSW_PDMOS40V}
+.param ZP_RDSW_PDMOS60V=0
+.param Z_RDSW_PDMOS60V={((case==-1) ? (3*(c_PDMOS60V==2) - 3*(c_PDMOS60V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*3 + (case==4)*-3 + (case==5)*3 + (case==6)*-3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + ZP_RDSW_PDMOS60V}
+.param ZP_RDSW_PDMOS80V=0
+.param Z_RDSW_PDMOS80V={((case==-1) ? (3*(c_PDMOS80V==2) - 3*(c_PDMOS80V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*3 + (case==4)*-3 + (case==5)*3 + (case==6)*-3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + ZP_RDSW_PDMOS80V}
+.param ZP_RDSW_PMOS12V=0
+.param Z_RDSW_PMOS12V={((case==-1) ? (3*(c_PMOS12V==2) - 3*(c_PMOS12V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*3 + (case==4)*-3 + (case==5)*-3 + (case==6)*3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + ZP_RDSW_PMOS12V}
+.param ZP_RDSW_PMOS1V8=0
+.param Z_RDSW_PMOS1V8={((case==-1) ? (3*(c_PMOS1V8==2) - 3*(c_PMOS1V8==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*3 + (case==4)*-3 + (case==5)*-3 + (case==6)*3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + ZP_RDSW_PMOS1V8}
+.param ZP_RDSW_PMOS3V3=0
+.param Z_RDSW_PMOS3V3={((case==-1) ? (3*(c_PMOS3V3==2) - 3*(c_PMOS3V3==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*3 + (case==4)*-3 + (case==5)*-3 + (case==6)*3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + ZP_RDSW_PMOS3V3}
+.param ZP_RDSW_PMOS5V0=0
+.param Z_RDSW_PMOS5V0={((case==-1) ? (3*(c_PMOS5V0==2) - 3*(c_PMOS5V0==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*3 + (case==4)*-3 + (case==5)*-3 + (case==6)*3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + ZP_RDSW_PMOS5V0}
+.param ZP_RHEAD_RNPLUS=0
+.param Z_RHEAD_RNPLUS={((case==-1) ? (0) : (0)) + ZP_RHEAD_RNPLUS}
+.param ZP_RHEAD_RNWELL=0
+.param Z_RHEAD_RNWELL={((case==-1) ? (0) : (0)) + ZP_RHEAD_RNWELL}
+.param ZP_RHEAD_RPOLY_HI=0
+.param Z_RHEAD_RPOLY_HI={((case==-1) ? (0) : (0)) + ZP_RHEAD_RPOLY_HI}
+.param ZP_RHEAD_RPOLY_LO=0
+.param Z_RHEAD_RPOLY_LO={((case==-1) ? (0) : (0)) + ZP_RHEAD_RPOLY_LO}
+.param ZP_RHEAD_RPPLUS=0
+.param Z_RHEAD_RPPLUS={((case==-1) ? (0) : (0)) + ZP_RHEAD_RPPLUS}
+.param ZP_RPAR_NPN_HV=0
+.param Z_RPAR_NPN_HV={((case==-1) ? (3*(c_NPN_HV==2) - 3*(c_NPN_HV==1)) : ((case==11)*3 + (case==12)*-3 + (case==13)*3 + (case==14)*-3)) + ZP_RPAR_NPN_HV}
+.param ZP_RPAR_NPN_LV=0
+.param Z_RPAR_NPN_LV={((case==-1) ? (3*(c_NPN_LV==2) - 3*(c_NPN_LV==1)) : ((case==11)*3 + (case==12)*-3 + (case==13)*3 + (case==14)*-3)) + ZP_RPAR_NPN_LV}
+.param ZP_RPAR_PNP_HV=0
+.param Z_RPAR_PNP_HV={((case==-1) ? (3*(c_PNP_HV==2) - 3*(c_PNP_HV==1)) : ((case==11)*3 + (case==12)*-3 + (case==13)*3 + (case==14)*-3)) + ZP_RPAR_PNP_HV}
+.param ZP_RPAR_PNP_LAT=0
+.param Z_RPAR_PNP_LAT={((case==-1) ? (3*(c_PNP_LAT==2) - 3*(c_PNP_LAT==1)) : ((case==11)*3 + (case==12)*-3 + (case==13)*3 + (case==14)*-3)) + ZP_RPAR_PNP_LAT}
+.param ZP_RSH_GATE=0
+.param Z_RSH_GATE={((case==-1) ? (0) : (0)) + ZP_RSH_GATE}
+.param ZP_RSH_RNPLUS=0
+.param Z_RSH_RNPLUS={((case==-1) ? (3*(c_RNPLUS==1) - 3*(c_RNPLUS==2)) : ((case==7)*-3 + (case==8)*3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + ZP_RSH_RNPLUS}
+.param ZP_RSH_RNWELL=0
+.param Z_RSH_RNWELL={((case==-1) ? (3*(c_RNWELL==1) - 3*(c_RNWELL==2)) : ((case==7)*-3 + (case==8)*3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + ZP_RSH_RNWELL}
+.param ZP_RSH_RPOLY_HI=0
+.param Z_RSH_RPOLY_HI={((case==-1) ? (3*(c_RPOLY_HI==1) - 3*(c_RPOLY_HI==2)) : ((case==7)*-3 + (case==8)*3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + ZP_RSH_RPOLY_HI}
+.param ZP_RSH_RPOLY_LO=0
+.param Z_RSH_RPOLY_LO={((case==-1) ? (3*(c_RPOLY_LO==1) - 3*(c_RPOLY_LO==2)) : ((case==7)*-3 + (case==8)*3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + ZP_RSH_RPOLY_LO}
+.param ZP_RSH_RPPLUS=0
+.param Z_RSH_RPPLUS={((case==-1) ? (3*(c_RPPLUS==1) - 3*(c_RPPLUS==2)) : ((case==7)*-3 + (case==8)*3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + ZP_RSH_RPPLUS}
+.param ZP_RS_DIO_FAST=0
+.param Z_RS_DIO_FAST={((case==-1) ? (3*(c_DIO_FAST==2) - 3*(c_DIO_FAST==1)) : ((case==11)*3 + (case==12)*-3 + (case==13)*3 + (case==14)*-3)) + ZP_RS_DIO_FAST}
+.param ZP_RS_DIO_PN=0
+.param Z_RS_DIO_PN={((case==-1) ? (3*(c_DIO_PN==2) - 3*(c_DIO_PN==1)) : ((case==11)*3 + (case==12)*-3 + (case==13)*3 + (case==14)*-3)) + ZP_RS_DIO_PN}
+.param ZP_RS_DIO_SCH=0
+.param Z_RS_DIO_SCH={((case==-1) ? (3*(c_DIO_SCH==2) - 3*(c_DIO_SCH==1)) : ((case==11)*3 + (case==12)*-3 + (case==13)*3 + (case==14)*-3)) + ZP_RS_DIO_SCH}
+.param ZP_RS_DZ_12V=0
+.param Z_RS_DZ_12V={((case==-1) ? (3*(c_DZ_12V==1) - 3*(c_DZ_12V==2)) : ((case==11)*-3 + (case==12)*3 + (case==13)*-3 + (case==14)*3)) + ZP_RS_DZ_12V}
+.param ZP_RS_DZ_24V=0
+.param Z_RS_DZ_24V={((case==-1) ? (3*(c_DZ_24V==1) - 3*(c_DZ_24V==2)) : ((case==11)*-3 + (case==12)*3 + (case==13)*-3 + (case==14)*3)) + ZP_RS_DZ_24V}
+.param ZP_RS_DZ_5V6=0
+.param Z_RS_DZ_5V6={((case==-1) ? (3*(c_DZ_5V6==1) - 3*(c_DZ_5V6==2)) : ((case==11)*-3 + (case==12)*3 + (case==13)*-3 + (case==14)*3)) + ZP_RS_DZ_5V6}
+.param ZP_TOX_12=0
+.param Z_TOX_12={((case==-1) ? (3*(((c_NMOS12V==2) + (c_PMOS12V==2))>0.5)*(((c_NMOS12V==1) + (c_PMOS12V==1))<0.5) - 3*(((c_NMOS12V==1) + (c_PMOS12V==1))>0.5)*(((c_NMOS12V==2) + (c_PMOS12V==2))<0.5)) : ((case==1)*-3 + (case==2)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + ZP_TOX_12}
+.param ZP_TOX_18=0
+.param Z_TOX_18={((case==-1) ? (3*(((c_NMOS1V8==2) + (c_PMOS1V8==2))>0.5)*(((c_NMOS1V8==1) + (c_PMOS1V8==1))<0.5) - 3*(((c_NMOS1V8==1) + (c_PMOS1V8==1))>0.5)*(((c_NMOS1V8==2) + (c_PMOS1V8==2))<0.5)) : ((case==1)*-3 + (case==2)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + ZP_TOX_18}
+.param ZP_TOX_33=0
+.param Z_TOX_33={((case==-1) ? (3*(((c_NMOS3V3==2) + (c_PMOS3V3==2))>0.5)*(((c_NMOS3V3==1) + (c_PMOS3V3==1))<0.5) - 3*(((c_NMOS3V3==1) + (c_PMOS3V3==1))>0.5)*(((c_NMOS3V3==2) + (c_PMOS3V3==2))<0.5)) : ((case==1)*-3 + (case==2)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + ZP_TOX_33}
+.param ZP_TOX_50=0
+.param Z_TOX_50={((case==-1) ? (3*(((c_NMOS5V0==2) + (c_PMOS5V0==2))>0.5)*(((c_NMOS5V0==1) + (c_PMOS5V0==1))<0.5) - 3*(((c_NMOS5V0==1) + (c_PMOS5V0==1))>0.5)*(((c_NMOS5V0==2) + (c_PMOS5V0==2))<0.5)) : ((case==1)*-3 + (case==2)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + ZP_TOX_50}
+.param ZP_U0_DNMOS20V=0
+.param Z_U0_DNMOS20V={((case==-1) ? (3*(c_DNMOS20V==1) - 3*(c_DNMOS20V==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*3 + (case==4)*-3 + (case==5)*-3 + (case==6)*3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + ZP_U0_DNMOS20V}
+.param ZP_U0_NDMOS20V=0
+.param Z_U0_NDMOS20V={((case==-1) ? (3*(c_NDMOS20V==1) - 3*(c_NDMOS20V==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*3 + (case==4)*-3 + (case==5)*-3 + (case==6)*3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + ZP_U0_NDMOS20V}
+.param ZP_U0_NDMOS40V=0
+.param Z_U0_NDMOS40V={((case==-1) ? (3*(c_NDMOS40V==1) - 3*(c_NDMOS40V==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*3 + (case==4)*-3 + (case==5)*-3 + (case==6)*3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + ZP_U0_NDMOS40V}
+.param ZP_U0_NDMOS60V=0
+.param Z_U0_NDMOS60V={((case==-1) ? (3*(c_NDMOS60V==1) - 3*(c_NDMOS60V==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*3 + (case==4)*-3 + (case==5)*-3 + (case==6)*3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + ZP_U0_NDMOS60V}
+.param ZP_U0_NMOS12V=0
+.param Z_U0_NMOS12V={((case==-1) ? (3*(c_NMOS12V==1) - 3*(c_NMOS12V==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*3 + (case==4)*-3 + (case==5)*3 + (case==6)*-3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + ZP_U0_NMOS12V}
+.param ZP_U0_NMOS1V8=0
+.param Z_U0_NMOS1V8={((case==-1) ? (3*(c_NMOS1V8==1) - 3*(c_NMOS1V8==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*3 + (case==4)*-3 + (case==5)*3 + (case==6)*-3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + ZP_U0_NMOS1V8}
+.param ZP_U0_NMOS3V3=0
+.param Z_U0_NMOS3V3={((case==-1) ? (3*(c_NMOS3V3==1) - 3*(c_NMOS3V3==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*3 + (case==4)*-3 + (case==5)*3 + (case==6)*-3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + ZP_U0_NMOS3V3}
+.param ZP_U0_NMOS5V0=0
+.param Z_U0_NMOS5V0={((case==-1) ? (3*(c_NMOS5V0==1) - 3*(c_NMOS5V0==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*3 + (case==4)*-3 + (case==5)*3 + (case==6)*-3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + ZP_U0_NMOS5V0}
+.param ZP_U0_PDMOS20V=0
+.param Z_U0_PDMOS20V={((case==-1) ? (3*(c_PDMOS20V==1) - 3*(c_PDMOS20V==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*-3 + (case==4)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + ZP_U0_PDMOS20V}
+.param ZP_U0_PDMOS40V=0
+.param Z_U0_PDMOS40V={((case==-1) ? (3*(c_PDMOS40V==1) - 3*(c_PDMOS40V==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*-3 + (case==4)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + ZP_U0_PDMOS40V}
+.param ZP_U0_PDMOS60V=0
+.param Z_U0_PDMOS60V={((case==-1) ? (3*(c_PDMOS60V==1) - 3*(c_PDMOS60V==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*-3 + (case==4)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + ZP_U0_PDMOS60V}
+.param ZP_U0_PDMOS80V=0
+.param Z_U0_PDMOS80V={((case==-1) ? (3*(c_PDMOS80V==1) - 3*(c_PDMOS80V==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*-3 + (case==4)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + ZP_U0_PDMOS80V}
+.param ZP_U0_PMOS12V=0
+.param Z_U0_PMOS12V={((case==-1) ? (3*(c_PMOS12V==1) - 3*(c_PMOS12V==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + ZP_U0_PMOS12V}
+.param ZP_U0_PMOS1V8=0
+.param Z_U0_PMOS1V8={((case==-1) ? (3*(c_PMOS1V8==1) - 3*(c_PMOS1V8==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + ZP_U0_PMOS1V8}
+.param ZP_U0_PMOS3V3=0
+.param Z_U0_PMOS3V3={((case==-1) ? (3*(c_PMOS3V3==1) - 3*(c_PMOS3V3==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + ZP_U0_PMOS3V3}
+.param ZP_U0_PMOS5V0=0
+.param Z_U0_PMOS5V0={((case==-1) ? (3*(c_PMOS5V0==1) - 3*(c_PMOS5V0==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + ZP_U0_PMOS5V0}
+.param ZP_VBE_NPN_HV=0
+.param Z_VBE_NPN_HV={((case==-1) ? (3*(c_NPN_HV==1) - 3*(c_NPN_HV==2)) : ((case==11)*-3 + (case==12)*3 + (case==13)*-3 + (case==14)*3)) + ZP_VBE_NPN_HV}
+.param ZP_VBE_NPN_LV=0
+.param Z_VBE_NPN_LV={((case==-1) ? (3*(c_NPN_LV==1) - 3*(c_NPN_LV==2)) : ((case==11)*-3 + (case==12)*3 + (case==13)*-3 + (case==14)*3)) + ZP_VBE_NPN_LV}
+.param ZP_VBE_PNP_HV=0
+.param Z_VBE_PNP_HV={((case==-1) ? (3*(c_PNP_HV==1) - 3*(c_PNP_HV==2)) : ((case==11)*-3 + (case==12)*3 + (case==13)*-3 + (case==14)*3)) + ZP_VBE_PNP_HV}
+.param ZP_VBE_PNP_LAT=0
+.param Z_VBE_PNP_LAT={((case==-1) ? (3*(c_PNP_LAT==1) - 3*(c_PNP_LAT==2)) : ((case==11)*-3 + (case==12)*3 + (case==13)*-3 + (case==14)*3)) + ZP_VBE_PNP_LAT}
+.param ZP_VF_DIO_FAST=0
+.param Z_VF_DIO_FAST={((case==-1) ? (3*(c_DIO_FAST==1) - 3*(c_DIO_FAST==2)) : ((case==11)*-3 + (case==12)*3 + (case==13)*-3 + (case==14)*3)) + ZP_VF_DIO_FAST}
+.param ZP_VF_DIO_PN=0
+.param Z_VF_DIO_PN={((case==-1) ? (3*(c_DIO_PN==1) - 3*(c_DIO_PN==2)) : ((case==11)*-3 + (case==12)*3 + (case==13)*-3 + (case==14)*3)) + ZP_VF_DIO_PN}
+.param ZP_VF_DIO_SCH=0
+.param Z_VF_DIO_SCH={((case==-1) ? (3*(c_DIO_SCH==1) - 3*(c_DIO_SCH==2)) : ((case==11)*-3 + (case==12)*3 + (case==13)*-3 + (case==14)*3)) + ZP_VF_DIO_SCH}
+.param ZP_VF_DZ_12V=0
+.param Z_VF_DZ_12V={((case==-1) ? (0) : (0)) + ZP_VF_DZ_12V}
+.param ZP_VF_DZ_24V=0
+.param Z_VF_DZ_24V={((case==-1) ? (0) : (0)) + ZP_VF_DZ_24V}
+.param ZP_VF_DZ_5V6=0
+.param Z_VF_DZ_5V6={((case==-1) ? (0) : (0)) + ZP_VF_DZ_5V6}
+.param ZP_VTH_DNMOS20V=0
+.param Z_VTH_DNMOS20V={((case==-1) ? (3*(c_DNMOS20V==2) - 3*(c_DNMOS20V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + ZP_VTH_DNMOS20V}
+.param ZP_VTH_NDMOS120V=0
+.param Z_VTH_NDMOS120V={((case==-1) ? (3*(c_NDMOS120V==2) - 3*(c_NDMOS120V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + ZP_VTH_NDMOS120V}
+.param ZP_VTH_NDMOS200V=0
+.param Z_VTH_NDMOS200V={((case==-1) ? (3*(c_NDMOS200V==2) - 3*(c_NDMOS200V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + ZP_VTH_NDMOS200V}
+.param ZP_VTH_NDMOS20V=0
+.param Z_VTH_NDMOS20V={((case==-1) ? (3*(c_NDMOS20V==2) - 3*(c_NDMOS20V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + ZP_VTH_NDMOS20V}
+.param ZP_VTH_NDMOS40V=0
+.param Z_VTH_NDMOS40V={((case==-1) ? (3*(c_NDMOS40V==2) - 3*(c_NDMOS40V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + ZP_VTH_NDMOS40V}
+.param ZP_VTH_NDMOS60V=0
+.param Z_VTH_NDMOS60V={((case==-1) ? (3*(c_NDMOS60V==2) - 3*(c_NDMOS60V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + ZP_VTH_NDMOS60V}
+.param ZP_VTH_NDMOS80V=0
+.param Z_VTH_NDMOS80V={((case==-1) ? (3*(c_NDMOS80V==2) - 3*(c_NDMOS80V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + ZP_VTH_NDMOS80V}
+.param ZP_VTH_NMOS12V=0
+.param Z_VTH_NMOS12V={((case==-1) ? (3*(c_NMOS12V==2) - 3*(c_NMOS12V==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + ZP_VTH_NMOS12V}
+.param ZP_VTH_NMOS1V8=0
+.param Z_VTH_NMOS1V8={((case==-1) ? (3*(c_NMOS1V8==2) - 3*(c_NMOS1V8==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + ZP_VTH_NMOS1V8}
+.param ZP_VTH_NMOS3V3=0
+.param Z_VTH_NMOS3V3={((case==-1) ? (3*(c_NMOS3V3==2) - 3*(c_NMOS3V3==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + ZP_VTH_NMOS3V3}
+.param ZP_VTH_NMOS5V0=0
+.param Z_VTH_NMOS5V0={((case==-1) ? (3*(c_NMOS5V0==2) - 3*(c_NMOS5V0==1)) : ((case==1)*-3 + (case==2)*3 + (case==3)*-3 + (case==4)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*3 + (case==14)*-3 + (case==15)*3 + (case==16)*-3)) + ZP_VTH_NMOS5V0}
+.param ZP_VTH_PDMOS120V=0
+.param Z_VTH_PDMOS120V={((case==-1) ? (3*(c_PDMOS120V==1) - 3*(c_PDMOS120V==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*-3 + (case==4)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + ZP_VTH_PDMOS120V}
+.param ZP_VTH_PDMOS200V=0
+.param Z_VTH_PDMOS200V={((case==-1) ? (3*(c_PDMOS200V==1) - 3*(c_PDMOS200V==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*-3 + (case==4)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + ZP_VTH_PDMOS200V}
+.param ZP_VTH_PDMOS20V=0
+.param Z_VTH_PDMOS20V={((case==-1) ? (3*(c_PDMOS20V==1) - 3*(c_PDMOS20V==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*-3 + (case==4)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + ZP_VTH_PDMOS20V}
+.param ZP_VTH_PDMOS40V=0
+.param Z_VTH_PDMOS40V={((case==-1) ? (3*(c_PDMOS40V==1) - 3*(c_PDMOS40V==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*-3 + (case==4)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + ZP_VTH_PDMOS40V}
+.param ZP_VTH_PDMOS60V=0
+.param Z_VTH_PDMOS60V={((case==-1) ? (3*(c_PDMOS60V==1) - 3*(c_PDMOS60V==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*-3 + (case==4)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + ZP_VTH_PDMOS60V}
+.param ZP_VTH_PDMOS80V=0
+.param Z_VTH_PDMOS80V={((case==-1) ? (3*(c_PDMOS80V==1) - 3*(c_PDMOS80V==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*-3 + (case==4)*3 + (case==5)*-3 + (case==6)*3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + ZP_VTH_PDMOS80V}
+.param ZP_VTH_PMOS12V=0
+.param Z_VTH_PMOS12V={((case==-1) ? (3*(c_PMOS12V==1) - 3*(c_PMOS12V==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + ZP_VTH_PMOS12V}
+.param ZP_VTH_PMOS1V8=0
+.param Z_VTH_PMOS1V8={((case==-1) ? (3*(c_PMOS1V8==1) - 3*(c_PMOS1V8==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + ZP_VTH_PMOS1V8}
+.param ZP_VTH_PMOS3V3=0
+.param Z_VTH_PMOS3V3={((case==-1) ? (3*(c_PMOS3V3==1) - 3*(c_PMOS3V3==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + ZP_VTH_PMOS3V3}
+.param ZP_VTH_PMOS5V0=0
+.param Z_VTH_PMOS5V0={((case==-1) ? (3*(c_PMOS5V0==1) - 3*(c_PMOS5V0==2)) : ((case==1)*3 + (case==2)*-3 + (case==3)*-3 + (case==4)*3 + (case==5)*3 + (case==6)*-3 + (case==13)*-3 + (case==14)*3 + (case==15)*-3 + (case==16)*3)) + ZP_VTH_PMOS5V0}
 
 
 * Die-to-die absolute tolerance is layer-dependent (random part of "absolute

@@ -146,7 +146,7 @@ def switch_inst(tag, dom, wn, wp, body, extra_l=None):
 
 
 def level_sweep_deck(title, dom, variants, body, case=0, temp=27, vdd=None,
-                     outfile="out.txt", proc_on=0, mm_on=0):
+                     outfile="out.txt", mm_on=0):
     """Deck: sweep the switch common-mode level 0..vdd, report Ron per variant.
 
     variants: list of (tag, wn_um, wp_um) or (tag, wn_um, wp_um, L_um).
@@ -158,7 +158,6 @@ def level_sweep_deck(title, dom, variants, body, case=0, temp=27, vdd=None,
         f".title {title}",
         f'.include "{LIB}"',
         f".param case={case}",
-        f".param PROC_ON={proc_on}",
         f".param MM_ON={mm_on}",
         ".option num_threads=1",
         f"Vdd  vdd 0 {v:.6g}",

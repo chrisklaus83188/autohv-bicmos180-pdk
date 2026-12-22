@@ -13,7 +13,7 @@
 *    levelshifter.spice          LEVELSHIFTER (main circuit) -> BUFFER, DELAY_CELL
 *
 *  Device class: HV = 200V (NDMOS200V/PDMOS200V), LV = 5V (NMOS5V0/PMOS5V0).
-*  Corner defaults to TT (case=0); no mismatch/process (MM_ON=PROC_ON=0).
+*  Corner defaults to TT (case=0); no mismatch (MM_ON=0).
 * ===========================================================================
 
 .include "autohv_bicmos180_case.lib"

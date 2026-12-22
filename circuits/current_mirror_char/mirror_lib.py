@@ -151,19 +151,19 @@ def build_core(topo, geom, node_out="nout"):
     return L, node_out
 
 
-def _header(title, case, proc, mm, temp, mm_sigma=0):
+def _header(title, case, mm, temp, mm_sigma=0):
     return [
         f".title {title}",
         f'.include "{LIB}"',
-        f".param case={case} PROC_ON={proc} MM_ON={mm} MMS={mm_sigma}",
+        f".param case={case} MM_ON={mm} MMS={mm_sigma}",
         f".options temp={temp}",
     ]
 
 
 def deck_dc(title, topo, geom, Iin, Vdd, vstart, vstop, vstep,
-            case=0, proc=0, mm=0, temp=27, mm_sigma=0, outfile=None):
+            case=0, mm=0, temp=27, mm_sigma=0, outfile=None):
     """A .dc sweep of V_out.  Writes wrdata <outfile> with columns (Vout, Iout)."""
-    lines = _header(title, case, proc, mm, temp, mm_sigma)
+    lines = _header(title, case, mm, temp, mm_sigma)
     lines += [f"Vdd vdd 0 {Vdd:.6g}", f"Iin nin_or 0 {Iin:.9g}"]
     core, outn = build_core(topo, geom, node_out="nout")
     # wire the ideal input current sink to the mirror input node.  MIR_S uses
@@ -189,10 +189,10 @@ def deck_dc(title, topo, geom, Iin, Vdd, vstart, vstop, vstep,
     return "\n".join(lines) + "\n", outfile
 
 
-def deck_op(title, topo, geom, Iin, Vdd, vout, case=0, proc=0, mm=0, temp=27):
+def deck_op(title, topo, geom, Iin, Vdd, vout, case=0, mm=0, temp=27):
     """A single .op with V_out clamped; prints device operating point of the
     output device (and input diode device)."""
-    lines = _header(title, case, proc, mm, temp)
+    lines = _header(title, case, mm, temp)
     lines += [f"Vdd vdd 0 {Vdd:.6g}", f"Iin nin_or 0 {Iin:.9g}"]
     core, outn = build_core(topo, geom, node_out="nout")
     sink = {"MIR_S":"nin","MIR_CS":"n2","MIR_CW":"ng","MIR_CW_SB":"ng"}[topo]
@@ -250,7 +250,7 @@ VT_THERMAL = 0.02585  # kT/q at 27C
 
 def diode_op(W, L, Iin, Vdd=5.0, case=0, temp=27):
     """OP of a single diode-connected PMOS5V0 forced at Iin. Returns dict."""
-    d = _header("diode", case, 0, 0, temp)
+    d = _header("diode", case, 0, temp)
     d += [f"Vdd vdd 0 {Vdd:.6g}", f"Iin nd 0 {Iin:.9g}",
           _dev("d", "nd", "nd", "vdd", "vdd", W, L, 1)]
     for p in ("vth","vdsat","gm","gds","id","vgs"):

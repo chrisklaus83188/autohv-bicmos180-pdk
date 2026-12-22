@@ -4,7 +4,6 @@
 * max constructs hurt timestep adaptation, this will surface it.
 .include "../../autohv_bicmos180_case.lib"
 .param case=0
-.param PROC_ON=0
 .param MM_ON=0
 
 * Ramp Vcc from 0 to BVCBO + 20% in 1 us, then hold.

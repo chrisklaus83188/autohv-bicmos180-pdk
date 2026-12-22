@@ -152,11 +152,11 @@ def bias_line(v: dict) -> str:
     return f"Ib ibn_5uA 0 {v['IREF']:g}"
 
 
-def header(case: int, proc: int, mm: int) -> str:
+def header(case: int, mm: int) -> str:
     return (f'.include "{PDK_LIB}"\n'
             f'.include "{CELLS_LIB}"\n'
             f'.include "{CMP_LIB}"\n'
-            f".param case={case} PROC_ON={proc} MM_ON={mm}\n"
+            f".param case={case} MM_ON={mm}\n"
             f".param VDD={VSUP:g}\n"
             f"Vdd vdd 0 {VSUP:g}\n")
 
@@ -193,7 +193,7 @@ def fatal(out: str) -> str | None:
 
 # ---------------------------------------------------------------- analyses
 def dc_deck(v: dict, case: int) -> str:
-    return (header(case, 0, 0) +
+    return (header(case, 0) +
             f"Vcm cm 0 {v['cm']}\n"
             "Vinn inn cm 0\n"
             "Vinp inp cm -0.05\n" +   # defined LOW state for a clean quiescent-current read
@@ -220,7 +220,7 @@ def dc_deck(v: dict, case: int) -> str:
 
 def tran_deck(v: dict, case: int) -> str:
     cm = v["cm"]
-    return (header(case, 0, 0) +
+    return (header(case, 0) +
             "Vinn inn 0 {cm}\n".replace("{cm}", f"{cm}") +
             # rise at 1u, fall at 3u; +/-100 mV overdrive about inn
             f"Vinp inp 0 PULSE({cm-0.1} {cm+0.1} 1u 1n 1n 2u 4u)\n" +
@@ -238,7 +238,7 @@ def hyst_deck(v: dict, case: int) -> str:
     cm = v["cm"]
     # quasi-static triangle +/-80 mV about inn (slow enough that tpd << ramp time,
     # so measured trips are not corrupted by the asymmetric rise/fall delays)
-    return (header(case, 0, 0) +
+    return (header(case, 0) +
             f"Vinn inn 0 {cm}\n"
             f"Vinp inp 0 PWL(0 {cm-0.08} 50u {cm+0.08} 100u {cm-0.08})\n" +
             inst_line(v) + "\n" +

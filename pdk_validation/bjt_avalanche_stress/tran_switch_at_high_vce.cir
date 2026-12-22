@@ -4,7 +4,6 @@
 * hurts the timestep adapter, this is the deck that surfaces it.
 .include "../../autohv_bicmos180_case.lib"
 .param case=0
-.param PROC_ON=0
 .param MM_ON=0
 
 * Hold Vcc above BVCEO (~4 V for NPN_LV) but well below BVCBO=14 V.

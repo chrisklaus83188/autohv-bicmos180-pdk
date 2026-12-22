@@ -136,7 +136,7 @@ def sat_deck(variant: str, case: int, cm: float, vdd: float, temp: float) -> str
     meass = "\n".join(
         f"  meas dc rat_{d} find r_{d} when v(x1.o2)={trip:g}" for d in devs)
     return (f'.include "{PDK_LIB}"\n.include "{CELLS_LIB}"\n.include "{CMP_LIB}"\n'
-            f".param case={case} PROC_ON=0 MM_ON=0\n.options temp={temp}\n"
+            f".param case={case} MM_ON=0\n.options temp={temp}\n"
             f"Vdd vdd 0 {vdd:g}\nVcm cm 0 {cm:g}\n"
             "Vinn inn cm 0\nVinp inp cm 0\n"
             f"X1 inp inn out vdd 0 ibp_5uA vdd CMP_RR IREF=5u FIN={FIN[variant]:g}\n"

@@ -306,7 +306,7 @@ def deck_zener(group: str, bench: dict, bias: str) -> tuple[str, str]:
 
 def _wrap(title: str, body: list[str], control: list[str]) -> list[str]:
     return ([f"* direction bench: {title}", f'.include "{LIB.name}"',
-             ".param case=0", ".param PROC_ON=0", ".param MM_ON=0",
+             ".param case=0", ".param MM_ON=0",
              ".option num_threads=1"] + body +
             [".control", "option temp=27", "option numdgt=12"] + control +
             [".endc", ".end", ""])

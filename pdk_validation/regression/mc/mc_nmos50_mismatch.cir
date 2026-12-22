@@ -3,7 +3,6 @@
 * Bias: Vds=3 V, Vgs=2 V (well into saturation since Vth_TT~0.88 V).
 .include "../../../autohv_bicmos180_case.lib"
 .param case=0
-.param PROC_ON=0
 .param MM_ON=1
 
 Vd1 d1 0 3

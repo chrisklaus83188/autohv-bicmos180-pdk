@@ -363,7 +363,7 @@ def _deck_rcond(dev: str, pol: float) -> str:
 
 
 def _deck_mc(dev: str, pol: float, vto: float) -> str:
-    """Matched pair at W_REF, MM_ON=1 PROC_ON=0.
+    """Matched pair at W_REF, MM_ON=1.
 
     The wrapper injects mismatch as a series gate offset:
         Vshift g g_int DC {-DVTH_MM}
@@ -388,7 +388,7 @@ def _deck_mc(dev: str, pol: float, vto: float) -> str:
             f"X{tag} {dn} {gn} 0 {dev} W={W_UM:g}u L=8u\n" if dev in HAS_L
             else f"X{tag} {dn} {gn} 0 {dev} W={W_UM:g}u\n")
     d = header(f"{dev} Monte Carlo matched pair at W_REF={W_UM:g}u, MM_ON=1",
-               instruments="Vga/Vgb/Vda/Vdb -- ideal sources", proc=0, mm=1)
+               instruments="Vga/Vgb/Vda/Vdb -- ideal sources", mm=1)
     d += inst("A", "da", "ga")
     d += inst("B", "db", "gb")
     d += f"Vga ga 0 dc {_fnum(vg)}\nVgb gb 0 dc {_fnum(vg)}\n"
@@ -480,7 +480,7 @@ def _do_idvg(col: Collector, dev: str, pol: float, card: dict) -> dict:
     dp = deck_path(nm, SUBDIR)
     u_lo, u_hi, step = svto - 1.5, svto + 5.0, 0.02
     cond = dict(W_um=W_UM, M=1, vds_V=pol * vds_lin, temp_C=27, corner="TT",
-                PROC_ON=0, MM_ON=0, polarity=("n" if pol > 0 else "p"),
+                MM_ON=0, polarity=("n" if pol > 0 else "p"),
                 model_vto_V=vto, u_sweep_V=[u_lo, u_hi], u_step_V=step,
                 u_definition="u = pol*Vgs")
     if dev in HAS_L:
@@ -598,7 +598,7 @@ def _do_strong(col: Collector, dev: str, pol: float, card: dict) -> None:
     nm = f"{dev}_idsat"
     dp = deck_path(nm, SUBDIR)
     cond = dict(W_um=W_UM, M=1, vgs_V=vgs_on, vds_V=pol * vds_sat_mag,
-                vov_V=VOV_STRONG, temp_C=27, corner="TT", PROC_ON=0, MM_ON=0,
+                vov_V=VOV_STRONG, temp_C=27, corner="TT", MM_ON=0,
                 vds_rule="min(0.5*BV_rated, 10 V)", bv_rated_V=BV_RATED[dev],
                 model_vto_V=vto)
     if dev in HAS_L:
@@ -946,7 +946,7 @@ def _do_bv(col: Collector, dev: str, pol: float, card: dict) -> dict:
                         f"{dev_max:.2f}%"),
         }
 
-    cond = dict(W_um=W_UM, M=1, vgs_V=vgs_off, temp_C=27, PROC_ON=0, MM_ON=0,
+    cond = dict(W_um=W_UM, M=1, vgs_V=vgs_off, temp_C=27, MM_ON=0,
                 compliance_A=BV_COMPLIANCE_A,
                 method=("gate-off drain ramp over 0.80x..1.10x the card "
                         "rating, step rating/2000, crossing of |Id| = 1 uA "
@@ -1118,7 +1118,7 @@ def _do_mc(col: Collector, dev: str, pol: float, card: dict) -> None:
     x3, ladder = MM_3SIGMA[dev]
     wrapper_1sigma_mV = x3 / 3.0 * 1000.0        # mtot = 1 at W_REF
     cond = dict(W_um=W_UM, M=1, N=MC_N, temp_C=27, corner="TT",
-                PROC_ON=0, MM_ON=1,
+                MM_ON=1,
                 wrapper_dvth_3sigma_coeff=x3,
                 wrapper_implied_per_device_1sigma_mV=wrapper_1sigma_mV,
                 mismatch_ladder=ladder,

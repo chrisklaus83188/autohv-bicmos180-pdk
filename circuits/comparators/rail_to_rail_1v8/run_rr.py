@@ -127,9 +127,9 @@ def bias_line(v: dict) -> str:
     return f"Ib vdd ibp_5uA {v['IREF']:g}"   # IREF sourced from vdd into ibp_5uA
 
 
-def header(case: int, proc: int, mm: int) -> str:
+def header(case: int, mm: int) -> str:
     return (f'.include "{PDK_LIB}"\n.include "{CELLS_LIB}"\n.include "{CMP_LIB}"\n'
-            f".param case={case} PROC_ON={proc} MM_ON={mm}\n"
+            f".param case={case} MM_ON={mm}\n"
             f".param VDD={VSUP:g}\nVdd vdd 0 {VSUP:g}\n")
 
 
@@ -165,7 +165,7 @@ def fatal(out: str):
 
 # ---------------------------------------------------------------- analyses
 def dc_deck(v: dict, case: int, cm: float, mm: int = 0) -> str:
-    return (header(case, 0, mm) +
+    return (header(case, mm) +
             f"Vcm cm 0 {cm}\n"
             "Vinn inn cm 0\n"
             "Vinp inp cm -0.05\n" +
@@ -184,7 +184,7 @@ def dc_deck(v: dict, case: int, cm: float, mm: int = 0) -> str:
 
 
 def tran_deck(v: dict, case: int, cm: float) -> str:
-    return (header(case, 0, 0) +
+    return (header(case, 0) +
             f"Vinn inn 0 {cm}\n"
             f"Vinp inp 0 PULSE({cm-0.1} {cm+0.1} 1u 1n 1n 2u 4u)\n" +
             inst_line(v) + "\n" + bias_line(v) + "\n"

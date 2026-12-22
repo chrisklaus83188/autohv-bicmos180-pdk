@@ -22,7 +22,6 @@ and is not needed for simulation.)
 ```spice
 .include "autohv_bicmos180_case.lib"
 .param case=0          ; corner: 0=TT 1=FF 2=SS 3=FS 4=SF
-.param PROC_ON=0       ; 1 = die-to-die process variation
 .param MM_ON=0         ; 1 = local device mismatch
 
 Vdd d 0 1.8
@@ -39,13 +38,17 @@ Run it from the folder holding the two library files:
 ngspice -b mydeck.cir
 ```
 
-## 3. The three global knobs
+## 3. The global knobs
 
 | Parameter | Default | Effect |
 |-----------|---------|--------|
 | `case`    | 0       | Selects one process corner for the whole run (0=TT, 1=FF, 2=SS, 3=FS, 4=SF) |
-| `PROC_ON` | 0       | Set to 1 to enable die-to-die process variation (Monte Carlo) |
 | `MM_ON`   | 0       | Set to 1 to enable per-device local mismatch (Monte Carlo, random) |
+
+Die-to-die process Monte Carlo runs through `tools/mc_driver.py --mode process` (or
+`both`), not through a deck switch; see `examples/03_monte_carlo.cir`. The retired
+`PROC_ON` switch drew each variable once per use, not once per die (docs/DECISIONS.md
+D-2026-12-21-2).
 
 Set them anywhere before the analysis line. `case` is global — one corner per run;
 sweep it across runs for a corner analysis.

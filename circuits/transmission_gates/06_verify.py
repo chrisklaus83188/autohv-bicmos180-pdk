@@ -31,7 +31,7 @@ def head(dom, extra=""):
     d = T.DOMAINS[dom]
     return [".title verify", '.include "' + T.LIB + '"',
             '.include "../cells.lib"',
-            ".param case=0", ".param PROC_ON=0", ".param MM_ON=0",
+            ".param case=0", ".param MM_ON=0",
             ".option num_threads=1",
             "Vdd vdd 0 %.6g" % d["vdd"]] + ([extra] if extra else [])
 

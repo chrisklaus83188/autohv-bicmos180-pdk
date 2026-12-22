@@ -52,7 +52,26 @@ from the direction each pulls the variable, so two groups both selected "hi" but
 shared variable opposite ways would have partly cancelled with no conflict reported. They are
 now detected from the pull.
 
-## D-2026-12-21-2 — native process MC draws each global variable per use (OPEN: needs Chris)
+## D-2026-12-21-2 — native process MC retired; process MC runs only through the driver (Chris)
+
+**Decision (Chris, 2026-12-21):** retire native `PROC_ON=1`. Process MC goes only through
+`tools/mc_driver.py`; results made with native mode regenerate in Phase 7.
+
+**Mechanism that replaces it.** Each process variable has a numeric input in the `.inc`,
+`.param ZP_<VAR>=0`, and `Z_<VAR> = {corner z + ZP_<VAR>}`. The driver sets `ZP_*` by
+`alterparam`; nothing is drawn inside ngspice. A numeric input is required, not a style choice:
+`alterparam` reaches only a `.param` whose value is a plain number. On `Z_TOX_50` (a `{…}`
+expression) it reports "parameter not found", and a top-level duplicate `.param` does not
+override the `.inc`'s definition. Verified: `alterparam ZP_TOX_50=2` + `reset` moves `tox` on
+NMOS5V0_INT and PMOS5V0_INT to the same 11.2965 nm = 11·e^(2·0.0133); `ZP_DL_POLY=-1.5` moves
+both instances' L by the same −4.995 nm; `case=1` with `ZP_*=0` restores the FF corner exactly.
+
+`PROC_ON` is removed from the `.inc` (no shim). A deck that still sets it now runs typical, so
+the driver and `corner_sweep.py` refuse any deck that mentions `PROC_ON`, and preflight checks
+the repository for it (Phase 5). The ~930 committed characterization decks that carry the
+inert `.param PROC_ON=0` regenerate in Phase 7.
+
+### The original finding (kept as evidence)
 
 **Finding.** ngspice-45 re-evaluates a top-level `.param x={AGAUSS(0,1,1)}` at **every point of
 use**: each subckt instance, each `.param` inside a subckt and each `.model` card gets its own
@@ -68,10 +87,10 @@ number. Verified on a five-use minimal deck (five different values) and on the P
 
 Corners (`PROC_ON=0`) and local mismatch (`MM_ON=1`, per-instance by design) are unaffected.
 No netlist construct can make ngspice draw once and keep it, so the fix is the Phase 4 driver,
-which supplies each `Z_*` as a number through `alterparam`. **For Chris:** whether native
-`PROC_ON=1` is retired (driver only) or kept with a documented caveat. Results produced with it
-(`circuits/delay_pulse_design` MC, `current_mirror_char` procmm, `examples/03_monte_carlo.cir`)
-are contaminated and regenerate in Phase 7.
+which supplies each `Z_*` as a number through `alterparam`. Results produced with it
+(`circuits/delay_pulse_design` MC, `current_mirror_char` procmm, `examples/03_monte_carlo.cir`,
+`pdk_validation/baselines/mc_baseline_v2.2.json`, the transmission-gate `proc_on` runs) are
+contaminated and regenerate in Phase 7.
 
 The process-axis regression now **fails** on this (an exact zero test) instead of warning.
 

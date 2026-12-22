@@ -9,7 +9,9 @@ generate a minimal deck biasing it, run ngspice in batch, and require:
 
 Sweeps the full corner * statistics matrix by default:
   case        in {0,1,2,3,4}        (TT, FF, SS, FS, SF)
-  PROC_ON     in {0,1}              (die-to-die process variation)
+  ZP          in {0,1}              (every process input ZP_<VAR> at 0 or +1 sigma,
+                                     set by alterparam -- native PROC_ON is retired,
+                                     docs/DECISIONS.md D-2026-12-21-2)
   MM_ON       in {0,1}              (local mismatch)
 Total:  40 * 5 * 4 = 800 ops.
 
@@ -17,7 +19,7 @@ Pinned to ngspice-45.2 (the version P0 was developed against).
 
 Usage:
   python run_smoke.py                 # full matrix (800 ops)
-  python run_smoke.py --quick         # case=0 + (PROC,MM)=(1,1) only (38 ops)
+  python run_smoke.py --quick         # case=0 + (ZP,MM)=(1,1) only (40 ops)
   python run_smoke.py --device NDMOS20V PDMOS40V   # only listed devices
   python run_smoke.py --jobs 4        # parallel workers (default 1)
 
@@ -44,7 +46,7 @@ LIB_PATH = REPO_ROOT / "autohv_bicmos180_case.lib"
 TARGET_NGSPICE = "ngspice-45"
 
 CORNERS = [0, 1, 2, 3, 4]
-STAT_COMBOS = [(0, 0), (0, 1), (1, 0), (1, 1)]  # (PROC_ON, MM_ON)
+STAT_COMBOS = [(0, 0), (0, 1), (1, 0), (1, 1)]  # (ZP at +1 sigma, MM_ON)
 
 DEVICES = [
     ("NMOS1V8",   "bsim_n",    ""),
@@ -159,14 +161,13 @@ def make_instance(name: str, klass: str, extra: str) -> list[str]:
 
 
 DECK_TEMPLATE = """\
-* P1 Phase-A smoke: {name} case={case} PROC_ON={proc} MM_ON={mm}
+* P1 Phase-A smoke: {name} case={case} ZP={proc} MM_ON={mm}
 .include "{lib}"
 .param case={case}
-.param PROC_ON={proc}
 .param MM_ON={mm}
 {instance}
 .control
-op
+{process}op
 echo SMOKE_OK
 quit
 .endc
@@ -205,6 +206,15 @@ def find_ngspice() -> str | None:
     return None
 
 
+def process_block(lib_path: Path) -> str:
+    """Every ZP_<VAR> the .inc declares, set to +1 sigma, then reset."""
+    inc = lib_path.parent / "autohv_bicmos180_case_models.inc"
+    names = re.findall(r"^\.param\s+(ZP_\w+)=0\s*$", inc.read_text(encoding="utf-8"), re.M)
+    if not names:
+        raise SystemExit("run_smoke: no ZP_ inputs in %s" % inc)
+    return "".join("alterparam %s=1\n" % n for n in names) + "reset\n"
+
+
 def run_one(
     ngspice: str,
     lib_path: Path,
@@ -224,6 +234,7 @@ def run_one(
         mm=mm,
         lib=str(lib_path).replace("\\", "/"),
         instance=instance,
+        process=process_block(lib_path) if proc else "",
     )
     with tempfile.NamedTemporaryFile(
         mode="w", suffix=".cir", delete=False, encoding="utf-8"
@@ -234,6 +245,8 @@ def run_one(
     try:
         res = subprocess.run(
             [ngspice, "-b", deck_path],
+            # The .lib's relative .include of the .inc resolves against the CWD.
+            cwd=str(lib_path.parent),
             capture_output=True,
             text=True,
             timeout=60,
@@ -272,7 +285,7 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     p.add_argument(
         "--quick",
         action="store_true",
-        help="case=0, (PROC,MM)=(1,1) only (38 ops, ~1 min)",
+        help="case=0, (ZP,MM)=(1,1) only (40 ops, ~1 min)",
     )
     p.add_argument(
         "--device",
@@ -353,7 +366,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"lib     : {LIB_PATH}")
     print(f"devices : {len(devices)}")
     print(f"corners : {corners}")
-    print(f"stat    : {stat_combos}    (PROC_ON, MM_ON)")
+    print(f"stat    : {stat_combos}    (ZP at +1 sigma, MM_ON)")
     print(f"jobs    : {args.jobs}")
     budget_str = (
         "disabled" if args.max_op_secs <= 0 else f"{args.max_op_secs:.2f}s"
@@ -468,7 +481,7 @@ def main(argv: list[str] | None = None) -> int:
             entries = by_dev[dev]
             print(f"  {dev} ({len(entries)} fail(s)):")
             for case, proc, mm, reason in entries:
-                print(f"    case={case} PROC={proc} MM={mm} -> {reason}")
+                print(f"    case={case} ZP={proc} MM={mm} -> {reason}")
         return 1
     print("ALL PASS")
     return 0

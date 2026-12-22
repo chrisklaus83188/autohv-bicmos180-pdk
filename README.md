@@ -48,19 +48,22 @@ updating, since the symbol is baked in at placement time.
 
 ## Quick usage
 
-In a simulation deck, reference the `.lib` and keep the `.inc` beside it. Three
-global parameters control everything:
+In a simulation deck, reference the `.lib` and keep the `.inc` beside it. Two
+global parameters control a run:
 
 | Parameter | Default | Purpose |
 |-----------|---------|---------|
 | `case`    | 0       | Process corner: 0=TT, 1=FF, 2=SS, 3=FS, 4=SF |
-| `PROC_ON` | 0       | 1 = enable die-to-die process variation (Monte Carlo) |
 | `MM_ON`   | 0       | 1 = enable local device mismatch (Monte Carlo, per-instance random) |
+
+Process (die-to-die) Monte Carlo runs through `tools/mc_driver.py`, which draws from a
+seeded generator and writes every sample's z-values: see `examples/03_monte_carlo.cir`.
+The old `PROC_ON` switch is retired (docs/DECISIONS.md D-2026-12-21-2): ngspice drew its
+variables once per use rather than once per die.
 
 ```spice
 .include "autohv_bicmos180_case.lib"
 .param case=0
-.param PROC_ON=0
 .param MM_ON=0
 
 Vdd d 0 1.8
@@ -93,7 +96,7 @@ Useful for worst-case bracketing, CI gating, and sensitivity analysis. Set
 
 ```spice
 * Worst-case differential pair input offset:
-.param case=0 PROC_ON=0 MM_ON=0
+.param case=0 MM_ON=0
 XM1 d1 g1 s b NMOS5V0 W=100u L=2u Z_VT=+3 Z_W=+3 Z_L=+3   ; +3σ Vth shift
 XM2 d2 g2 s b NMOS5V0 W=100u L=2u Z_VT=-3 Z_W=-3 Z_L=-3   ; -3σ Vth shift, opposing
 ```

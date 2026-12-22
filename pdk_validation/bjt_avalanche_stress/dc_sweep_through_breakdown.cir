@@ -3,7 +3,6 @@
 * clamp and the (V/BVCBO)**4 power expression.
 .include "../../autohv_bicmos180_case.lib"
 .param case=0
-.param PROC_ON=0
 .param MM_ON=0
 
 Vcc cc 0 1

@@ -44,7 +44,7 @@ w("| simulator | ngspice `%s` |" % mech["provenance"]["ngspice_version"])
 w("| model tag | `%s` |" % mech["provenance"]["model_tag"])
 w("| corner / supply / temp | TT (`case=0`) / %g V / %g C |"
   % (M.VDD, M.TEMP))
-w("| switches | `MM_ON=1`, `PROC_ON=0` (local mismatch only) |")
+w("| switches | `MM_ON=1` (local mismatch only) |")
 w("| runs | %d |" % n)
 w()
 

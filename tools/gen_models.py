@@ -37,14 +37,16 @@ behaviour change on FF/SS runs and is pre-registered as such.
 
 Z_* RESOLUTION (brief S1.1)
 ---------------------------
-  PROC_ON=0, case>=0    the preset's z from corners.json
-  PROC_ON=0, case=-1    per-group c_<GROUP>: 0 -> 0, 1 -> +z_corner, 2 -> -z_corner
+  case>=0               the preset's z from corners.json
+  case=-1               per-group c_<GROUP>: 0 -> 0, 1 -> +z_corner, 2 -> -z_corner
                         (z_slow = -z_corner by construction, so only one is stored).
                         z_corner is the per-variable +-3 sigma sign-off vector (ruling
                         Q1), the same convention the presets use -- NOT z_direction,
                         which is the joint-3-sigma point kept for MC work.
-  PROC_ON=1             AGAUSS(0,1,1) per draw, ADDED to the corner z so that
-                        "process MC centred on a corner" is legal
+  + ZP_<VAR>            numeric process-MC offset, 0 unless tools/mc_driver.py sets it
+                        by alterparam; ADDED to the corner z so that "process MC
+                        centred on a corner" is legal. Native PROC_ON=1 is retired
+                        (D-2026-12-21-2): a top-level AGAUSS is re-drawn at every use.
 
 Corners are NOT generated here (ruling AC2): build_corners.py remains the sole producer
 of corners.json and the docs/corners.md table. This tool only reads corners.json.
@@ -151,8 +153,8 @@ def z_variables(corners: dict, table: dict | None = None,
     The union of what corners.json can set AND what the model owns. Variables pruned
     from the directions for having no lever at the bench (BV_*, CJ_*, JS_MOS) still
     need a declaration: their card expression references them, they resolve to 0 at
-    every preset (correct -- no corner moves them), and they remain settable under
-    PROC_ON=1. Declaring only the corner keys left 20 dangling references.
+    every preset (correct -- no corner moves them), and they remain settable through
+    ZP_* by the driver. Declaring only the corner keys left 20 dangling references.
     """
     names: set[str] = set()
     for p in corners["presets"].values():
@@ -260,10 +262,13 @@ def z_block(corners: dict, table: dict, model: dict) -> list[str]:
     out = [
         "* --- corner / MC interface (ruling AC2: corners.json is built by build_corners.py) ---",
         "* Every statistical parameter is one expression in a unit-normal Z_*.",
-        "*   PROC_ON=0, case>=0 : Z from the preset",
-        "*   PROC_ON=0, case=-1 : Z from c_<GROUP>  (0 typ, 1 fast/hi, 2 slow/lo)",
-        "*   PROC_ON=1          : AGAUSS(0,1,1) added to the corner z, so process MC",
-        "*                        centred on a corner is legal",
+        "*   case>=0  : Z from the preset",
+        "*   case=-1  : Z from c_<GROUP>  (0 typ, 1 fast/hi, 2 slow/lo)",
+        "*   ZP_<VAR> : process-MC offset in sigma, ADDED to the corner z (so MC",
+        "*              centred on a corner is legal). Set only by tools/mc_driver.py",
+        "*              via alterparam; 0 otherwise. There is no in-deck process MC:",
+        "*              ngspice re-draws a .param AGAUSS at every use (see",
+        "*              docs/DECISIONS.md D-2026-12-21-2).",
         "",
     ]
     groups = sorted(corners["per_group"])
@@ -301,10 +306,13 @@ def z_block(corners: dict, table: dict, model: dict) -> list[str]:
         else:
             u, d = "(%s)" % " + ".join(up), "(%s)" % " + ".join(dn)
             per_expr = "3*(%s>0.5)*(%s<0.5) - 3*(%s>0.5)*(%s<0.5)" % (u, d, d, u)
-        # The MC draw must bind to the WHOLE conditional, not to its false branch:
-        # at case = -1 the per-group mode would otherwise get no process draw.
-        out.append(".param Z_%s={((case==-1) ? (%s) : (%s)) + PROC_ON*AGAUSS(0,1,1)}"
-                   % (var, per_expr, preset_expr))
+        # ZP_<VAR> is the process-MC input: a plain number, because ngspice's
+        # `alterparam` reaches only a numeric .param, never a {...} expression. The
+        # driver sets it; it is 0 otherwise. It must bind to the WHOLE conditional,
+        # not to its false branch, or the per-group mode would get no process draw.
+        out.append(".param ZP_%s=0" % var)
+        out.append(".param Z_%s={((case==-1) ? (%s) : (%s)) + ZP_%s}"
+                   % (var, per_expr, preset_expr, var))
     out.append("")
     return out
 
@@ -343,6 +351,12 @@ def generate() -> str:
             i += 1
             continue
         if re.match(r"\.param\s+P_", line):
+            i += 1
+            continue
+        # Native process MC (PROC_ON) is retired (D-2026-12-21-2): AGAUSS in a
+        # top-level .param is re-drawn at every use, so one "process" sample was 32
+        # inconsistent processes. Process MC goes through tools/mc_driver.py and ZP_*.
+        if re.match(r"\.param\s+PROC_ON\b", line):
             i += 1
             continue
         if line.startswith("* --- one-hot corner selectors") or \

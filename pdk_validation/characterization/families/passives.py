@@ -363,9 +363,8 @@ def _deck_mc(_i: int) -> str:
         capacitors  C = |imag(i(V))|/(2*pi*f)
     """
     d = header(f"Monte Carlo matched pairs, all 9 passives, "
-               f"W=L={MC_W_UM}u (W*L={MC_AREA_UM2:g} um^2), MM_ON=1 PROC_ON=0",
-               instruments="Vr*/Vc* -- ideal 1 V AC probes at DC 0",
-               proc=0, mm=1)
+               f"W=L={MC_W_UM}u (W*L={MC_AREA_UM2:g} um^2), MM_ON=1",
+               instruments="Vr*/Vc* -- ideal 1 V AC probes at DC 0", mm=1)
     for dev in RESISTORS:
         for s in ("a", "b"):
             d += (f"V{dev}{s} n{dev}{s} 0 dc 0 ac 1\n"
@@ -424,7 +423,7 @@ def _run_resistor(col: Collector, dev: str, anchors: dict) -> None:
     nm = f"{dev}_rsh"
     dp = deck_path(nm, SUBDIR)
     cond = dict(geom, bias_V=R_LOW_BIAS, temp_C=27, corner="TT",
-                PROC_ON=0, MM_ON=0,
+                MM_ON=0,
                 model_narrow_um=narrow_um, model_short_um=short_um,
                 L_eff_um=l_eff, W_eff_um=w_eff,
                 edge_debias_correction="R_geo = rsh*(L-2*short)/(W-2*narrow)",
@@ -463,7 +462,7 @@ def _run_resistor(col: Collector, dev: str, anchors: dict) -> None:
 
     # ---------------- tc1  (THE F7 HEADLINE)
     nm_t = f"{dev}_temp"
-    cond_t = dict(geom, bias_V=R_LOW_BIAS, corner="TT", PROC_ON=0, MM_ON=0,
+    cond_t = dict(geom, bias_V=R_LOW_BIAS, corner="TT", MM_ON=0,
                   temps_C=TEMPS,
                   method="char_lib.tempco_ppm: (R150 - R_m40)/190/R27",
                   card_tc1=c["card_tc1"], card_tc2=c["card_tc2"])
@@ -506,7 +505,7 @@ def _run_resistor(col: Collector, dev: str, anchors: dict) -> None:
     nm_s = f"{dev}_rv"
     dp_s = deck_path(nm_s, SUBDIR)
     cond_v = dict(geom, sweep="dc Vp -5 5 0.25", temp_C=27, corner="TT",
-                  PROC_ON=0, MM_ON=0,
+                  MM_ON=0,
                   model_form="R(V) = R0*(1 + VCR1*|V| + VCR2*V^2)",
                   fit="least squares of R(V) on [1, |V|, V^2]; "
                       "VCR1 = b/a, VCR2 = c/a",
@@ -570,7 +569,7 @@ def _run_resistor(col: Collector, dev: str, anchors: dict) -> None:
 
     # ---------------- rsh_corner_spread
     cond_c = dict(geom, bias_V=R_LOW_BIAS, temp_C=27,
-                  corners=list(CORNER_CASE), PROC_ON=0, MM_ON=0,
+                  corners=list(CORNER_CASE), MM_ON=0,
                   metric="max over corners of 100*|R_corner - R_TT|/R_TT")
     cdecks: dict[str, str] = {}
     try:
@@ -613,7 +612,7 @@ def _run_capacitor(col: Collector, dev: str, anchors: dict) -> None:
     area_um2 = C_L_UM * C_W_UM
     geom = dict(L_um=C_L_UM, W_um=C_W_UM, M=1, area_um2=area_um2)
     ac_cond = dict(geom, freq_Hz=CAP_FREQ, vac_V=1.0, temp_C=27, corner="TT",
-                   PROC_ON=0, MM_ON=0,
+                   MM_ON=0,
                    method="AC probe: C = |imag(i(V))|/(2*pi*f), i.e. the "
                           "small-signal dQ/dV at the DC bias")
 
@@ -725,7 +724,7 @@ def _run_capacitor(col: Collector, dev: str, anchors: dict) -> None:
 
     # ---------------- tcc_tc1
     cond_t = dict(geom, bias_V=0.0, freq_Hz=CAP_FREQ, corner="TT",
-                  PROC_ON=0, MM_ON=0, temps_C=TEMPS,
+                  MM_ON=0, temps_C=TEMPS,
                   method="char_lib.tempco_ppm: (C150 - C_m40)/190/C27",
                   card_tc1=c["card_tc1"], card_tc2=c["card_tc2"])
     tdecks: dict[str, str] = {}
@@ -767,7 +766,7 @@ def _mc_conditions(dev: str, coeff: float) -> dict:
     return dict(
         L_um=MC_L_UM, W_um=MC_W_UM, M=1, area_um2=MC_AREA_UM2,
         sqrt_area_um=math.sqrt(MC_AREA_UM2),
-        N=MC_N, temp_C=27, corner="TT", PROC_ON=0, MM_ON=1,
+        N=MC_N, temp_C=27, corner="TT", MM_ON=1,
         wrapper_3sigma_coeff=coeff,
         wrapper_implied_per_device_1sigma_fraction=per_dev_sigma,
         wrapper_implied_per_device_1sigma_percent=per_dev_sigma * 100.0,

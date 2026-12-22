@@ -26,6 +26,11 @@ jobs:
         with:
           python-version: '3.12'
 
+      # tools/mc_driver.py draws its samples with numpy (PCG64) and maps LHS/Sobol
+      # points through scipy's normal inverse CDF.
+      - name: Install Python dependencies
+        run: python -m pip install numpy scipy
+
       # Build the pinned ngspice from source. Ubuntu 24.04's apt package is an
       # older release (~41-42); Phase C diffs against goldens generated on 45, and
       # the native Monte Carlo seeding behaviour (docs/backlog/HANDOFF_monte_carlo.md
@@ -89,5 +94,7 @@ jobs:
       - name: Phase E - Monte Carlo, local mismatch
         run: python pdk_validation/regression/run_mc.py --axis mm -n 200
 
-      - name: Phase E - Monte Carlo, process (identical devices must stay identical)
+      # Process MC runs only through tools/mc_driver.py (native PROC_ON is retired,
+      # docs/DECISIONS.md D-2026-12-21-2).
+      - name: Phase E - Monte Carlo, process via the driver (identical devices must stay identical)
         run: python pdk_validation/regression/run_mc.py --axis proc -n 20

@@ -238,14 +238,14 @@ def _deck_corner(dev: str, corner: str, temp: float | None = None) -> str:
 
 
 def _deck_mc(dev: str) -> str:
-    """Matched pair, W/L = 10u/1u, MM_ON=1 PROC_ON=0, both in saturation."""
+    """Matched pair, W/L = 10u/1u, MM_ON=1 both in saturation."""
     c = _cls(dev)
     s = _sign(dev)
     vr = c["vrated"]
     vg = s * vr / 2.0
     vd = s * vr / 2.0
     d = header(f"{dev} Monte Carlo matched pair, W/L=10u/1u, MM_ON=1",
-               instruments="Vd1, Vd2, Vg -- ideal sources", proc=0, mm=1)
+               instruments="Vd1, Vd2, Vg -- ideal sources", mm=1)
     d += f"XM1 d1 g 0 0 {dev} W=10u L=1u\n"
     d += f"XM2 d2 g 0 0 {dev} W=10u L=1u\n"
     d += f"Vd1 d1 0 dc {_fnum(vd)}\n"
@@ -335,7 +335,7 @@ def _run_device(col: Collector, dev: str, anchors: dict) -> None:
     nm = f"{dev}_idvg"
     dp = deck_path(nm, SUBDIR)
     cond_base = dict(geom, vds_V=vdsl, temp_C=27, corner="TT",
-                     PROC_ON=0, MM_ON=0)
+                     MM_ON=0)
     try:
         out, _ = run_deck(_deck_idvg(dev), nm, SUBDIR)
         _check(out, nm)
@@ -548,7 +548,7 @@ def _run_device(col: Collector, dev: str, anchors: dict) -> None:
                      error="TT corner .op did not report @m.xt.m0[vth]")
 
     cond_sp = dict(geom, temp_C=27, corners=list(CORNER_CASE),
-                   PROC_ON=0, MM_ON=0,
+                   MM_ON=0,
                    metric="max(|FF-TT|,|SS-TT|)",
                    decks={k: v for k, v in corner_decks.items()})
     try:
@@ -651,7 +651,7 @@ def _run_mc(col: Collector, dev: str, anchors: dict) -> None:
     pelgrom_1sigma_mV = (avt / math.sqrt(area)) if avt else None
 
     cond = dict(W_um=W_UM, L_um=L_UM, M=1, N=MC_N, temp_C=27, corner="TT",
-                PROC_ON=0, MM_ON=1, vgs_V=vr / 2, vds_V=vr / 2,
+                MM_ON=1, vgs_V=vr / 2, vds_V=vr / 2,
                 wrapper_dvth_3sigma_coeff=mm3s,
                 wrapper_implied_per_device_1sigma_mV=wrapper_1sigma_mV,
                 anchor_avt_1sigma_mV_um=avt,

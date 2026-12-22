@@ -409,7 +409,7 @@ def _cjo(col, dev, cond_base):
 # --------------------------------------------------------------------------
 
 def _run_signal(col: Collector, dev: str) -> None:
-    base = dict(AREA=1, temp_C=27, corner="TT", PROC_ON=0, MM_ON=0,
+    base = dict(AREA=1, temp_C=27, corner="TT", MM_ON=0,
                 reference_cell="AREA=1 is an UNDECLARED physical area "
                                "(audit 4.3)")
     _vf, n, _dp = _fwd_and_n(col, dev, base, emit=True)
@@ -443,7 +443,7 @@ def _run_signal(col: Collector, dev: str) -> None:
 
 
 def _run_zener(col: Collector, dev: str) -> None:
-    base = dict(AREA=1, temp_C=27, corner="TT", PROC_ON=0, MM_ON=0,
+    base = dict(AREA=1, temp_C=27, corner="TT", MM_ON=0,
                 usage="REVERSE breakdown -- how a zener is actually used",
                 reference_cell="AREA=1 is an UNDECLARED physical area "
                                "(audit 4.3)")

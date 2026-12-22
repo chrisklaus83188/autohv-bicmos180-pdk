@@ -81,7 +81,6 @@ DECK = """\
 * P3.1 SC audit (generated): {cap_name} hold cap, NMOS1V8 switch.
 .include "{lib}"
 .param case=0
-.param PROC_ON=0
 .param MM_ON=0
 
 Vin in 0 PWL(0 0 {ramp_end:g} 1 100u 1)

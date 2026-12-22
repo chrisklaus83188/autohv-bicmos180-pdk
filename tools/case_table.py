@@ -85,7 +85,7 @@ def main(argv=None) -> int:
     member = {c: set(p["groups"]) for c, p in corners["presets"].items()}
 
     md = ["# Device response to case 0-16", "",
-          "Classic bench per group (ruling F8), `PROC_ON=0`, `MM_ON=0`, T=27 C. Percentages",
+          "Classic bench per group (ruling F8), `MM_ON=0`, T=27 C. Percentages",
           "are against that device's own case 0. A device is only expected to move on the",
           "presets it belongs to; `-` marks a preset it is not part of.", "",
           "| device | kind | case 0 (abs) | " +

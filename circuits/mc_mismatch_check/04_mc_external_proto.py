@@ -40,7 +40,6 @@ def deck(z):
         ".title external_driver_proto",
         '.include "%s"' % M.LIB,
         ".param case=%d" % M.CASE,
-        ".param PROC_ON=0",
         ".param MM_ON=0",
         ".param S1=0",
         ".param S2=0",
@@ -87,7 +86,7 @@ if __name__ == "__main__":
 
     out = {
         "provenance": M.provenance({"step": "04_mc_external_proto", "nrun": NRUN,
-                                    "MM_ON": 0, "PROC_ON": 0, "z_seed": SEED,
+                                    "MM_ON": 0, "z_seed": SEED,
                                     "z_generator": "numpy.random.default_rng(seed).standard_normal",
                                     "pattern": "one invocation, alterparam S1/S2 + reset + op per sample"}),
         "iout": s,

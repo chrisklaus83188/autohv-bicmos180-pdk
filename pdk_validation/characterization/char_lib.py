@@ -563,7 +563,7 @@ CORNER_CASE = {"TT": 0, "FF": 1, "SS": 2, "FS": 3, "SF": 4}
 
 
 def header(title: str, instruments: str = "", case: int = 0,
-           proc: int = 0, mm: int = 0, temp: float | None = None,
+           mm: int = 0, temp: float | None = None,
            local_model: Path | None = None) -> str:
     """Standard deck preamble.
 
@@ -577,7 +577,7 @@ def header(title: str, instruments: str = "", case: int = 0,
         s += f"* Instruments (ideal, not DUT): {instruments}\n"
     s += "* Re-run standalone:  ngspice -b <this file>\n"
     s += lib_include(local_model)
-    s += f".param case={case}\n.param PROC_ON={proc}\n.param MM_ON={mm}\n"
+    s += f".param case={case}\n.param MM_ON={mm}\n"
     if temp is not None:
         s += f".options temp={temp}\n"
     return s

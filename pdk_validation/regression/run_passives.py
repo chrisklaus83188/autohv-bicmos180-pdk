@@ -182,7 +182,6 @@ R_DECK = """\
 * Phase C: R(V) sweep for {name}
 .include "{lib}"
 .param case=0
-.param PROC_ON=0
 .param MM_ON=0
 Vp p 0 1
 X1 p 0 {name} {params}
@@ -198,7 +197,6 @@ C_DECK = """\
 * Phase C: C(V) ramp for {name}
 .include "{lib}"
 .param case=0
-.param PROC_ON=0
 .param MM_ON=0
 Vp p 0 PWL(0 0 {tramp:g} {vmax:g} 100m {vmax:g})
 X1 p 0 {name} {params}

@@ -42,7 +42,7 @@ def record(key, title, io, note="", repro=None):
 
 
 def single(seed=None, netlist_seed=None, mm=1, tag="x"):
-    lines = [".title single"] + M.mirror(mm=mm, proc=0)
+    lines = [".title single"] + M.mirror(mm=mm)
     if netlist_seed is not None:
         lines.append(".option seed=%d" % netlist_seed)
     lines.append(".control")
@@ -58,7 +58,7 @@ def single(seed=None, netlist_seed=None, mm=1, tag="x"):
 
 
 def loop(n, seed=None, netlist_seed=None, tag="l"):
-    lines = [".title loop"] + M.mirror(mm=1, proc=0)
+    lines = [".title loop"] + M.mirror(mm=1)
     if netlist_seed is not None:
         lines.append(".option seed=%d" % netlist_seed)
     lines.append(".control")
@@ -72,7 +72,7 @@ def loop(n, seed=None, netlist_seed=None, tag="l"):
     return [float(x) for x in re.findall(r"abs\(i\(vout\)\)\s*=\s*([-\d.eE+]+)", o)]
 
 
-print("Monte Carlo mechanism check -- ngspice %s, NMOS5V0 mirror, MM_ON=1 PROC_ON=0"
+print("Monte Carlo mechanism check -- ngspice %s, NMOS5V0 mirror, MM_ON=1"
       % M.ngspice_version())
 print()
 
@@ -122,7 +122,7 @@ caveats.append("A netlist `.option seed=N` combined with an in-deck reset loop m
                "value. Seed per invocation, never per loop.")
 
 # C6 per-instance independence
-lines = [".title indep"] + M.mirror(mm=1, proc=0) + [
+lines = [".title indep"] + M.mirror(mm=1) + [
     ".option seed=99", ".control", "option temp=%d" % M.TEMP, "option numdgt=10", "op",
     "print @m.x1.m0[delvto] @m.x2.m0[delvto] @m.x1.m0[w] @m.x2.m0[w]",
     ".endc", ".end", ""]

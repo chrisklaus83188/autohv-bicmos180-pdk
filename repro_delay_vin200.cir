@@ -1,7 +1,6 @@
 .title chuba14f dynamic-transient repro: delay_vin200 (FF, VIN=200, -40C)
 .include "autohv_bicmos180_case.lib"
 .param case=1
-.param PROC_ON=0
 .param MM_ON=0
 .options temp=-40
 

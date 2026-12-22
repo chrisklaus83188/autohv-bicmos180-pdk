@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 """
-run_mc.py -- Monte Carlo (brief 5), nominal PVT (TT/5.0V/27C), two SEPARATE modes:
-  * mismatch : MM_ON=1 PROC_ON=0  (local device-to-device Vth/W/L mismatch --
+run_mc.py -- Monte Carlo (brief 5), nominal PVT (TT/5.0V/27C):
+  * mismatch : MM_ON=1  (local device-to-device Vth/W/L mismatch --
                the delvto series-shift mechanism inside each PMOS5V0 subckt)
-  * procmm   : MM_ON=1 PROC_ON=1  (global process + local mismatch)
+
+The `procmm` mode (global process + local mismatch) ran native PROC_ON=1, which drew
+each process variable once per USE rather than once per die; it is retired
+(docs/DECISIONS.md D-2026-12-21-2). Process MC on these mirrors moves to
+tools/mc_driver.py --mode both when the results regenerate (Phase 7).
 
 >=500 runs each, on the full V_out grid.  Per run we extract I_out(1.2V) and the
 in-band lambda_eff (brief 6.9).  A mirror is a ratio, so global process should
-largely cancel -> mismatch dominates.  We test that by comparing the two modes.
+largely cancel -> mismatch dominates.
 
 Reproducible: run k uses `set rndseed=k`.
 """
@@ -24,7 +28,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 NRUN = 200
 TOPOS = ["MIR_S", "MIR_CS", "MIR_CW"]
 DESIGNS = ["B_10u", "B_100n", "A_100n"]
-MODES = {"mismatch": (1, 0), "procmm": (1, 1)}
+MODES = {"mismatch": 1}
 Vdd = 5.0
 
 with open(os.path.join(HERE, "_geoms.json")) as f:
@@ -34,12 +38,12 @@ with open(os.path.join(HERE, "_geoms.json")) as f:
 def job(args):
     name, topo, mode, k = args
     g = dict(GEOMS[name]); Iin = g["Iin"]
-    mm, proc = MODES[mode]
+    mm = MODES[mode]
     tag = f"mc_{name}_{topo}_{mode}_{k}"
     outf = os.path.join(ML.RAW, f"{tag}.dat")
     # build a dc deck but inject the rndseed into its .control block
     deck, outf = ML.deck_dc(tag, topo, g, Iin, Vdd, 0.0, Vdd, 0.1,
-                            case=0, proc=proc, mm=mm, temp=27, outfile=outf)
+                            case=0, mm=mm, temp=27, outfile=outf)
     deck = deck.replace(".control\n", f".control\nset rndseed={k}\n", 1)
     dpath = os.path.join(ML.RAW, f"_{tag}.cir")
     with open(dpath, "w") as f:

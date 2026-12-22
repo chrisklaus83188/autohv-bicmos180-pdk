@@ -4,7 +4,7 @@ P2.2: corner-sanity check across all device families.
 
 For each device family, measure one canonical I-V (or R, or C) at typical
 (case 0) and at a set of presets, and verify the SIGN of the change versus
-typical against a physical expectation. Statistics (PROC_ON, MM_ON) are OFF,
+typical against a physical expectation. Statistics (MM_ON, the ZP_ process inputs) are OFF,
 so the measurement depends only on the corner selector.
 
 Since v3 the presets are modular (docs/corners.md): case 1-4 move only MOS,
@@ -124,7 +124,6 @@ def re_extract(pattern: str) -> Callable[[str], float]:
 DECK_BSIM_N = """\
 .include "{lib}"
 .param case={case}
-.param PROC_ON=0
 .param MM_ON=0
 Vd d 0 1.2
 Vg g 0 1.2
@@ -140,7 +139,6 @@ quit
 DECK_BSIM_P = """\
 .include "{lib}"
 .param case={case}
-.param PROC_ON=0
 .param MM_ON=0
 Vd d 0 -1.2
 Vg g 0 -1.2
@@ -156,7 +154,6 @@ quit
 DECK_VDMOS_N = """\
 .include "{lib}"
 .param case={case}
-.param PROC_ON=0
 .param MM_ON=0
 Vd d 0 3
 Vg g 0 2.5
@@ -172,7 +169,6 @@ quit
 DECK_VDMOS_P = """\
 .include "{lib}"
 .param case={case}
-.param PROC_ON=0
 .param MM_ON=0
 Vd d 0 -3
 Vg g 0 -2.5
@@ -188,7 +184,6 @@ quit
 DECK_NPN = """\
 .include "{lib}"
 .param case={case}
-.param PROC_ON=0
 .param MM_ON=0
 Vc c 0 2
 Ib 0 b 10u
@@ -205,7 +200,6 @@ quit
 DECK_PNP = """\
 .include "{lib}"
 .param case={case}
-.param PROC_ON=0
 .param MM_ON=0
 Vc c 0 -2
 Ib b 0 10u
@@ -222,7 +216,6 @@ quit
 DECK_DIODE = """\
 .include "{lib}"
 .param case={case}
-.param PROC_ON=0
 .param MM_ON=0
 * Force Ifwd = 1 mA through DIO_PN; measure forward voltage.
 Ifwd 0 a 1m
@@ -238,7 +231,6 @@ quit
 DECK_R = """\
 .include "{lib}"
 .param case={case}
-.param PROC_ON=0
 .param MM_ON=0
 Vp p 0 1
 X1 p 0 RPOLY_HI L=100u W=10u
@@ -253,7 +245,6 @@ quit
 DECK_C = """\
 .include "{lib}"
 .param case={case}
-.param PROC_ON=0
 .param MM_ON=0
 * PWL ramp 0 -> 1 V over 1 ms gives dV/dt = 1000 V/s; sample 1 V.
 Vp p 0 PWL(0 0 1m 1 100m 1)

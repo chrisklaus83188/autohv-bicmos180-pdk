@@ -1,4 +1,4 @@
-## [unreleased] -- corners set shared variables; the regression checks re-expressed
+## [unreleased] -- corners set shared variables; process MC through the driver
 
 ### 2026-12-21 -- audit on resuming the program (full record: `docs/DECISIONS.md`)
 
@@ -7,11 +7,29 @@
   typical current. Set, FF is 0.170 um and +19 % (SS 0.190 um, -16 %). Presets and the
   `case = -1` expression follow the same rule; FF/SS Mahalanobis 40.0 -> 24.2. **Every corner
   result produced since the corners were generated used the summed values.**
-- **Native process MC draws per use (open).** ngspice re-evaluates a top-level `AGAUSS` `.param`
-  wherever it is read, so with `PROC_ON=1` the 13 process variables read inside wrappers become
-  per-instance draws (0.52 % pair spread between identical devices) and the 19 shared by
-  several cards lose their correlation. Corners and `MM_ON=1` mismatch are unaffected. The
-  Phase 4 driver is the fix; the process-axis check now fails on it.
+- **Native process MC is retired (Chris, D-2026-12-21-2).** ngspice re-evaluates a top-level
+  `AGAUSS` `.param` wherever it is read, so with `PROC_ON=1` the 13 process variables read inside
+  wrappers became per-instance draws (0.52 % pair spread between identical devices) and the 19
+  shared by several cards lost their correlation. `PROC_ON` is gone from the `.inc`; each
+  process variable has a numeric input `ZP_<VAR>` (`Z_<VAR> = corner z + ZP_<VAR>`) that only
+  the driver sets. **Breaking:** a deck that still sets `PROC_ON=1` now runs typical, so the
+  driver refuses such decks and `preflight` fails on any uncited `PROC_ON` in the repository;
+  the 987 generated files made with it are listed for Phase 7 regeneration. The current-mirror
+  `procmm` mode is removed and the delay-pulse MC is now mismatch-only until Phase 7 reruns
+  them through the driver.
+- **`tools/mc_driver.py` and `tools/corner_sweep.py` (Phase 4)**, on one shared loop
+  (`tools/deckkit.py`): one ngspice invocation, `alterparam` -> `reset` -> analysis per sample;
+  modes mismatch / process / both / sensitivity; op, tran (`.meas`), ac (`.meas`); iid, LHS or
+  Sobol from a seeded PCG64; every user subckt cloned per instantiation path so each copy draws
+  its own mismatch; a failed sample is reported and never averaged (> 1 % exits 2); repeat runs
+  are byte-identical. Checked: sensitivity RSS within 5 % of sampled sigma; process MC moves two
+  identical devices identically (difference exactly 0) while mismatch decorrelates them
+  (r = 0.06); a cloned copy's knobs have exactly zero effect on the other copy; tran and ac on
+  one RC give the same tau to 0.1 %; `--exhaustive` reproduces the presets for a one-group deck;
+  a two-group pick that splits `DL_POLY` reports the documented conflict.
+- `run_smoke.py`'s process axis is now "every `ZP_*` at +1 sigma" (deterministic) and runs
+  ngspice from the library folder; `run_mc.py --axis proc` runs through the driver, with a
+  scratch library that re-draws `DL_POLY` per instance as its negative control.
 - **Regression checks re-expressed for the v3 conventions**, each with negative controls:
   `mismatch_corner.cir` (mechanism, read off the device), `run_mc.py` (per-term, intended sigma
   from the knobs, statistical tolerance), `run_corners.py` (modular presets, isolation, the

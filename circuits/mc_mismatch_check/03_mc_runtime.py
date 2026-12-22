@@ -37,7 +37,7 @@ IO_RE = re.compile(r"abs\(i\(vout\)\)\s*=\s*([-\d.eE+]+)")
 
 
 def inloop():
-    lines = [".title rt_inloop"] + M.mirror(mm=1, proc=0) + [
+    lines = [".title rt_inloop"] + M.mirror(mm=1) + [
         ".control", "option temp=%d" % M.TEMP, "option numdgt=10",
         "let k = 0", "dowhile k < %d" % NRUN,
         "  reset", "  op", "  print abs(i(vout))", "  let k = k + 1", "end",
@@ -46,7 +46,7 @@ def inloop():
 
 
 def _single(seed):
-    lines = [".title rt_perrun_%d" % seed] + M.mirror(mm=1, proc=0) + [
+    lines = [".title rt_perrun_%d" % seed] + M.mirror(mm=1) + [
         ".option seed=%d" % seed, ".control", "option temp=%d" % M.TEMP,
         "option numdgt=10", "op", "print abs(i(vout))", ".endc", ".end", ""]
     return len(IO_RE.findall(M.run("\n".join(lines), "rt_perrun_%03d" % seed)))
