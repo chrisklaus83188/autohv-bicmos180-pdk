@@ -29,18 +29,31 @@ A consequence worth stating plainly: because the corner is more pessimistic than
 device's corner spread is wider than its measured 3σ swing. NMOS1V8's measured 3σ swing is 9.2 %;
 its FF/SS corner spread is wider, and both numbers are correct — they answer different questions.
 
-Two further consequences follow, and both are correct behaviour rather than defects:
+### Shared variables are set, never summed
 
-- **The joint Mahalanobis distance of a multi-group preset is large.** A preset that moves *k*
-  independent variables to ±3σ sits at `3·√k`. For a full CMOS corner in any production library
-  that is well above 10. It measures how unlikely the *simultaneous* worst case is, which is the
-  point of reporting it.
-- **Opposite-polarity presets carry shared-variable conflicts.** `case 3`/`4` (FS/SF) ask n-type
-  to go fast while p-type goes slow, but the two share `TOX_<class>`, `DL_POLY` and `DW_ACT_*`.
-  The generator sums the contributions and reports the conflict per preset rather than silently
-  picking a side. Under per-variable ±3σ a variable pulled `+3` by one group and `−3` by another
-  sums to exactly **0** — the shared variable sits at typical, which is the only value that can
-  satisfy both demands. That is why FS/SF carry fewer moved variables than FF/SS.
+Several groups read the same global variable: every BSIM3 MOS group and both poly resistors read
+`DL_POLY` (one poly CD), the n- and p-type of a voltage class read one `TOX_<class>`, and so on.
+When a preset selects several of them, the variable is **set**, not accumulated:
+
+- every selected group pulls it the same way → it sits at **±3** (one die has one poly CD, so
+  eight MOS groups agreeing that it is short still describe one 3σ-short poly CD);
+- the selected groups pull it both ways → it sits at **typical (0)** and the preset lists it under
+  `shared_variable_conflicts`. That is the only value that does not favour one side, and it is
+  why `case 3`/`4` (FS/SF) carry fewer moved variables than FF/SS.
+
+The same rule applies in full-control mode (`case = -1`): the generated expression counts the
+selected groups pulling each way, so selecting `c_NMOS1V8=1 c_NMOS3V3=1` gives the same `DL_POLY`
+as either alone.
+
+This replaces an earlier rule that **summed** agreeing pulls and reported the result "not
+rescaled". It put `DL_POLY` at −24σ in FF, turning a drawn 0.18 µm NMOS1V8 into a 0.100 µm device
+with 2.12× the typical current; set, FF is 0.170 µm and +19 %. A variable counted eight times is
+not a pessimistic corner, and the governing brief (§3.4) already said "set" (decision 2026-12-21,
+see `docs/DECISIONS.md`).
+
+**The joint Mahalanobis distance of a multi-group preset is still large**, and correctly so: a
+preset that moves *k* independent variables to ±3σ sits at `3·√k` (FF: 65 variables, 24.2). It
+measures how unlikely the *simultaneous* worst case is, which is the point of reporting it.
 
 ## Distances
 
@@ -48,22 +61,22 @@ Two further consequences follow, and both are correct behaviour rather than defe
 | case | preset | groups moved | variables | Mahalanobis |
 |---|---|---|---|---|
 | 0 | typical, nothing moved | 0 | 0 | **0.00** |
-| 1 | FF: all MOS fast | 21 | 65 | **40.02** |
-| 2 | SS: all MOS slow | 21 | 65 | **40.02** |
+| 1 | FF: all MOS fast | 21 | 65 | **24.19** |
+| 2 | SS: all MOS slow | 21 | 65 | **24.19** |
 | 3 | FS: n-type fast, p-type slow | 21 | 58 | **22.85** |
 | 4 | SF: n-type slow, p-type fast | 21 | 58 | **22.85** |
-| 5 | LV fast, HV slow | 21 | 65 | **40.02** |
-| 6 | LV slow, HV fast | 21 | 65 | **40.02** |
-| 7 | all resistors lo | 5 | 6 | **9.00** |
-| 8 | all resistors hi | 5 | 6 | **9.00** |
-| 9 | all capacitors lo | 4 | 6 | **10.39** |
-| 10 | all capacitors hi | 4 | 6 | **10.39** |
+| 5 | LV fast, HV slow | 21 | 65 | **24.19** |
+| 6 | LV slow, HV fast | 21 | 65 | **24.19** |
+| 7 | all resistors lo | 5 | 6 | **7.35** |
+| 8 | all resistors hi | 5 | 6 | **7.35** |
+| 9 | all capacitors lo | 4 | 6 | **7.35** |
+| 10 | all capacitors hi | 4 | 6 | **7.35** |
 | 11 | BJT and diodes lo | 10 | 24 | **14.70** |
 | 12 | BJT and diodes hi | 10 | 24 | **14.70** |
-| 13 | slow everything | 40 | 100 | **47.91** |
-| 14 | fast everything | 40 | 100 | **47.91** |
-| 15 | SS with resistors lo | 26 | 70 | **44.40** |
-| 16 | FF with resistors hi | 26 | 70 | **44.40** |
+| 13 | slow everything | 40 | 100 | **30.00** |
+| 14 | fast everything | 40 | 100 | **30.00** |
+| 15 | SS with resistors lo | 26 | 70 | **25.10** |
+| 16 | FF with resistors hi | 26 | 70 | **25.10** |
 
 Presets with shared-variable conflicts: **3, 4** — see above.
 <!-- END distances -->

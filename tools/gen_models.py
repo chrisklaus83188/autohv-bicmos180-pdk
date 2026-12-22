@@ -280,13 +280,27 @@ def z_block(corners: dict, table: dict, model: dict) -> list[str]:
             if v:
                 terms.append("(case==%s)*%.6g" % (case, v))
         preset_expr = " + ".join(terms) if terms else "0"
-        # per-group contribution, active only at case=-1
-        per = []
+        # per-group contribution, active only at case=-1. SET, never summed, the
+        # same rule build_corners applies to presets (brief v3 section 3.4): count
+        # the selected groups pulling this variable up (UP) and down (DN); it sits
+        # at +3 if only UP pulls, -3 if only DN pulls, and typical if both do. A
+        # variable only one group reads reduces to that group's own +-3.
+        up, dn = [], []
         for g in groups:
             v = corners["per_group"][g]["z_corner"].get(var)
             if v:
-                per.append("(c_%s==1)*%.6g + (c_%s==2)*%.6g" % (g, v, g, -v))
-        per_expr = " + ".join(per) if per else "0"
+                if abs(abs(v) - 3.0) > 1e-9:
+                    raise SystemExit("per-group z_corner %s.%s = %g, expected +-3 (ruling Q1)"
+                                     % (g, var, v))
+                up.append("(c_%s==%d)" % (g, 1 if v > 0 else 2))
+                dn.append("(c_%s==%d)" % (g, 2 if v > 0 else 1))
+        if not up:
+            per_expr = "0"
+        elif len(up) == 1:
+            per_expr = "3*%s - 3*%s" % (up[0], dn[0])
+        else:
+            u, d = "(%s)" % " + ".join(up), "(%s)" % " + ".join(dn)
+            per_expr = "3*(%s>0.5)*(%s<0.5) - 3*(%s>0.5)*(%s<0.5)" % (u, d, d, u)
         # The MC draw must bind to the WHOLE conditional, not to its false branch:
         # at case = -1 the per-group mode would otherwise get no process draw.
         out.append(".param Z_%s={((case==-1) ? (%s) : (%s)) + PROC_ON*AGAUSS(0,1,1)}"

@@ -2,44 +2,41 @@
 """
 P2.2: corner-sanity check across all device families.
 
-For each device family, measure one canonical I-V (or R, or C) at all
-five corners (TT, FF, SS, FS, SF) and verify the *sign* of the change
-versus TT matches what the .inc's corner factors predict.
+For each device family, measure one canonical I-V (or R, or C) at typical
+(case 0) and at a set of presets, and verify the SIGN of the change versus
+typical against a physical expectation. Statistics (PROC_ON, MM_ON) are OFF,
+so the measurement depends only on the corner selector.
 
-Catches:
-  * the `case` parameter failing to propagate to a family
-    (e.g. a missing _isFF term on a model card),
-  * a corner factor flipped in sign or magnitude,
-  * VDMOS-family corners failing to flow through the P0 fix's
-    parse-time *_STAT params.
+Since v3 the presets are modular (docs/corners.md): case 1-4 move only MOS,
+7/8 resistors, 9/10 capacitors, 11/12 BJT and diodes. So each probe is checked
+in two ways:
 
-Statistics (PROC_ON, MM_ON) are kept OFF so the measurement is
-deterministic and depends only on the corner selector.
+  * its OWN presets move it in the physical direction, and
+  * presets that must NOT reach it leave it exactly at typical (sign 0),
+    which catches a group leaking into another family.
 
-Probes (one per device family/polarity):
+One coupling is deliberate and checked: the poly CD (DL_POLY) is one layer,
+so it moves BSIM3 gate length and poly-resistor width together. FF shortens
+the gate and narrows the poly resistor (R up); "resistors lo" widens the
+poly (R down) and lengthens the gate (MOS slower). FS/SF pull DL_POLY both
+ways, so it sits at typical there (shared-variable conflict) and the poly
+resistor does not move. VDMOS, BJT, diodes and MIM caps have no poly-CD lever.
 
-  BSIM3 NMOS (NMOS1V8)    -> ID @ VGS=VDS=1.2 V
-  BSIM3 PMOS (PMOS1V8)    -> |ID| @ |VGS|=|VDS|=1.2 V
-  VDMOS NMOS (NDMOS20V)   -> ID @ Vgs=2.5 V, Vds=3 V
-  VDMOS PMOS (PDMOS20V)   -> |ID| @ Vgs=-2.5 V, Vds=-3 V
-  BJT NPN  (NPN_LV)      -> Ic @ Ib=10 uA, Vcc=2 V
-  BJT PNP  (PNP_LAT)     -> |Ic| @ Ib=10 uA, Vec=2 V
-  Diode    (DIO_PN)      -> Vf @ Ifwd = 1 mA
-  R        (RPOLY_HI)    -> R = V / I  @ V=1 V
-  C        (CMIM_STD)    -> C from a small dV/dt tran
+The expected signs are physics statements, NOT read from corners.json:
+"hi" means the device's own quantity goes up (R, C, current gain, diode
+current at fixed Vf), "fast" means more MOS drain current.
 
-Expected sign-of-change vs TT (+1 = should increase, -1 = should
-decrease, 0 = should stay at TT). NMOS-like devices follow the
-N-channel column at mixed corners (FF/FS fast, SS/SF slow); PMOS-like
-follow the P-channel column (FF/SF fast, SS/FS slow). Diodes / R / C
-in this lib don't distinguish N vs P, so FS and SF stay at TT.
-
-  family            FF  SS  FS  SF
-  BSIM3 NMOS, VDMOS NMOS, NPN  +1  -1  +1  -1
-  BSIM3 PMOS, VDMOS PMOS, PNP  +1  -1  -1  +1
-  Diode (Vf)                   -1  +1   0   0
-  R                            -1  +1   0   0
-  C                            +1  -1   0   0
+  probe                         case: 1  2  3  4  7  8  9 10 11 12
+  BSIM3 NMOS  ID                      +  -  +  -  -  +  0  .  0  .
+  BSIM3 PMOS  |ID|                    +  -  -  +  -  +  0  .  0  .
+  VDMOS NMOS  ID                      +  -  +  -  0  .  0  .  0  .
+  VDMOS PMOS  |ID|                    +  -  -  +  0  .  0  .  0  .
+  NPN   Ic at fixed Ib                0  .  .  .  0  .  0  .  -  +
+  PNP   |Ic| at fixed Ib              0  .  .  .  0  .  0  .  -  +
+  Diode Vf at 1 mA                    0  .  .  .  0  .  0  .  +  -
+  RPOLY_HI R                          +  -  0  0  -  +  0  .  0  .
+  CMIM_STD C                          0  .  .  .  0  .  -  +  0  .
+  ('.' = not checked)
 
 Usage:
   python run_corners.py
@@ -61,13 +58,8 @@ HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parents[1]
 LIB_PATH = REPO_ROOT / "autohv_bicmos180_case.lib"
 
-CORNERS = [
-    ("TT", 0),
-    ("FF", 1),
-    ("SS", 2),
-    ("FS", 3),
-    ("SF", 4),
-]
+CASE_NAMES = {0: "typ", 1: "FF", 2: "SS", 3: "FS", 4: "SF", 7: "R lo", 8: "R hi",
+              9: "C lo", 10: "C hi", 11: "BJT/D lo", 12: "BJT/D hi"}
 
 # Relative tolerance for the "should equal TT" probes (sign 0).
 EQ_TOL = 1e-4
@@ -112,8 +104,8 @@ def run_deck(ngspice: str, deck: str) -> str:
     return out
 
 
-def lib_uri() -> str:
-    return str(LIB_PATH).replace("\\", "/")
+def lib_uri(lib: Path = LIB_PATH) -> str:
+    return str(lib.resolve()).replace("\\", "/")
 
 
 def re_extract(pattern: str) -> Callable[[str], float]:
@@ -336,41 +328,57 @@ class Probe:
     deck_template: str
     metric: Callable[[str], float]
     units: str
-    # corner-name -> expected sign of (value - value_TT) / value_TT
-    #   +1  = should increase (relative to TT)
+    # case -> expected sign of (value - value_typ) / value_typ
+    #   +1  = should increase
     #   -1  = should decrease
-    #    0  = should equal TT (within EQ_TOL)
-    expected_signs: dict[str, int]
+    #    0  = should equal typical (within EQ_TOL): the preset must not reach it
+    expected_signs: dict[int, int]
+    # The device's own group, and {preset case: c_<group> state} where the preset
+    # must equal selecting that group ALONE (case = -1). Exact, because shared
+    # variables are SET, never summed: this is what catches a summing generator
+    # (FF once put DL_POLY at -24 sigma and every sign above still passed).
+    # Only presets whose other groups agree on every shared variable qualify.
+    group: str = ""
+    same_as_alone: dict[int, int] | None = None
 
 
 PROBES = [
     Probe("BSIM3 NMOS  (NMOS1V8)  ID @ VGS=VDS=1.2 V",
           DECK_BSIM_N, metric_load_i_into_vd, "A",
-          {"FF": +1, "SS": -1, "FS": +1, "SF": -1}),
+          {1: +1, 2: -1, 3: +1, 4: -1, 7: -1, 8: +1, 9: 0, 11: 0},
+          "NMOS1V8", {1: 1, 2: 2}),
     Probe("BSIM3 PMOS  (PMOS1V8)  |ID| @ |VGS|=|VDS|=1.2 V",
           DECK_BSIM_P, metric_load_i_into_vd, "A",
-          {"FF": +1, "SS": -1, "FS": -1, "SF": +1}),
+          {1: +1, 2: -1, 3: -1, 4: +1, 7: -1, 8: +1, 9: 0, 11: 0},
+          "PMOS1V8", {1: 1, 2: 2}),
     Probe("VDMOS NMOS  (NDMOS20V) ID @ Vgs=2.5 Vds=3 V",
           DECK_VDMOS_N, metric_load_i_into_vd, "A",
-          {"FF": +1, "SS": -1, "FS": +1, "SF": -1}),
+          {1: +1, 2: -1, 3: +1, 4: -1, 7: 0, 9: 0, 11: 0},
+          "NDMOS20V", {1: 1, 2: 2}),
     Probe("VDMOS PMOS  (PDMOS20V) |ID| @ Vgs=-2.5 Vds=-3 V",
           DECK_VDMOS_P, metric_load_i_into_vd, "A",
-          {"FF": +1, "SS": -1, "FS": -1, "SF": +1}),
+          {1: +1, 2: -1, 3: -1, 4: +1, 7: 0, 9: 0, 11: 0},
+          "PDMOS20V", {1: 1, 2: 2}),
     Probe("BJT NPN     (NPN_LV)  Ic @ Ib=10uA Vc=2 V",
           DECK_NPN, metric_load_i_into_vc, "A",
-          {"FF": +1, "SS": -1, "FS": +1, "SF": -1}),
+          {1: 0, 7: 0, 9: 0, 11: -1, 12: +1},
+          "NPN_LV", {11: 2, 12: 1}),
     Probe("BJT PNP     (PNP_LAT) |Ic| @ Ib=10uA Vec=2 V",
           DECK_PNP, metric_load_i_into_vc, "A",
-          {"FF": +1, "SS": -1, "FS": -1, "SF": +1}),
+          {1: 0, 7: 0, 9: 0, 11: -1, 12: +1},
+          "PNP_LAT", {11: 2, 12: 1}),
     Probe("Diode       (DIO_PN)  Vf @ Ifwd=1 mA",
           DECK_DIODE, metric_vf, "V",
-          {"FF": -1, "SS": +1, "FS": 0, "SF": 0}),
+          {1: 0, 7: 0, 9: 0, 11: +1, 12: -1},
+          "DIO_PN", {11: 2, 12: 1}),
     Probe("Resistor    (RPOLY_HI) R = V/I @ V=1 V",
           DECK_R, metric_resistor, "ohm",
-          {"FF": -1, "SS": +1, "FS": 0, "SF": 0}),
+          {1: +1, 2: -1, 3: 0, 4: 0, 7: -1, 8: +1, 9: 0, 11: 0},
+          "RPOLY_HI", {7: 2, 8: 1}),
     Probe("Cap         (CMIM_STD) C from dV/dt = 1 kV/s ramp",
           DECK_C, metric_cap, "F",
-          {"FF": +1, "SS": -1, "FS": 0, "SF": 0}),
+          {1: 0, 7: 0, 9: -1, 10: +1, 11: 0},
+          "CMIM_STD", {9: 2, 10: 1}),
 ]
 
 
@@ -385,6 +393,8 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
         default=None,
         help="restrict to listed probes (substring match on probe name)",
     )
+    p.add_argument("--lib", type=Path, default=LIB_PATH,
+                   help="library to test (default: the repo's). Used for negative controls.")
     return p.parse_args(argv)
 
 
@@ -416,8 +426,8 @@ def main(argv: list[str] | None = None) -> int:
     if ngspice is None:
         print("ERROR: ngspice_con not found", file=sys.stderr)
         return 2
-    if not LIB_PATH.exists():
-        print(f"ERROR: lib not found at {LIB_PATH}", file=sys.stderr)
+    if not args.lib.exists():
+        print(f"ERROR: lib not found at {args.lib}", file=sys.stderr)
         return 2
 
     probes = PROBES
@@ -426,26 +436,31 @@ def main(argv: list[str] | None = None) -> int:
                   if any(needle.lower() in p.name.lower() for needle in args.probe)]
 
     print(f"ngspice : {ngspice}")
-    print(f"lib     : {LIB_PATH}")
+    print(f"lib     : {args.lib.resolve()}")
     print(f"probes  : {len(probes)}")
-    print(f"corners : {[c[0] for c in CORNERS]}")
+    print(f"cases   : {sorted({c for p in probes for c in p.expected_signs})} vs typical (0)")
     print()
 
     fails: list[tuple[str, str]] = []
-    lib = lib_uri()
+    # ngspice resolves the .lib's relative `.include "..._models.inc"` against the
+    # CURRENT DIRECTORY, not the .lib's folder. Run from the library's folder, or a
+    # --lib negative control silently loads the repo's .inc instead of its own.
+    os.chdir(args.lib.resolve().parent)
+    lib = lib_uri(args.lib)
 
     for probe in probes:
         values: dict[str, float] = {}
-        for corner_name, case in CORNERS:
+        for case in [0] + sorted(probe.expected_signs):
             deck = probe.deck_template.format(lib=lib, case=case)
             out = run_deck(ngspice, deck)
-            values[corner_name] = probe.metric(out)
+            values[case] = probe.metric(out)
 
-        tt = values["TT"]
-        line = f"  {probe.name}\n    TT = {fmt_value(tt, probe.units)}"
+        tt = values[0]
+        line = f"  {probe.name}\n    {' 0 typ':<12} = {fmt_value(tt, probe.units)}"
         per_corner_ok = True
-        for corner_name, expected in probe.expected_signs.items():
-            v = values[corner_name]
+        for case, expected in sorted(probe.expected_signs.items()):
+            corner_name = f"{case:>2} {CASE_NAMES.get(case, '')}"
+            v = values[case]
             if tt == 0:
                 delta = 0.0
             else:
@@ -462,14 +477,26 @@ def main(argv: list[str] | None = None) -> int:
                     f"corner {corner_name}: expected sign {expected:+d}, "
                     f"got delta={delta*100:+.3f}% (sign {actual_sign:+d})"
                 ))
-            line += (f"\n    {corner_name} = {fmt_value(v, probe.units)}  "
+            line += (f"\n    {corner_name:<12} = {fmt_value(v, probe.units)}  "
                      f"delta={delta*100:+7.3f}%  expected sign {expected:+d}   {tag}")
+        for case, state in sorted((probe.same_as_alone or {}).items()):
+            deck = probe.deck_template.format(lib=lib, case=f"-1 c_{probe.group}={state}")
+            alone = probe.metric(run_deck(ngspice, deck))
+            rel = abs(alone - values[case]) / abs(values[case])
+            ok = rel < 1e-9
+            line += (f"\n    case {case} == c_{probe.group}={state} alone:  "
+                     f"{fmt_value(alone, probe.units)}  rel diff {rel:.1e}   "
+                     f"{'OK' if ok else 'FAIL'}")
+            if not ok:
+                per_corner_ok = False
+                fails.append((probe.name, f"case {case} != c_{probe.group}={state} alone "
+                              f"(rel diff {rel:.2e}): a shared variable is being summed"))
         if per_corner_ok:
             line += "\n    [PROBE OK]"
         print(line)
         print()
 
-    n_corners_total = sum(len(p.expected_signs) for p in probes)
+    n_corners_total = sum(len(p.expected_signs) + len(p.same_as_alone or {}) for p in probes)
     if fails:
         print(f"Failed: {len(fails)} of {n_corners_total} corner checks")
         return 1

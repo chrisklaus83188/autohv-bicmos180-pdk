@@ -4,16 +4,19 @@
 Reads `models/stat_model.json` and `models/stat_directions.json` and writes
 `models/corners.json` plus a markdown table for `docs/corners.md`.
 
-A corner is a direction, not a list of multipliers. Each group's fast/slow (or
-hi/lo) vector is its measured worst-case direction scaled to a Mahalanobis
-length of exactly 3. A preset selects groups and sums their vectors; because the
-global variables are independent unit normals, the Mahalanobis distance of any
-preset is just the Euclidean norm of the summed z-vector.
+A preset selects groups; each group sets every variable it depends on to +-3 sigma
+(per-variable convention, ruling Q1). Because the global variables are independent
+unit normals, the Mahalanobis distance of a preset is the Euclidean norm of its
+z-vector.
 
-Shared-variable rule (Phase 0 reply): when several selected groups pull a shared
-variable the same way, the sum carries it and the preset's distance is whatever
-the sum produces -- reported, not rescaled. Groups pulling a shared variable in
-opposite directions are recorded as conflicts.
+Shared-variable rule (brief v3 section 3.4; decision 2026-12-21): a shared variable
+is SET by the selected groups, never summed. If every selected group pulls it the
+same way it sits at that group's +-3; if they disagree it sits at typical (0) and
+the conflict is recorded. One die has one poly CD and one oxide: the earlier
+summing rule put DL_POLY at -24 sigma in FF (eight MOS groups each adding -3),
+which turned a drawn 0.18 um NMOS1V8 into a 0.100 um device with 2.12x the
+typical current. That is a variable counted eight times, not a pessimistic
+corner.
 
   python tools/build_corners.py
   python tools/build_corners.py --check     # non-zero if corners.json is stale
@@ -106,6 +109,7 @@ def build() -> dict:
     presets = {}
     for case, (label, selection) in PRESETS.items():
         z: dict[str, float] = {}
+        pulls: dict[str, list[float]] = {}
         contributors: dict[str, list[str]] = {}
         missing = []
         for group, sign in selection.items():
@@ -114,8 +118,17 @@ def build() -> dict:
                 missing.append(group)
                 continue
             for var, val in z_corner_of(rec).items():
-                z[var] = z.get(var, 0.0) + sign * val
-                contributors.setdefault(var, []).append(f"{group}{'+' if sign > 0 else '-'}")
+                pulls.setdefault(var, []).append(sign * val)
+                contributors.setdefault(var, []).append(
+                    f"{group}{'+' if sign * val > 0 else '-'}")
+        # Set, never sum: agreeing pulls give +-3, disagreeing pulls give typical.
+        for var, vals in pulls.items():
+            if all(v > 0 for v in vals):
+                z[var] = max(vals)
+            elif all(v < 0 for v in vals):
+                z[var] = min(vals)
+            else:
+                z[var] = 0.0
         # a shared variable pulled both ways by different groups
         conflicts = {}
         for var, who in contributors.items():
@@ -162,9 +175,10 @@ def build() -> dict:
                                      "mahalanobis_corner. The joint-3-sigma direction "
                                      "(mahalanobis_direction) is exactly 3.0 and is kept per group "
                                      "for MC and sensitivity work.",
-            "shared_variable_rule": "selected groups' vectors are summed; the preset's distance is "
-                                    "whatever the sum produces and is reported, not rescaled. "
-                                    "Conflicts (a shared variable pulled both ways) are listed per preset.",
+            "shared_variable_rule": "set, never summed (brief v3 section 3.4; decision 2026-12-21): "
+                                    "a shared variable pulled the same way by every selected group "
+                                    "sits at +-3; pulled both ways it sits at typical (0) and the "
+                                    "conflict is listed per preset.",
         },
         "presets": presets,
         "per_group": per_group,
@@ -179,6 +193,26 @@ def markdown(data: dict) -> str:
         rows.append("| %s | %s | %d | %d | **%.2f** |"
                     % (case, p["label"], len(p["groups"]), len(p["z"]), p["mahalanobis"]))
     return "\n".join(rows)
+
+
+MD = ROOT / "docs" / "corners.md"
+MD_FIRST, MD_LAST = "<!-- BEGIN distances -->", "<!-- END distances -->"
+
+
+def md_block(data: dict) -> str:
+    """The generated distance table that lives between the markers in docs/corners.md."""
+    conflicts = [str(c) for c, p in data["presets"].items() if p["shared_variable_conflicts"]]
+    names = ", ".join(sorted(conflicts, key=int)) if conflicts else "none"
+    return "\n".join([MD_FIRST, markdown(data), "",
+                      "Presets with shared-variable conflicts: **" + names
+                      + "** \u2014 see above.", MD_LAST])
+
+
+def md_current_block() -> str | None:
+    body = MD.read_text(encoding="utf-8")
+    if MD_FIRST not in body or MD_LAST not in body:
+        return None
+    return body[body.index(MD_FIRST):body.index(MD_LAST) + len(MD_LAST)]
 
 
 def main(argv=None) -> int:
@@ -209,7 +243,12 @@ def main(argv=None) -> int:
         if current != text:
             print("stale: models/corners.json differs from the generator output")
             return 1
-        print("ok: models/corners.json is current")
+        # The table in docs/corners.md is generated too; a stale one is a published
+        # wrong number (it kept the summed-variable distances after they changed).
+        if md_current_block() != md_block(data):
+            print("stale: docs/corners.md distance table differs; run with --write-md")
+            return 1
+        print("ok: models/corners.json and the docs/corners.md table are current")
         return 0
 
     OUT.write_text(text, encoding="utf-8", newline="\n")
@@ -222,20 +261,12 @@ def main(argv=None) -> int:
     print("presets with shared-variable conflicts:", sorted(conflicts) or "none")
 
     if args.write_md:
-        md = ROOT / "docs" / "corners.md"
-        body = md.read_text(encoding="utf-8")
-        first, last = "<!-- BEGIN distances -->", "<!-- END distances -->"
-        if first not in body or last not in body:
+        cur = md_current_block()
+        if cur is None:
             print("docs/corners.md is missing its distance markers; not written")
         else:
-            names = ", ".join(str(c) for c in sorted(conflicts, key=int)) if conflicts else "none"
-            lines = [first, markdown(data), "",
-                     "Presets with shared-variable conflicts: **" + names
-                     + "** \u2014 see above.", last]
-            block = "\n".join(lines)
-            body = (body[:body.index(first)] + block
-                    + body[body.index(last) + len(last):])
-            md.write_text(body, encoding="utf-8", newline="\n")
+            body = MD.read_text(encoding="utf-8")
+            MD.write_text(body.replace(cur, md_block(data)), encoding="utf-8", newline="\n")
             print("wrote docs/corners.md distance table")
     return 0
 

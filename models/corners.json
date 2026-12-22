@@ -9,7 +9,7 @@
   "distance": "Mahalanobis = Euclidean norm of z, because the global variables are independent unit normals",
   "corner_construction": "per-variable +-3 sigma (ruling Q1): every variable a group depends on is set to its own 3 sigma simultaneously, sign from the measured direction. This is the sign-off convention and is deliberately more pessimistic than the joint 3 sigma point by sqrt(k) for k contributors.",
   "single_group_distance": "3*sqrt(k) for k contributing variables; see per_group mahalanobis_corner. The joint-3-sigma direction (mahalanobis_direction) is exactly 3.0 and is kept per group for MC and sensitivity work.",
-  "shared_variable_rule": "selected groups' vectors are summed; the preset's distance is whatever the sum produces and is reported, not rescaled. Conflicts (a shared variable pulled both ways) are listed per preset."
+  "shared_variable_rule": "set, never summed (brief v3 section 3.4; decision 2026-12-21): a shared variable pulled the same way by every selected group sits at +-3; pulled both ways it sits at typical (0) and the conflict is listed per preset."
  },
  "presets": {
   "0": {
@@ -46,9 +46,9 @@
     "PDMOS200V": 1
    },
    "z": {
-    "DL_POLY": -24.0,
-    "DW_ACT_HV": 6.0,
-    "DW_ACT_LV": 18.0,
+    "DL_POLY": -3.0,
+    "DW_ACT_HV": 3.0,
+    "DW_ACT_LV": 3.0,
     "RDSW_DNMOS20V": -3.0,
     "RDSW_NDMOS120V": -3.0,
     "RDSW_NDMOS200V": -3.0,
@@ -70,10 +70,10 @@
     "RDSW_PMOS1V8": -3.0,
     "RDSW_PMOS3V3": -3.0,
     "RDSW_PMOS5V0": -3.0,
-    "TOX_12": -6.0,
-    "TOX_18": -6.0,
-    "TOX_33": -6.0,
-    "TOX_50": -6.0,
+    "TOX_12": -3.0,
+    "TOX_18": -3.0,
+    "TOX_33": -3.0,
+    "TOX_50": -3.0,
     "U0_DNMOS20V": 3.0,
     "U0_NDMOS20V": 3.0,
     "U0_NDMOS40V": 3.0,
@@ -112,7 +112,7 @@
     "VTH_PMOS3V3": 3.0,
     "VTH_PMOS5V0": 3.0
    },
-   "mahalanobis": 40.025,
+   "mahalanobis": 24.1868,
    "shared_variable_conflicts": {},
    "missing_groups": []
   },
@@ -142,9 +142,9 @@
     "PDMOS200V": -1
    },
    "z": {
-    "DL_POLY": 24.0,
-    "DW_ACT_HV": -6.0,
-    "DW_ACT_LV": -18.0,
+    "DL_POLY": 3.0,
+    "DW_ACT_HV": -3.0,
+    "DW_ACT_LV": -3.0,
     "RDSW_DNMOS20V": 3.0,
     "RDSW_NDMOS120V": 3.0,
     "RDSW_NDMOS200V": 3.0,
@@ -166,10 +166,10 @@
     "RDSW_PMOS1V8": 3.0,
     "RDSW_PMOS3V3": 3.0,
     "RDSW_PMOS5V0": 3.0,
-    "TOX_12": 6.0,
-    "TOX_18": 6.0,
-    "TOX_33": 6.0,
-    "TOX_50": 6.0,
+    "TOX_12": 3.0,
+    "TOX_18": 3.0,
+    "TOX_33": 3.0,
+    "TOX_50": 3.0,
     "U0_DNMOS20V": -3.0,
     "U0_NDMOS20V": -3.0,
     "U0_NDMOS40V": -3.0,
@@ -208,7 +208,7 @@
     "VTH_PMOS3V3": -3.0,
     "VTH_PMOS5V0": -3.0
    },
-   "mahalanobis": 40.025,
+   "mahalanobis": 24.1868,
    "shared_variable_conflicts": {},
    "missing_groups": []
   },
@@ -300,18 +300,18 @@
    "mahalanobis": 22.8473,
    "shared_variable_conflicts": {
     "TOX_18": [
-     "NMOS1V8+",
-     "PMOS1V8-"
+     "NMOS1V8-",
+     "PMOS1V8+"
     ],
     "DL_POLY": [
-     "NMOS1V8+",
-     "NMOS3V3+",
-     "NMOS5V0+",
-     "NMOS12V+",
-     "PMOS1V8-",
-     "PMOS3V3-",
-     "PMOS5V0-",
-     "PMOS12V-"
+     "NMOS1V8-",
+     "NMOS3V3-",
+     "NMOS5V0-",
+     "NMOS12V-",
+     "PMOS1V8+",
+     "PMOS3V3+",
+     "PMOS5V0+",
+     "PMOS12V+"
     ],
     "DW_ACT_LV": [
      "NMOS1V8+",
@@ -322,16 +322,16 @@
      "PMOS5V0-"
     ],
     "TOX_33": [
-     "NMOS3V3+",
-     "PMOS3V3-"
+     "NMOS3V3-",
+     "PMOS3V3+"
     ],
     "TOX_50": [
-     "NMOS5V0+",
-     "PMOS5V0-"
+     "NMOS5V0-",
+     "PMOS5V0+"
     ],
     "TOX_12": [
-     "NMOS12V+",
-     "PMOS12V-"
+     "NMOS12V-",
+     "PMOS12V+"
     ],
     "DW_ACT_HV": [
      "NMOS12V+",
@@ -428,18 +428,18 @@
    "mahalanobis": 22.8473,
    "shared_variable_conflicts": {
     "TOX_18": [
-     "NMOS1V8-",
-     "PMOS1V8+"
+     "NMOS1V8+",
+     "PMOS1V8-"
     ],
     "DL_POLY": [
-     "NMOS1V8-",
-     "NMOS3V3-",
-     "NMOS5V0-",
-     "NMOS12V-",
-     "PMOS1V8+",
-     "PMOS3V3+",
-     "PMOS5V0+",
-     "PMOS12V+"
+     "NMOS1V8+",
+     "NMOS3V3+",
+     "NMOS5V0+",
+     "NMOS12V+",
+     "PMOS1V8-",
+     "PMOS3V3-",
+     "PMOS5V0-",
+     "PMOS12V-"
     ],
     "DW_ACT_LV": [
      "NMOS1V8-",
@@ -450,16 +450,16 @@
      "PMOS5V0+"
     ],
     "TOX_33": [
-     "NMOS3V3-",
-     "PMOS3V3+"
+     "NMOS3V3+",
+     "PMOS3V3-"
     ],
     "TOX_50": [
-     "NMOS5V0-",
-     "PMOS5V0+"
+     "NMOS5V0+",
+     "PMOS5V0-"
     ],
     "TOX_12": [
-     "NMOS12V-",
-     "PMOS12V+"
+     "NMOS12V+",
+     "PMOS12V-"
     ],
     "DW_ACT_HV": [
      "NMOS12V-",
@@ -494,9 +494,9 @@
     "PDMOS200V": -1
    },
    "z": {
-    "DL_POLY": -24.0,
-    "DW_ACT_HV": 6.0,
-    "DW_ACT_LV": 18.0,
+    "DL_POLY": -3.0,
+    "DW_ACT_HV": 3.0,
+    "DW_ACT_LV": 3.0,
     "RDSW_DNMOS20V": 3.0,
     "RDSW_NDMOS120V": 3.0,
     "RDSW_NDMOS200V": 3.0,
@@ -518,10 +518,10 @@
     "RDSW_PMOS1V8": -3.0,
     "RDSW_PMOS3V3": -3.0,
     "RDSW_PMOS5V0": -3.0,
-    "TOX_12": -6.0,
-    "TOX_18": -6.0,
-    "TOX_33": -6.0,
-    "TOX_50": -6.0,
+    "TOX_12": -3.0,
+    "TOX_18": -3.0,
+    "TOX_33": -3.0,
+    "TOX_50": -3.0,
     "U0_DNMOS20V": -3.0,
     "U0_NDMOS20V": -3.0,
     "U0_NDMOS40V": -3.0,
@@ -560,7 +560,7 @@
     "VTH_PMOS3V3": 3.0,
     "VTH_PMOS5V0": 3.0
    },
-   "mahalanobis": 40.025,
+   "mahalanobis": 24.1868,
    "shared_variable_conflicts": {},
    "missing_groups": []
   },
@@ -590,9 +590,9 @@
     "PDMOS200V": 1
    },
    "z": {
-    "DL_POLY": 24.0,
-    "DW_ACT_HV": -6.0,
-    "DW_ACT_LV": -18.0,
+    "DL_POLY": 3.0,
+    "DW_ACT_HV": -3.0,
+    "DW_ACT_LV": -3.0,
     "RDSW_DNMOS20V": -3.0,
     "RDSW_NDMOS120V": -3.0,
     "RDSW_NDMOS200V": -3.0,
@@ -614,10 +614,10 @@
     "RDSW_PMOS1V8": 3.0,
     "RDSW_PMOS3V3": 3.0,
     "RDSW_PMOS5V0": 3.0,
-    "TOX_12": 6.0,
-    "TOX_18": 6.0,
-    "TOX_33": 6.0,
-    "TOX_50": 6.0,
+    "TOX_12": 3.0,
+    "TOX_18": 3.0,
+    "TOX_33": 3.0,
+    "TOX_50": 3.0,
     "U0_DNMOS20V": 3.0,
     "U0_NDMOS20V": 3.0,
     "U0_NDMOS40V": 3.0,
@@ -656,7 +656,7 @@
     "VTH_PMOS3V3": -3.0,
     "VTH_PMOS5V0": -3.0
    },
-   "mahalanobis": 40.025,
+   "mahalanobis": 24.1868,
    "shared_variable_conflicts": {},
    "missing_groups": []
   },
@@ -670,14 +670,14 @@
     "RPPLUS": -1
    },
    "z": {
-    "DL_POLY": 6.0,
+    "DL_POLY": 3.0,
     "RSH_RNPLUS": -3.0,
     "RSH_RNWELL": -3.0,
     "RSH_RPOLY_HI": -3.0,
     "RSH_RPOLY_LO": -3.0,
     "RSH_RPPLUS": -3.0
    },
-   "mahalanobis": 9.0,
+   "mahalanobis": 7.3485,
    "shared_variable_conflicts": {},
    "missing_groups": []
   },
@@ -691,14 +691,14 @@
     "RPPLUS": 1
    },
    "z": {
-    "DL_POLY": -6.0,
+    "DL_POLY": -3.0,
     "RSH_RNPLUS": 3.0,
     "RSH_RNWELL": 3.0,
     "RSH_RPOLY_HI": 3.0,
     "RSH_RPOLY_LO": 3.0,
     "RSH_RPPLUS": 3.0
    },
-   "mahalanobis": 9.0,
+   "mahalanobis": 7.3485,
    "shared_variable_conflicts": {},
    "missing_groups": []
   },
@@ -711,14 +711,14 @@
     "CFRINGE": -1
    },
    "z": {
-    "CDEN_MIM": -6.0,
-    "CDEN_MOM": -6.0,
+    "CDEN_MIM": -3.0,
+    "CDEN_MOM": -3.0,
     "CPER_CFRINGE": -3.0,
     "CPER_CMIM_HI": -3.0,
     "CPER_CMIM_STD": -3.0,
     "CPER_CMOM": -3.0
    },
-   "mahalanobis": 10.3923,
+   "mahalanobis": 7.3485,
    "shared_variable_conflicts": {},
    "missing_groups": []
   },
@@ -731,14 +731,14 @@
     "CFRINGE": 1
    },
    "z": {
-    "CDEN_MIM": 6.0,
-    "CDEN_MOM": 6.0,
+    "CDEN_MIM": 3.0,
+    "CDEN_MOM": 3.0,
     "CPER_CFRINGE": 3.0,
     "CPER_CMIM_HI": 3.0,
     "CPER_CMIM_STD": 3.0,
     "CPER_CMOM": 3.0
    },
-   "mahalanobis": 10.3923,
+   "mahalanobis": 7.3485,
    "shared_variable_conflicts": {},
    "missing_groups": []
   },
@@ -882,15 +882,15 @@
     "BV_DZ_12V": -3.0,
     "BV_DZ_24V": -3.0,
     "BV_DZ_5V6": -3.0,
-    "CDEN_MIM": -6.0,
-    "CDEN_MOM": -6.0,
+    "CDEN_MIM": -3.0,
+    "CDEN_MOM": -3.0,
     "CPER_CFRINGE": -3.0,
     "CPER_CMIM_HI": -3.0,
     "CPER_CMIM_STD": -3.0,
     "CPER_CMOM": -3.0,
-    "DL_POLY": 30.0,
-    "DW_ACT_HV": -6.0,
-    "DW_ACT_LV": -18.0,
+    "DL_POLY": 3.0,
+    "DW_ACT_HV": -3.0,
+    "DW_ACT_LV": -3.0,
     "RDSW_DNMOS20V": 3.0,
     "RDSW_NDMOS120V": 3.0,
     "RDSW_NDMOS200V": 3.0,
@@ -927,10 +927,10 @@
     "RS_DZ_12V": -3.0,
     "RS_DZ_24V": -3.0,
     "RS_DZ_5V6": -3.0,
-    "TOX_12": 6.0,
-    "TOX_18": 6.0,
-    "TOX_33": 6.0,
-    "TOX_50": 6.0,
+    "TOX_12": 3.0,
+    "TOX_18": 3.0,
+    "TOX_33": 3.0,
+    "TOX_50": 3.0,
     "U0_DNMOS20V": -3.0,
     "U0_NDMOS20V": -3.0,
     "U0_NDMOS40V": -3.0,
@@ -976,7 +976,7 @@
     "VTH_PMOS3V3": -3.0,
     "VTH_PMOS5V0": -3.0
    },
-   "mahalanobis": 47.9062,
+   "mahalanobis": 30.0,
    "shared_variable_conflicts": {},
    "missing_groups": []
   },
@@ -1032,15 +1032,15 @@
     "BV_DZ_12V": 3.0,
     "BV_DZ_24V": 3.0,
     "BV_DZ_5V6": 3.0,
-    "CDEN_MIM": 6.0,
-    "CDEN_MOM": 6.0,
+    "CDEN_MIM": 3.0,
+    "CDEN_MOM": 3.0,
     "CPER_CFRINGE": 3.0,
     "CPER_CMIM_HI": 3.0,
     "CPER_CMIM_STD": 3.0,
     "CPER_CMOM": 3.0,
-    "DL_POLY": -30.0,
-    "DW_ACT_HV": 6.0,
-    "DW_ACT_LV": 18.0,
+    "DL_POLY": -3.0,
+    "DW_ACT_HV": 3.0,
+    "DW_ACT_LV": 3.0,
     "RDSW_DNMOS20V": -3.0,
     "RDSW_NDMOS120V": -3.0,
     "RDSW_NDMOS200V": -3.0,
@@ -1077,10 +1077,10 @@
     "RS_DZ_12V": 3.0,
     "RS_DZ_24V": 3.0,
     "RS_DZ_5V6": 3.0,
-    "TOX_12": -6.0,
-    "TOX_18": -6.0,
-    "TOX_33": -6.0,
-    "TOX_50": -6.0,
+    "TOX_12": -3.0,
+    "TOX_18": -3.0,
+    "TOX_33": -3.0,
+    "TOX_50": -3.0,
     "U0_DNMOS20V": 3.0,
     "U0_NDMOS20V": 3.0,
     "U0_NDMOS40V": 3.0,
@@ -1126,7 +1126,7 @@
     "VTH_PMOS3V3": 3.0,
     "VTH_PMOS5V0": 3.0
    },
-   "mahalanobis": 47.9062,
+   "mahalanobis": 30.0,
    "shared_variable_conflicts": {},
    "missing_groups": []
   },
@@ -1161,9 +1161,9 @@
     "RPPLUS": -1
    },
    "z": {
-    "DL_POLY": 30.0,
-    "DW_ACT_HV": -6.0,
-    "DW_ACT_LV": -18.0,
+    "DL_POLY": 3.0,
+    "DW_ACT_HV": -3.0,
+    "DW_ACT_LV": -3.0,
     "RDSW_DNMOS20V": 3.0,
     "RDSW_NDMOS120V": 3.0,
     "RDSW_NDMOS200V": 3.0,
@@ -1190,10 +1190,10 @@
     "RSH_RPOLY_HI": -3.0,
     "RSH_RPOLY_LO": -3.0,
     "RSH_RPPLUS": -3.0,
-    "TOX_12": 6.0,
-    "TOX_18": 6.0,
-    "TOX_33": 6.0,
-    "TOX_50": 6.0,
+    "TOX_12": 3.0,
+    "TOX_18": 3.0,
+    "TOX_33": 3.0,
+    "TOX_50": 3.0,
     "U0_DNMOS20V": -3.0,
     "U0_NDMOS20V": -3.0,
     "U0_NDMOS40V": -3.0,
@@ -1232,7 +1232,7 @@
     "VTH_PMOS3V3": -3.0,
     "VTH_PMOS5V0": -3.0
    },
-   "mahalanobis": 44.3959,
+   "mahalanobis": 25.0998,
    "shared_variable_conflicts": {},
    "missing_groups": []
   },
@@ -1267,9 +1267,9 @@
     "RPPLUS": 1
    },
    "z": {
-    "DL_POLY": -30.0,
-    "DW_ACT_HV": 6.0,
-    "DW_ACT_LV": 18.0,
+    "DL_POLY": -3.0,
+    "DW_ACT_HV": 3.0,
+    "DW_ACT_LV": 3.0,
     "RDSW_DNMOS20V": -3.0,
     "RDSW_NDMOS120V": -3.0,
     "RDSW_NDMOS200V": -3.0,
@@ -1296,10 +1296,10 @@
     "RSH_RPOLY_HI": 3.0,
     "RSH_RPOLY_LO": 3.0,
     "RSH_RPPLUS": 3.0,
-    "TOX_12": -6.0,
-    "TOX_18": -6.0,
-    "TOX_33": -6.0,
-    "TOX_50": -6.0,
+    "TOX_12": -3.0,
+    "TOX_18": -3.0,
+    "TOX_33": -3.0,
+    "TOX_50": -3.0,
     "U0_DNMOS20V": 3.0,
     "U0_NDMOS20V": 3.0,
     "U0_NDMOS40V": 3.0,
@@ -1338,7 +1338,7 @@
     "VTH_PMOS3V3": 3.0,
     "VTH_PMOS5V0": 3.0
    },
-   "mahalanobis": 44.3959,
+   "mahalanobis": 25.0998,
    "shared_variable_conflicts": {},
    "missing_groups": []
   }

@@ -1,3 +1,26 @@
+## [unreleased] -- corners set shared variables; the regression checks re-expressed
+
+### 2026-12-21 -- audit on resuming the program (full record: `docs/DECISIONS.md`)
+
+- **Corners: shared variables are set, never summed.** FF had put `DL_POLY` at -24 sigma (eight MOS
+  groups each adding -3), so a drawn 0.18 um NMOS1V8 ran at 0.100 um effective length and 2.12x
+  typical current. Set, FF is 0.170 um and +19 % (SS 0.190 um, -16 %). Presets and the
+  `case = -1` expression follow the same rule; FF/SS Mahalanobis 40.0 -> 24.2. **Every corner
+  result produced since the corners were generated used the summed values.**
+- **Native process MC draws per use (open).** ngspice re-evaluates a top-level `AGAUSS` `.param`
+  wherever it is read, so with `PROC_ON=1` the 13 process variables read inside wrappers become
+  per-instance draws (0.52 % pair spread between identical devices) and the 19 shared by
+  several cards lose their correlation. Corners and `MM_ON=1` mismatch are unaffected. The
+  Phase 4 driver is the fix; the process-axis check now fails on it.
+- **Regression checks re-expressed for the v3 conventions**, each with negative controls:
+  `mismatch_corner.cir` (mechanism, read off the device), `run_mc.py` (per-term, intended sigma
+  from the knobs, statistical tolerance), `run_corners.py` (modular presets, isolation, the
+  set-not-sum invariant). CI gates on Monte Carlo; it was informational.
+- **Passive goldens regenerated**, every difference attributed: +15.000 ohm contact heads on all
+  resistors; +2.656e-14 F derived fringe on the capacitors at 100x100 um (CFRINGE +1.656e-14 F,
+  having lost a hand-set `cjsw` in Phase 3e that its handoff did not record).
+- `build_corners --check` now also fails on a stale distance table in `docs/corners.md`.
+
 ## [unreleased] -- Phase 3h: junction mismatch, and a knob that never worked
 
 ### 2026-10-16 -- three-term junction mismatch; deterministic knob corrected
