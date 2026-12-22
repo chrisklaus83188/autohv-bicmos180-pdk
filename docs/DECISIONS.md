@@ -9,7 +9,130 @@ Each entry: the decision, the evidence, and what it replaces. Newest first.
 
 ---
 
-## D-2026-12-21-4 — passive goldens regenerated, every difference attributed
+## D-2026-12-22-4 — a variable needs a real lever to enter a corner
+
+**Decision.** `measure_stat_directions` excludes a variable from a group's direction when its
+measured lever is below **|g| = 1e-5 per σ** (a 3σ draw moves the bench metric by < 0.003 %),
+recording the measured value in the exclusion reason. The floor was 1e-9.
+
+**Evidence.** The old floor was set while BJT `BV`, zener `VF` and similar variables were
+excluded *by assertion* and never measured. Measuring everything through `ZP_` (D-2026-12-22-1)
+gave them small non-zero levers — BJT `BV` 5e-8 … 6e-6 with mixed signs, 12/24 V zener `VF`
+3e-9, zener `RS` ≤ 2.2e-6 — and `build_corners` then set each to ±3σ with a sign decided by
+solver noise: "BJT and diodes lo" put `VF_DZ_5V6` at −3 and `VF_DZ_24V` at +3, and set every
+BJT's breakdown voltage by a coin flip. The smallest term kept is `RPAR_NPN_LV` at 2.7e-5;
+`RHEAD` (≥ 8.4e-5) and `VF_DZ_5V6` (2.3e-5) stay in. A relative floor was considered and
+rejected: at 1e-3 of the group norm it would also drop BJT `RPAR` (3e-4 … 9e-4 relative),
+which acts with a physical sign.
+
+**Replaces.** `NO_LEVER = 1e-9`. Zener `RS` leaves the zener directions (it was a term at
+75d7af3 with |g| ≤ 2.2e-6), so it now sits at typical in the diode presets.
+
+## D-2026-12-22-3 — VDMOS KP follows the 5 V oxide (Chris)
+
+**Decision.** `KP_<vdmos>_STAT` follows `TOX_50`: `ΔKP/KP = −Δt_ox/t_ox`, emitted as a second
+term in the exponent, `{KP_TT*exp(σ_U0·Z_U0 − 0.0133·Z_TOX_50)}`, on all thirteen VDMOS
+(including the four with σ(U0) = 0, where it is the only term). No polarity sign: a thinner
+oxide raises C_ox, and so |I_D|, for either channel type.
+
+**Evidence.** `KP = µ·C_ox` and `C_ox = ε_ox/t_ox`. `docs/stat-model.md` §1.2 stated the
+loading; `dependent_parameters` in `models/stat_model.json` did not, so the generator never
+emitted it. With it the `TOX_50` draw moves the 5 V MOS and the VDMOS drive together. On
+NDMOS20V the measured oxide lever is −0.0135 per σ = KP part −0.0093 (−0.0133 × the measured
+U0 slope 0.70) + VTO part −0.0042 (12.3 mV × −0.344 /V).
+
+## D-2026-12-22-2 — oxide coupling calibrated on the total bench shift (Chris)
+
+**Decision.** The `vth0 ← TOX_<class>` coefficient is calibrated so that the **total** oxide
+shift of |Vth| at each card's classic bench equals the analytic `k1·√(2φ_F)·Δt_ox/t_ox`, with
+the `k1 ← TOX` coupling in place. `applied = analytic − residual`, where the residual is
+everything else the generated model does to |Vth| when `TOX_<class>` moves. Measured and
+written by the new `tools/calibrate_oxide_vth.py`; `--check` is CI-gated.
+
+**Evidence.** Once the couplings were actually emitted (D-2026-12-22-1), the 1σ oxide step at
+the bench (sizing-guide W, L = Lmin, |Vgs| = |Vds| = supply, `@m.xm1.m0[vth]`) gave:
+
+| card | analytic | k1 held fixed | k1 coupled (Phase 2 coefficients) | after recalibration |
+|---|---|---|---|---|
+| NMOS1V8 | 7.177 mV | 6.440 | 9.570 (+33 %) | 7.177 |
+| PMOS1V8 | 8.127 | 7.437 | 11.091 (+36 %) | 8.127 |
+| NMOS3V3 | 7.784 | 7.062 | 8.928 (+15 %) | 7.784 |
+| PMOS3V3 | 8.850 | 8.215 | 10.354 (+17 %) | 8.850 |
+| NMOS5V0 | 8.339 | 7.454 | 8.911 (+7 %) | 8.339 |
+| PMOS5V0 | 9.645 | 8.794 | 10.495 (+9 %) | 9.645 |
+| NMOS12V | 18.787 | 16.324 | 19.691 (+5 %) | 18.787 |
+| PMOS12V | 20.889 | 17.797 | 21.573 (+3 %) | 20.889 |
+
+Two separate faults: the Phase 2 residuals had gone stale against the current cards (with `k1`
+fixed the bench shift was 7–13 % *below* analytic), and they were measured with `k1` held
+fixed, so they missed the `k1` path. In BSIM3 that path acts through the lateral-doping term
+`k1ox·(√(1+nlx/Leff)−1)·√φ_s` — a depletion charge divided by C_ox, so its oxide dependence is
+physical — and it shrinks with length as that term does: on NMOS1V8 it adds 3.13, 0.59 and
+0.12 mV per σ at L = 0.18, 1 and 5 µm. New `applied` (mV per σ): NMOS1V8 6.384, PMOS1V8 6.755,
+NMOS3V3 7.621, PMOS3V3 8.305, NMOS5V0 8.938, PMOS5V0 9.917, NMOS12V 19.787, PMOS12V 22.122
+(were 8.777, 9.719, 8.765, 9.809, 9.510, 10.767, 20.691, 22.806). The residual is no longer
+negative on every card: on the 1.8 V and 3.3 V cards the `k1` path outweighs the short-channel
+terms.
+
+**Options put to Chris.** Keep the Phase 2 coefficients literally (bench oxide term +3…+37 %
+over analytic), recalibrate (chosen), or drop the `k1` coupling (contradicts its ruling).
+
+**Consequence.** By construction the oxide term is analytic at the bench. At long L it runs
+above analytic, because the short-channel terms the calibration offsets have faded (NMOS1V8 at
+L = 5 µm: 8.96 mV per σ against 7.18). That is the same trade the Phase 2 calibration made.
+
+## D-2026-12-22-1 — every declared statistical term reaches its card
+
+**Decision.** `tools/gen_models.py` emits every coupling in `dependent_parameters` and every
+declared term whose parameter has a card line, and `emit_check()` refuses to generate if any
+fails to reach its card. The direction harness realises every variable through its `ZP_`
+input in the shipped model — the path `mc_driver` uses — instead of perturbing private copies
+of single card parameters.
+
+**Evidence: approved terms that were never generated.** Since Phase 2 the stat model declared,
+and corners.json claimed, terms that no card read:
+
+- `vth0 ← TOX_<class>` and `k1 ← TOX_<class>` on all 8 MOS cards (ruling AB1 §2.1, 1.2) and
+  `VTO_<vdmos>_STAT ← TOX_50` on all 13 VDMOS;
+- `cj`, `cjsw ← VTH_<device>` at 0.3× (ruling 3.4) on all 8 MOS cards — `Δcj/cj = 0.3·ΔVth/Vth`
+  with the signed vth0, so a +z draw raises an n-channel's |Vth| and its junction doping and
+  lowers both on a p-channel, the same polarity rule as the oxide terms;
+- `TOX_12` and `JS_MOS` on NMOS12V/PMOS12V, whose template carried `tox` and `js` as bare
+  numbers. The generator owned only lines the template marked with `_isTT`/`P_`, so the 12 V
+  cards' oxide never varied although every FF/SS preset set `TOX_12` to ±3.
+
+The harness never applied the couplings either, so it agreed with the generator and not with
+the model; nothing could notice. `emit_check` now fails with the list of missing terms (negative
+control: dropping the `TOX_12` couplings is caught on all four lines). `tools/inc_parse.py`
+parses the new multi-term forms, and the static generator gates now run in CI, where they did
+not before.
+
+**Evidence: what realising through `ZP_` changed (Step A, before any coupling).** Every
+difference from the committed directions was attributed:
+
+- **Multiplicative terms** grow by σ/ln(1+σ). The harness perturbed `tt·(1+σ)`, the cards
+  carry `tt·exp(σz)`: TOX +0.66 %, U0 +1.33 %, RDSW +2.48 %, RSH/CDEN up to +4.4 %.
+- **`DL_POLY` on poly resistors halves.** The harness moved `narrow`, which acts on both edges,
+  by the full σ, so it measured 2×; the wrapper's `WEFF = W + 3.33e-9·Z_DL_POLY` is right.
+- **`RHEAD` becomes a term** on all five resistors: "contact-head resistance has no wrapper
+  term yet" was stale — the wrappers read `RHEAD`.
+- NMOS12V/PMOS12V lose `TOX_12` (the model never read it) until the generator fix restores it.
+
+**Effect on the directions** (3σ swing of the classic-bench metric, 75d7af3 → now): MOS
+9.24→10.49 % (NMOS1V8), 11.72→13.11 % (PMOS1V8), 6.68→7.39 % (NMOS5V0), 6.75→7.46 % (NMOS12V);
+VDMOS +0.1…+2.5 points (DNMOS20V 9.35→11.85 %, the largest); resistors and capacitors +0.2…+1.2
+points from the form and `RHEAD` changes; BJTs and diodes within 0.7 points. In the corners,
+presets 5/6 ("LV fast, HV slow") now hold `TOX_50` at typical with a reported conflict: the 5 V
+MOS and the VDMOS share that oxide and want it moved opposite ways. Preset bench results
+(`docs/case-table.md`) widen accordingly, because FF/SS set `TOX_*` to ±3σ and the oxide now
+moves Vth and KP with it: NMOS1V8 FF/SS +20.5/−17.2 → +25.0/−20.5 %, PMOS1V8 +23.7/−19.1 →
++30.4/−23.7 %, NMOS12V +10.8/−10.0 → +14.8/−13.2 %, DNMOS20V +16.3/−14.3 → +24.8/−20.4 %.
+Reported, not tuned (brief §11).
+
+**Caveat.** DNMOS20V is a depletion device. Its threshold carries an implant term
+`−Q_impl/C_ox` that also scales with t_ox and opposes the depletion-charge term, so the
+n-channel sign it was given (+) is the declared contract's, not a verified one. Its implant
+charge is not in the card data; recorded here rather than guessed.
 
 The R(V)/C(V) goldens dated from 2026-07-25 and failed on 8 of 9 devices, so the check had
 stopped protecting anything: a new, unintended change would hide behind the known ones.

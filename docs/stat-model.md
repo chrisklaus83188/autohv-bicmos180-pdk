@@ -145,31 +145,43 @@ devices on the same oxide correlate in Monte Carlo:
 | `vth0` | `TOX_<class>` | `Δvth0 = k1·√(2φ_F)·(Δt_ox/t_ox)` |
 | `k1` | `TOX_<class>` | `Δk1/k1 = Δt_ox/t_ox` |
 | `VTO_<vdmos>_STAT` | `TOX_50` | as `vth0`, with `k1_equiv` from §1.2 |
+| `KP_<vdmos>_STAT` | `TOX_50` | `ΔKP/KP = −Δt_ox/t_ox` (KP = µ·C_ox; D-2026-12-22-3) |
+| `cj`, `cjsw` (MOS) | `VTH_<device>` | `Δcj/cj = 0.3·ΔVth/Vth` (ruling 3.4) |
 
-**This coupling must be applied by the generator; BSIM3 does not do it.** `showmod` confirms
-`vth0` and `k1` are explicit card parameters and do not move when `tox` does — `k1` reads back
-unchanged, so its residual is exactly 0 and it takes the full relative coupling.
+**These couplings are applied by the generator; BSIM3 does not do them.** `showmod` confirms
+`vth0` and `k1` are explicit card parameters and do not move when `tox` does. Until 2026-12-22
+the generator did not emit any of them although this table and the JSON contract declared
+them; `gen_models.emit_check()` now refuses to generate if any declared term fails to reach
+its card (D-2026-12-22-1).
 
-`vth0` is different: BSIM3 *does* move the threshold when `tox` moves, through the short-channel
-(`dvt0/1/2` via `lt`) and narrow-width (`k3`) terms. So the coefficient the generator applies is
+The `vth0` coefficient is calibrated so that the **total** oxide shift of |Vth| at each card's
+classic bench (sizing-guide W, L = Lmin, |Vgs| = |Vds| = supply, read from the model's own
+`@m.xm1.m0[vth]`) equals the analytic value:
 
 > `applied = analytic − bsim3_residual`
 
-measured per card at its own classic bench, from the model's own `@m.xm1.m0[vth]` with no
-extraction criterion:
+where `bsim3_residual` is everything the generated model does to |Vth| beyond `applied` when
+`TOX_<class>` moves: BSIM3's short-channel (`dvt0/1/2` via `lt`) and narrow-width (`k3`) terms,
+which LOWER |Vth| as the oxide thickens, and the `k1` coupling acting through the lateral-doping
+term `k1ox·(√(1+nlx/Leff)−1)·√φ_s`, which RAISES it. Measured by
+`tools/calibrate_oxide_vth.py` (CI-gated with `--check`; D-2026-12-22-2):
 
-| card | analytic | BSIM3 residual | applied |
-|---|---|---|---|
-| NMOS1V8 / PMOS1V8 | 7.18 / 8.13 mV | **−1.60 / −1.59** | 8.78 / 9.72 |
-| NMOS3V3 / PMOS3V3 | 7.78 / 8.85 | −0.98 / −0.96 | 8.77 / 9.81 |
-| NMOS5V0 / PMOS5V0 | 8.34 / 9.65 | −1.17 / −1.12 | 9.51 / 10.77 |
-| NMOS12V / PMOS12V | 18.79 / 20.89 | −1.90 / −1.92 | 20.69 / 22.81 |
+| card | analytic | residual | applied | bench total / analytic |
+|---|---|---|---|---|
+| NMOS1V8 / PMOS1V8 | 7.18 / 8.13 mV | +0.79 / +1.37 | 6.38 / 6.76 | 1.0000 / 1.0000 |
+| NMOS3V3 / PMOS3V3 | 7.78 / 8.85 | +0.16 / +0.55 | 7.62 / 8.31 | 1.0000 / 1.0000 |
+| NMOS5V0 / PMOS5V0 | 8.34 / 9.65 | −0.60 / −0.27 | 8.94 / 9.92 | 1.0001 / 1.0000 |
+| NMOS12V / PMOS12V | 18.79 / 20.89 | −1.00 / −1.23 | 19.79 / 22.12 | 1.0000 / 1.0000 |
 
-**The residual is negative**, so `applied` is 9–22 % *larger* than the analytic value. An L-sweep
-on NMOS5V0 shows why: as carded it runs −1.171 mV at L = 0.5 µm, −0.222 at 1 µm, then +0.035…+0.049
-at L ≥ 2 µm; with `dvt0/dvt1/dvt2/k3` zeroed it collapses to ≈0 at every length. BSIM3's implicit
-oxide-to-threshold coupling *is* those terms, and at bench lengths they dominate and reverse the
-depletion-charge trend.
+The `k1` path is length-dependent, as the lateral-doping term is: on NMOS1V8 it adds 3.13, 0.59
+and 0.12 mV per σ at L = 0.18, 1 and 5 µm. So the bench total is analytic by construction, and
+at long L the oxide term runs somewhat above analytic (the short-channel terms that the
+calibration offsets have faded): NMOS1V8 at L = 5 µm gives 8.96 mV per σ against 7.18.
+
+*History.* Phase 2 calibrated with `k1` held fixed (residuals −0.96…−1.92 mV, all negative,
+`applied` 9–22 % above analytic). Those residuals had gone stale against the current cards —
+with `k1` fixed the bench shift came out 7–13 % *below* analytic — and once the `k1` coupling was
+actually emitted the total ran 3–37 % *above* it. Chris chose recalibration (2026-12-22).
 
 ### 2.3 Mobility — `U0_<device>`, declared
 

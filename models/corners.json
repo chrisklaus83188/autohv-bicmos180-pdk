@@ -299,10 +299,6 @@
    },
    "mahalanobis": 22.8473,
    "shared_variable_conflicts": {
-    "TOX_18": [
-     "NMOS1V8-",
-     "PMOS1V8+"
-    ],
     "DL_POLY": [
      "NMOS1V8-",
      "NMOS3V3-",
@@ -321,21 +317,38 @@
      "PMOS3V3-",
      "PMOS5V0-"
     ],
+    "TOX_18": [
+     "NMOS1V8-",
+     "PMOS1V8+"
+    ],
     "TOX_33": [
      "NMOS3V3-",
      "PMOS3V3+"
     ],
     "TOX_50": [
      "NMOS5V0-",
-     "PMOS5V0+"
-    ],
-    "TOX_12": [
-     "NMOS12V-",
-     "PMOS12V+"
+     "PMOS5V0+",
+     "NDMOS20V-",
+     "NDMOS40V-",
+     "NDMOS60V-",
+     "NDMOS80V-",
+     "NDMOS120V-",
+     "NDMOS200V-",
+     "DNMOS20V-",
+     "PDMOS20V+",
+     "PDMOS40V+",
+     "PDMOS60V+",
+     "PDMOS80V+",
+     "PDMOS120V+",
+     "PDMOS200V+"
     ],
     "DW_ACT_HV": [
      "NMOS12V+",
      "PMOS12V-"
+    ],
+    "TOX_12": [
+     "NMOS12V-",
+     "PMOS12V+"
     ]
    },
    "missing_groups": []
@@ -427,10 +440,6 @@
    },
    "mahalanobis": 22.8473,
    "shared_variable_conflicts": {
-    "TOX_18": [
-     "NMOS1V8+",
-     "PMOS1V8-"
-    ],
     "DL_POLY": [
      "NMOS1V8+",
      "NMOS3V3+",
@@ -449,21 +458,38 @@
      "PMOS3V3+",
      "PMOS5V0+"
     ],
+    "TOX_18": [
+     "NMOS1V8+",
+     "PMOS1V8-"
+    ],
     "TOX_33": [
      "NMOS3V3+",
      "PMOS3V3-"
     ],
     "TOX_50": [
      "NMOS5V0+",
-     "PMOS5V0-"
-    ],
-    "TOX_12": [
-     "NMOS12V+",
-     "PMOS12V-"
+     "PMOS5V0-",
+     "NDMOS20V+",
+     "NDMOS40V+",
+     "NDMOS60V+",
+     "NDMOS80V+",
+     "NDMOS120V+",
+     "NDMOS200V+",
+     "DNMOS20V+",
+     "PDMOS20V-",
+     "PDMOS40V-",
+     "PDMOS60V-",
+     "PDMOS80V-",
+     "PDMOS120V-",
+     "PDMOS200V-"
     ],
     "DW_ACT_HV": [
      "NMOS12V-",
      "PMOS12V+"
+    ],
+    "TOX_12": [
+     "NMOS12V+",
+     "PMOS12V-"
     ]
    },
    "missing_groups": []
@@ -521,7 +547,6 @@
     "TOX_12": -3.0,
     "TOX_18": -3.0,
     "TOX_33": -3.0,
-    "TOX_50": -3.0,
     "U0_DNMOS20V": -3.0,
     "U0_NDMOS20V": -3.0,
     "U0_NDMOS40V": -3.0,
@@ -560,8 +585,26 @@
     "VTH_PMOS3V3": 3.0,
     "VTH_PMOS5V0": 3.0
    },
-   "mahalanobis": 24.1868,
-   "shared_variable_conflicts": {},
+   "mahalanobis": 24.0,
+   "shared_variable_conflicts": {
+    "TOX_50": [
+     "NMOS5V0-",
+     "PMOS5V0-",
+     "NDMOS20V+",
+     "NDMOS40V+",
+     "NDMOS60V+",
+     "NDMOS80V+",
+     "NDMOS120V+",
+     "NDMOS200V+",
+     "DNMOS20V+",
+     "PDMOS20V+",
+     "PDMOS40V+",
+     "PDMOS60V+",
+     "PDMOS80V+",
+     "PDMOS120V+",
+     "PDMOS200V+"
+    ]
+   },
    "missing_groups": []
   },
   "6": {
@@ -617,7 +660,6 @@
     "TOX_12": 3.0,
     "TOX_18": 3.0,
     "TOX_33": 3.0,
-    "TOX_50": 3.0,
     "U0_DNMOS20V": 3.0,
     "U0_NDMOS20V": 3.0,
     "U0_NDMOS40V": 3.0,
@@ -656,8 +698,26 @@
     "VTH_PMOS3V3": -3.0,
     "VTH_PMOS5V0": -3.0
    },
-   "mahalanobis": 24.1868,
-   "shared_variable_conflicts": {},
+   "mahalanobis": 24.0,
+   "shared_variable_conflicts": {
+    "TOX_50": [
+     "NMOS5V0+",
+     "PMOS5V0+",
+     "NDMOS20V-",
+     "NDMOS40V-",
+     "NDMOS60V-",
+     "NDMOS80V-",
+     "NDMOS120V-",
+     "NDMOS200V-",
+     "DNMOS20V-",
+     "PDMOS20V-",
+     "PDMOS40V-",
+     "PDMOS60V-",
+     "PDMOS80V-",
+     "PDMOS120V-",
+     "PDMOS200V-"
+    ]
+   },
    "missing_groups": []
   },
   "7": {
@@ -671,13 +731,18 @@
    },
    "z": {
     "DL_POLY": 3.0,
+    "RHEAD_RNPLUS": -3.0,
+    "RHEAD_RNWELL": -3.0,
+    "RHEAD_RPOLY_HI": -3.0,
+    "RHEAD_RPOLY_LO": -3.0,
+    "RHEAD_RPPLUS": -3.0,
     "RSH_RNPLUS": -3.0,
     "RSH_RNWELL": -3.0,
     "RSH_RPOLY_HI": -3.0,
     "RSH_RPOLY_LO": -3.0,
     "RSH_RPPLUS": -3.0
    },
-   "mahalanobis": 7.3485,
+   "mahalanobis": 9.9499,
    "shared_variable_conflicts": {},
    "missing_groups": []
   },
@@ -692,13 +757,18 @@
    },
    "z": {
     "DL_POLY": -3.0,
+    "RHEAD_RNPLUS": 3.0,
+    "RHEAD_RNWELL": 3.0,
+    "RHEAD_RPOLY_HI": 3.0,
+    "RHEAD_RPOLY_LO": 3.0,
+    "RHEAD_RPPLUS": 3.0,
     "RSH_RNPLUS": 3.0,
     "RSH_RNWELL": 3.0,
     "RSH_RPOLY_HI": 3.0,
     "RSH_RPOLY_LO": 3.0,
     "RSH_RPPLUS": 3.0
    },
-   "mahalanobis": 7.3485,
+   "mahalanobis": 9.9499,
    "shared_variable_conflicts": {},
    "missing_groups": []
   },
@@ -771,18 +841,16 @@
     "RS_DIO_FAST": 3.0,
     "RS_DIO_PN": 3.0,
     "RS_DIO_SCH": 3.0,
-    "RS_DZ_12V": -3.0,
-    "RS_DZ_24V": -3.0,
-    "RS_DZ_5V6": -3.0,
     "VBE_NPN_HV": -3.0,
     "VBE_NPN_LV": -3.0,
     "VBE_PNP_HV": -3.0,
     "VBE_PNP_LAT": -3.0,
     "VF_DIO_FAST": -3.0,
     "VF_DIO_PN": -3.0,
-    "VF_DIO_SCH": -3.0
+    "VF_DIO_SCH": -3.0,
+    "VF_DZ_5V6": -3.0
    },
-   "mahalanobis": 14.6969,
+   "mahalanobis": 14.0712,
    "shared_variable_conflicts": {},
    "missing_groups": []
   },
@@ -815,18 +883,16 @@
     "RS_DIO_FAST": -3.0,
     "RS_DIO_PN": -3.0,
     "RS_DIO_SCH": -3.0,
-    "RS_DZ_12V": 3.0,
-    "RS_DZ_24V": 3.0,
-    "RS_DZ_5V6": 3.0,
     "VBE_NPN_HV": 3.0,
     "VBE_NPN_LV": 3.0,
     "VBE_PNP_HV": 3.0,
     "VBE_PNP_LAT": 3.0,
     "VF_DIO_FAST": 3.0,
     "VF_DIO_PN": 3.0,
-    "VF_DIO_SCH": 3.0
+    "VF_DIO_SCH": 3.0,
+    "VF_DZ_5V6": 3.0
    },
-   "mahalanobis": 14.6969,
+   "mahalanobis": 14.0712,
    "shared_variable_conflicts": {},
    "missing_groups": []
   },
@@ -912,6 +978,11 @@
     "RDSW_PMOS1V8": 3.0,
     "RDSW_PMOS3V3": 3.0,
     "RDSW_PMOS5V0": 3.0,
+    "RHEAD_RNPLUS": -3.0,
+    "RHEAD_RNWELL": -3.0,
+    "RHEAD_RPOLY_HI": -3.0,
+    "RHEAD_RPOLY_LO": -3.0,
+    "RHEAD_RPPLUS": -3.0,
     "RPAR_NPN_HV": 3.0,
     "RPAR_NPN_LV": 3.0,
     "RPAR_PNP_HV": 3.0,
@@ -924,9 +995,6 @@
     "RS_DIO_FAST": 3.0,
     "RS_DIO_PN": 3.0,
     "RS_DIO_SCH": 3.0,
-    "RS_DZ_12V": -3.0,
-    "RS_DZ_24V": -3.0,
-    "RS_DZ_5V6": -3.0,
     "TOX_12": 3.0,
     "TOX_18": 3.0,
     "TOX_33": 3.0,
@@ -954,6 +1022,7 @@
     "VF_DIO_FAST": -3.0,
     "VF_DIO_PN": -3.0,
     "VF_DIO_SCH": -3.0,
+    "VF_DZ_5V6": -3.0,
     "VTH_DNMOS20V": 3.0,
     "VTH_NDMOS120V": 3.0,
     "VTH_NDMOS200V": 3.0,
@@ -976,7 +1045,7 @@
     "VTH_PMOS3V3": -3.0,
     "VTH_PMOS5V0": -3.0
    },
-   "mahalanobis": 30.0,
+   "mahalanobis": 30.4467,
    "shared_variable_conflicts": {},
    "missing_groups": []
   },
@@ -1062,6 +1131,11 @@
     "RDSW_PMOS1V8": -3.0,
     "RDSW_PMOS3V3": -3.0,
     "RDSW_PMOS5V0": -3.0,
+    "RHEAD_RNPLUS": 3.0,
+    "RHEAD_RNWELL": 3.0,
+    "RHEAD_RPOLY_HI": 3.0,
+    "RHEAD_RPOLY_LO": 3.0,
+    "RHEAD_RPPLUS": 3.0,
     "RPAR_NPN_HV": -3.0,
     "RPAR_NPN_LV": -3.0,
     "RPAR_PNP_HV": -3.0,
@@ -1074,9 +1148,6 @@
     "RS_DIO_FAST": -3.0,
     "RS_DIO_PN": -3.0,
     "RS_DIO_SCH": -3.0,
-    "RS_DZ_12V": 3.0,
-    "RS_DZ_24V": 3.0,
-    "RS_DZ_5V6": 3.0,
     "TOX_12": -3.0,
     "TOX_18": -3.0,
     "TOX_33": -3.0,
@@ -1104,6 +1175,7 @@
     "VF_DIO_FAST": 3.0,
     "VF_DIO_PN": 3.0,
     "VF_DIO_SCH": 3.0,
+    "VF_DZ_5V6": 3.0,
     "VTH_DNMOS20V": -3.0,
     "VTH_NDMOS120V": -3.0,
     "VTH_NDMOS200V": -3.0,
@@ -1126,7 +1198,7 @@
     "VTH_PMOS3V3": 3.0,
     "VTH_PMOS5V0": 3.0
    },
-   "mahalanobis": 30.0,
+   "mahalanobis": 30.4467,
    "shared_variable_conflicts": {},
    "missing_groups": []
   },
@@ -1185,6 +1257,11 @@
     "RDSW_PMOS1V8": 3.0,
     "RDSW_PMOS3V3": 3.0,
     "RDSW_PMOS5V0": 3.0,
+    "RHEAD_RNPLUS": -3.0,
+    "RHEAD_RNWELL": -3.0,
+    "RHEAD_RPOLY_HI": -3.0,
+    "RHEAD_RPOLY_LO": -3.0,
+    "RHEAD_RPPLUS": -3.0,
     "RSH_RNPLUS": -3.0,
     "RSH_RNWELL": -3.0,
     "RSH_RPOLY_HI": -3.0,
@@ -1232,7 +1309,7 @@
     "VTH_PMOS3V3": -3.0,
     "VTH_PMOS5V0": -3.0
    },
-   "mahalanobis": 25.0998,
+   "mahalanobis": 25.9808,
    "shared_variable_conflicts": {},
    "missing_groups": []
   },
@@ -1291,6 +1368,11 @@
     "RDSW_PMOS1V8": -3.0,
     "RDSW_PMOS3V3": -3.0,
     "RDSW_PMOS5V0": -3.0,
+    "RHEAD_RNPLUS": 3.0,
+    "RHEAD_RNWELL": 3.0,
+    "RHEAD_RPOLY_HI": 3.0,
+    "RHEAD_RPOLY_LO": 3.0,
+    "RHEAD_RPPLUS": 3.0,
     "RSH_RNPLUS": 3.0,
     "RSH_RNWELL": 3.0,
     "RSH_RPOLY_HI": 3.0,
@@ -1338,7 +1420,7 @@
     "VTH_PMOS3V3": 3.0,
     "VTH_PMOS5V0": 3.0
    },
-   "mahalanobis": 25.0998,
+   "mahalanobis": 25.9808,
    "shared_variable_conflicts": {},
    "missing_groups": []
   }
@@ -1347,27 +1429,27 @@
   "NMOS1V8": {
    "kind": "mos",
    "z_corner": {
-    "TOX_18": -3.0,
-    "VTH_NMOS1V8": -3.0,
     "DL_POLY": -3.0,
     "DW_ACT_LV": 3.0,
     "RDSW_NMOS1V8": -3.0,
+    "TOX_18": -3.0,
+    "VTH_NMOS1V8": -3.0,
     "U0_NMOS1V8": 3.0
    },
    "mahalanobis_corner": 7.3485,
    "z_direction": {
-    "TOX_18": -0.349546,
-    "VTH_NMOS1V8": -1.286858,
-    "DL_POLY": -2.041346,
-    "DW_ACT_LV": 0.381774,
-    "RDSW_NMOS1V8": -0.316116,
-    "U0_NMOS1V8": 1.676018
+    "DL_POLY": -1.79766,
+    "DW_ACT_LV": 0.3362,
+    "RDSW_NMOS1V8": -0.285286,
+    "TOX_18": -1.43288,
+    "VTH_NMOS1V8": -1.133239,
+    "U0_NMOS1V8": 1.495535
    },
    "mahalanobis_direction": 3.0,
    "terms": 6,
    "excluded": {
-    "RSH_GATE": "no rgate term in the wrappers yet (Phase 3)",
-    "JS_MOS": "junction leakage is picoamps against the bench current"
+    "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)",
+    "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)"
    },
    "bench": {
     "W_um": 1.3,
@@ -1390,27 +1472,27 @@
   "PMOS1V8": {
    "kind": "mos",
    "z_corner": {
-    "TOX_18": -3.0,
-    "VTH_PMOS1V8": 3.0,
     "DL_POLY": -3.0,
     "DW_ACT_LV": 3.0,
     "RDSW_PMOS1V8": -3.0,
+    "TOX_18": -3.0,
+    "VTH_PMOS1V8": 3.0,
     "U0_PMOS1V8": 3.0
    },
    "mahalanobis_corner": 7.3485,
    "z_direction": {
-    "TOX_18": -0.060614,
-    "VTH_PMOS1V8": 1.437823,
-    "DL_POLY": -1.951219,
-    "DW_ACT_LV": 0.104721,
-    "RDSW_PMOS1V8": -0.095987,
-    "U0_PMOS1V8": 1.761123
+    "DL_POLY": -1.744206,
+    "DW_ACT_LV": 0.09361,
+    "RDSW_PMOS1V8": -0.087933,
+    "TOX_18": -1.320882,
+    "VTH_PMOS1V8": 1.285278,
+    "U0_PMOS1V8": 1.595175
    },
    "mahalanobis_direction": 3.0,
    "terms": 6,
    "excluded": {
-    "RSH_GATE": "no rgate term in the wrappers yet (Phase 3)",
-    "JS_MOS": "junction leakage is picoamps against the bench current"
+    "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)",
+    "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)"
    },
    "bench": {
     "W_um": 3.7,
@@ -1433,27 +1515,27 @@
   "NMOS3V3": {
    "kind": "mos",
    "z_corner": {
-    "TOX_33": -3.0,
-    "VTH_NMOS3V3": -3.0,
     "DL_POLY": -3.0,
     "DW_ACT_LV": 3.0,
     "RDSW_NMOS3V3": -3.0,
+    "TOX_33": -3.0,
+    "VTH_NMOS3V3": -3.0,
     "U0_NMOS3V3": 3.0
    },
    "mahalanobis_corner": 7.3485,
    "z_direction": {
-    "TOX_33": -0.613907,
-    "VTH_NMOS3V3": -1.154371,
-    "DL_POLY": -1.212846,
-    "DW_ACT_LV": 0.297421,
-    "RDSW_NMOS3V3": -0.251856,
-    "U0_NMOS3V3": 2.380685
+    "DL_POLY": -1.073916,
+    "DW_ACT_LV": 0.263352,
+    "RDSW_NMOS3V3": -0.22854,
+    "TOX_33": -1.455339,
+    "VTH_NMOS3V3": -1.02214,
+    "U0_NMOS3V3": 2.135963
    },
    "mahalanobis_direction": 3.0,
    "terms": 6,
    "excluded": {
-    "RSH_GATE": "no rgate term in the wrappers yet (Phase 3)",
-    "JS_MOS": "junction leakage is picoamps against the bench current"
+    "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)",
+    "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)"
    },
    "bench": {
     "W_um": 2.2,
@@ -1476,27 +1558,27 @@
   "PMOS3V3": {
    "kind": "mos",
    "z_corner": {
-    "TOX_33": -3.0,
-    "VTH_PMOS3V3": 3.0,
     "DL_POLY": -3.0,
     "DW_ACT_LV": 3.0,
     "RDSW_PMOS3V3": -3.0,
+    "TOX_33": -3.0,
+    "VTH_PMOS3V3": 3.0,
     "U0_PMOS3V3": 3.0
    },
    "mahalanobis_corner": 7.3485,
    "z_direction": {
-    "TOX_33": -0.270835,
-    "VTH_PMOS3V3": 1.241821,
-    "DL_POLY": -1.161291,
-    "DW_ACT_LV": 0.087102,
-    "RDSW_PMOS3V3": -0.091754,
-    "U0_PMOS3V3": 2.453554
+    "DL_POLY": -1.048322,
+    "DW_ACT_LV": 0.078629,
+    "RDSW_PMOS3V3": -0.084884,
+    "TOX_33": -1.262607,
+    "VTH_PMOS3V3": 1.121018,
+    "U0_PMOS3V3": 2.244276
    },
    "mahalanobis_direction": 3.0,
    "terms": 6,
    "excluded": {
-    "RSH_GATE": "no rgate term in the wrappers yet (Phase 3)",
-    "JS_MOS": "junction leakage is picoamps against the bench current"
+    "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)",
+    "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)"
    },
    "bench": {
     "W_um": 6.1,
@@ -1519,27 +1601,27 @@
   "NMOS5V0": {
    "kind": "mos",
    "z_corner": {
-    "TOX_50": -3.0,
-    "VTH_NMOS5V0": -3.0,
     "DL_POLY": -3.0,
     "DW_ACT_LV": 3.0,
     "RDSW_NMOS5V0": -3.0,
+    "TOX_50": -3.0,
+    "VTH_NMOS5V0": -3.0,
     "U0_NMOS5V0": 3.0
    },
    "mahalanobis_corner": 7.3485,
    "z_direction": {
-    "TOX_50": -0.696552,
-    "VTH_NMOS5V0": -1.04281,
-    "DL_POLY": -0.886723,
-    "DW_ACT_LV": 0.146359,
-    "RDSW_NMOS5V0": -0.211643,
-    "U0_NMOS5V0": 2.564151
+    "DL_POLY": -0.801637,
+    "DW_ACT_LV": 0.132315,
+    "RDSW_NMOS5V0": -0.196083,
+    "TOX_50": -1.376746,
+    "VTH_NMOS5V0": -0.942747,
+    "U0_NMOS5V0": 2.348877
    },
    "mahalanobis_direction": 3.0,
    "terms": 6,
    "excluded": {
-    "RSH_GATE": "no rgate term in the wrappers yet (Phase 3)",
-    "JS_MOS": "junction leakage is picoamps against the bench current"
+    "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)",
+    "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)"
    },
    "bench": {
     "W_um": 4.7,
@@ -1562,27 +1644,27 @@
   "PMOS5V0": {
    "kind": "mos",
    "z_corner": {
-    "TOX_50": -3.0,
-    "VTH_PMOS5V0": 3.0,
     "DL_POLY": -3.0,
     "DW_ACT_LV": 3.0,
     "RDSW_PMOS5V0": -3.0,
+    "TOX_50": -3.0,
+    "VTH_PMOS5V0": 3.0,
     "U0_PMOS5V0": 3.0
    },
    "mahalanobis_corner": 7.3485,
    "z_direction": {
-    "TOX_50": -0.362812,
-    "VTH_PMOS5V0": 1.102181,
-    "DL_POLY": -0.862984,
-    "DW_ACT_LV": 0.042562,
-    "RDSW_PMOS5V0": -0.082176,
-    "U0_PMOS5V0": 2.626835
+    "DL_POLY": -0.791572,
+    "DW_ACT_LV": 0.03904,
+    "RDSW_PMOS5V0": -0.077246,
+    "TOX_50": -1.176085,
+    "VTH_PMOS5V0": 1.010976,
+    "U0_PMOS5V0": 2.441449
    },
    "mahalanobis_direction": 3.0,
    "terms": 6,
    "excluded": {
-    "RSH_GATE": "no rgate term in the wrappers yet (Phase 3)",
-    "JS_MOS": "junction leakage is picoamps against the bench current"
+    "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)",
+    "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)"
    },
    "bench": {
     "W_um": 13.4,
@@ -1605,27 +1687,27 @@
   "NMOS12V": {
    "kind": "mos",
    "z_corner": {
-    "TOX_12": -3.0,
-    "VTH_NMOS12V": -3.0,
     "DL_POLY": -3.0,
     "DW_ACT_HV": 3.0,
     "RDSW_NMOS12V": -3.0,
+    "TOX_12": -3.0,
+    "VTH_NMOS12V": -3.0,
     "U0_NMOS12V": 3.0
    },
    "mahalanobis_corner": 7.3485,
    "z_direction": {
-    "TOX_12": -0.812038,
-    "VTH_NMOS12V": -1.032711,
-    "DL_POLY": -0.842492,
-    "DW_ACT_HV": 0.040153,
-    "RDSW_NMOS12V": -0.11855,
-    "U0_NMOS12V": 2.559032
+    "DL_POLY": -0.762076,
+    "DW_ACT_HV": 0.036321,
+    "RDSW_NMOS12V": -0.109896,
+    "TOX_12": -1.425433,
+    "VTH_NMOS12V": -0.934139,
+    "U0_NMOS12V": 2.3455
    },
    "mahalanobis_direction": 3.0,
    "terms": 6,
    "excluded": {
-    "RSH_GATE": "no rgate term in the wrappers yet (Phase 3)",
-    "JS_MOS": "junction leakage is picoamps against the bench current"
+    "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)",
+    "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)"
    },
    "bench": {
     "W_um": 22.4,
@@ -1648,27 +1730,27 @@
   "PMOS12V": {
    "kind": "mos",
    "z_corner": {
-    "TOX_12": -3.0,
-    "VTH_PMOS12V": 3.0,
     "DL_POLY": -3.0,
     "DW_ACT_HV": 3.0,
     "RDSW_PMOS12V": -3.0,
+    "TOX_12": -3.0,
+    "VTH_PMOS12V": 3.0,
     "U0_PMOS12V": 3.0
    },
    "mahalanobis_corner": 7.3485,
    "z_direction": {
-    "TOX_12": -0.508791,
-    "VTH_PMOS12V": 1.078838,
-    "DL_POLY": -0.828395,
-    "DW_ACT_HV": 0.012256,
-    "RDSW_PMOS12V": -0.052373,
-    "U0_PMOS12V": 2.624521
+    "DL_POLY": -0.756742,
+    "DW_ACT_HV": 0.011196,
+    "RDSW_PMOS12V": -0.049031,
+    "TOX_12": -1.245748,
+    "VTH_PMOS12V": 0.985522,
+    "U0_PMOS12V": 2.429335
    },
    "mahalanobis_direction": 3.0,
    "terms": 6,
    "excluded": {
-    "RSH_GATE": "no rgate term in the wrappers yet (Phase 3)",
-    "JS_MOS": "junction leakage is picoamps against the bench current"
+    "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)",
+    "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)"
    },
    "bench": {
     "W_um": 63.2,
@@ -1691,23 +1773,24 @@
   "NDMOS20V": {
    "kind": "vdmos",
    "z_corner": {
-    "VTH_NDMOS20V": -3.0,
     "RDSW_NDMOS20V": -3.0,
+    "TOX_50": -3.0,
+    "VTH_NDMOS20V": -3.0,
     "U0_NDMOS20V": 3.0
    },
-   "mahalanobis_corner": 5.1962,
+   "mahalanobis_corner": 6.0,
    "z_direction": {
-    "VTH_NDMOS20V": -0.849076,
-    "RDSW_NDMOS20V": -1.781439,
-    "U0_NDMOS20V": 2.259546
+    "RDSW_NDMOS20V": -1.57673,
+    "TOX_50": -1.437298,
+    "VTH_NDMOS20V": -0.733354,
+    "U0_NDMOS20V": 1.977445
    },
    "mahalanobis_direction": 3.0,
-   "terms": 3,
+   "terms": 4,
    "excluded": {
-    "TOX_50": "VDMOS cards carry no tox; the oxide reaches them only through the KP/VTO loadings that Phase 3 wires",
     "DL_POLY": "VDMOS cards carry no channel-length parameter to bias",
     "DW_ACT_HV": "VDMOS cards carry no channel-length parameter to bias",
-    "BV_NDMOS20V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating)"
+    "BV_NDMOS20V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)"
    },
    "bench": {
     "W_um": 3.0,
@@ -1729,23 +1812,24 @@
   "PDMOS20V": {
    "kind": "vdmos",
    "z_corner": {
-    "VTH_PDMOS20V": 3.0,
     "RDSW_PDMOS20V": -3.0,
+    "TOX_50": -3.0,
+    "VTH_PDMOS20V": 3.0,
     "U0_PDMOS20V": 3.0
    },
-   "mahalanobis_corner": 5.1962,
+   "mahalanobis_corner": 6.0,
    "z_direction": {
-    "VTH_PDMOS20V": 0.888276,
-    "RDSW_PDMOS20V": -0.203074,
-    "U0_PDMOS20V": 2.858273
+    "RDSW_PDMOS20V": -0.171629,
+    "TOX_50": -1.651948,
+    "VTH_PDMOS20V": 0.732569,
+    "U0_PDMOS20V": 2.388505
    },
    "mahalanobis_direction": 3.0,
-   "terms": 3,
+   "terms": 4,
    "excluded": {
-    "TOX_50": "VDMOS cards carry no tox; the oxide reaches them only through the KP/VTO loadings that Phase 3 wires",
     "DL_POLY": "VDMOS cards carry no channel-length parameter to bias",
     "DW_ACT_HV": "VDMOS cards carry no channel-length parameter to bias",
-    "BV_PDMOS20V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating)"
+    "BV_PDMOS20V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)"
    },
    "bench": {
     "W_um": 4.7,
@@ -1766,23 +1850,24 @@
   "NDMOS40V": {
    "kind": "vdmos",
    "z_corner": {
-    "VTH_NDMOS40V": -3.0,
     "RDSW_NDMOS40V": -3.0,
+    "TOX_50": -3.0,
+    "VTH_NDMOS40V": -3.0,
     "U0_NDMOS40V": 3.0
    },
-   "mahalanobis_corner": 5.1962,
+   "mahalanobis_corner": 6.0,
    "z_direction": {
-    "VTH_NDMOS40V": -0.77562,
-    "RDSW_NDMOS40V": -2.395835,
-    "U0_NDMOS40V": 1.630457
+    "RDSW_NDMOS40V": -2.213583,
+    "TOX_50": -1.180105,
+    "VTH_NDMOS40V": -0.699271,
+    "U0_NDMOS40V": 1.489437
    },
    "mahalanobis_direction": 3.0,
-   "terms": 3,
+   "terms": 4,
    "excluded": {
-    "TOX_50": "VDMOS cards carry no tox; the oxide reaches them only through the KP/VTO loadings that Phase 3 wires",
     "DL_POLY": "VDMOS cards carry no channel-length parameter to bias",
     "DW_ACT_HV": "VDMOS cards carry no channel-length parameter to bias",
-    "BV_NDMOS40V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating)"
+    "BV_NDMOS40V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)"
    },
    "bench": {
     "W_um": 3.0,
@@ -1804,23 +1889,24 @@
   "PDMOS40V": {
    "kind": "vdmos",
    "z_corner": {
-    "VTH_PDMOS40V": 3.0,
     "RDSW_PDMOS40V": -3.0,
+    "TOX_50": -3.0,
+    "VTH_PDMOS40V": 3.0,
     "U0_PDMOS40V": 3.0
    },
-   "mahalanobis_corner": 5.1962,
+   "mahalanobis_corner": 6.0,
    "z_direction": {
-    "VTH_PDMOS40V": 0.966895,
-    "RDSW_PDMOS40V": -0.768359,
-    "U0_PDMOS40V": 2.733997
+    "RDSW_PDMOS40V": -0.649775,
+    "TOX_50": -1.648082,
+    "VTH_PDMOS40V": 0.797823,
+    "U0_PDMOS40V": 2.285847
    },
    "mahalanobis_direction": 3.0,
-   "terms": 3,
+   "terms": 4,
    "excluded": {
-    "TOX_50": "VDMOS cards carry no tox; the oxide reaches them only through the KP/VTO loadings that Phase 3 wires",
     "DL_POLY": "VDMOS cards carry no channel-length parameter to bias",
     "DW_ACT_HV": "VDMOS cards carry no channel-length parameter to bias",
-    "BV_PDMOS40V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating)"
+    "BV_PDMOS40V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)"
    },
    "bench": {
     "W_um": 4.7,
@@ -1841,23 +1927,24 @@
   "NDMOS60V": {
    "kind": "vdmos",
    "z_corner": {
-    "VTH_NDMOS60V": -3.0,
     "RDSW_NDMOS60V": -3.0,
+    "TOX_50": -3.0,
+    "VTH_NDMOS60V": -3.0,
     "U0_NDMOS60V": 3.0
    },
-   "mahalanobis_corner": 5.1962,
+   "mahalanobis_corner": 6.0,
    "z_direction": {
-    "VTH_NDMOS60V": -0.682281,
-    "RDSW_NDMOS60V": -2.651748,
-    "U0_NDMOS60V": 1.225858
+    "RDSW_NDMOS60V": -2.518853,
+    "TOX_50": -0.964317,
+    "VTH_NDMOS60V": -0.632413,
+    "U0_NDMOS60V": 1.151315
    },
    "mahalanobis_direction": 3.0,
-   "terms": 3,
+   "terms": 4,
    "excluded": {
-    "TOX_50": "VDMOS cards carry no tox; the oxide reaches them only through the KP/VTO loadings that Phase 3 wires",
     "DL_POLY": "VDMOS cards carry no channel-length parameter to bias",
     "DW_ACT_HV": "VDMOS cards carry no channel-length parameter to bias",
-    "BV_NDMOS60V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating)"
+    "BV_NDMOS60V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)"
    },
    "bench": {
     "W_um": 3.0,
@@ -1879,23 +1966,24 @@
   "PDMOS60V": {
    "kind": "vdmos",
    "z_corner": {
-    "VTH_PDMOS60V": 3.0,
     "RDSW_PDMOS60V": -3.0,
+    "TOX_50": -3.0,
+    "VTH_PDMOS60V": 3.0,
     "U0_PDMOS60V": 3.0
    },
-   "mahalanobis_corner": 5.1962,
+   "mahalanobis_corner": 6.0,
    "z_direction": {
-    "VTH_PDMOS60V": 0.77634,
-    "RDSW_PDMOS60V": -2.482961,
-    "U0_PDMOS60V": 1.494055
+    "RDSW_PDMOS60V": -2.311069,
+    "TOX_50": -1.127513,
+    "VTH_PDMOS60V": 0.705102,
+    "U0_PDMOS60V": 1.374956
    },
    "mahalanobis_direction": 3.0,
-   "terms": 3,
+   "terms": 4,
    "excluded": {
-    "TOX_50": "VDMOS cards carry no tox; the oxide reaches them only through the KP/VTO loadings that Phase 3 wires",
     "DL_POLY": "VDMOS cards carry no channel-length parameter to bias",
     "DW_ACT_HV": "VDMOS cards carry no channel-length parameter to bias",
-    "BV_PDMOS60V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating)"
+    "BV_PDMOS60V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)"
    },
    "bench": {
     "W_um": 4.7,
@@ -1916,22 +2004,23 @@
   "NDMOS80V": {
    "kind": "vdmos",
    "z_corner": {
-    "VTH_NDMOS80V": -3.0,
-    "RDSW_NDMOS80V": -3.0
+    "RDSW_NDMOS80V": -3.0,
+    "TOX_50": -3.0,
+    "VTH_NDMOS80V": -3.0
    },
-   "mahalanobis_corner": 4.2426,
+   "mahalanobis_corner": 5.1962,
    "z_direction": {
-    "VTH_NDMOS80V": -0.578943,
-    "RDSW_NDMOS80V": -2.943608
+    "RDSW_NDMOS80V": -2.842876,
+    "TOX_50": -0.787633,
+    "VTH_NDMOS80V": -0.545608
    },
    "mahalanobis_direction": 3.0,
-   "terms": 2,
+   "terms": 3,
    "excluded": {
-    "TOX_50": "VDMOS cards carry no tox; the oxide reaches them only through the KP/VTO loadings that Phase 3 wires",
     "DL_POLY": "VDMOS cards carry no channel-length parameter to bias",
     "DW_ACT_HV": "VDMOS cards carry no channel-length parameter to bias",
-    "BV_NDMOS80V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating)",
-    "U0_NDMOS80V": "measured lever on this metric is zero"
+    "U0_NDMOS80V": "sigma(U0) is 0 for this device (drift-dominated, _U0_declared.sigma_zero_devices): the model carries no draw",
+    "BV_NDMOS80V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)"
    },
    "bench": {
     "W_um": 3.0,
@@ -1953,23 +2042,24 @@
   "PDMOS80V": {
    "kind": "vdmos",
    "z_corner": {
-    "VTH_PDMOS80V": 3.0,
     "RDSW_PDMOS80V": -3.0,
+    "TOX_50": -3.0,
+    "VTH_PDMOS80V": 3.0,
     "U0_PDMOS80V": 3.0
    },
-   "mahalanobis_corner": 5.1962,
+   "mahalanobis_corner": 6.0,
    "z_direction": {
-    "VTH_PDMOS80V": 0.622785,
-    "RDSW_PDMOS80V": -2.739202,
-    "U0_PDMOS80V": 1.053049
+    "RDSW_PDMOS80V": -2.627745,
+    "TOX_50": -0.870267,
+    "VTH_PDMOS80V": 0.583,
+    "U0_PDMOS80V": 0.998852
    },
    "mahalanobis_direction": 3.0,
-   "terms": 3,
+   "terms": 4,
    "excluded": {
-    "TOX_50": "VDMOS cards carry no tox; the oxide reaches them only through the KP/VTO loadings that Phase 3 wires",
     "DL_POLY": "VDMOS cards carry no channel-length parameter to bias",
     "DW_ACT_HV": "VDMOS cards carry no channel-length parameter to bias",
-    "BV_PDMOS80V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating)"
+    "BV_PDMOS80V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)"
    },
    "bench": {
     "W_um": 4.7,
@@ -1990,22 +2080,23 @@
   "NDMOS120V": {
    "kind": "vdmos",
    "z_corner": {
-    "VTH_NDMOS120V": -3.0,
-    "RDSW_NDMOS120V": -3.0
+    "RDSW_NDMOS120V": -3.0,
+    "TOX_50": -3.0,
+    "VTH_NDMOS120V": -3.0
    },
-   "mahalanobis_corner": 4.2426,
+   "mahalanobis_corner": 5.1962,
    "z_direction": {
-    "VTH_NDMOS120V": -0.407041,
-    "RDSW_NDMOS120V": -2.972258
+    "RDSW_NDMOS120V": -2.92543,
+    "TOX_50": -0.537617,
+    "VTH_NDMOS120V": -0.390933
    },
    "mahalanobis_direction": 3.0,
-   "terms": 2,
+   "terms": 3,
    "excluded": {
-    "TOX_50": "VDMOS cards carry no tox; the oxide reaches them only through the KP/VTO loadings that Phase 3 wires",
     "DL_POLY": "VDMOS cards carry no channel-length parameter to bias",
     "DW_ACT_HV": "VDMOS cards carry no channel-length parameter to bias",
-    "BV_NDMOS120V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating)",
-    "U0_NDMOS120V": "measured lever on this metric is zero"
+    "U0_NDMOS120V": "sigma(U0) is 0 for this device (drift-dominated, _U0_declared.sigma_zero_devices): the model carries no draw",
+    "BV_NDMOS120V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)"
    },
    "bench": {
     "W_um": 3.0,
@@ -2027,22 +2118,23 @@
   "PDMOS120V": {
    "kind": "vdmos",
    "z_corner": {
-    "VTH_PDMOS120V": 3.0,
-    "RDSW_PDMOS120V": -3.0
+    "RDSW_PDMOS120V": -3.0,
+    "TOX_50": -3.0,
+    "VTH_PDMOS120V": 3.0
    },
-   "mahalanobis_corner": 4.2426,
+   "mahalanobis_corner": 5.1962,
    "z_direction": {
-    "VTH_PDMOS120V": 0.411949,
-    "RDSW_PDMOS120V": -2.971582
+    "RDSW_PDMOS120V": -2.918521,
+    "TOX_50": -0.571285,
+    "VTH_PDMOS120V": 0.394798
    },
    "mahalanobis_direction": 3.0,
-   "terms": 2,
+   "terms": 3,
    "excluded": {
-    "TOX_50": "VDMOS cards carry no tox; the oxide reaches them only through the KP/VTO loadings that Phase 3 wires",
     "DL_POLY": "VDMOS cards carry no channel-length parameter to bias",
     "DW_ACT_HV": "VDMOS cards carry no channel-length parameter to bias",
-    "BV_PDMOS120V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating)",
-    "U0_PDMOS120V": "measured lever on this metric is zero"
+    "U0_PDMOS120V": "sigma(U0) is 0 for this device (drift-dominated, _U0_declared.sigma_zero_devices): the model carries no draw",
+    "BV_PDMOS120V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)"
    },
    "bench": {
     "W_um": 4.7,
@@ -2063,22 +2155,23 @@
   "NDMOS200V": {
    "kind": "vdmos",
    "z_corner": {
-    "VTH_NDMOS200V": -3.0,
-    "RDSW_NDMOS200V": -3.0
+    "RDSW_NDMOS200V": -3.0,
+    "TOX_50": -3.0,
+    "VTH_NDMOS200V": -3.0
    },
-   "mahalanobis_corner": 4.2426,
+   "mahalanobis_corner": 5.1962,
    "z_direction": {
-    "VTH_NDMOS200V": -0.328176,
-    "RDSW_NDMOS200V": -2.981996
+    "RDSW_NDMOS200V": -2.953573,
+    "TOX_50": -0.419264,
+    "VTH_NDMOS200V": -0.317211
    },
    "mahalanobis_direction": 3.0,
-   "terms": 2,
+   "terms": 3,
    "excluded": {
-    "TOX_50": "VDMOS cards carry no tox; the oxide reaches them only through the KP/VTO loadings that Phase 3 wires",
     "DL_POLY": "VDMOS cards carry no channel-length parameter to bias",
     "DW_ACT_HV": "VDMOS cards carry no channel-length parameter to bias",
-    "BV_NDMOS200V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating)",
-    "U0_NDMOS200V": "measured lever on this metric is zero"
+    "U0_NDMOS200V": "sigma(U0) is 0 for this device (drift-dominated, _U0_declared.sigma_zero_devices): the model carries no draw",
+    "BV_NDMOS200V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)"
    },
    "bench": {
     "W_um": 3.0,
@@ -2100,22 +2193,23 @@
   "PDMOS200V": {
    "kind": "vdmos",
    "z_corner": {
-    "VTH_PDMOS200V": 3.0,
-    "RDSW_PDMOS200V": -3.0
+    "RDSW_PDMOS200V": -3.0,
+    "TOX_50": -3.0,
+    "VTH_PDMOS200V": 3.0
    },
-   "mahalanobis_corner": 4.2426,
+   "mahalanobis_corner": 5.1962,
    "z_direction": {
-    "VTH_PDMOS200V": 0.323711,
-    "RDSW_PDMOS200V": -2.982484
+    "RDSW_PDMOS200V": -2.952918,
+    "TOX_50": -0.427112,
+    "VTH_PDMOS200V": 0.312808
    },
    "mahalanobis_direction": 3.0,
-   "terms": 2,
+   "terms": 3,
    "excluded": {
-    "TOX_50": "VDMOS cards carry no tox; the oxide reaches them only through the KP/VTO loadings that Phase 3 wires",
     "DL_POLY": "VDMOS cards carry no channel-length parameter to bias",
     "DW_ACT_HV": "VDMOS cards carry no channel-length parameter to bias",
-    "BV_PDMOS200V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating)",
-    "U0_PDMOS200V": "measured lever on this metric is zero"
+    "U0_PDMOS200V": "sigma(U0) is 0 for this device (drift-dominated, _U0_declared.sigma_zero_devices): the model carries no draw",
+    "BV_PDMOS200V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)"
    },
    "bench": {
     "W_um": 4.7,
@@ -2136,23 +2230,24 @@
   "DNMOS20V": {
    "kind": "vdmos",
    "z_corner": {
-    "VTH_DNMOS20V": -3.0,
     "RDSW_DNMOS20V": -3.0,
+    "TOX_50": -3.0,
+    "VTH_DNMOS20V": -3.0,
     "U0_DNMOS20V": 3.0
    },
-   "mahalanobis_corner": 5.1962,
+   "mahalanobis_corner": 6.0,
    "z_direction": {
-    "VTH_DNMOS20V": -1.97733,
-    "RDSW_DNMOS20V": -0.740607,
-    "U0_DNMOS20V": 2.131119
+    "RDSW_DNMOS20V": -0.598983,
+    "TOX_50": -1.816814,
+    "VTH_DNMOS20V": -1.560576,
+    "U0_DNMOS20V": 1.704409
    },
    "mahalanobis_direction": 3.0,
-   "terms": 3,
+   "terms": 4,
    "excluded": {
-    "TOX_50": "VDMOS cards carry no tox; the oxide reaches them only through the KP/VTO loadings that Phase 3 wires",
     "DL_POLY": "VDMOS cards carry no channel-length parameter to bias",
     "DW_ACT_HV": "VDMOS cards carry no channel-length parameter to bias",
-    "BV_DNMOS20V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating)"
+    "BV_DNMOS20V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)"
    },
    "bench": {
     "W_um": 3.0,
@@ -2173,18 +2268,18 @@
    "kind": "resistor",
    "z_corner": {
     "DL_POLY": -3.0,
+    "RHEAD_RPOLY_HI": 3.0,
     "RSH_RPOLY_HI": 3.0
    },
-   "mahalanobis_corner": 4.2426,
+   "mahalanobis_corner": 5.1962,
    "z_direction": {
-    "DL_POLY": -0.175514,
-    "RSH_RPOLY_HI": 2.994861
+    "DL_POLY": -0.085065,
+    "RHEAD_RPOLY_HI": 0.006078,
+    "RSH_RPOLY_HI": 2.998788
    },
    "mahalanobis_direction": 3.0,
-   "terms": 2,
-   "excluded": {
-    "RHEAD_RPOLY_HI": "contact-head resistance has no wrapper term yet (Phase 3)"
-   },
+   "terms": 3,
+   "excluded": {},
    "bench": {
     "W_um": 2.0,
     "L_um": 16.5,
@@ -2195,18 +2290,18 @@
    "kind": "resistor",
    "z_corner": {
     "DL_POLY": -3.0,
+    "RHEAD_RPOLY_LO": 3.0,
     "RSH_RPOLY_LO": 3.0
    },
-   "mahalanobis_corner": 4.2426,
+   "mahalanobis_corner": 5.1962,
    "z_direction": {
-    "DL_POLY": -0.240116,
-    "RSH_RPOLY_LO": 2.990375
+    "DL_POLY": -0.117433,
+    "RHEAD_RPOLY_LO": 0.031391,
+    "RSH_RPOLY_LO": 2.997536
    },
    "mahalanobis_direction": 3.0,
-   "terms": 2,
-   "excluded": {
-    "RHEAD_RPOLY_LO": "contact-head resistance has no wrapper term yet (Phase 3)"
-   },
+   "terms": 3,
+   "excluded": {},
    "bench": {
     "W_um": 2.0,
     "L_um": 16.5,
@@ -2216,17 +2311,17 @@
   "RNWELL": {
    "kind": "resistor",
    "z_corner": {
+    "RHEAD_RNWELL": 3.0,
     "RSH_RNWELL": 3.0
    },
-   "mahalanobis_corner": 3.0,
+   "mahalanobis_corner": 4.2426,
    "z_direction": {
-    "RSH_RNWELL": 3.0
+    "RHEAD_RNWELL": 0.002814,
+    "RSH_RNWELL": 2.999999
    },
    "mahalanobis_direction": 3.0,
-   "terms": 1,
-   "excluded": {
-    "RHEAD_RNWELL": "contact-head resistance has no wrapper term yet (Phase 3)"
-   },
+   "terms": 2,
+   "excluded": {},
    "bench": {
     "W_um": 2.0,
     "L_um": 16.5,
@@ -2236,17 +2331,17 @@
   "RNPLUS": {
    "kind": "resistor",
    "z_corner": {
+    "RHEAD_RNPLUS": 3.0,
     "RSH_RNPLUS": 3.0
    },
-   "mahalanobis_corner": 3.0,
+   "mahalanobis_corner": 4.2426,
    "z_direction": {
-    "RSH_RNPLUS": 3.0
+    "RHEAD_RNPLUS": 0.206426,
+    "RSH_RNPLUS": 2.99289
    },
    "mahalanobis_direction": 3.0,
-   "terms": 1,
-   "excluded": {
-    "RHEAD_RNPLUS": "contact-head resistance has no wrapper term yet (Phase 3)"
-   },
+   "terms": 2,
+   "excluded": {},
    "bench": {
     "W_um": 2.0,
     "L_um": 16.5,
@@ -2256,17 +2351,17 @@
   "RPPLUS": {
    "kind": "resistor",
    "z_corner": {
+    "RHEAD_RPPLUS": 3.0,
     "RSH_RPPLUS": 3.0
    },
-   "mahalanobis_corner": 3.0,
+   "mahalanobis_corner": 4.2426,
    "z_direction": {
-    "RSH_RPPLUS": 3.0
+    "RHEAD_RPPLUS": 0.082812,
+    "RSH_RPPLUS": 2.998857
    },
    "mahalanobis_direction": 3.0,
-   "terms": 1,
-   "excluded": {
-    "RHEAD_RPPLUS": "contact-head resistance has no wrapper term yet (Phase 3)"
-   },
+   "terms": 2,
+   "excluded": {},
    "bench": {
     "W_um": 2.0,
     "L_um": 16.5,
@@ -2281,8 +2376,8 @@
    },
    "mahalanobis_corner": 4.2426,
    "z_direction": {
-    "CDEN_MIM": 2.999956,
-    "CPER_CMIM_STD": 0.016274
+    "CDEN_MIM": 2.999954,
+    "CPER_CMIM_STD": 0.016614
    },
    "mahalanobis_direction": 3.0,
    "terms": 2,
@@ -2300,8 +2395,8 @@
    },
    "mahalanobis_corner": 4.2426,
    "z_direction": {
-    "CDEN_MIM": 2.999989,
-    "CPER_CMIM_HI": 0.008137
+    "CDEN_MIM": 2.999988,
+    "CPER_CMIM_HI": 0.008307
    },
    "mahalanobis_direction": 3.0,
    "terms": 2,
@@ -2319,8 +2414,8 @@
    },
    "mahalanobis_corner": 4.2426,
    "z_direction": {
-    "CDEN_MOM": 2.999867,
-    "CPER_CMOM": 0.028241
+    "CDEN_MOM": 2.999865,
+    "CPER_CMOM": 0.028465
    },
    "mahalanobis_direction": 3.0,
    "terms": 2,
@@ -2338,8 +2433,8 @@
    },
    "mahalanobis_corner": 4.2426,
    "z_direction": {
-    "CDEN_MOM": 2.999498,
-    "CPER_CFRINGE": 0.054906
+    "CDEN_MOM": 2.99949,
+    "CPER_CFRINGE": 0.055341
    },
    "mahalanobis_direction": 3.0,
    "terms": 2,
@@ -2352,20 +2447,20 @@
   "NPN_LV": {
    "kind": "bjt",
    "z_corner": {
-    "VBE_NPN_LV": 3.0,
     "BF_NPN_LV": 3.0,
-    "RPAR_NPN_LV": -3.0
+    "RPAR_NPN_LV": -3.0,
+    "VBE_NPN_LV": 3.0
    },
    "mahalanobis_corner": 5.1962,
    "z_direction": {
-    "VBE_NPN_LV": 2.672461,
-    "BF_NPN_LV": 1.363067,
-    "RPAR_NPN_LV": -0.000906
+    "BF_NPN_LV": 1.406949,
+    "RPAR_NPN_LV": -0.000928,
+    "VBE_NPN_LV": 2.649621
    },
    "mahalanobis_direction": 3.0,
    "terms": 3,
    "excluded": {
-    "BV_NPN_LV": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating)"
+    "BV_NPN_LV": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 6e-06 per sigma, floor 1e-05)"
    },
    "bench": {
     "Vbe": 0.637,
@@ -2377,20 +2472,20 @@
   "PNP_LAT": {
    "kind": "bjt",
    "z_corner": {
-    "VBE_PNP_LAT": 3.0,
     "BF_PNP_LAT": 3.0,
-    "RPAR_PNP_LAT": -3.0
+    "RPAR_PNP_LAT": -3.0,
+    "VBE_PNP_LAT": 3.0
    },
    "mahalanobis_corner": 5.1962,
    "z_direction": {
-    "VBE_PNP_LAT": 2.196983,
-    "BF_PNP_LAT": 2.042856,
-    "RPAR_PNP_LAT": -0.002293
+    "BF_PNP_LAT": 2.086612,
+    "RPAR_PNP_LAT": -0.002324,
+    "VBE_PNP_LAT": 2.155469
    },
    "mahalanobis_direction": 3.0,
    "terms": 3,
    "excluded": {
-    "BV_PNP_LAT": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating)"
+    "BV_PNP_LAT": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 2.4e-06 per sigma, floor 1e-05)"
    },
    "bench": {
     "Vbe": 0.601,
@@ -2402,20 +2497,20 @@
   "NPN_HV": {
    "kind": "bjt",
    "z_corner": {
-    "VBE_NPN_HV": 3.0,
     "BF_NPN_HV": 3.0,
-    "RPAR_NPN_HV": -3.0
+    "RPAR_NPN_HV": -3.0,
+    "VBE_NPN_HV": 3.0
    },
    "mahalanobis_corner": 5.1962,
    "z_direction": {
-    "VBE_NPN_HV": 2.683836,
-    "BF_NPN_HV": 1.340528,
-    "RPAR_NPN_HV": -0.002649
+    "BF_NPN_HV": 1.384072,
+    "RPAR_NPN_HV": -0.002714,
+    "VBE_NPN_HV": 2.661642
    },
    "mahalanobis_direction": 3.0,
    "terms": 3,
    "excluded": {
-    "BV_NPN_HV": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating)"
+    "BV_NPN_HV": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 5e-08 per sigma, floor 1e-05)"
    },
    "bench": {
     "Vbe": 0.678,
@@ -2427,20 +2522,20 @@
   "PNP_HV": {
    "kind": "bjt",
    "z_corner": {
-    "VBE_PNP_HV": 3.0,
     "BF_PNP_HV": 3.0,
-    "RPAR_PNP_HV": -3.0
+    "RPAR_PNP_HV": -3.0,
+    "VBE_PNP_HV": 3.0
    },
    "mahalanobis_corner": 5.1962,
    "z_direction": {
-    "VBE_PNP_HV": 2.125994,
-    "BF_PNP_HV": 2.116634,
-    "RPAR_PNP_HV": -0.003224
+    "BF_PNP_HV": 2.159002,
+    "RPAR_PNP_HV": -0.003263,
+    "VBE_PNP_HV": 2.082955
    },
    "mahalanobis_direction": 3.0,
    "terms": 3,
    "excluded": {
-    "BV_PNP_HV": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating)"
+    "BV_PNP_HV": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 2.1e-07 per sigma, floor 1e-05)"
    },
    "bench": {
     "Vbe": 0.655,
@@ -2452,19 +2547,19 @@
   "DIO_PN": {
    "kind": "diode",
    "z_corner": {
-    "VF_DIO_PN": 3.0,
-    "RS_DIO_PN": -3.0
+    "RS_DIO_PN": -3.0,
+    "VF_DIO_PN": 3.0
    },
    "mahalanobis_corner": 4.2426,
    "z_direction": {
-    "VF_DIO_PN": 2.999987,
-    "RS_DIO_PN": -0.008708
+    "RS_DIO_PN": -0.008995,
+    "VF_DIO_PN": 2.999987
    },
    "mahalanobis_direction": 3.0,
    "terms": 2,
    "excluded": {
-    "CJ_DIO_PN": "junction capacitance has no lever on a DC forward current",
-    "BV_DIO_PN": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating)"
+    "BV_DIO_PN": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)",
+    "CJ_DIO_PN": "junction capacitance has no lever on a DC forward current (measured |g| = 0 per sigma, floor 1e-05)"
    },
    "bench": {
     "AREA": 1.0,
@@ -2474,19 +2569,19 @@
   "DIO_FAST": {
    "kind": "diode",
    "z_corner": {
-    "VF_DIO_FAST": 3.0,
-    "RS_DIO_FAST": -3.0
+    "RS_DIO_FAST": -3.0,
+    "VF_DIO_FAST": 3.0
    },
    "mahalanobis_corner": 4.2426,
    "z_direction": {
-    "VF_DIO_FAST": 2.999994,
-    "RS_DIO_FAST": -0.005805
+    "RS_DIO_FAST": -0.005997,
+    "VF_DIO_FAST": 2.999994
    },
    "mahalanobis_direction": 3.0,
    "terms": 2,
    "excluded": {
-    "CJ_DIO_FAST": "junction capacitance has no lever on a DC forward current",
-    "BV_DIO_FAST": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating)"
+    "BV_DIO_FAST": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)",
+    "CJ_DIO_FAST": "junction capacitance has no lever on a DC forward current (measured |g| = 0 per sigma, floor 1e-05)"
    },
    "bench": {
     "AREA": 1.0,
@@ -2496,19 +2591,19 @@
   "DIO_SCH": {
    "kind": "diode",
    "z_corner": {
-    "VF_DIO_SCH": 3.0,
-    "RS_DIO_SCH": -3.0
+    "RS_DIO_SCH": -3.0,
+    "VF_DIO_SCH": 3.0
    },
    "mahalanobis_corner": 4.2426,
    "z_direction": {
-    "VF_DIO_SCH": 2.999998,
-    "RS_DIO_SCH": -0.003266
+    "RS_DIO_SCH": -0.003374,
+    "VF_DIO_SCH": 2.999998
    },
    "mahalanobis_direction": 3.0,
    "terms": 2,
    "excluded": {
-    "CJ_DIO_SCH": "junction capacitance has no lever on a DC forward current",
-    "BV_DIO_SCH": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating)"
+    "BV_DIO_SCH": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)",
+    "CJ_DIO_SCH": "junction capacitance has no lever on a DC forward current (measured |g| = 0 per sigma, floor 1e-05)"
    },
    "bench": {
     "AREA": 1.0,
@@ -2518,19 +2613,19 @@
   "DZ_5V6": {
    "kind": "zener",
    "z_corner": {
-    "RS_DZ_5V6": 3.0,
-    "BV_DZ_5V6": 3.0
+    "BV_DZ_5V6": 3.0,
+    "VF_DZ_5V6": 3.0
    },
    "mahalanobis_corner": 4.2426,
    "z_direction": {
-    "RS_DZ_5V6": 0.000376,
-    "BV_DZ_5V6": 3.0
+    "BV_DZ_5V6": 2.999997,
+    "VF_DZ_5V6": 0.004031
    },
    "mahalanobis_direction": 3.0,
    "terms": 2,
    "excluded": {
-    "VF_DZ_5V6": "reverse-breakdown bench: the forward saturation current has no lever on V_z",
-    "CJ_DZ_5V6": "junction capacitance has no lever on a DC forward current"
+    "CJ_DZ_5V6": "junction capacitance has no lever on a DC forward current (measured |g| = 0 per sigma, floor 1e-05)",
+    "RS_DZ_5V6": "no lever on this metric (measured |g| = 2.2e-06 per sigma, floor 1e-05)"
    },
    "bench": {
     "AREA": 1.0,
@@ -2541,19 +2636,18 @@
   "DZ_12V": {
    "kind": "zener",
    "z_corner": {
-    "RS_DZ_12V": 3.0,
     "BV_DZ_12V": 3.0
    },
-   "mahalanobis_corner": 4.2426,
+   "mahalanobis_corner": 3.0,
    "z_direction": {
-    "RS_DZ_12V": 0.000244,
     "BV_DZ_12V": 3.0
    },
    "mahalanobis_direction": 3.0,
-   "terms": 2,
+   "terms": 1,
    "excluded": {
-    "VF_DZ_12V": "reverse-breakdown bench: the forward saturation current has no lever on V_z",
-    "CJ_DZ_12V": "junction capacitance has no lever on a DC forward current"
+    "CJ_DZ_12V": "junction capacitance has no lever on a DC forward current (measured |g| = 0 per sigma, floor 1e-05)",
+    "RS_DZ_12V": "no lever on this metric (measured |g| = 1.4e-06 per sigma, floor 1e-05)",
+    "VF_DZ_12V": "no lever on this metric (measured |g| = 3.2e-09 per sigma, floor 1e-05)"
    },
    "bench": {
     "AREA": 1.0,
@@ -2564,19 +2658,18 @@
   "DZ_24V": {
    "kind": "zener",
    "z_corner": {
-    "RS_DZ_24V": 3.0,
     "BV_DZ_24V": 3.0
    },
-   "mahalanobis_corner": 4.2426,
+   "mahalanobis_corner": 3.0,
    "z_direction": {
-    "RS_DZ_24V": 0.000171,
     "BV_DZ_24V": 3.0
    },
    "mahalanobis_direction": 3.0,
-   "terms": 2,
+   "terms": 1,
    "excluded": {
-    "VF_DZ_24V": "reverse-breakdown bench: the forward saturation current has no lever on V_z",
-    "CJ_DZ_24V": "junction capacitance has no lever on a DC forward current"
+    "CJ_DZ_24V": "junction capacitance has no lever on a DC forward current (measured |g| = 0 per sigma, floor 1e-05)",
+    "RS_DZ_24V": "no lever on this metric (measured |g| = 9.7e-07 per sigma, floor 1e-05)",
+    "VF_DZ_24V": "no lever on this metric (measured |g| = 3e-09 per sigma, floor 1e-05)"
    },
    "bench": {
     "AREA": 1.0,

@@ -26,14 +26,14 @@ Metrics, per ruling G3:
   BJT          ln Ic at the sizing guide's 10 uA point (fixed Vbe).
   diode        ln If at ~100 uA, low enough that RS stays second-order.
 
-How each variable is realized (ruling G4 for VDMOS):
-  card parameters      tox, vth0, u0, rdsw, rsh, cj, cjsw, is, bf, rb/rc/re,
-                       rs, cjo, bv
-  top-level .param     VDMOS VTO_*/KP_*/RD_*/RS_*_STAT
-  edge bias            DL_POLY and DW_ACT have no wrapper term yet (Phase 3), so
-                       they are realized through the cards' lint/wint, which is
-                       exactly equivalent: dL = -2*dlint, dW = -2*dwint. For poly
-                       resistors DL_POLY acts on the drawn width, via `narrow`.
+How each variable is realized (D-2026-12-22-1): through its ZP_<VAR> input in the
+SHIPPED generated model, by alterparam -- the same path tools/mc_driver.py uses. So a
+direction includes every place the model reads the variable (dependent couplings such as
+TOX -> vth0/k1/VTO/KP, wrapper edge biases, RHEAD), and nothing the model does not read:
+a variable the stat model attributes to a group but the model never reads is reported
+UNREALISED and fails the run unless --allow-unrealised.
+The old card-copy path (perturb a scratch copy of one card parameter) survives only for
+the U0 sigma diagnostic, where it must probe a sigma the model does not carry.
 
 Variables with no lever on a group's metric are excluded with a recorded reason
 rather than carried as zero components.
@@ -41,8 +41,7 @@ rather than carried as zero components.
   python tools/measure_stat_directions.py --out models/stat_directions.json
   python tools/measure_stat_directions.py --groups NMOS5V0,RPOLY_HI
 
-Requires NGSPICE_BIN or ngspice on PATH. Nothing in the repo is modified: every
-perturbation is written into a scratch copy of the model cards.
+Requires NGSPICE_BIN or ngspice on PATH. Nothing in the repo is modified except --out.
 """
 from __future__ import annotations
 
@@ -58,6 +57,7 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import deckkit  # noqa: E402
 import inc_parse  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -77,10 +77,10 @@ U0_HELD_3SIGMA = 0.08   # literature mobility spread where U0 is not solved
 # out of the direction with a reason, rather than sitting in it as a zero.
 INERT = {
     "JS_MOS": "junction leakage is picoamps against the bench current",
-    "RHEAD": "contact-head resistance has no wrapper term yet (Phase 3)",
+    "RHEAD": "contact-head resistance is not read by this group's wrapper",
     "CPER_flat": "cjsw is 0 on this card, so there is no perimeter lever",
     "TOX_vdmos": "VDMOS cards carry no tox; the oxide reaches them only through "
-                 "the KP/VTO loadings that Phase 3 wires",
+                 "the KP/VTO couplings (D-2026-12-22-1/-3)",
     "DL_vdmos": "VDMOS cards carry no channel-length parameter to bias",
 }
 
@@ -395,7 +395,7 @@ def perturbations(group: str, model: dict) -> tuple[dict, dict]:
         elif name.startswith("RSH_") and kind == "resistor":
             add(name, param="rsh", sigma=sig)
         elif name.startswith("RSH_GATE"):
-            dead[name] = "no rgate term in the wrappers yet (Phase 3)"
+            dead[name] = "gate-poly resistance: series with the gate, no DC lever"
         elif name.startswith("CDEN_") and kind == "capacitor":
             add(name, param="cj", sigma=sig)
         elif name == "JS_MOS":
@@ -538,14 +538,87 @@ def solve_diode_vf(ng: str, group: str, bench: dict, work: Path,
     return 0.5 * (lo + hi)
 
 
+def zp_deck(deck: str, var: str, z: float) -> str:
+    """The bench deck with the process input ZP_<var> at z sigma (alterparam + reset).
+
+    This is how every variable is realised: through the generated model's own ZP_ input,
+    so the direction is measured on exactly the expressions that ship. The harness used
+    to write its own perturbed copy of each card instead -- a second implementation of
+    the statistics -- and the two drifted: the stat model's oxide couplings and the 12 V
+    tox/js were in neither the cards nor the copies, and RHEAD stayed excluded as "no
+    wrapper term yet" after the wrappers gained one.
+    """
+    marker = ".control\n"
+    if deck.count(marker) != 1:
+        raise SystemExit("measure_stat_directions: bench deck has %d .control lines"
+                         % deck.count(marker))
+    return deck.replace(marker, marker + "alterparam ZP_%s=%g\nreset\n" % (var, z))
+
+
+def inc_u0_sigma(group: str, kind: str) -> float:
+    """The mobility sigma the generated .inc carries for this group (0 if none)."""
+    expr_line = (re.search(rf"^\+\s*u0\s*=\s*(.+)$",
+                           re.search(rf"^\.model\s+{group}_INT\s.*?(?=^\.model|\Z)",
+                                     INC.read_text(encoding="utf-8"),
+                                     re.S | re.M | re.I).group(0), re.M | re.I)
+                 if kind == "mos" else
+                 re.search(rf"^\.param\s+KP_{group}_STAT\s*=\s*(.+)$",
+                           INC.read_text(encoding="utf-8"), re.M | re.I))
+    p = inc_parse.parse(expr_line.group(1))
+    # By NAME, not position: since D-2026-12-22-3 KP_<vdmos>_STAT also carries the oxide
+    # term, and on the four sigma(U0) = 0 devices that is the ONLY term, so p.sigma (the
+    # first term) read -0.0133 as a mobility sigma.
+    return float(sum(c for c, z in p.terms if z == "Z_U0_%s" % group))
+
+
+def model_reads(group: str) -> set[str]:
+    """Process variables the generated model actually reads for this group."""
+    return set(deckkit.pdk_variables()[group])
+
+
+UNREALISED: list[str] = []
+"""Variables the stat model says a group realises that the generated model never reads."""
+
+
 def measure_group(ng: str, group: str, model: dict, sizing: dict, work: Path,
                   sigma_overrides: dict[str, float] | None = None,
                   bias_override: str | None = None) -> dict:
+    """g = d ln(metric)/d z for every variable the group depends on.
+
+    Without sigma_overrides every variable is realised through its ZP_ input in the
+    generated model. sigma_overrides is the U0 diagnostic only: it probes a mobility
+    lever at a chosen sigma (including where the model's own sigma is 0) by perturbing
+    a scratch copy of the card, which is why the old card-copy path still exists.
+    """
     kind = kind_of(group)
     bench = bench_for(group, model, sizing)
     if kind == "diode" and bench.get("Vf") is None:
         bench["Vf"] = solve_diode_vf(ng, group, bench, work)
     perts, dead = perturbations(group, model)
+    if not sigma_overrides:
+        reads = model_reads(group)
+        claimed = set(perts) | set(dead)
+        u0 = f"U0_{group}" if kind in ("mos", "vdmos") else None
+        if u0:
+            claimed.add(u0)
+        stray = reads - claimed
+        if stray:
+            raise SystemExit("measure_stat_directions: the generated model reads %s for %s, "
+                             "which stat_model.json does not attribute to it"
+                             % (sorted(stray), group))
+        for var in sorted(set(perts) - reads):
+            UNREALISED.append(f"{group}: {var}")
+        # A variable an exclusion reason calls inert but the model DOES read is measured:
+        # the reason may be stale (RHEAD was "no wrapper term yet" long after Phase 3d).
+        realise = {v: {"zp": True} for v in sorted((set(perts) | set(dead)) & reads)}
+        dead = {v: r for v, r in dead.items() if v not in reads}
+        if u0:
+            if u0 in reads:
+                realise[u0] = {"zp": True}
+            else:
+                dead[u0] = ("sigma(U0) is 0 for this device (drift-dominated, "
+                            "_U0_declared.sigma_zero_devices): the model carries no draw")
+        perts = realise
     for var, sig in (sigma_overrides or {}).items():
         if var in perts:
             perts[var] = {**perts[var], "sigma": sig}
@@ -571,22 +644,29 @@ def measure_group(ng: str, group: str, model: dict, sizing: dict, work: Path,
         for vname, spec in perts.items():
             vals = {}
             for sgn in (+1, -1):
+                deck, mode = builder(group, bench, bias)
+                if spec.get("zp"):
+                    vals[sgn] = measure(ng, base_dir, zp_deck(deck, vname, sgn), mode, bench)
+                    continue
                 cards, params = perturbed(spec, sgn)
                 if not cards and not params:
                     break
                 d = scratch(work / f"{group}_{bias}_{vname}_{sgn}", cards, params)
-                deck, mode = builder(group, bench, bias)
                 vals[sgn] = measure(ng, d, deck, mode, bench)
             if len(vals) == 2:
                 result[key][vname] = (math.log(vals[+1]) - math.log(vals[-1])) / 2.0
     return result
 
 
-# A variable whose measured |g| is below this is treated as having no lever on
-# the metric: it is moved to `excluded` with a reason instead of sitting in the
-# direction as a zero. The threshold is well under the smallest real term seen
-# (RDSW on a MOS classic bench, ~7e-4).
-NO_LEVER = 1e-9
+# A variable whose measured |g| (d ln metric per sigma) is below this has no lever
+# on the metric worth a corner: a 3-sigma draw moves the bench metric by < 0.003 %.
+# It is moved to `excluded` with its measured value instead of sitting in the
+# direction, where corners would set it to +-3 with a sign decided by solver noise.
+# Was 1e-9 while these variables were excluded by assertion and never measured;
+# measuring everything through ZP (D-2026-12-22-1) put BJT BV (|g| <= 6e-6, signs
+# mixed), zener VF on 12/24 V (3e-9) and zener RS (<= 2.2e-6) into the presets.
+# Smallest term kept: RPAR_NPN_LV, 2.7e-5. D-2026-12-22-4.
+NO_LEVER = 1e-5
 
 
 
@@ -596,7 +676,8 @@ def prune_no_lever(rec: dict) -> None:
         if abs(g) > NO_LEVER:
             continue
         reason = next((r for pre, r in NO_LEVER_REASON.items() if var.startswith(pre)),
-                      "measured lever on this metric is zero")
+                      "no lever on this metric")
+        reason += " (measured |g| = %.2g per sigma, floor %g)" % (abs(g), NO_LEVER)
         rec["excluded"][var] = reason
         rec["g"].pop(var)
         rec["g_analog"].pop(var, None)
@@ -615,6 +696,9 @@ def main(argv=None) -> int:
     ap.add_argument("--groups", help="comma-separated subset (default: all 40)")
     ap.add_argument("--out", default="models/stat_directions.json")
     ap.add_argument("--keep", action="store_true")
+    ap.add_argument("--allow-unrealised", action="store_true",
+                    help="write the output even when the stat model attributes a variable "
+                         "the generated model never reads (inspection only)")
     args = ap.parse_args(argv)
 
     ng = find_ngspice()
@@ -647,9 +731,14 @@ def main(argv=None) -> int:
                                              {u0_var: probe})["g"].get(u0_var, 0.0)) / probe
                 dominant = u0_var if u0_slope >= U0_SLOPE_FLOOR else rd_var
 
-                # U0 is declared, like everything else. No band, no solve.
+                # U0 is declared, like everything else. No band, no solve. The model's
+                # own draw is what gets measured, so check it carries the declared sigma.
                 sig = 0.0 if g in u0_zero else u0_sigma
-                full = measure_group(ng, g, model, sizing, work, {u0_var: sig})
+                have = inc_u0_sigma(g, kind)
+                if abs(have - sig) > 1e-6:
+                    raise SystemExit("measure_stat_directions: %s carries sigma(U0) = %g in "
+                                     "the .inc, declared %g" % (g, have, sig))
+                full = measure_group(ng, g, model, sizing, work)
                 rec = {"u0_sigma_1s": sig,
                        "u0_source": ("declared (_U0_declared), sigma forced to 0: drift-dominated"
                                      if g in u0_zero else "declared (_U0_declared)"),
@@ -662,7 +751,9 @@ def main(argv=None) -> int:
                 full = measure_group(ng, g, model, sizing, work, None)
                 rec = {}
                 print(f"{g:9s} {kind:9s}", end="")
-            prune_no_lever(full)
+            # BF is substituted from the beta bench BEFORE pruning: at the fixed-Vbe bench
+            # its lever is ~1e-5, so pruning first excluded it and then re-added it as a
+            # term, leaving the group carrying BF both ways (NPN_LV, D-2026-12-22-4).
             if kind == "bjt":
                 beta = measure_group(ng, g, model, sizing, work, None, bias_override="beta")
                 bf_var = f"BF_{g}"
@@ -675,6 +766,7 @@ def main(argv=None) -> int:
                 }
                 if beta["g"].get(bf_var) is not None:
                     full["g"][bf_var] = beta["g"][bf_var]
+            prune_no_lever(full)
             z_fast, norm = direction(full["g"])
             rec["predicted_3sigma_swing"] = 3.0 * norm
             rec["metric_3sigma_swing"] = 3.0 * norm
@@ -693,6 +785,13 @@ def main(argv=None) -> int:
         if not args.keep:
             shutil.rmtree(work, ignore_errors=True)
 
+    if UNREALISED:
+        # The stat model says these variables move these groups; the shipped cards never
+        # read them, so a corner built on them would claim a shift that does not happen.
+        print("UNREALISED -- the stat model attributes these, the generated model never "
+              "reads them:\n    " + "\n    ".join(UNREALISED))
+        if not args.allow_unrealised:
+            return 1
     (ROOT / args.out).write_text(json.dumps(out, indent=1) + "\n",
                                  encoding="utf-8", newline="\n")
     print(f"wrote {args.out} for {len(out['groups'])} of 40 groups")

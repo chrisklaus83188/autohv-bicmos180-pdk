@@ -26,8 +26,8 @@ corner library sets each variable to its own ±3σ simultaneously, which is more
 roughly `√k`, and that margin is the point of a sign-off corner rather than an error in it.
 
 A consequence worth stating plainly: because the corner is more pessimistic than the joint 3σ, a
-device's corner spread is wider than its measured 3σ swing. NMOS1V8's measured 3σ swing is 9.2 %;
-its FF/SS corner spread is wider, and both numbers are correct — they answer different questions.
+device's corner spread is wider than its measured 3σ swing. NMOS1V8's measured 3σ swing is 10.5 %;
+its FF/SS corner spread is +25.0 / −20.5 % (`docs/case-table.md`), and both numbers are correct — they answer different questions.
 
 ### Shared variables are set, never summed
 
@@ -39,7 +39,9 @@ When a preset selects several of them, the variable is **set**, not accumulated:
   eight MOS groups agreeing that it is short still describe one 3σ-short poly CD);
 - the selected groups pull it both ways → it sits at **typical (0)** and the preset lists it under
   `shared_variable_conflicts`. That is the only value that does not favour one side, and it is
-  why `case 3`/`4` (FS/SF) carry fewer moved variables than FF/SS.
+  why `case 3`/`4` (FS/SF) carry fewer moved variables than FF/SS. One case worth knowing: the
+5 V MOS and all thirteen VDMOS share `TOX_50`, so `case 5`/`6` (LV vs HV) and FS/SF hold it at
+typical, and a VDMOS moves less in FS/SF than in FF/SS.
 
 The same rule applies in full-control mode (`case = -1`): the generated expression counts the
 selected groups pulling each way, so selecting `c_NMOS1V8=1 c_NMOS3V3=1` gives the same `DL_POLY`
@@ -47,7 +49,8 @@ as either alone.
 
 This replaces an earlier rule that **summed** agreeing pulls and reported the result "not
 rescaled". It put `DL_POLY` at −24σ in FF, turning a drawn 0.18 µm NMOS1V8 into a 0.100 µm device
-with 2.12× the typical current; set, FF is 0.170 µm and +19 %. A variable counted eight times is
+with 2.12× the typical current; set, FF was 0.170 µm and +19 % (+25 % since the oxide
+threshold coupling was emitted, D-2026-12-22-1/-2). A variable counted eight times is
 not a pessimistic corner, and the governing brief (§3.4) already said "set" (decision 2026-12-21,
 see `docs/DECISIONS.md`).
 
@@ -65,20 +68,20 @@ measures how unlikely the *simultaneous* worst case is, which is the point of re
 | 2 | SS: all MOS slow | 21 | 65 | **24.19** |
 | 3 | FS: n-type fast, p-type slow | 21 | 58 | **22.85** |
 | 4 | SF: n-type slow, p-type fast | 21 | 58 | **22.85** |
-| 5 | LV fast, HV slow | 21 | 65 | **24.19** |
-| 6 | LV slow, HV fast | 21 | 65 | **24.19** |
-| 7 | all resistors lo | 5 | 6 | **7.35** |
-| 8 | all resistors hi | 5 | 6 | **7.35** |
+| 5 | LV fast, HV slow | 21 | 64 | **24.00** |
+| 6 | LV slow, HV fast | 21 | 64 | **24.00** |
+| 7 | all resistors lo | 5 | 11 | **9.95** |
+| 8 | all resistors hi | 5 | 11 | **9.95** |
 | 9 | all capacitors lo | 4 | 6 | **7.35** |
 | 10 | all capacitors hi | 4 | 6 | **7.35** |
-| 11 | BJT and diodes lo | 10 | 24 | **14.70** |
-| 12 | BJT and diodes hi | 10 | 24 | **14.70** |
-| 13 | slow everything | 40 | 100 | **30.00** |
-| 14 | fast everything | 40 | 100 | **30.00** |
-| 15 | SS with resistors lo | 26 | 70 | **25.10** |
-| 16 | FF with resistors hi | 26 | 70 | **25.10** |
+| 11 | BJT and diodes lo | 10 | 22 | **14.07** |
+| 12 | BJT and diodes hi | 10 | 22 | **14.07** |
+| 13 | slow everything | 40 | 103 | **30.45** |
+| 14 | fast everything | 40 | 103 | **30.45** |
+| 15 | SS with resistors lo | 26 | 75 | **25.98** |
+| 16 | FF with resistors hi | 26 | 75 | **25.98** |
 
-Presets with shared-variable conflicts: **3, 4** — see above.
+Presets with shared-variable conflicts: **3, 4, 5, 6** — see above.
 <!-- END distances -->
 
 ## How a direction is measured

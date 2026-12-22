@@ -258,6 +258,40 @@ def check_retired_proc_on() -> tuple[list[str], list[str]]:
     return bad, later
 
 
+_CASE_RE = re.compile(r"(?<![\w])case\s*=\s*\{?\s*(-?\d+)", re.I)
+_CSEL_RE = re.compile(r"(?<![\w])c_([A-Z][A-Z0-9_]*)\s*=\s*\{?\s*(-?\d+)", re.I)
+_DECK_SUFFIXES = (".cir", ".sp", ".spice", ".net", ".spi")
+
+
+def case_with_group_selectors(text: str) -> list[str]:
+    """Selectors c_<GROUP> act only at case = -1 (docs/corners.md): with any other case the
+    .inc ignores them WITHOUT a warning, so a deck asking for `case=1` plus `c_NMOS5V0=2`
+    silently gets plain case 1. Returns the offending assignments, empty if legal."""
+    body = "\n".join(l for l in text.splitlines() if not l.lstrip().startswith("*"))
+    cases = {int(v) for v in _CASE_RE.findall(body)}
+    sels = [(g, int(v)) for g, v in _CSEL_RE.findall(body) if int(v) != 0]
+    if sels and any(c != -1 for c in cases):
+        return ["case=%s with %s" % (sorted(cases), ", ".join("c_%s=%d" % s for s in sels))]
+    return []
+
+
+def check_case_with_c() -> list[str]:
+    """Every tracked deck: no case != -1 combined with a non-zero c_<GROUP> (Phase 5)."""
+    import subprocess
+    root = Path(__file__).resolve().parents[1]
+    files = subprocess.run(["git", "ls-files"], cwd=str(root),
+                           capture_output=True).stdout.decode().split("\n")
+    bad = []
+    for rel in files:
+        if not rel.lower().endswith(_DECK_SUFFIXES):
+            continue
+        text = (root / rel).read_bytes().decode("utf-8", "replace")
+        if "c_" not in text:
+            continue
+        bad += ["%s: %s" % (rel, m) for m in case_with_group_selectors(text)]
+    return bad
+
+
 def preflight_report(check_rated: bool = True) -> int:
     """Read device_limits.csv, print a summary, validate. Return violation count."""
     lim = load_limits()
@@ -288,6 +322,11 @@ def preflight_report(check_rated: bool = True) -> int:
           % ("OK" if not retired else "%d UNCITED MENTION(S)" % len(retired),
              "; %d generated file(s) made with it regenerate in Phase 7" % len(later)
              if later else ""))
+    csel = check_case_with_c()
+    problems += csel
+    print("[preflight] case/c_ check: %s"
+          % ("OK -- no deck sets c_<GROUP> with case != -1" if not csel
+             else "%d deck(s) set c_<GROUP> where it is ignored" % len(csel)))
     if problems:
         print(f"[preflight] {len(problems)} violation(s):")
         for p in problems:

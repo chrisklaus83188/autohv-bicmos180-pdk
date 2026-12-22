@@ -126,6 +126,8 @@ def main(argv=None) -> int:
         Path(args.out).write_text(text, encoding="utf-8", newline="\n")
         print("wrote %s" % args.out)
     else:
+        # stdout is cp1252 on Windows when redirected; the table carries non-ASCII.
+        sys.stdout.reconfigure(encoding="utf-8")
         print(text)
     return 0
 

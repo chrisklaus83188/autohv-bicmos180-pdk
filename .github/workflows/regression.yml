@@ -68,6 +68,21 @@ jobs:
           ngspice --version | grep -i ngspice | head -1 | tee ngspice-version.txt
           grep -Eq "ngspice-${NGSPICE_VERSION}( |$)" ngspice-version.txt
 
+      # Generated artifacts must match their generators, and the generators' own
+      # self-checks must pass. Until 2026-12-22 these ran only by hand, which is how
+      # approved couplings sat unemitted for two phases (D-2026-12-22-1).
+      # calibrate_oxide_vth needs ngspice, so this runs after the version pin.
+      - name: Static - generator gates and oxide calibration
+        run: |
+          python tools/test_inc_parse.py
+          python tools/gen_models.py --check
+          python tools/build_corners.py --check
+          python tools/expected_terms.py --check
+          python tools/gen_wrappers.py --check
+          python tools/stat_model_inventory.py --check
+          python tools/check_naming.py --check
+          python tools/calibrate_oxide_vth.py --check
+
       - name: Pre-flight - device_limits reader (SOA self-consistency + defaults==minima)
         run: python pdk_validation/preflight.py
 
@@ -98,3 +113,11 @@ jobs:
       # docs/DECISIONS.md D-2026-12-21-2).
       - name: Phase E - Monte Carlo, process via the driver (identical devices must stay identical)
         run: python pdk_validation/regression/run_mc.py --axis proc -n 20
+
+      # Phase 5: the statistical machinery is alive, not merely present -- native
+      # mismatch draws per instance and per seed, the driver is byte-reproducible,
+      # a driver z = +1 step equals the recorded 1-sigma lever term by term, the
+      # frozen C5b loop is called dead by the same predicate (negative control),
+      # and preflight's case/c_ guard classifies its controls correctly.
+      - name: Phase 5 - liveness gates
+        run: python pdk_validation/liveness.py

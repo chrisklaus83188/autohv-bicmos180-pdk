@@ -1671,50 +1671,51 @@
         "DNMOS20V": 0.012539
       },
       "validation": {
-        "method": "tox perturbed +-1.33 % (the TOX_* 1-sigma); Vth read from the model itself (@m.xm1.m0[vth]) with no extraction criterion, at each group's own classic bench (sizing-guide W, L = Lmin_fab), after the k3 grounding landed",
-        "bsim3_residual_is_negative": "On every card |Vth| FALLS as tox rises at bench geometry. An L-sweep on NMOS5V0 (W 4.7 um) shows why: as carded the residual is -1.171 mV at L = 0.5 um, -0.222 at 1 um, then +0.035..+0.049 at L >= 2 um; with dvt0/dvt1/dvt2/k3 zeroed it collapses to ~0 at every length. So BSIM3's implicit tox dependence is entirely the short-channel and narrow-width terms, which dominate and reverse the trend at bench lengths. applied = analytic - (negative) is therefore 10-22 % LARGER than analytic.",
-        "supersedes": "The earlier decision to apply the full closed form, and the 3.7-19.5 % residual reported at Stop A'. That figure came from constant-current and gm-max extraction, both of which move with tox themselves and gave criterion-dependent, sign-unstable results (NMOS1V8 read -0.18 mV at a 1x W/L criterion, -0.61 at 0.1x, +3.52 at 10x)."
+        "method": "tox perturbed +-1.33 % (the TOX_* 1-sigma); Vth read from the model itself (@m.xm1.m0[vth]) with no extraction criterion, at each group's own classic bench (sizing-guide W, L = Lmin_fab), after the k3 grounding landed. Since D-2026-12-22-2 measured by tools/calibrate_oxide_vth.py, with the vth0 AND k1 couplings in the generated model (central difference ZP_TOX = +-1); --check gates it.",
+        "bsim3_residual_is_negative": "SUPERSEDED 2026-12-22 (see recalibration_2026_12_22); kept as the Phase 2 record: On every card |Vth| FALLS as tox rises at bench geometry. An L-sweep on NMOS5V0 (W 4.7 um) shows why: as carded the residual is -1.171 mV at L = 0.5 um, -0.222 at 1 um, then +0.035..+0.049 at L >= 2 um; with dvt0/dvt1/dvt2/k3 zeroed it collapses to ~0 at every length. So BSIM3's implicit tox dependence is entirely the short-channel and narrow-width terms, which dominate and reverse the trend at bench lengths. applied = analytic - (negative) is therefore 10-22 % LARGER than analytic.",
+        "supersedes": "The earlier decision to apply the full closed form, and the 3.7-19.5 % residual reported at Stop A'. That figure came from constant-current and gm-max extraction, both of which move with tox themselves and gave criterion-dependent, sign-unstable results (NMOS1V8 read -0.18 mV at a 1x W/L criterion, -0.61 at 0.1x, +3.52 at 10x).",
+        "recalibration_2026_12_22": "Chris 2026-12-22 (D-2026-12-22-2). Phase 2 recorded these couplings but gen_models never emitted them. Once emitted, two things showed: (1) with k1 held fixed the bench shift was 7-13 % BELOW analytic -- the recorded residuals were stale against the current cards; (2) the approved k1 <- TOX coupling raises |Vth| further through BSIM3's lateral-doping term k1ox*(sqrt(1+nlx/Leff)-1)*sqrt(phi_s), +1.5..+3.8 mV per sigma at L = Lmin (NMOS1V8 at 0.18/1/5 um: 3.13/0.59/0.12 mV), so the total ran +3..+37 % ABOVE analytic. The residual is now everything the model does beyond `applied`, k1 path included, and applied = analytic - residual puts the bench total on analytic (1.0000-1.0001 on all eight cards). The residual is no longer negative on every card: on the 1.8 V and 3.3 V cards the k1 path outweighs the short-channel terms."
       },
       "coefficients_V_per_sigma_TOX": {
         "NMOS1V8": {
           "analytic": 0.007177,
-          "bsim3_residual": -0.0016,
-          "applied": 0.008777
+          "bsim3_residual": 0.000793,
+          "applied": 0.006384
         },
         "PMOS1V8": {
           "analytic": 0.008127,
-          "bsim3_residual": -0.001592,
-          "applied": 0.009719
+          "bsim3_residual": 0.001372,
+          "applied": 0.006755
         },
         "NMOS3V3": {
           "analytic": 0.007784,
-          "bsim3_residual": -0.000981,
-          "applied": 0.008765
+          "bsim3_residual": 0.000163,
+          "applied": 0.007621
         },
         "PMOS3V3": {
           "analytic": 0.00885,
-          "bsim3_residual": -0.000959,
-          "applied": 0.009809
+          "bsim3_residual": 0.000545,
+          "applied": 0.008305
         },
         "NMOS5V0": {
           "analytic": 0.008339,
-          "bsim3_residual": -0.001171,
-          "applied": 0.00951
+          "bsim3_residual": -0.000599,
+          "applied": 0.008938
         },
         "PMOS5V0": {
           "analytic": 0.009645,
-          "bsim3_residual": -0.001122,
-          "applied": 0.010767
+          "bsim3_residual": -0.000272,
+          "applied": 0.009917
         },
         "NMOS12V": {
           "analytic": 0.018787,
-          "bsim3_residual": -0.001904,
-          "applied": 0.020691
+          "bsim3_residual": -0.001,
+          "applied": 0.019787
         },
         "PMOS12V": {
           "analytic": 0.020889,
-          "bsim3_residual": -0.001917,
-          "applied": 0.022806
+          "bsim3_residual": -0.001233,
+          "applied": 0.022122
         }
       },
       "coefficient_rule": "applied = analytic - bsim3_residual (ruling 1.2)"
@@ -1737,6 +1738,16 @@
       "form": "absolute-from-relative",
       "expression": "d VTO = k1_equiv*sqrt(2*phi_F) * (d tox / tox)",
       "reason": "Ruling AB1 S2.1: all thirteen VDMOS sit on the 5 V oxide; k1_equiv comes from the 11 nm body-doping derivation (docs/stat-model.md S1.2)."
+    },
+    "KP_<vdmos>_STAT": {
+      "follows": [
+        "TOX_50"
+      ],
+      "coefficient": -1.0,
+      "form": "relative-to-relative",
+      "expression": "d KP / KP = - d tox / tox   (KP = u0*Cox, Cox = eps_ox/tox)",
+      "reason": "Chris 2026-12-22 (D-2026-12-22-3): docs/stat-model.md S1.2 already stated it, the JSON contract did not, so it was never emitted. All thirteen VDMOS sit on the 5 V oxide; a thicker oxide lowers Cox and so the transconductance parameter, one-for-one. With it the TOX_50 draw correlates MOS and VDMOS drive, as it does for Vth.",
+      "coefficient_rule": "applied = analytic; VDMOS cards carry no tox, so there is no implicit model term to subtract"
     }
   },
   "local_mismatch": {
@@ -2743,93 +2754,93 @@
     },
     "NDMOS20V": {
       "realised": 7,
-      "terms": 3,
-      "excluded": 4
+      "terms": 4,
+      "excluded": 3
     },
     "PDMOS20V": {
       "realised": 7,
-      "terms": 3,
-      "excluded": 4
+      "terms": 4,
+      "excluded": 3
     },
     "NDMOS40V": {
       "realised": 7,
-      "terms": 3,
-      "excluded": 4
+      "terms": 4,
+      "excluded": 3
     },
     "PDMOS40V": {
       "realised": 7,
-      "terms": 3,
-      "excluded": 4
+      "terms": 4,
+      "excluded": 3
     },
     "NDMOS60V": {
       "realised": 7,
-      "terms": 3,
-      "excluded": 4
+      "terms": 4,
+      "excluded": 3
     },
     "PDMOS60V": {
       "realised": 7,
-      "terms": 3,
-      "excluded": 4
+      "terms": 4,
+      "excluded": 3
     },
     "NDMOS80V": {
       "realised": 7,
-      "terms": 2,
-      "excluded": 5
+      "terms": 3,
+      "excluded": 4
     },
     "PDMOS80V": {
       "realised": 7,
-      "terms": 3,
-      "excluded": 4
+      "terms": 4,
+      "excluded": 3
     },
     "NDMOS120V": {
       "realised": 7,
-      "terms": 2,
-      "excluded": 5
+      "terms": 3,
+      "excluded": 4
     },
     "PDMOS120V": {
-      "realised": 7,
-      "terms": 2,
-      "excluded": 5
-    },
-    "NDMOS200V": {
-      "realised": 7,
-      "terms": 2,
-      "excluded": 5
-    },
-    "PDMOS200V": {
-      "realised": 7,
-      "terms": 2,
-      "excluded": 5
-    },
-    "DNMOS20V": {
       "realised": 7,
       "terms": 3,
       "excluded": 4
     },
+    "NDMOS200V": {
+      "realised": 7,
+      "terms": 3,
+      "excluded": 4
+    },
+    "PDMOS200V": {
+      "realised": 7,
+      "terms": 3,
+      "excluded": 4
+    },
+    "DNMOS20V": {
+      "realised": 7,
+      "terms": 4,
+      "excluded": 3
+    },
     "RPOLY_HI": {
       "realised": 3,
-      "terms": 2,
-      "excluded": 1
+      "terms": 3,
+      "excluded": 0
     },
     "RPOLY_LO": {
       "realised": 3,
-      "terms": 2,
-      "excluded": 1
+      "terms": 3,
+      "excluded": 0
     },
     "RNWELL": {
       "realised": 2,
-      "terms": 1,
-      "excluded": 1
+      "terms": 2,
+      "excluded": 0
     },
     "RNPLUS": {
       "realised": 2,
-      "terms": 1,
-      "excluded": 1
+      "terms": 2,
+      "excluded": 0
     },
     "RPPLUS": {
       "realised": 2,
-      "terms": 1,
-      "excluded": 1
+      "terms": 2,
+      "excluded": 0
     },
     "CMIM_STD": {
       "realised": 2,
@@ -2893,13 +2904,13 @@
     },
     "DZ_12V": {
       "realised": 4,
-      "terms": 2,
-      "excluded": 2
+      "terms": 1,
+      "excluded": 3
     },
     "DZ_24V": {
       "realised": 4,
-      "terms": 2,
-      "excluded": 2
+      "terms": 1,
+      "excluded": 3
     }
   }
 }

@@ -20,7 +20,13 @@ FORMS
                   per-corner values; P_X marks which draw applied.
 
 `additive`        generated:  {0.88 + 0.016492*Z_VTH_NMOS5V0}
+                              {0.88 + 0.016492*Z_VTH_NMOS5V0 + 0.00951*Z_TOX_50}
 `multiplicative`  generated:  {190*exp(0.026667*Z_U0_NMOS5V0)}
+                              {0.68*exp(0.0133*Z_TOX_50)}
+                  A generated form may carry further signed terms: dependent couplings
+                  (D-2026-12-22-1, oxide -> vth0/k1/VTO). The FIRST term is the
+                  parameter's own variable (sigma, z); `terms` lists every (coef, Z_).
+                  A coupling-only line (k1) has its coupling as the first term.
 `reference`       a tempco wrapper around a _STAT param, which the generator does not
                   own:        {KP_NDMOS20V_STAT*(1+TC_KP_NDMOS20V*(temper-27))}
 `plain`           a deterministic value: 1.4e-07
@@ -52,6 +58,7 @@ class Parsed:
     z: str | None = None            # generated forms only, e.g. "Z_VTH_NMOS5V0"
     draw: str | None = None         # marker form only, e.g. "P_DVTH_NMOS1V8"
     corners: dict = field(default_factory=dict)   # marker form: {"TT": .., "FF": .., ...}
+    terms: list = field(default_factory=list)     # generated forms: [(coef, "Z_X"), ...]
 
 
 def _strip(expr: str) -> str:
@@ -62,6 +69,21 @@ def _strip(expr: str) -> str:
     if e.startswith("{") and e.endswith("}"):
         e = e[1:-1].strip()
     return e.strip()
+
+
+_TERM = rf"([-+])\s*({NUM})\s*\*\s*(Z_\w+)\s*"
+
+
+def _terms(s: str, leading_sign_optional: bool = False) -> list | None:
+    """`+ a*Z_X - b*Z_Y ...` -> [(a, 'Z_X'), (-b, 'Z_Y')]; None unless the WHOLE
+    string is such terms (anything else is not a generated form)."""
+    s = s.strip()
+    if leading_sign_optional and s and s[0] not in "+-":
+        s = "+" + s
+    if not re.fullmatch(rf"(?:{_TERM})+", s):
+        return None
+    return [(float(c) * (-1.0 if sg == "-" else 1.0), z)
+            for sg, c, z in re.findall(_TERM, s)]
 
 
 def parse(expr: str) -> Parsed:
@@ -85,17 +107,21 @@ def parse(expr: str) -> Parsed:
         return Parsed("marker", expr, tt=corners["TT"],
                       draw=d.group(1) if d else None, corners=corners)
 
-    # --- generated multiplicative: TT*exp(sigma*Z_X) -------------------------
-    m = re.fullmatch(rf"({NUM})\s*\*\s*exp\(\s*({NUM})\s*\*\s*(Z_\w+)\s*\)", e)
+    # --- generated multiplicative: TT*exp(sigma*Z_X [+- c*Z_Y ...]) -----------
+    m = re.fullmatch(rf"({NUM})\s*\*\s*exp\(\s*(.+?)\s*\)", e)
     if m:
-        return Parsed("multiplicative", expr, tt=float(m.group(1)),
-                      sigma=float(m.group(2)), z=m.group(3))
+        terms = _terms(m.group(2), leading_sign_optional=True)
+        if terms:
+            return Parsed("multiplicative", expr, tt=float(m.group(1)),
+                          sigma=terms[0][0], z=terms[0][1], terms=terms)
 
-    # --- generated additive: TT + sigma*Z_X ----------------------------------
-    m = re.fullmatch(rf"({NUM})\s*\+\s*({NUM})\s*\*\s*(Z_\w+)", e)
+    # --- generated additive: TT + sigma*Z_X [+- c*Z_Y ...] ---------------------
+    m = re.fullmatch(rf"({NUM})\s*([-+].*)", e)
     if m:
-        return Parsed("additive", expr, tt=float(m.group(1)),
-                      sigma=float(m.group(2)), z=m.group(3))
+        terms = _terms(m.group(2))
+        if terms:
+            return Parsed("additive", expr, tt=float(m.group(1)),
+                          sigma=terms[0][0], z=terms[0][1], terms=terms)
 
     # --- reference: a _STAT param, optionally wrapped in a tempco ------------
     m = re.search(r"\b(\w+_STAT)\b", e)

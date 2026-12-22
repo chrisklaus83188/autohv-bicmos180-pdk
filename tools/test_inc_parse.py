@@ -68,6 +68,22 @@ check("mult.tt", p.tt, 190.0)
 check("mult.sigma", p.sigma, 0.026667)
 check("mult.z", p.z, "Z_U0_NMOS5V0")
 
+# --- generated forms with a dependent coupling (D-2026-12-22-1) --------------
+C = "{-1.05 + 0.020723*Z_VTH_PDMOS20V - 0.013031*Z_TOX_50}"
+p = parse(C)
+check("coupled.kind", p.kind, "additive")
+check("coupled.tt", p.tt, -1.05)
+check("coupled.sigma (own term first)", p.sigma, 0.020723)
+check("coupled.z", p.z, "Z_VTH_PDMOS20V")
+check("coupled.terms", p.terms, [(0.020723, "Z_VTH_PDMOS20V"), (-0.013031, "Z_TOX_50")])
+K = "{0.68*exp(0.0133*Z_TOX_50)}"            # coupling-only line (k1)
+check("k1.kind", parse(K).kind, "multiplicative")
+check("k1.z", parse(K).z, "Z_TOX_50")
+check("mult2.terms", parse("{1e-09*exp(0.03*Z_A - 0.01*Z_B)}").terms,
+      [(0.03, "Z_A"), (-0.01, "Z_B")])
+check_raises("coupled junk raises", parse, "{0.88 + 0.016492*Z_VTH_NMOS5V0 + foo}")
+check_raises("exp junk raises", parse, "{2*exp(foo)}")
+
 # --- reference: a tempco wrapper around a _STAT param ------------------------
 R = "{KP_NDMOS20V_STAT*(1+TC_KP_NDMOS20V*(temper-27))}"
 p = parse(R)

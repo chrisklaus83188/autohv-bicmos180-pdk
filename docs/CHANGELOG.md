@@ -1,4 +1,41 @@
-## [unreleased] -- corners set shared variables; process MC through the driver
+## [unreleased] -- corners set shared variables; process MC through the driver; every declared term reaches its card
+
+### 2026-12-22 -- oxide couplings emitted; directions measured through the shipped model (full record: `docs/DECISIONS.md` D-2026-12-22-1 .. -4)
+
+- **Approved statistical terms that no card read are now generated (D-2026-12-22-1).** `vth0`,
+  `k1 <- TOX_<class>` on the 8 MOS cards; `VTO <- TOX_50` on the 13 VDMOS; `cj`, `cjsw <- VTH`
+  at 0.3x (ruling 3.4); and the 12 V cards' `tox` (`TOX_12`) and `js` (`JS_MOS`), which the
+  template carried as bare numbers -- every FF/SS preset set `TOX_12` to +-3 with no effect.
+  `gen_models.emit_check()` now fails on any declared term missing from its card.
+- **Oxide threshold term calibrated to the analytic value at the bench (Chris,
+  D-2026-12-22-2)**, with the `k1` coupling in place: it had run 3-37 % above analytic
+  (NMOS1V8 9.57 vs 7.18 mV per sigma) through BSIM3's lateral-doping term. New
+  `tools/calibrate_oxide_vth.py`, CI-gated with `--check`.
+- **VDMOS `KP <- TOX_50` (Chris, D-2026-12-22-3)**: `dKP/KP = -dtox/tox`.
+- **`measure_stat_directions` realises every variable through `ZP_` in the shipped model**, the
+  path the driver uses, and fails on a variable the stat model attributes but the model never
+  reads. Corrected on the way: poly-resistor `DL_POLY` was measured 2x (two-edged `narrow`);
+  multiplicative levers were understated by sigma/ln(1+sigma); `RHEAD` was excluded as "no
+  wrapper term yet" long after the wrappers gained one.
+- **No-lever floor 1e-5 per sigma (D-2026-12-22-4)**, so noise-signed levers (BJT `BV`, zener
+  `VF`/`RS`, |g| <= 6e-6) cannot set a +-3 sigma corner.
+- **Directions and corners rebuilt.** 3-sigma bench swings: NMOS1V8 9.2 -> 10.5 %, PMOS1V8 11.7
+  -> 13.1 %, NMOS5V0 6.7 -> 7.4 %, DNMOS20V 9.4 -> 11.9 %. Presets 5/6 now hold `TOX_50` at
+  typical with a reported conflict (5 V MOS and VDMOS share the oxide). **Corner results move:**
+  the presets put `TOX_*` at +-3 sigma, and the oxide now carries its threshold and KP parts, so
+  FF/SS bench currents widen on every MOS and VDMOS (`docs/case-table.md`): NMOS1V8 +20.5/-17.2
+  -> +25.0/-20.5 %, PMOS1V8 +23.7/-19.1 -> +30.4/-23.7 %, NMOS5V0 +13.2/-11.8 -> +15.2/-13.4 %,
+  NMOS12V +10.8/-10.0 -> +14.8/-13.2 %, NDMOS20V +12.8/-11.4 -> +17.4/-14.9 %, DNMOS20V
+  +16.3/-14.3 -> +24.8/-20.4 %. Resistors move <= 0.9 points (`RHEAD`, largest on RNPLUS);
+  capacitors, BJTs and diodes are unchanged.
+- **Phase 5 liveness gates** (`pdk_validation/liveness.py`, CI): native mismatch is live per
+  instance and per seed and reproducible per seed; the driver is byte-reproducible; a driver
+  z = +1 step equals the recorded lever term by term (agreement ~1e-11; a 1e-4 tamper is
+  caught); the frozen C5b loop is called dead by the same predicate; `preflight` rejects a deck
+  setting `c_<GROUP>` with `case != -1`, which the `.inc` silently ignores.
+- **The static generator gates now run in CI** (`test_inc_parse`, `gen_models`, `build_corners`,
+  `expected_terms`, `gen_wrappers`, `stat_model_inventory`, `check_naming`, all `--check`). They
+  ran only by hand before.
 
 ### 2026-12-21 -- audit on resuming the program (full record: `docs/DECISIONS.md`)
 

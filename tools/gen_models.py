@@ -233,12 +233,130 @@ def emission_table(src: list[str]) -> dict[str, float]:
     return out
 
 
-def expression(tt: float, form: str, sigma: float, var: str, n: float = 1.0) -> str:
-    """One statistical parameter as a single expression in its unit-normal draw."""
+def oxide_couplings(model: dict) -> dict[tuple[str, str], list[tuple[str, float, str]]]:
+    """{(device, param): [(form, coefficient, variable)]} -- dependent_parameters made real.
+
+    Rulings AB1 S2.1 and 1.2: the oxide part of the threshold is NOT in the private VTH_<dev>
+    draw. It rides on the shared TOX_<class> draw, so that devices on one oxide correlate.
+      vth0               d vth0 = applied * z_TOX      (V per sigma; applied = analytic -
+                                                        bsim3_residual, measured per card)
+      k1                 d k1/k1 = d tox/tox           (the same lognormal as tox itself)
+      KP_<vdmos>_STAT    d KP/KP = -d tox/tox          (KP = u0*Cox; D-2026-12-22-3)
+      VTO_<vdmos>_STAT   d VTO  = k1_equiv*sqrt(2 phi_F) * d tox/tox, per_device_sigma_V
+                                                       (VDMOS cards carry no tox, so BSIM3's
+                                                        implicit coupling does not exist and
+                                                        applied = analytic)
+    Sign follows the channel polarity: the depletion-charge term raises an n-channel Vth
+    and lowers (makes more negative) a p-channel one as the oxide thickens.
+
+    Phase 2 recorded these as a generator contract and never generated them, and the
+    direction harness never applied them either, so the two agreed with each other and
+    not with the model. emit_check() now fails on any coupling that does not reach a card.
+    """
+    gv, dp = model["global_variables"], model["dependent_parameters"]
+    tox_of = {dev: name for name, v in gv.items()
+              if name.startswith("TOX_") and isinstance(v, dict)
+              for dev in v.get("shared_by", [])}
+    vth0, k1, vto = dp["vth0"], dp["k1"], dp["VTO_<vdmos>_STAT"]
+    if vth0["form"] != "absolute-from-relative" or k1["form"] != "relative-to-relative":
+        raise SystemExit("gen_models: oxide coupling forms changed in stat_model.json; "
+                         "update oxide_couplings()")
+    out: dict[tuple[str, str], list[tuple[str, float, str]]] = {}
+    coefs = vth0["coefficients_V_per_sigma_TOX"]
+    for dev, c in sorted(coefs.items()):
+        sign = -1.0 if dev.startswith("P") else 1.0
+        var = tox_of[dev]
+        out[(dev, "vth0")] = [("add", sign * vth0["coefficient"] * c["applied"], var)]
+        out[(dev, "k1")] = [("rel", k1["coefficient"] * gv[var]["sigma"], var)]
+    (var,) = vto["follows"]
+    for dev, s in sorted(vth0["per_device_sigma_V"].items()):
+        if dev in coefs:
+            continue
+        if tox_of.get(dev) != var:
+            raise SystemExit("gen_models: %s is not on %s; VTO coupling undefined" % (dev, var))
+        sign = -1.0 if dev.startswith("P") else 1.0
+        out[(dev, "VTO_%s_STAT" % dev)] = [("add", sign * vto["coefficient"] * s, var)]
+    # KP = u0*Cox on the VDMOS cards (D-2026-12-22-3): d KP/KP = -d tox/tox, no sign by
+    # polarity -- a thinner oxide raises Cox, and so |Id|, for either channel type.
+    kp = dp["KP_<vdmos>_STAT"]
+    if kp["form"] != "relative-to-relative" or kp["follows"] != vto["follows"]:
+        raise SystemExit("gen_models: dependent_parameters.KP_<vdmos>_STAT changed; "
+                         "update oxide_couplings()")
+    for dev in sorted(gv[var]["shared_by"]):
+        if dev in coefs:
+            continue
+        out[(dev, "KP_%s_STAT" % dev)] = [("rel", kp["coefficient"] * gv[var]["sigma"], var)]
+    return out
+
+
+def junction_couplings(model: dict, table: dict, src: list[str]) -> dict:
+    """{(device, cj|cjsw): [("rel", c, VTH_<dev>)]} -- ruling 3.4, declared and never emitted.
+
+    d cj/cj = 0.3 * d Vth/Vth: the channel implant that sets Vth also sets the doping the
+    source/drain junctions see, and C_j ~ sqrt(N). Vth/Vth is taken with the SIGNED vth0,
+    so c = 0.3*sigma_VTH/vth0_TT: a +z draw raises an n-channel |Vth| (more doping, more
+    cj) and lowers a p-channel |Vth| (less doping, less cj) -- the same polarity rule as
+    the oxide couplings. Only cards with a vth0 line take it; the VDMOS have no cj.
+    """
+    dp = model["dependent_parameters"]
+    vth0_tt: dict[str, float] = {}
+    card = None
+    for line in src:
+        m = re.match(r"\.model\s+(\S+)\s", line, re.I)
+        if m:
+            card = m.group(1)
+            continue
+        q = re.match(r"\+\s*vth0\s*=\s*(.+?)\s*$", line, re.I)
+        if card and q:
+            vth0_tt[card[:-4] if card.endswith("_INT") else card] = tt_of(q.group(1))
+    out: dict = {}
+    for param in ("cj", "cjsw"):
+        d = dp[param]
+        if d.get("form") != "relative-to-relative" or d.get("follows") != ["VTH_<device>"]:
+            raise SystemExit("gen_models: dependent_parameters.%s changed; update "
+                             "junction_couplings()" % param)
+        for dev, vt in sorted(vth0_tt.items()):
+            var, form, sigma = table[(dev, "vth0")]
+            if form != "additive" or not sigma:
+                raise SystemExit("gen_models: %s.vth0 is not an additive draw" % dev)
+            out[(dev, param)] = [("rel", d["coefficient"] * sigma / vt, var)]
+    return out
+
+
+def _term(c: float, var: str) -> str:
+    return "%s%.6g*Z_%s" % (" + " if c >= 0 else " - ", abs(c), var)
+
+
+def expression(tt: float, form: str, sigma: float, var: str, n: float = 1.0,
+               extra: list[tuple[str, float, str]] = ()) -> str:
+    """One statistical parameter as a single expression in its unit-normal draws.
+
+    `extra` carries dependent couplings (oxide -> vth0/k1/VTO): additive ones join an
+    additive expression, relative ones join the exponent of a multiplicative one.
+    """
+    add = [(c, v) for f, c, v in extra if f == "add"]
+    rel = [(c, v) for f, c, v in extra if f == "rel"]
     if not sigma:
+        if add and not rel:
+            return "{%.6g%s}" % (tt, "".join(_term(c, v) for c, v in add))
+        if rel and not add:
+            (c0, v0), rest = rel[0], rel[1:]
+            exp_ = "%.6g*Z_%s%s" % (c0, v0, "".join(_term(c, v) for c, v in rest))
+            return "{%.6g*exp(%s)}" % (tt, exp_)
+        if add or rel:
+            raise SystemExit("gen_models: mixed additive/relative coupling on a plain line")
         return "%.6g" % tt
     if form == "additive":
-        return "{%.6g + %.6g*Z_%s}" % (tt, sigma, var)
+        if rel:
+            raise SystemExit("gen_models: relative coupling on an additive parameter (Z_%s)" % var)
+        return "{%.6g + %.6g*Z_%s%s}" % (tt, sigma, var, "".join(_term(c, v) for c, v in add))
+    if add:
+        raise SystemExit("gen_models: additive coupling on a multiplicative parameter (Z_%s)"
+                         % var)
+    if rel:
+        if form == "exp_v":
+            raise SystemExit("gen_models: coupling on an exp_v parameter (Z_%s)" % var)
+        return "{%.6g*exp(%.6g*Z_%s%s)}" % (tt, sigma, var, "".join(_term(c, v) for c, v in rel))
     if form == "exp_v":
         # The declared variable is a VOLTAGE spread (sigma_VBE = 2 mV, sigma_VF = 2.67 mV)
         # but the card parameter it drives is a current. IS = IS_TT*exp(dV/V_T), so the
@@ -326,6 +444,11 @@ def generate() -> str:
     src = TEMPLATE.read_text(encoding="utf-8").splitlines()
     emission = emission_table(src)
     csplit = cap_split(model)
+    couple = oxide_couplings(model)
+    for k, v in junction_couplings(model, table, src).items():
+        couple.setdefault(k, []).extend(v)
+    seen: set[tuple[str, str]] = set()      # (device, param) with a line in the template
+    owned: dict[tuple[str, str], str] = {}  # (device, param) -> the expression emitted
 
     out: list[str] = []
     card: str | None = None
@@ -374,11 +497,12 @@ def generate() -> str:
                 tt = None
             key = (dev, "%s_%s_STAT" % (kind, dev))
             ent = table.get(key)
+            seen.add(key)
             if tt is not None and ent:
                 var, form, sigma = ent
-                out.append("%s%s_%s_STAT%s%s"
-                           % (m.group(1), kind, dev, m.group(4),
-                              expression(tt, form, sigma, var)))
+                e = expression(tt, form, sigma, var, extra=couple.get(key, []))
+                owned[key] = e
+                out.append("%s%s_%s_STAT%s%s" % (m.group(1), kind, dev, m.group(4), e))
             else:
                 out.append(line)
             i += 1
@@ -421,6 +545,27 @@ def generate() -> str:
                 i += 1
                 continue
 
+        # Plain numeric card lines that the model declares statistical. Before
+        # D-2026-12-22-1 the tool owned only lines the template had already marked
+        # (_isTT / P_), so three declared terms never reached a card: k1 (oxide
+        # coupling, every MOS), and the 12 V cards' tox (TOX_12) and js (JS_MOS), which
+        # the template carried as bare numbers. Ownership now follows the model, not
+        # the template's markup.
+        q = re.match(r"(\+\s*)(\w+)(\s*=\s*)([-+0-9.eE]+)\s*$", line)
+        if card and q:
+            dev = card[:-4] if card.endswith("_INT") else card
+            key = (dev, q.group(2))
+            seen.add(key)
+            ent = table.get(key)
+            if (ent and ent[2]) or key in couple:
+                var, form, sigma = ent if ent else (None, None, 0.0)
+                e = expression(float(q.group(4)), form, sigma, var, emission.get(card, 1.0),
+                               extra=couple.get(key, []))
+                owned[key] = e
+                out.append("%s%s%s%s" % (q.group(1), q.group(2), q.group(3), e))
+                i += 1
+                continue
+
         # card parameter lines
         p = re.match(r"(\+\s*)(\w+)(\s*=\s*)\{(.+)\}(.*)$", line)
         if card and p:
@@ -441,12 +586,13 @@ def generate() -> str:
                     raise SystemExit("gen_models: %s.%s: %s" % (card, param, exc))
                 dev = card[:-4] if card.endswith("_INT") else card
                 ent = table.get((dev, param))
+                seen.add((dev, param))
                 if ent:
                     var, form, sigma = ent
-                    out.append("%s%s%s%s%s" % (p.group(1), param, p.group(3),
-                                               expression(tt, form, sigma, var,
-                                                          emission.get(card, 1.0)),
-                                               tail))
+                    e = expression(tt, form, sigma, var, emission.get(card, 1.0),
+                                   extra=couple.get((dev, param), []))
+                    owned[(dev, param)] = e
+                    out.append("%s%s%s%s%s" % (p.group(1), param, p.group(3), e, tail))
                 else:
                     # corner-only (pclm): held_at_TT per dependent_parameters
                     out.append("%s%s%s%.6g%s" % (p.group(1), param, p.group(3), tt, tail))
@@ -456,7 +602,29 @@ def generate() -> str:
         out.append(line)
         i += 1
 
+    emit_check(table, couple, seen, owned)
     return "\n".join(out) + "\n"
+
+
+def emit_check(table: dict, couple: dict, seen: set, owned: dict) -> None:
+    """Every declared statistical term that has a card line must reach it.
+
+    The oxide couplings and the 12 V tox/js sat in stat_model.json for two phases with
+    no card reading them, and nothing noticed: corners.json even claimed TOX_12 +-3.
+    This makes that class of silence a generation error.
+    """
+    bad = []
+    for key, terms in couple.items():
+        e = owned.get(key, "")
+        for _f, _c, var in terms:
+            if "Z_%s" % var not in e:
+                bad.append("%s.%s: coupling to %s not emitted" % (key[0], key[1], var))
+    for key, (var, _form, sigma) in table.items():
+        if sigma and key in seen and "Z_%s" % var not in owned.get(key, ""):
+            bad.append("%s.%s: Z_%s declared but not on the card" % (key[0], key[1], var))
+    if bad:
+        raise SystemExit("gen_models: declared terms missing from the cards:\n  "
+                         + "\n  ".join(sorted(bad)))
 
 
 def main(argv=None) -> int:
