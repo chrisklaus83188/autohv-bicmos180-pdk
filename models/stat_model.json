@@ -2294,7 +2294,8 @@
           "DZ_5V6",
           "DZ_12V",
           "DZ_24V"
-        ]
+        ],
+        "status": "SUPERSEDED by ruling Q4 (Phase 3h). Not read by any tool: the diode wrappers take A_IS = A_VBE/(n*V_T) with the card's own n (local_mismatch._BJT.A_IS), 3.17-3.76 %.um. The declared 2.0 %.um is kept as history only (found 2026-12-22 while writing acceptance B7)."
       }
     }
   },

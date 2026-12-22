@@ -93,6 +93,11 @@ def mos_wrapper(dev: str, w_def: str, l_def: str, lm: dict, gv: dict) -> list[st
     Same class of defect as VBE/VF before Finding A. The sign and scale must match how the
     harness measured the direction -- it perturbs lint/wint with scale=-0.5, and dL=-2*dlint,
     so a +1 sigma draw means L LONGER by +sigma metres. Hence `+ sigma*Z`, additive in metres.
+    The width bias is added to EACH FINGER (W/NF + bias), not to the total: all NF gates
+    cross one active strip whose edges carry the CD bias, so total width moves by NF*bias.
+    Adding it to the total (the 2026-10 form) under-biased an NF-finger device NF-fold;
+    acceptance B4 (NF=4 shift = 4x the NF=1 shift) caught it. Identical at NF=1, so the
+    measured directions (NF=1 benches) do not move. The length bias is per gate already.
 
     GATE RESISTOR. RSH_GATE * (W/NF) / (3*L*NF): the 1/3 is the distributed-gate result for a
     single-side-fed poly finger. It is a series element on the gate, so DC is untouched (no
@@ -143,9 +148,10 @@ def mos_wrapper(dev: str, w_def: str, l_def: str, lm: dict, gv: dict) -> list[st
         mm("DLREL_MM", s_l, "Z_L"),
         "* Global edge bias, additive in metres: +1 sigma means WIDER/LONGER, matching how",
         "* measure_stat_directions perturbs lint/wint (scale=-0.5, dL=-2*dlint).",
-        ".param WEFF={W*(1+DWREL_MM) + %s*Z_%s}" % (fmt(s_dw), dw_var),
+        "* Applied PER FINGER: every finger crosses the same active strip, so each one",
+        "* gains the full active-CD bias and the total width moves by NF times it.",
+        ".param WF={(W/NF)*(1+DWREL_MM) + %s*Z_%s}" % (fmt(s_dw), dw_var),
         ".param LEFF={L*(1+DLREL_MM) + %s*Z_DL_POLY}" % fmt(s_dl),
-        ".param WF={WEFF/NF}",
         ".param LD=%s" % LD,
         "* Ruling Q1: shared stripes; PD excludes the gate-facing sidewall (BSIM3 cjswg).",
         ".param ADF={WF*LD*(NF+1)/(2*NF)}",
@@ -257,6 +263,15 @@ def cap_wrapper(dev: str, l_def: str, w_def: str, keep: list, lm: dict) -> list:
     which is a quadratic with one positive root, and collapses to k=1 at M=CMM=1. f is
     computed per instance from the densities and the drawn L, W, so it tracks geometry
     instead of being pinned at the reference.
+
+    M IS NOT FOLDED INTO k (2026-12-22). The solve above originally used M*CMM, i.e. M copies
+    were drawn as ONE cap of k^2 = ~M times the area. That gets the nominal total right but
+    gives that one cap a perimeter of only ~sqrt(M) copies' worth, so a CPER (cjsw) process
+    shift moved M copies no more than a single M-times-area cap -- the opposite of what B6
+    requires and of the physics (M copies carry M perimeters). The copies now go to the
+    element's own `m` multiplier, which ngspice honours on a model capacitor (checked:
+    m=4 of 2x2 um CMIM_STD = 4 x 4.531 fF = 18.125 fF vs one 4x4 um = 17.063 fF), and k
+    solves for the mismatch alone:  k^2*(1-f) + k*f = CMM.
     """
     ac = lm["_CAPACITORS"]["A_C"]["per_type"][dev] / 100.0          # %.um -> rel.um
     ap = lm["_CAPACITORS"]["A_CPER"]["per_type"][dev] / 100.0       # %.um^0.5 -> rel.um^0.5
@@ -278,14 +293,15 @@ def cap_wrapper(dev: str, l_def: str, w_def: str, keep: list, lm: dict) -> list:
         ".param CARE={CJA*L*W}",
         ".param CPER={CJP*2*(L+W)}",
         ".param C0NOM={CARE+CPER}",
-        "* f = perimeter share of C at this geometry; k solves k^2(1-f)+kf = M*CMM.",
+        "* f = perimeter share of C at this geometry; k solves k^2(1-f)+kf = CMM.",
+        "* The M copies go to the element's m, so each keeps its own perimeter.",
         ".param FPER={CPER/(CARE+CPER)}",
-        ".param TGT={M*CMM}",
+        ".param TGT={CMM}",
         ".param KS={(-FPER + sqrt(FPER*FPER + 4*(1-FPER)*TGT))/(2*(1-FPER))}",
     ]
     body += [k[len("*KEEPLINE "):] for k in keep
              if k.startswith("*KEEPLINE ") and ".param VCC" in k]
-    body += ["C0     p n %s_INT L={L*KS} W={W*KS}" % dev]
+    body += ["C0     p n %s_INT L={L*KS} W={W*KS} m={M}" % dev]
     body += [k[len("*KEEPLINE "):] for k in keep
              if k.startswith("*KEEPLINE ") and k[len("*KEEPLINE "):].startswith("Cextra")]
     body += [".ends %s" % dev]

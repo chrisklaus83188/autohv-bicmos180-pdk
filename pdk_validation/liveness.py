@@ -2,9 +2,9 @@
 """Phase 5 liveness gates: the statistical machinery is ALIVE, not merely present.
 
 A Monte Carlo flow can pass every static check and still draw nothing -- the PDK's own
-history has three such cases (PROC_ON drawing per use, `set rndseed` pinning nothing, the
-mirror characterization's undeclared knob). Each gate here runs ngspice and asserts an
-observable effect.
+history has three such cases (PROC_ON drawing per use -- retired, D-2026-12-21-2 --
+`set rndseed` pinning nothing, the mirror characterization's undeclared knob). Each gate
+here runs ngspice and asserts an observable effect.
 
   L1  native mismatch   MM_ON=1, separate invocations with `.option seed=k`: two identical
                         instances differ within a run, sigma(delvto) > 0 across runs, and a

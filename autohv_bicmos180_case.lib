@@ -41,9 +41,10 @@
 .param DLREL_MM={MM_ON*AGAUSS(0, 0.0015/sqrt(AUM2+1e-12), 1) + Z_L*0.0015/sqrt(AUM2+1e-12)}
 * Global edge bias, additive in metres: +1 sigma means WIDER/LONGER, matching how
 * measure_stat_directions perturbs lint/wint (scale=-0.5, dL=-2*dlint).
-.param WEFF={W*(1+DWREL_MM) + 5e-09*Z_DW_ACT_LV}
+* Applied PER FINGER: every finger crosses the same active strip, so each one
+* gains the full active-CD bias and the total width moves by NF times it.
+.param WF={(W/NF)*(1+DWREL_MM) + 5e-09*Z_DW_ACT_LV}
 .param LEFF={L*(1+DLREL_MM) + 3.33e-09*Z_DL_POLY}
-.param WF={WEFF/NF}
 .param LD=0.5u
 * Ruling Q1: shared stripes; PD excludes the gate-facing sidewall (BSIM3 cjswg).
 .param ADF={WF*LD*(NF+1)/(2*NF)}
@@ -63,9 +64,10 @@ RGATE g gi {RG}
 .param DLREL_MM={MM_ON*AGAUSS(0, 0.0015/sqrt(AUM2+1e-12), 1) + Z_L*0.0015/sqrt(AUM2+1e-12)}
 * Global edge bias, additive in metres: +1 sigma means WIDER/LONGER, matching how
 * measure_stat_directions perturbs lint/wint (scale=-0.5, dL=-2*dlint).
-.param WEFF={W*(1+DWREL_MM) + 5e-09*Z_DW_ACT_LV}
+* Applied PER FINGER: every finger crosses the same active strip, so each one
+* gains the full active-CD bias and the total width moves by NF times it.
+.param WF={(W/NF)*(1+DWREL_MM) + 5e-09*Z_DW_ACT_LV}
 .param LEFF={L*(1+DLREL_MM) + 3.33e-09*Z_DL_POLY}
-.param WF={WEFF/NF}
 .param LD=0.5u
 * Ruling Q1: shared stripes; PD excludes the gate-facing sidewall (BSIM3 cjswg).
 .param ADF={WF*LD*(NF+1)/(2*NF)}
@@ -85,9 +87,10 @@ RGATE g gi {RG}
 .param DLREL_MM={MM_ON*AGAUSS(0, 0.0015/sqrt(AUM2+1e-12), 1) + Z_L*0.0015/sqrt(AUM2+1e-12)}
 * Global edge bias, additive in metres: +1 sigma means WIDER/LONGER, matching how
 * measure_stat_directions perturbs lint/wint (scale=-0.5, dL=-2*dlint).
-.param WEFF={W*(1+DWREL_MM) + 5e-09*Z_DW_ACT_LV}
+* Applied PER FINGER: every finger crosses the same active strip, so each one
+* gains the full active-CD bias and the total width moves by NF times it.
+.param WF={(W/NF)*(1+DWREL_MM) + 5e-09*Z_DW_ACT_LV}
 .param LEFF={L*(1+DLREL_MM) + 3.33e-09*Z_DL_POLY}
-.param WF={WEFF/NF}
 .param LD=0.5u
 * Ruling Q1: shared stripes; PD excludes the gate-facing sidewall (BSIM3 cjswg).
 .param ADF={WF*LD*(NF+1)/(2*NF)}
@@ -107,9 +110,10 @@ RGATE g gi {RG}
 .param DLREL_MM={MM_ON*AGAUSS(0, 0.0015/sqrt(AUM2+1e-12), 1) + Z_L*0.0015/sqrt(AUM2+1e-12)}
 * Global edge bias, additive in metres: +1 sigma means WIDER/LONGER, matching how
 * measure_stat_directions perturbs lint/wint (scale=-0.5, dL=-2*dlint).
-.param WEFF={W*(1+DWREL_MM) + 5e-09*Z_DW_ACT_LV}
+* Applied PER FINGER: every finger crosses the same active strip, so each one
+* gains the full active-CD bias and the total width moves by NF times it.
+.param WF={(W/NF)*(1+DWREL_MM) + 5e-09*Z_DW_ACT_LV}
 .param LEFF={L*(1+DLREL_MM) + 3.33e-09*Z_DL_POLY}
-.param WF={WEFF/NF}
 .param LD=0.5u
 * Ruling Q1: shared stripes; PD excludes the gate-facing sidewall (BSIM3 cjswg).
 .param ADF={WF*LD*(NF+1)/(2*NF)}
@@ -129,9 +133,10 @@ RGATE g gi {RG}
 .param DLREL_MM={MM_ON*AGAUSS(0, 0.0015/sqrt(AUM2+1e-12), 1) + Z_L*0.0015/sqrt(AUM2+1e-12)}
 * Global edge bias, additive in metres: +1 sigma means WIDER/LONGER, matching how
 * measure_stat_directions perturbs lint/wint (scale=-0.5, dL=-2*dlint).
-.param WEFF={W*(1+DWREL_MM) + 5e-09*Z_DW_ACT_LV}
+* Applied PER FINGER: every finger crosses the same active strip, so each one
+* gains the full active-CD bias and the total width moves by NF times it.
+.param WF={(W/NF)*(1+DWREL_MM) + 5e-09*Z_DW_ACT_LV}
 .param LEFF={L*(1+DLREL_MM) + 3.33e-09*Z_DL_POLY}
-.param WF={WEFF/NF}
 .param LD=0.5u
 * Ruling Q1: shared stripes; PD excludes the gate-facing sidewall (BSIM3 cjswg).
 .param ADF={WF*LD*(NF+1)/(2*NF)}
@@ -151,9 +156,10 @@ RGATE g gi {RG}
 .param DLREL_MM={MM_ON*AGAUSS(0, 0.0015/sqrt(AUM2+1e-12), 1) + Z_L*0.0015/sqrt(AUM2+1e-12)}
 * Global edge bias, additive in metres: +1 sigma means WIDER/LONGER, matching how
 * measure_stat_directions perturbs lint/wint (scale=-0.5, dL=-2*dlint).
-.param WEFF={W*(1+DWREL_MM) + 5e-09*Z_DW_ACT_LV}
+* Applied PER FINGER: every finger crosses the same active strip, so each one
+* gains the full active-CD bias and the total width moves by NF times it.
+.param WF={(W/NF)*(1+DWREL_MM) + 5e-09*Z_DW_ACT_LV}
 .param LEFF={L*(1+DLREL_MM) + 3.33e-09*Z_DL_POLY}
-.param WF={WEFF/NF}
 .param LD=0.5u
 * Ruling Q1: shared stripes; PD excludes the gate-facing sidewall (BSIM3 cjswg).
 .param ADF={WF*LD*(NF+1)/(2*NF)}
@@ -173,9 +179,10 @@ RGATE g gi {RG}
 .param DLREL_MM={MM_ON*AGAUSS(0, 0.0015/sqrt(AUM2+1e-12), 1) + Z_L*0.0015/sqrt(AUM2+1e-12)}
 * Global edge bias, additive in metres: +1 sigma means WIDER/LONGER, matching how
 * measure_stat_directions perturbs lint/wint (scale=-0.5, dL=-2*dlint).
-.param WEFF={W*(1+DWREL_MM) + 6.67e-09*Z_DW_ACT_HV}
+* Applied PER FINGER: every finger crosses the same active strip, so each one
+* gains the full active-CD bias and the total width moves by NF times it.
+.param WF={(W/NF)*(1+DWREL_MM) + 6.67e-09*Z_DW_ACT_HV}
 .param LEFF={L*(1+DLREL_MM) + 3.33e-09*Z_DL_POLY}
-.param WF={WEFF/NF}
 .param LD=0.5u
 * Ruling Q1: shared stripes; PD excludes the gate-facing sidewall (BSIM3 cjswg).
 .param ADF={WF*LD*(NF+1)/(2*NF)}
@@ -195,9 +202,10 @@ RGATE g gi {RG}
 .param DLREL_MM={MM_ON*AGAUSS(0, 0.0015/sqrt(AUM2+1e-12), 1) + Z_L*0.0015/sqrt(AUM2+1e-12)}
 * Global edge bias, additive in metres: +1 sigma means WIDER/LONGER, matching how
 * measure_stat_directions perturbs lint/wint (scale=-0.5, dL=-2*dlint).
-.param WEFF={W*(1+DWREL_MM) + 6.67e-09*Z_DW_ACT_HV}
+* Applied PER FINGER: every finger crosses the same active strip, so each one
+* gains the full active-CD bias and the total width moves by NF times it.
+.param WF={(W/NF)*(1+DWREL_MM) + 6.67e-09*Z_DW_ACT_HV}
 .param LEFF={L*(1+DLREL_MM) + 3.33e-09*Z_DL_POLY}
-.param WF={WEFF/NF}
 .param LD=0.5u
 * Ruling Q1: shared stripes; PD excludes the gate-facing sidewall (BSIM3 cjswg).
 .param ADF={WF*LD*(NF+1)/(2*NF)}
@@ -783,14 +791,15 @@ RHD  nh n {NS*2*RHEAD*RMM/M}
 .param CARE={CJA*L*W}
 .param CPER={CJP*2*(L+W)}
 .param C0NOM={CARE+CPER}
-* f = perimeter share of C at this geometry; k solves k^2(1-f)+kf = M*CMM.
+* f = perimeter share of C at this geometry; k solves k^2(1-f)+kf = CMM.
+* The M copies go to the element's m, so each keeps its own perimeter.
 .param FPER={CPER/(CARE+CPER)}
-.param TGT={M*CMM}
+.param TGT={CMM}
 .param KS={(-FPER + sqrt(FPER*FPER + 4*(1-FPER)*TGT))/(2*(1-FPER))}
 .param VCC1=30e-6
 .param VCC2=20e-6
-C0     p n CMIM_STD_INT L={L*KS} W={W*KS}
-Cextra p n C={ C0NOM*(VCC1*sqrt(V(p,n)*V(p,n)+1e-6) + VCC2*V(p,n)*V(p,n)) }
+C0     p n CMIM_STD_INT L={L*KS} W={W*KS} m={M}
+Cextra p n C={ M*C0NOM*(VCC1*sqrt(V(p,n)*V(p,n)+1e-6) + VCC2*V(p,n)*V(p,n)) }
 .ends CMIM_STD
 
 .subckt CMIM_HI p n params: L=2u W=2u M=1 Z_C=0
@@ -808,14 +817,15 @@ Cextra p n C={ C0NOM*(VCC1*sqrt(V(p,n)*V(p,n)+1e-6) + VCC2*V(p,n)*V(p,n)) }
 .param CARE={CJA*L*W}
 .param CPER={CJP*2*(L+W)}
 .param C0NOM={CARE+CPER}
-* f = perimeter share of C at this geometry; k solves k^2(1-f)+kf = M*CMM.
+* f = perimeter share of C at this geometry; k solves k^2(1-f)+kf = CMM.
+* The M copies go to the element's m, so each keeps its own perimeter.
 .param FPER={CPER/(CARE+CPER)}
-.param TGT={M*CMM}
+.param TGT={CMM}
 .param KS={(-FPER + sqrt(FPER*FPER + 4*(1-FPER)*TGT))/(2*(1-FPER))}
 .param VCC1=60e-6
 .param VCC2=40e-6
-C0     p n CMIM_HI_INT L={L*KS} W={W*KS}
-Cextra p n C={ C0NOM*(VCC1*sqrt(V(p,n)*V(p,n)+1e-6) + VCC2*V(p,n)*V(p,n)) }
+C0     p n CMIM_HI_INT L={L*KS} W={W*KS} m={M}
+Cextra p n C={ M*C0NOM*(VCC1*sqrt(V(p,n)*V(p,n)+1e-6) + VCC2*V(p,n)*V(p,n)) }
 .ends CMIM_HI
 
 .subckt CMOM p n params: L=2u W=2u M=1 Z_C=0
@@ -832,14 +842,15 @@ Cextra p n C={ C0NOM*(VCC1*sqrt(V(p,n)*V(p,n)+1e-6) + VCC2*V(p,n)*V(p,n)) }
 .param CARE={CJA*L*W}
 .param CPER={CJP*2*(L+W)}
 .param C0NOM={CARE+CPER}
-* f = perimeter share of C at this geometry; k solves k^2(1-f)+kf = M*CMM.
+* f = perimeter share of C at this geometry; k solves k^2(1-f)+kf = CMM.
+* The M copies go to the element's m, so each keeps its own perimeter.
 .param FPER={CPER/(CARE+CPER)}
-.param TGT={M*CMM}
+.param TGT={CMM}
 .param KS={(-FPER + sqrt(FPER*FPER + 4*(1-FPER)*TGT))/(2*(1-FPER))}
 .param VCC1=5e-6
 .param VCC2=2e-6
-C0     p n CMOM_INT L={L*KS} W={W*KS}
-Cextra p n C={ C0NOM*(VCC1*sqrt(V(p,n)*V(p,n)+1e-6) + VCC2*V(p,n)*V(p,n)) }
+C0     p n CMOM_INT L={L*KS} W={W*KS} m={M}
+Cextra p n C={ M*C0NOM*(VCC1*sqrt(V(p,n)*V(p,n)+1e-6) + VCC2*V(p,n)*V(p,n)) }
 .ends CMOM
 
 .subckt CFRINGE p n params: L=2u W=2u M=1 Z_C=0
@@ -857,13 +868,14 @@ Cextra p n C={ C0NOM*(VCC1*sqrt(V(p,n)*V(p,n)+1e-6) + VCC2*V(p,n)*V(p,n)) }
 .param CARE={CJA*L*W}
 .param CPER={CJP*2*(L+W)}
 .param C0NOM={CARE+CPER}
-* f = perimeter share of C at this geometry; k solves k^2(1-f)+kf = M*CMM.
+* f = perimeter share of C at this geometry; k solves k^2(1-f)+kf = CMM.
+* The M copies go to the element's m, so each keeps its own perimeter.
 .param FPER={CPER/(CARE+CPER)}
-.param TGT={M*CMM}
+.param TGT={CMM}
 .param KS={(-FPER + sqrt(FPER*FPER + 4*(1-FPER)*TGT))/(2*(1-FPER))}
 .param VCC1=3e-6
 .param VCC2=1e-6
-C0     p n CFRINGE_INT L={L*KS} W={W*KS}
-Cextra p n C={ C0NOM*(VCC1*sqrt(V(p,n)*V(p,n)+1e-6) + VCC2*V(p,n)*V(p,n)) }
+C0     p n CFRINGE_INT L={L*KS} W={W*KS} m={M}
+Cextra p n C={ M*C0NOM*(VCC1*sqrt(V(p,n)*V(p,n)+1e-6) + VCC2*V(p,n)*V(p,n)) }
 .ends CFRINGE
 

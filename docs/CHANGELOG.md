@@ -1,5 +1,24 @@
 ## [unreleased] -- corners set shared variables; process MC through the driver; every declared term reaches its card
 
+### 2026-12-22 -- acceptance B1-B11; two wrapper defects found by it (D-2026-12-22-5 .. -8)
+
+- **Acceptance B1-B11 as scripts** (`pdk_validation/acceptance/`, `run_all.py` ->
+  `docs/acceptance-results.md`), N = 200, seed 0, LHS. Each row has its value and its bound;
+  B4 and B6 were also run against the pre-fix wrapper as negative controls.
+- **MOS width bias per finger (D-2026-12-22-5).** `WF = (W/NF)(1+DWREL) + sigma_DW*Z_DW`; it was
+  added to the total width before dividing by NF, so an NF-finger device got 1/NF of its bias
+  (B4 measured 1.0x where 4x is required). Unchanged at NF = 1.
+- **Capacitor M copies via the element's `m` (D-2026-12-22-6).** M copies were drawn as one
+  cap of M times the area, which gets the nominal right but a perimeter of only ~sqrt(M)
+  copies, so a `CPER` shift moved them like one big cap. `Cextra` (VCC) now scales with M.
+  Unchanged at M = 1.
+- **`_DIODES.A_IS = 2.0` marked superseded (D-2026-12-22-7)** -- unread since ruling Q4.
+- **No published number moves:** no tracked deck uses NF > 1 or an arrayed capacitor.
+- **Open at Stop B (D-2026-12-22-8):** FF/SS single-device Idsat sits 4.8-7.3 sigma from the
+  process-MC mean against ruling A14's 3-4.3 sigma band (the per-variable corner construction
+  predicts 5.6-6.5); LHS vs scrambled Sobol as the default scheme (1.1 % vs 6.9 % sigma spread
+  at N = 200); 200 `op` samples take ~7 s here against the brief's "< 2 s".
+
 ### 2026-12-22 -- oxide couplings emitted; directions measured through the shipped model (full record: `docs/DECISIONS.md` D-2026-12-22-1 .. -4)
 
 - **Approved statistical terms that no card read are now generated (D-2026-12-22-1).** `vth0`,

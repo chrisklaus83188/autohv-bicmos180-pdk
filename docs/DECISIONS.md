@@ -9,6 +9,77 @@ Each entry: the decision, the evidence, and what it replaces. Newest first.
 
 ---
 
+## D-2026-12-22-8 — acceptance B1–B11 as scripts; three items reported, not forced
+
+**Decision.** Acceptance (brief §10) runs from `pdk_validation/acceptance/`, one script per
+item and `run_all.py` for the table (`docs/acceptance-results.md`). Every row carries its
+measured value and bound. Three items are reported as written rather than bent to pass:
+
+- **B5 "Z_DL shift 10× at NS=10" is not applicable.** No resistor length-bias variable exists:
+  stat-model §2.5 rules that the poly CD acts on a poly resistor's *width*, and diffusion/well
+  resistors carry no edge variable. A width bias is the same on every segment, so B5 checks what
+  the ruling implies instead — the absolute body shift under `Z_DL_POLY` is NS-invariant
+  (exact) — and the co-movement of MOS L and poly-R W (both exactly +σ).
+- **B9 FF/SS distance is outside ruling A14's 3–4.3σ band** (4.8–7.3σ on NMOS1V8, PMOS1V8,
+  NMOS5V0, NMOS12V, NDMOS20V). This is the per-variable corner construction, not a defect: a
+  preset puts every variable at its own 3σ, so a single device's metric sits at
+  3·Σ|g|/|g| — 5.6–6.5σ from the recorded levers, which the measurement follows. A14 dates
+  from the ρ-decomposition era that ruling U1 retired (`docs/corners.md`, History); it was never
+  re-ruled. **Open for Chris** (Stop B).
+- **B8 timing.** 200 `op` samples take ~7 s wall here (12 ms marginal per sample plus ~4.7 s
+  start-up on this loaded machine) against the brief's "< 2 s", which was set elsewhere. Reported.
+
+**B9c sampling.** At N = 200 plain LHS cannot resolve a 10 % variance identity on a 12-term
+output: it fixes each column's marginal but leaves chance correlations of |0.16–0.24| *between*
+columns, and σ wanders ±7 % seed to seed (1.275 / 1.144 / 1.052 / 1.198 / 1.174 µA around a
+true 1.176). The driver itself is exact — on the z it drew, σ equals the linear prediction to
+0.4 % — so B9c gates that, plus the identity at N = 2000 (1.019). Scrambled Sobol at N = 200
+spreads 1.1 % instead of 6.9 %; whether it should replace LHS as the default is **open for
+Chris** (the brief chose LHS).
+
+## D-2026-12-22-7 — `_DIODES.A_IS` (2.0 %·µm) marked superseded
+
+**Decision.** The declared diode `A_IS = 2.0 %·µm` in `local_mismatch._DIODES` carries a
+`status: SUPERSEDED` note. Ruling Q4 (Phase 3h) derived the diode coefficient as
+`A_VBE/(n·V_T)` per card (3.17–3.76 %·µm), and the generator reads only that; the 2.0 value
+was read by nothing but still presented itself as a live declaration in the authored source
+of truth. Found writing B7. No generated output changes.
+
+## D-2026-12-22-6 — capacitor M copies are `m` copies, not one bigger cap
+
+**Decision.** The capacitor wrappers pass `M` to the element's own multiplier
+(`C0 … L={L*KS} W={W*KS} m={M}`) and solve the scale factor for the mismatch alone,
+`k²(1−f) + k·f = CMM`. The voltage-coefficient element scales with `M` as well
+(`Cextra … C={M*C0NOM*(…)}`).
+
+**Physics.** M parallel copies carry M perimeters. The Phase 3e solve used `M·CMM`, i.e. drew
+the copies as one cap of ~M times the area: the nominal total was right, but its perimeter was
+only ~√M copies' worth, so a `CPER` (cjsw) process shift moved M copies no more than one
+M-times-area cap — the opposite of B6. ngspice honours `m` on a model capacitor (m=4 of
+2×2 µm CMIM_STD = 18.125 fF = 4 × 4.531; one 4×4 µm = 17.063 fF). `Cextra` used one copy's
+nominal, so at M=4 the VCC term was a quarter of its value.
+
+**Evidence.** B6 now: under `Z_CPER=+3`, M=4 copies of 2×2 µm shift 1.58–1.94× as much as one
+4×4 µm cap, and exactly as much as a single copy. Against the pre-fix wrapper the same check
+gives 0.90–0.99× (negative control). Nominal C, σ/C and M=1 results are unchanged; no tracked
+deck uses an arrayed capacitor, so no published number moves.
+
+## D-2026-12-22-5 — MOS width bias applies per finger
+
+**Decision.** The BSIM3 wrappers add the active-CD bias to each finger:
+`WF = (W/NF)·(1+DWREL) + σ_DW·Z_DW_*`. It was added to the total width before dividing by NF.
+
+**Physics.** All NF gates cross one active strip whose edges carry the CD bias, so each finger
+gains the full bias and the total width moves NF-fold — the same reason B3's wint prediction is
+`2(NF−1)·wint/W`. The old form gave an NF-finger device 1/NF of its bias. Identical at NF=1, so
+the measured directions (NF=1 benches) and every corner are unchanged; the length bias was
+already per gate.
+
+**Evidence.** B4 now: `Z_DW=+3` moves Id 4.02× (NMOS1V8), 4.03× (PMOS1V8), 4.07× (NMOS12V) as
+much at NF=4 as at NF=1 (the excess over 4 is narrow-width Vth at 5 µm fingers); against the
+pre-fix wrapper, 1.005–1.017× (negative control). `Z_DL_POLY` stays NF-invariant (1.000).
+No tracked deck uses NF > 1.
+
 ## D-2026-12-22-4 — a variable needs a real lever to enter a corner
 
 **Decision.** `measure_stat_directions` excludes a variable from a group's direction when its
