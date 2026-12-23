@@ -290,8 +290,15 @@ def load_deck(path: Path) -> Deck:
             toks = tokenize(s)
             if len(toks) < 3:
                 raise DeckError("malformed .meas: %s" % s)
-            deck.meas.append((toks[1].lower(), toks[2].lower(),
-                              "meas " + s.split(None, 1)[1]))
+            pm = re.match(r"\.meas(?:ure)?\s+\w+\s+\w+\s+param\s*=\s*(['\"]?)(.+)\1\s*$",
+                          s, re.I)
+            if pm:
+                # control-mode `meas` has no param=; earlier measures are vectors by
+                # then, so a derived measure is a `let` over them (same expression).
+                cmd = "let %s = %s" % (toks[2].lower(), pm.group(2).strip())
+            else:
+                cmd = "meas " + s.split(None, 1)[1]
+            deck.meas.append((toks[1].lower(), toks[2].lower(), cmd))
             continue
         if m and m.group(1) == "param":
             for k, v in parse_params(s[len(".param"):]).items():

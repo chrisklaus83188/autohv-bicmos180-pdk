@@ -199,6 +199,12 @@ def gate_l5() -> list[str]:
         ".param case=-1\n.param c_NMOS5V0=2\n": False,
         ".param case=4\n.param c_NMOS5V0=0\n": False,
         ".param case=0\n": False,
+        # sequence forms: selectors set only after case=-1 are legal ...
+        ".control\nalterparam case=1\nreset\ntran 1n 2n\nalterparam case=-1\n"
+        "alterparam c_NMOS5V0=2\nreset\ntran 1n 2n\n.endc\n": False,
+        # ... but a case != -1 run after the selectors were set is not
+        ".control\nalterparam case=-1\nalterparam c_NMOS5V0=2\nreset\ntran 1n 2n\n"
+        "alterparam case=1\nreset\ntran 1n 2n\n.endc\n": True,
     }
     bad = []
     for text, reject in cases.items():

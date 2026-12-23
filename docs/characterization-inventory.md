@@ -605,7 +605,7 @@ audit re-measures, this is a known fork in the record.
     roughly 3× smaller. The 200 V part ends up better-matched than the 20 V part. The two sets look
     like they came from different generator passes (corroborated by cosmetic formatting differences:
     `NDMOS40V_INT` writes `a=0.30`/`rb=0.10` where 20/60/120 write `0.3`/`0.1`).
-12. **`Rcond g_int s 1e6` is a 1 MΩ DC leakage path from gate to source on every VDMOS** — ~5 µA of
+12. **[Resolved 2026-12-22, D-2026-12-22-14: Rcond is now 1e9, ~5 nA at 5 V.]** **`Rcond g_int s 1e6` is a 1 MΩ DC leakage path from gate to source on every VDMOS** — ~5 µA of
     static gate current at 5 V drive, which a real MOS gate does not have. It exists purely as a
     matrix-conditioning fix and is not flagged as a modelling artefact anywhere outside the inline
     comment. (The CHANGELOG's leakage figure of ~5 nA is computed against `DVTH_MM` (~5 mV), not
@@ -661,7 +661,7 @@ audit re-measures, this is a known fork in the record.
     so a golden regenerated on CI would still claim 45.2.
 24. **A third party's home directory is hardcoded in 69 places across 37 files** — all referencing
     user `christopherklaus` (`/Users/christopherklaus/Documents/ngspice/autohv-bicmos180-pdk` or
-    `C:/Users/christopherklaus/AppData/Local/Temp`). 65 of them stem from one line,
+    `C:/Users/<user>/AppData/Local/Temp`). 65 of them stem from one line,
     `circuits/current_mirror_char/mirror_lib.py:20`, which stamps the path into all 32 generated
     netlists — **so none of the `current_mirror_char` decks run on this machine as committed**, even
     though the directory is otherwise the most reproducible in the tree. Two of the remaining four are

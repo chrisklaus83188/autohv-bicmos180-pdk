@@ -1,9 +1,11 @@
 # Sizing Guide -- AutoHV BiCMOS180 PDK
 
 **What sizes make sense at uA-level currents and nominal supplies.** MOS rows from the
-characterization harness (diode-connected mirror, gm/Id ~ 6); R/C/BJT analytical from the
-grounded sheet/density/mismatch values. TT / 27 C at class-nominal supply. Regenerated from the
-final phase-4 model state -- **no known-optimistic columns**. BSIM3 rows are drawn at
+characterization harness (diode-connected mirror, gm/Id ~ 6); R/C/BJT from the measured
+sheet resistance, density, Is and beta and the statistical model's mismatch closed forms
+(`models/stat_model.json`). TT / 27 C at class-nominal supply. Nothing in this guide is typed.
+MOS sigma(dI/I) is a Monte Carlo of the matched pair at the drawn width (`tools/mc_driver.py`,
+mismatch, seed 0, scrambled Sobol, N = 200), so it includes Vth, beta, W and L mismatch. BSIM3 rows are drawn at
 **L = 1.0 um (2xLmin-class, analog default)**; VDMOS at the process cell (200 V at L_REF = 8 um).
 
 **How to choose:** MOS -- your device + bias current gives the **mirror** width W (gm/Id ~ 6);
@@ -28,52 +30,52 @@ W is Wmin-clamped to the fab floor where the gm/Id-6 width falls below it (\*).
 
 | device | supply | fab Wmin (um) | min matched W (sig<20%) | I(lo) W/Vgs/gmId/sig | I(mid) W/Vgs/gmId/sig | I(hi) W/Vgs/gmId/sig |
 |---|---|---|---|---|---|---|
-| NDMOS20V | 10.0V | 3 | 1.11 | 10uA: 3.0um \* / 1.289 / 5.89 / 12.17% | 100uA: 13.4um / 1.304 / 6.37 / 6.24% | 1000uA: 106.2um / 1.346 / 5.72 / 1.99% |
-| NDMOS40V | 10.0V | 3 | 1.25 | 10uA: 3.0um \* / 1.346 / 5.88 / 12.9% | 100uA: 13.4um / 1.363 / 6.39 / 6.64% | 1000uA: 106.2um / 1.408 / 5.74 / 2.12% |
-| NDMOS60V | 10.0V | 3 | 1.4 | 10uA: 3.0um \* / 1.403 / 5.87 / 13.64% | 100uA: 13.4um / 1.422 / 6.4 / 7.05% | 1000uA: 106.2um / 1.47 / 5.76 / 2.25% |
-| NDMOS80V | 10.0V | 3 | 1.54 | 10uA: 3.0um \* / 1.463 / 5.85 / 14.35% | 100uA: 13.4um / 1.485 / 6.4 / 7.44% | 1000uA: 106.2um / 1.536 / 5.77 / 2.38% |
-| NDMOS120V | 10.0V | 3 | 1.71 | 10uA: 3.0um \* / 1.532 / 5.84 / 15.08% | 100uA: 13.4um / 1.558 / 6.42 / 7.86% | 1000uA: 106.2um / 1.616 / 5.8 / 2.52% |
-| NDMOS200V | 10.0V | 3 | 2.05 | 10uA: 3.0um \* / 1.605 / 5.82 / 16.53% | 100uA: 13.4um / 1.635 / 6.43 / 8.66% | 1000uA: 106.2um / 1.701 / 5.81 / 2.77% |
-| PDMOS20V | 10.0V | 3 | 1.31 | 10uA: 4.7um / 1.306 / 6.39 / 10.5% | 100uA: 37.7um / 1.359 / 6.1 / 3.56% | 1000uA: 388.1um / 1.356 / 6.23 / 1.13% |
-| PDMOS40V | 10.0V | 3 | 1.47 | 10uA: 4.7um / 1.357 / 6.37 / 11.13% | 100uA: 37.7um / 1.411 / 6.12 / 3.79% | 1000uA: 388.1um / 1.408 / 6.25 / 1.21% |
-| PDMOS60V | 10.0V | 3 | 1.63 | 10uA: 4.7um / 1.419 / 6.35 / 11.75% | 100uA: 37.7um / 1.48 / 6.13 / 4.02% | 1000uA: 388.1um / 1.477 / 6.27 / 1.28% |
-| PDMOS80V | 10.0V | 3 | 1.81 | 10uA: 4.7um / 1.476 / 6.33 / 12.35% | 100uA: 37.7um / 1.543 / 6.14 / 4.25% | 1000uA: 299.5um / 1.594 / 5.52 / 1.36% |
-| PDMOS120V | 10.0V | 3 | 1.99 | 10uA: 4.7um / 1.541 / 6.31 / 12.97% | 100uA: 37.7um / 1.616 / 6.16 / 4.49% | 1000uA: 299.5um / 1.674 / 5.55 / 1.44% |
-| PDMOS200V | 10.0V | 3 | 2.39 | 10uA: 4.7um / 1.621 / 6.28 / 14.2% | 100uA: 37.7um / 1.708 / 6.17 / 4.95% | 1000uA: 299.5um / 1.776 / 5.57 / 1.58% |
-| NMOS1V8 | 1.8V | 0.22 | 0.17 | 1uA: 1.0um / 0.694 / 16.86 / 8.28% | 10uA: 1.3um / 0.883 / 6.37 / 2.77% | 100uA: 10.3um / 0.86 / 5.67 / 0.87% |
-| PMOS1V8 | 1.8V | 0.22 | 0.06 | 1uA: 1.0um / 0.832 / 10.01 / 4.91% | 10uA: 3.7um / 0.925 / 5.8 / 1.5% | 100uA: 37.7um / 0.875 / 6.01 / 0.48% |
-| NMOS3V3 | 3.3V | 0.3 | 0.13 | 1uA: 1.0um / 0.983 / 12.86 / 7.21% | 10uA: 2.2um / 1.126 / 5.77 / 2.21% | 100uA: 22.4um / 1.035 / 6.01 / 0.72% |
-| PMOS3V3 | 3.3V | 0.3 | 0.04 | 1uA: 1.0um / 1.187 / 7.22 / 4.05% | 10uA: 6.1um / 1.18 / 5.57 / 1.27% | 100uA: 63.2um / 1.124 / 5.75 / 0.41% |
-| NMOS5V0 | 5.0V | 0.4 | 0.45 | 1uA: 1.0um / 1.366 / 8.61 / 13.29% | 10uA: 4.7um / 1.36 / 5.7 / 4.08% | 100uA: 48.8um / 1.264 / 5.91 / 1.32% |
-| PMOS5V0 | 5.0V | 0.4 | 0.19 | 1uA: 1.3um / 1.578 / 5.55 / 7.58% | 10uA: 13.4um / 1.413 / 5.9 / 2.51% | 100uA: 137.6um / 1.364 / 6.06 / 0.8% |
-| NMOS12V | 12.0V | 0.22 | 1.91 | 1uA: 2.8um / 2.059 / 6.3 / 16.45% | 10uA: 22.4um / 1.794 / 5.73 / 5.31% | 100uA: 231.1um / 1.716 / 5.85 / 1.69% |
-| PMOS12V | 12.0V | 0.22 | 1.88 | 1uA: 6.1um / 2.143 / 6.25 / 11.06% | 10uA: 63.2um / 1.93 / 6.43 / 3.55% | 100uA: 503.0um / 1.94 / 5.79 / 1.13% |
+| NDMOS20V | 10.0V | 3 | 2.86 | 10uA: 3.0um \* / 1.308 / 6.37 / 19.52% | 100uA: 10.3um / 1.326 / 6.07 / 6.29% | 1000uA: 106.2um / 1.32 / 6.16 / 1.99% |
+| NDMOS40V | 10.0V | 3 | 2.97 | 10uA: 3.0um \* / 1.369 / 6.4 / 19.89% | 100uA: 10.3um / 1.387 / 6.09 / 6.26% | 1000uA: 106.2um / 1.381 / 6.18 / 1.99% |
+| NDMOS60V | 10.0V | 3 | 3.05 | 10uA: 3.0um \* / 1.43 / 6.42 / 20.18% | 100uA: 10.3um / 1.449 / 6.12 / 6.22% | 1000uA: 106.2um / 1.443 / 6.21 / 1.97% |
+| NDMOS80V | 10.0V | 3 | 3.06 | 10uA: 3.0um \* / 1.495 / 6.42 / 20.19% | 100uA: 10.3um / 1.516 / 6.12 / 6.05% | 1000uA: 106.2um / 1.51 / 6.21 / 1.92% |
+| NDMOS120V | 10.0V | 3 | 2.84 | 10uA: 3.0um \* / 1.573 / 6.45 / 19.47% | 100uA: 10.3um / 1.597 / 6.16 / 5.57% | 1000uA: 106.2um / 1.59 / 6.25 / 1.77% |
+| NDMOS200V | 10.0V | 3 | 2.83 | 10uA: 3.0um \* / 1.656 / 6.47 / 19.44% | 100uA: 10.3um / 1.684 / 6.17 / 5.32% | 1000uA: 106.2um / 1.675 / 6.26 / 1.69% |
+| PDMOS20V | 10.0V | 3 | 1.12 | 10uA: 3.0um \* / 1.384 / 5.71 / 12.2% | 100uA: 29.1um / 1.379 / 5.8 / 3.85% | 1000uA: 299.5um / 1.374 / 5.89 / 1.22% |
+| PDMOS40V | 10.0V | 3 | 1.22 | 10uA: 3.0um \* / 1.437 / 5.74 / 12.77% | 100uA: 29.1um / 1.431 / 5.83 / 4.03% | 1000uA: 299.5um / 1.426 / 5.92 / 1.27% |
+| PDMOS60V | 10.0V | 3 | 1.05 | 10uA: 3.0um \* / 1.513 / 5.77 / 11.84% | 100uA: 29.1um / 1.506 / 5.86 / 3.72% | 1000uA: 299.5um / 1.5 / 5.94 / 1.18% |
+| PDMOS80V | 10.0V | 3 | 1.0 | 10uA: 3.0um \* / 1.58 / 5.78 / 11.53% | 100uA: 29.1um / 1.573 / 5.87 / 3.62% | 1000uA: 299.5um / 1.567 / 5.95 / 1.15% |
+| PDMOS120V | 10.0V | 3 | 0.84 | 10uA: 3.0um \* / 1.662 / 5.81 / 10.61% | 100uA: 29.1um / 1.655 / 5.9 / 3.32% | 1000uA: 299.5um / 1.647 / 5.99 / 1.05% |
+| PDMOS200V | 10.0V | 3 | 0.74 | 10uA: 3.0um \* / 1.766 / 5.83 / 9.95% | 100uA: 29.1um / 1.757 / 5.92 / 3.11% | 1000uA: 299.5um / 1.749 / 6.0 / 0.99% |
+| NMOS1V8 | 1.8V | 0.22 | 0.2 | 1uA: 1.0um / 0.615 / 17.08 / 8.87% | 10uA: 1.1um / 0.826 / 6.02 / 3.64% | 100uA: 10.3um / 0.836 / 5.71 / 1.17% |
+| PMOS1V8 | 1.8V | 0.22 | 0.1 | 1uA: 1.0um / 0.749 / 10.26 / 6.15% | 10uA: 3.7um / 0.874 / 5.9 / 2.16% | 100uA: 37.7um / 0.867 / 6.02 / 0.68% |
+| NMOS3V3 | 3.3V | 0.3 | 0.2 | 1uA: 1.0um / 0.858 / 13.1 / 8.76% | 10uA: 2.2um / 1.027 / 5.89 / 3.08% | 100uA: 22.4um / 1.016 / 6.04 / 0.98% |
+| PMOS3V3 | 3.3V | 0.3 | 0.09 | 1uA: 1.0um / 1.058 / 7.44 / 5.88% | 10uA: 6.1um / 1.125 / 5.64 / 1.94% | 100uA: 63.2um / 1.117 / 5.76 / 0.61% |
+| NMOS5V0 | 5.0V | 0.4 | 0.15 | 1uA: 1.0um / 1.168 / 8.85 / 7.61% | 10uA: 4.7um / 1.259 / 5.79 / 2.49% | 100uA: 48.8um / 1.25 / 5.92 / 0.79% |
+| PMOS5V0 | 5.0V | 0.4 | 0.09 | 1uA: 1.3um / 1.382 / 5.6 / 5.14% | 10uA: 13.4um / 1.361 / 5.8 / 1.64% | 100uA: 137.6um / 1.354 / 5.92 / 0.52% |
+| NMOS12V | 12.0V | 0.22 | 0.25 | 1uA: 3.7um / 1.709 / 5.8 / 5.28% | 10uA: 37.7um / 1.691 / 5.91 / 1.67% | 100uA: 388.1um / 1.685 / 5.99 / 0.53% |
+| PMOS12V | 12.0V | 0.22 | 0.31 | 1uA: 8.0um / 1.935 / 5.62 / 3.94% | 10uA: 106.2um / 1.88 / 6.39 / 1.2% | 100uA: 844.6um / 1.917 / 5.79 / 0.39% |
 
 ### DNMOS20V (depletion) -- Vgs=0 self-biased current source
-Idss = **106.353 uA/um** at Vgs=0. Not a mirror-Vov device; size for self-biased duty:
+Idss = **118.44 uA/um** at Vgs=0. Not a mirror-Vov device; size for self-biased duty:
 
 | target I | W (Vgs=0) | sigma(dI/I) | note |
 |---|---|---|---|
-| 1 uA | 3.0 um | 36.9% | W<3um: clamp to fab floor 3um + source-degen R to trim Idss to target |
-| 10 uA | 3.0 um | 11.67% | W<3um: clamp to fab floor 3um + source-degen R to trim Idss to target |
-| 100 uA | 3.0 um | 3.69% | W<3um: clamp to fab floor 3um + source-degen R to trim Idss to target |
+| 1 uA | 3.0 um | 2.09% | W<3um: clamp to fab floor 3um + source-degen R to trim Idss to target |
+| 10 uA | 3.0 um | 2.09% | W<3um: clamp to fab floor 3um + source-degen R to trim Idss to target |
+| 100 uA | 3.0 um | 2.09% | W<3um: clamp to fab floor 3um + source-degen R to trim Idss to target |
 
 ## Resistors -- default RPOLY_HI (precision poly)
 
 | target | layer | squares | area (um2) | min area (sig<1%) | sigma(dR/R) | tc1 (ppm/C) | drift -40..150C | area-saving alt |
 |---|---|---|---|---|---|---|---|---|
-| 1000 Ohm | **RPOLY_HI** | 0.8 | 3.0 | 2.25 | 0.82% | -1400 | -26.6% | RNWELL 0.6sq (WARN: 76.0% drift, structural VCR -- off signal only) |
-| 10000 Ohm | **RPOLY_HI** | 8.3 | 33.0 | 2.25 | 0.26% | -1400 | -26.6% | RNWELL 5.6sq (WARN: 76.0% drift, structural VCR -- off signal only) |
-| 100000 Ohm | **RPOLY_HI** | 83.3 | 333.0 | 2.25 | 0.08% | -1400 | -26.6% | RNWELL 55.6sq (WARN: 76.0% drift, structural VCR -- off signal only) |
-| 1e+06 Ohm | **RPOLY_HI** | 833.3 | 3333.0 | 2.25 | 0.03% | -1400 | -26.6% | RNWELL 555.6sq (WARN: 76.0% drift, structural VCR -- off signal only) |
+| 1000 Ohm | **RPOLY_HI** | 0.8 | 3.0 | 1.13 | 0.58% | -1342 | -25.5% | RNWELL 0.6sq (WARN: 81.26% drift, structural VCR -- off signal only) |
+| 10000 Ohm | **RPOLY_HI** | 8.3 | 33.0 | 1.13 | 0.18% | -1342 | -25.5% | RNWELL 5.5sq (WARN: 81.26% drift, structural VCR -- off signal only) |
+| 100000 Ohm | **RPOLY_HI** | 83.2 | 333.0 | 1.13 | 0.06% | -1342 | -25.5% | RNWELL 55.5sq (WARN: 81.26% drift, structural VCR -- off signal only) |
+| 1e+06 Ohm | **RPOLY_HI** | 832.3 | 3329.0 | 1.13 | 0.02% | -1342 | -25.5% | RNWELL 554.7sq (WARN: 81.26% drift, structural VCR -- off signal only) |
 
 ## Capacitors
 
 | target | layer | area (um2) | side (um) | min area (sig<1%) | sigma(dC/C) | matching bits | fringe share |
 |---|---|---|---|---|---|---|---|
-| 0.1pF | CMIM_HI | 50.0 | 7.1 | 0.56 | 0.106% | 8.1 | 1.84% |
-| 1pF | CMIM_HI | 500.0 | 22.4 | 0.56 | 0.034% | 9.8 | 0.59% |
-| 10pF | CMIM_HI | 5000.0 | 70.7 | 0.56 | 0.011% | 11.4 | 0.19% |
+| 0.1pF | CMIM_HI | 49.9 | 7.1 | 0.23 | 0.073% | 8.6 | 1.83% |
+| 1pF | CMIM_HI | 499.3 | 22.3 | 0.23 | 0.026% | 10.1 | 0.59% |
+| 10pF | CMIM_HI | 4993.3 | 70.7 | 0.23 | 0.011% | 11.3 | 0.19% |
 
 ### Fringe share at minimum geometry
 
@@ -81,10 +83,10 @@ Capacitance is `cj*area + cjsw*perimeter`, with the outline fringe derived from 
 
 | layer | density (fF/um2) | fringe share at min geometry |
 |---|---|---|
-| CMIM_HI | 2.0 | 6.2% |
-| CMIM_STD | 1.0 | 11.7% |
-| CMOM | 0.35 | 27.5% |
-| CFRINGE | 0.18 | 42.5% |
+| CMIM_HI | 2.0027 | 6.2% |
+| CMIM_STD | 1.0027 | 11.7% |
+| CMOM | 0.3527 | 27.4% |
+| CFRINGE | 0.1827 | 42.1% |
 
 **Do not instantiate a matching-critical capacitor at minimum geometry.** That is physics, not a modelling artefact: a 2 um plate over a ~370 nm effective dielectric is necessarily fringe-dominated, and the fringe matches worse than the plate. Size from the table above, which picks area for the target sigma.
 
@@ -92,11 +94,11 @@ Capacitance is `cj*area + cjsw*perimeter`, with the outline fringe derived from 
 
 | device | 10uA Vbe/beta | 100uA Vbe/beta | 1mA Vbe/beta | pair sig(dVbe) | eff fT |
 |---|---|---|---|---|---|
-| NPN_LV | 0.637/140 | 0.696/140 | 0.756/140 | 0.15 mV | ~1 GHz-class |
-| PNP_LAT | 0.601/35 | 0.661/35 | 0.72/35 | 0.15 mV | ~1 GHz-class |
-| NPN_HV | 0.678/80 | 0.738/80 | 0.797/80 | 0.15 mV | ~1 GHz-class |
-| PNP_HV | 0.655/18 | 0.714/18 | 0.774/18 | 0.15 mV | ~1 GHz-class |
+| NPN_LV | 0.637/113 | 0.696/113 | 0.756/113 | 0.14 mV | ~1 GHz-class |
+| PNP_LAT | 0.601/31 | 0.66/31 | 0.72/31 | 0.14 mV | ~1 GHz-class |
+| NPN_HV | 0.678/62 | 0.738/62 | 0.797/62 | 0.14 mV | ~1 GHz-class |
+| PNP_HV | 0.655/16 | 0.714/16 | 0.774/16 | 0.14 mV | ~1 GHz-class |
 
 ---
 
-*Machine-readable: `docs/sizing-guide.json` (v5.0-v2.2-defaults). Regenerate: `sizing_guide.py {vdmos,bsim}` then `gen_sizing_docs.py`.*
+*Machine-readable: `docs/sizing-guide.json` (v6.0-v3-stats). Regenerate: `sizing_guide.py {vdmos,bsim}` then `gen_sizing_docs.py`.*

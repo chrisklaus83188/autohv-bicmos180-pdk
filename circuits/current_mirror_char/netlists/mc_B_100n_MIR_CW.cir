@@ -1,0 +1,37 @@
+.title mc_B_100n_MIR_CW
+.include "../../../autohv_bicmos180_case.lib"
+.param case=0 MM_ON=0 MMS=0.0
+.options temp=27
+Vdd vdd 0 5
+Iin ng 0 1e-07
+Xin nA ng vdd vdd PMOS5V0 W=8.76825e-07 L=2e-06 M=1
+Xincw ng ncw nA vdd PMOS5V0 W=8.76825e-07 L=2e-06 M=1
+Vbcw vdd ncw 1.9
+Xout nB ng vdd vdd PMOS5V0 W=8.76825e-07 L=2e-06 M=1
+Xoutcw nout ncw nB vdd PMOS5V0 W=8.76825e-07 L=2e-06 M=1
+Vout nout 0 0
+.dc Vout 0 5 0.1
+.meas dc i_mid FIND i(Vout) AT=2.5
+.meas dc ib00 FIND i(Vout) AT=0
+.meas dc ib01 FIND i(Vout) AT=0.1
+.meas dc ib02 FIND i(Vout) AT=0.2
+.meas dc ib03 FIND i(Vout) AT=0.3
+.meas dc ib04 FIND i(Vout) AT=0.4
+.meas dc ib05 FIND i(Vout) AT=0.5
+.meas dc ib06 FIND i(Vout) AT=0.6
+.meas dc ib07 FIND i(Vout) AT=0.7
+.meas dc ib08 FIND i(Vout) AT=0.8
+.meas dc ib09 FIND i(Vout) AT=0.9
+.meas dc ib10 FIND i(Vout) AT=1
+.meas dc ib11 FIND i(Vout) AT=1.1
+.meas dc ib12 FIND i(Vout) AT=1.2
+.meas dc ib13 FIND i(Vout) AT=1.3
+.meas dc ib14 FIND i(Vout) AT=1.4
+.meas dc ib15 FIND i(Vout) AT=1.5
+.meas dc ib16 FIND i(Vout) AT=1.6
+.meas dc ib17 FIND i(Vout) AT=1.7
+.meas dc ib18 FIND i(Vout) AT=1.8
+.meas dc ib19 FIND i(Vout) AT=1.9
+.meas dc ib20 FIND i(Vout) AT=2
+.meas dc lam_eff param='-(((-1)*ib00 + (-0.9)*ib01 + (-0.8)*ib02 + (-0.7)*ib03 + (-0.6)*ib04 + (-0.5)*ib05 + (-0.4)*ib06 + (-0.3)*ib07 + (-0.2)*ib08 + (-0.1)*ib09 + (0.1)*ib11 + (0.2)*ib12 + (0.3)*ib13 + (0.4)*ib14 + (0.5)*ib15 + (0.6)*ib16 + (0.7)*ib17 + (0.8)*ib18 + (0.9)*ib19 + (1)*ib20)/7.7)/((ib00 + ib01 + ib02 + ib03 + ib04 + ib05 + ib06 + ib07 + ib08 + ib09 + ib10 + ib11 + ib12 + ib13 + ib14 + ib15 + ib16 + ib17 + ib18 + ib19 + ib20)/21)'
+.end

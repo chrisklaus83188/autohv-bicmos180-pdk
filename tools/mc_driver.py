@@ -2,7 +2,7 @@
 """External Monte Carlo for the AutoHV PDK (brief v3 S6). ngspice has no MC directive.
 
     python tools/mc_driver.py --deck x.cir --mode {mismatch,process,both,sensitivity}
-        [--sens-of {mismatch,process,both}] --analysis {op,tran,ac}
+        [--sens-of {mismatch,process,both}] --analysis {op,dc,tran,ac}
         [--probe NAME=EXPR ...] --n 200 --seed 0 [--scheme {sobol,lhs,iid}]
         [--at-case K | --at-groups G=s,...] [--spec NAME:LO:HI ...] --out r.json
 
@@ -22,7 +22,8 @@ HOW
   One ngspice invocation: per sample `alterparam` -> `reset` -> analysis -> measures. The
   deck's own analysis card supplies the analysis for tran/ac; its .meas cards become
   control-mode `meas` commands. `op` reads `--probe NAME=EXPR` (or `*@probe NAME EXPR`
-  lines in the deck) through `print` at 10 digits. Every sample's z-row is in the output,
+  lines in the deck) through `print` at 10 digits. `dc`, like tran and ac, runs the deck's
+  own `.dc` card and its `.meas dc` cards. Every sample's z-row is in the output,
   so any sample can be re-run by hand.
 
 FAILURES
@@ -185,7 +186,9 @@ def parse_args(argv=None):
                     required=True)
     ap.add_argument("--sens-of", choices=("mismatch", "process", "both"), default="mismatch",
                     help="which columns --mode sensitivity steps (default mismatch)")
-    ap.add_argument("--analysis", choices=("op", "tran", "ac"), default="op")
+    ap.add_argument("--analysis", choices=("op", "dc", "tran", "ac"), default="op",
+                    help="op reads --probe/*@probe; dc, tran and ac run the deck's own "
+                         "card and its .meas cards (dc added 2026-12-22)")
     ap.add_argument("--probe", action="append", default=[],
                     help="NAME=EXPR, an ngspice vector expression read after the analysis")
     ap.add_argument("--n", type=int, default=200)

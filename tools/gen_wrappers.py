@@ -410,8 +410,20 @@ def dio_wrapper(dev: str, keep: list, lm: dict, n: float,
     Only one term: `area` scales Is exactly, and the diode has no beta. A_IS comes from
     A_VBE/(n*V_T) with the card's own n, so a Schottky (n = 1.08) and a 24 V Zener
     (n = 1.22) get different coefficients from the same declared voltage.
+
+    The Zeners' breakdown tempco is an authored series source (`*KEEPLINE B_tc c ci`,
+    the built-in D model ignores tbv1 in ngspice-45); when one is present the diode
+    connects to ci. Phase 3h (8900a64) dropped these lines (the bodies were generated without
+    passing *KEEPLINE through) and every Zener lost its BV tempco: DZ_12V measured
+    -0.88 mV/C against +7.12 before; restored 2026-12-22.
     """
     s_is, _ = junction_sigmas(dev, lm, n)
+    tc = [k[len("*KEEPLINE "):] for k in keep
+          if k.startswith("*KEEPLINE ") and k[len("*KEEPLINE "):].startswith("B_tc ")]
+    unknown = [k for k in keep if k.startswith("*KEEPLINE ")
+               and not k[len("*KEEPLINE "):].startswith("B_tc ")]
+    if unknown:
+        raise ValueError("%s: *KEEPLINE the diode wrapper does not place: %s" % (dev, unknown))
     body = [".subckt %s a c params: AREA=%s M=1 Z_IS=0" % (dev, a_def)]
     body += ["* " + k[len("*KEEP"):].lstrip() for k in keep if k.startswith("*KEEP ")]
     body += [
@@ -420,9 +432,10 @@ def dio_wrapper(dev: str, keep: list, lm: dict, n: float,
         ".param DIS={MM_ON*AGAUSS(0, %s/sqrt(AUM2%s), 1) + Z_IS*%s/sqrt(AUM2%s)}"
         % (fmt(s_is), GUARD, fmt(s_is), GUARD),
         ".param AREAEFF={AREA*M*(1+DIS)}",
-        "D0 a c %s_INT area={AREAEFF}" % dev,
-        ".ends %s" % dev,
     ]
+    body += tc
+    body += ["D0 a %s %s_INT area={AREAEFF}" % ("ci" if tc else "c", dev),
+             ".ends %s" % dev]
     return body
 
 
@@ -634,6 +647,26 @@ def generate() -> str:
     return "\n".join(out) + "\n"
 
 
+def keepline_losses(template: str, generated: str) -> list[str]:
+    """Every authored `*KEEPLINE` must survive into the library. A line is matched on its
+    first two tokens (the element name and its first node, or `.param NAME=value`), so a
+    deliberate node re-point -- BVCR's far node moves to `nh` -- still matches, while a
+    line no wrapper emitter placed does not. Counted per key, so a line emitted for one
+    device cannot cover the same line lost from another. Phase 3h lost all three Zener
+    B_tc sources this way, and nothing noticed for two months."""
+    from collections import Counter
+
+    def key(line: str) -> tuple:
+        return tuple(line.split(None, 2)[:2])
+
+    want = Counter(key(l[len("*KEEPLINE "):]) for l in template.splitlines()
+                   if l.startswith("*KEEPLINE "))
+    have = Counter(key(l) for l in generated.splitlines()
+                   if l.strip() and not l.startswith("*"))
+    return ["%s x%d (emitted %d)" % (" ".join(k), n, have[k])
+            for k, n in sorted(want.items()) if have[k] < n]
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -642,6 +675,12 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
 
     text = generate()
+    lost = keepline_losses(TEMPLATE.read_text(encoding="utf-8"), text)
+    if lost:
+        print("error: *KEEPLINE lines the generator did not place:")
+        for l in lost:
+            print("   ", l)
+        return 1
     if args.check:
         if LIB.read_text(encoding="utf-8") != text:
             print("stale: %s differs from the generator output" % LIB.name)

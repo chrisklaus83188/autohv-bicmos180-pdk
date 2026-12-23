@@ -1,0 +1,22 @@
+{
+  "MIR_CW": {
+    "gain_vddhalf": 1.0001280399999999,
+    "lambda_eff": 9.458659742896964e-05,
+    "vmax_1pct": 4.700579527195722,
+    "vmax_0p1pct": 4.556559725966377
+  },
+  "MIR_CW_SB": {
+    "gain_vddhalf": 1.00314828,
+    "lambda_eff": 0.0023744582063345275,
+    "vmax_1pct": 4.12902066010675,
+    "vmax_0p1pct": 0.358860584662092
+  },
+  "_provenance": {
+    "model_tag": "v3.0-stats",
+    "ngspice_version": "ngspice-45",
+    "design": "B_10u",
+    "vdd": 5.0,
+    "corner": "TT",
+    "temp_C": 27
+  }
+}

@@ -1,5 +1,46 @@
 ## [unreleased] -- corners set shared variables; process MC through the driver; every declared term reaches its card
 
+### 2026-12-22 -- Phase 7: consumers regenerated on v3.0-stats; native PROC_ON gone from the tree
+
+- **PDK fix: Zener BV tempco restored (D-2026-12-22-10).** Phase 3h's generated diode wrappers
+  had dropped all three `B_tc` sources: DZ_12V read -0.88 mV/K, against +7.12. They are
+  restored with their pre-3h values. `gen_wrappers.py` now fails if any template `*KEEPLINE`
+  is missing from the output.
+- **PDK fix: VDMOS `Rcond g_int s` 1e6 -> 1e9 (D-2026-12-22-14).** At 1e6 each DMOS gate drew
+  V_gs/1 MΩ ≈ 1.3 µA, so a 10 µA mirror with three gates mirrored 6.55 µA; it now mirrors
+  10.60 µA. The singular-matrix fix is kept: the 4-front-end acceptance test converges and
+  `multi_mirror_floating` gives TRAN_OK. `rcond_gate_current` is now 5.0 nA at 5 V (was
+  5.0 µA). Nothing else in the characterization moved.
+- **Characterization regenerated** (561 measurements, as in July). The harness had broken at the
+  September rename: 26 VDMOS block errors, the 12 V L = 1 µm companion never run, and DNMOS20V
+  filed under "Other". BJT and resistor corner spreads were measured on presets that cannot
+  move them, so they read 0. Both are fixed (D-2026-12-22-11).
+  - Scorecard: hard-fail 24 (July 20), warn 63, pass 306. The 4 new hard-fails are VDMOS
+    `cgdmin_per_cell` at 8.6–9.4 fF against a 1–8.6 fF band. That is the 13 -> 11 nm oxide
+    (x1.182), and the anchor's basis still assumes 13 nm.
+  - MC figures come from `tools/mc_driver.py` (seed 0, Sobol). 12 V devices use Lmin from
+    `device_limits.csv` (0.5 µm, was 0.15).
+- **Sizing guide regenerated** from measured data. Typed constants are replaced by values read
+  from the CSV, the results JSON and the stat-model closed forms, and MC σ is taken at the
+  device's minimum width.
+- **`tools/mc_driver.py --analysis dc`**, and `.meas ... param='expr'` measures (emitted as a
+  control-mode `let` over the earlier measures).
+- **Current mirror (D-2026-12-22-13):**
+  - DC, phase 0 and MC regenerated, with the geometry held fixed.
+  - MC runs through the driver, in mismatch and process + mismatch modes.
+  - The differential Z_VT pair is added.
+  - Six report tables are now generated.
+  - Finding: the self-biased wide-swing build gives V_out,max 4.13 V, not the quoted 4.50.
+- **Delay/pulse cells (D-2026-12-22-12):**
+  - PVT gains two RC-extremal points (`SS_RC`, `FF_RC`).
+  - MC is driver process + mismatch.
+  - The sizing record is untouched.
+- **`circuits/mc_mismatch_check`** is marked as the frozen v2.2 "before" evidence; preflight
+  treats its results as history.
+- **No machine paths in committed output:** relative `.include` in decks, and the ngspice
+  name/version instead of its path in JSON. Two docs are redacted. 61 orphaned generated files
+  are removed.
+
 ### 2026-12-22 -- Phase 6 documents
 
 - **New:** `docs/mc-application-note.md` (how to run MC, sensitivity and corners; what M, NF, NS

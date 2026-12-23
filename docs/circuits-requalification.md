@@ -333,7 +333,7 @@ identical netlists). Staleness register: both delay entries cleared.
   **basename** to `wrdata` and running with `cwd=RAW`.
 - **Two riders in `pdk_validation/`** (the "two remaining hardcoded paths"): `wrdata` output paths in
   `bjt_avalanche_stress/dc_sweep_through_breakdown.cir` and `switched_cap_audit/sample_and_hold.cir`,
-  both hardcoded to `C:/Users/christopherklaus/AppData/Local/Temp/…` — made relative (bare basename).
+  both hardcoded to `C:/Users/<user>/AppData/Local/Temp/…` — made relative (bare basename).
 
 ### Re-measure (DC verify + MC re-sign at reduced N)
 

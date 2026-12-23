@@ -16,7 +16,7 @@ FoM keys match docs/anchor-values.json exactly, plus these extra diagnostic
 keys which carry the audit's assertions and have no anchor band:
 
     bv_corner_<FF|SS|FS|SF>       breakdown at the four non-TT corners
-    rcond_gate_current            KNOWN ARTIFACT (Rcond g_int s 1e6)
+    rcond_gate_current            KNOWN ARTIFACT (Rcond g_int s, value read from the lib)
     cap_reconciliation_ndmos200   the inventory 6.3 fork (NDMOS200V only)
 
 Port order is `d g s` -- there is NO bulk pin on any VDMOS wrapper. Only
@@ -56,11 +56,12 @@ Read-only with respect to the PDK: this module writes decks and results only.
 from __future__ import annotations
 
 import math
+import re
 
 from char_lib import (header, run_deck, deck_path, parse_dc_sweep, parse_prints,
                       ngspice_errored, Collector, vth_max_gm,
                       subthreshold_slope, linfit, cap_from_ac, tempco_ppm,
-                      mc_run, CORNER_CASE, load_anchors)
+                      driver_mc, local_mismatch, CORNER_CASE, load_anchors)
 
 DEVICES = ["NDMOS20V", "PDMOS20V", "DNMOS20V",
            "NDMOS40V", "PDMOS40V",
@@ -72,7 +73,7 @@ DEVICES = ["NDMOS20V", "PDMOS20V", "DNMOS20V",
 SUBDIR = "vdmos"
 
 CAP_FREQ = 1.0e6          # AC probe frequency for every capacitance extraction
-MC_N = 200                # Monte Carlo samples (one ngspice process each)
+MC_N = 200                # Monte Carlo samples (tools/mc_driver.py, seed 0)
 W_UM = 10.0               # W_REF: every measurement is on the reference cell
 VOV_STRONG = 4.0          # the "Vov = +4 V" bias called for by idsat/ron
 BV_COMPLIANCE_A = 1.0e-6  # |Id| defining breakdown
@@ -81,17 +82,10 @@ BV_COMPLIANCE_A = 1.0e-6  # |Id| defining breakdown
 # measured Ron into a specific on-resistance.
 PITCH_UM = {20: 5.0, 40: 7.0, 60: 9.0, 80: 11.0, 120: 15.0, 200: 22.0}
 
-# The wrapper's own DVTH_MM 3-sigma coefficient, read from
-# autohv_bicmos180_case.lib, and which mismatch ladder it belongs to
-# (audit 2.6: ladder A is the physical one, ladder B is ~3x optimistic).
-MM_3SIGMA = {
-    "NDMOS20V": (0.024, "A"), "PDMOS20V": (0.024, "A"), "DNMOS20V": (0.024, "A"),
-    "NDMOS40V": (0.0085, "B"), "PDMOS40V": (0.0085, "B"),
-    "NDMOS60V": (0.027, "A"), "PDMOS60V": (0.027, "A"),
-    "NDMOS80V": (0.0095, "B"), "PDMOS80V": (0.0095, "B"),
-    "NDMOS120V": (0.030, "A"), "PDMOS120V": (0.030, "A"),
-    "NDMOS200V": (0.011, "B"), "PDMOS200V": (0.011, "B"),
-}
+# The mismatch coefficient (3-sigma Vth at the W_REF cell) is read per device from
+# models/stat_model.json local_mismatch._VDMOS.A_VT.ladder at run time. A typed copy
+# lived here until 2026-12-22, still carrying the retired "ladder B" values
+# (0.0085/0.0095/0.011 V) the audit had replaced with 0.0255/0.0285/0.033.
 
 # BV ratings at TT from the model cards, used only to place sweep ranges and
 # bias ladders. The measured value is what gets reported.
@@ -135,9 +129,11 @@ def _pol(dev: str) -> float:
 
 
 def _vclass(dev: str) -> int:
-    for v in (200, 120, 80, 60, 40, 20):
-        if dev.endswith(str(v)):
-            return v
+    # device names carry a "V" suffix since the 2026-09 rename (NDMOS20V), so match
+    # the trailing <digits>V; the old endswith("20") test failed on every device.
+    m = re.search(r"(\d+)V$", dev)
+    if m and int(m.group(1)) in (200, 120, 80, 60, 40, 20):
+        return int(m.group(1))
     raise ValueError(f"cannot infer voltage class from {dev}")
 
 
@@ -288,7 +284,7 @@ def _deck_caps(dev: str, pol: float, vgs_off: float, vds_mag: float,
              |imag(i(Vg))| -> Ciss = Cgs + Cgd
 
     So Cgs = Ciss - Crss and Cds = Coss - Crss. Taking imag() rather than abs()
-    matters: the wrapper's Rgmin (1e9) and Rcond (1e6) put a real 1e-6 S across
+    matters: the wrapper's Rgmin and Rcond (both 1e9) put a real conductance across
     the gate probe, which abs() would fold into the capacitance.
     """
     inst = (f"XH1 d g 0 {dev} W={W_UM:g}u L={l_um:g}u\n" if dev in HAS_L
@@ -345,8 +341,8 @@ def _deck_bv(dev: str, pol: float, vgs_off: float, corner: str,
 def _deck_rcond(dev: str, pol: float) -> str:
     """DC gate current vs |Vgs|, source grounded.
 
-    KNOWN ARTIFACT probe: the wrapper carries `Rcond g_int s 1e6`, a hard
-    1 Mohm gate-to-source shunt added to break a floating-node singularity
+    KNOWN ARTIFACT probe: the wrapper carries `Rcond g_int s <R>`, a
+    gate-to-source shunt (1e9 since D-2026-12-22-14; 1e6 before) added to break a floating-node singularity
     (HANDOFF_dmos200_vshift_multiinstance_REPLY). A real insulated gate draws
     no DC current at all.
     """
@@ -362,8 +358,13 @@ def _deck_rcond(dev: str, pol: float) -> str:
     return d
 
 
+MC_PROBES = {"vgint_a": "v(xa.g_int)", "vgint_b": "v(xb.g_int)",
+             "vg_a": "v(ga)", "vg_b": "v(gb)",
+             "id_a": "@m.xa.m0[id]", "id_b": "@m.xb.m0[id]"}
+
+
 def _deck_mc(dev: str, pol: float, vto: float) -> str:
-    """Matched pair at W_REF, MM_ON=1.
+    """Matched pair at W_REF, run through tools/mc_driver.py --mode mismatch.
 
     The wrapper injects mismatch as a series gate offset:
         Vshift g g_int DC {-DVTH_MM}
@@ -387,16 +388,12 @@ def _deck_mc(dev: str, pol: float, vto: float) -> str:
     inst = (lambda tag, dn, gn:
             f"X{tag} {dn} {gn} 0 {dev} W={W_UM:g}u L=8u\n" if dev in HAS_L
             else f"X{tag} {dn} {gn} 0 {dev} W={W_UM:g}u\n")
-    d = header(f"{dev} Monte Carlo matched pair at W_REF={W_UM:g}u, MM_ON=1",
-               instruments="Vga/Vgb/Vda/Vdb -- ideal sources", mm=1)
+    d = header(f"{dev} Monte Carlo matched pair at W_REF={W_UM:g}u (tools/mc_driver.py)",
+               instruments="Vga/Vgb/Vda/Vdb -- ideal sources")
     d += inst("A", "da", "ga")
     d += inst("B", "db", "gb")
     d += f"Vga ga 0 dc {_fnum(vg)}\nVgb gb 0 dc {_fnum(vg)}\n"
     d += f"Vda da 0 dc {_fnum(vd)}\nVdb db 0 dc {_fnum(vd)}\n"
-    d += ".control\nop\n"
-    d += "print v(xa.g_int) v(xb.g_int)\n"
-    d += "print @m.xa.m0[id] @m.xb.m0[id]\n"
-    d += ".endc\n.end\n"
     return d
 
 
@@ -1033,19 +1030,33 @@ def _do_l_drift(col: Collector, dev: str, pol: float, card: dict) -> None:
                         "clamps at L_MIN, and breakdown never moves."))
 
 
+def _rcond_ohm(dev: str) -> float:
+    """The Rcond value in dev's wrapper, read from the generated lib (never typed)."""
+    from char_lib import LIB_PATH
+    body = re.search(r"^\.subckt %s .*?^\.ends" % re.escape(dev),
+                     LIB_PATH.read_text(encoding="utf-8"), re.M | re.S | re.I)
+    if not body:
+        raise ValueError("no subckt %s in %s" % (dev, LIB_PATH.name))
+    m = re.search(r"^Rcond\s+g_int\s+s\s+(\S+)", body.group(0), re.M)
+    if not m:
+        raise ValueError("no Rcond line in subckt %s" % dev)
+    return float(m.group(1))
+
+
 def _do_rcond(col: Collector, dev: str, pol: float) -> None:
     """KNOWN ARTIFACT: DC gate current through the wrapper's Rcond shunt."""
     nm = f"{dev}_rcond"
+    r_ohm = _rcond_ohm(dev)
     dp = deck_path(nm, SUBDIR)
     targets = [1.8, 5.0, 12.0]
     cond = dict(W_um=W_UM, M=1, vds_V=pol * 0.1, temp_C=27, corner="TT",
                 source="grounded",
-                mechanism="Rcond g_int s 1e6 in the subckt wrapper",
-                expected_A={f"{t:g}": t / 1e6 for t in targets})
+                mechanism=f"Rcond g_int s {r_ohm:g} in the subckt wrapper",
+                expected_A={f"{t:g}": t / r_ohm for t in targets})
     if dev in HAS_L:
         cond["L_um"] = 8.0
-    note = ("known artifact: Rcond g_int s 1e6 (anchor _known_artifacts). "
-            "A real insulated gate draws no DC current; this 1 Mohm "
+    note = (f"known artifact: Rcond g_int s {r_ohm:g} (anchor _known_artifacts). "
+            "A real insulated gate draws no DC current; this "
             "gate-to-source shunt exists to break a floating-node singularity "
             "(HANDOFF_dmos200_vshift_multiinstance_REPLY). Logged, not "
             "asserted. All three bias points are in conditions.igate_A.")
@@ -1092,63 +1103,46 @@ def _do_body_diode(col: Collector, dev: str, card: dict, card_deck: str) -> None
 # Monte Carlo
 # --------------------------------------------------------------------------
 
-def _mc_extract(out: str) -> dict[str, float]:
+def _mc_post(p: dict[str, float]) -> dict[str, float]:
     """Per-sample draw.
 
-    v(g_int) = Vg + DVTH_MM, so the two internal node voltages differ from the
-    drawn Vth offsets only by the common gate bias. That constant cancels
-    exactly in `delta_mV`, and a constant offset does not move a standard
-    deviation, so every sigma reported downstream is unaffected by it.
+    The wrapper's `Vshift g g_int DC {DVTH_MM}` makes v(g) - v(g_int) that instance's
+    drawn threshold offset exactly; the sign does not move a standard deviation.
     """
-    p = parse_prints(out)
-    try:
-        va = p["v(xa.g_int)"]
-        vb = p["v(xb.g_int)"]
-    except KeyError:
-        return {}
-    d = {"vgint_a_mV": va * 1000.0, "vgint_b_mV": vb * 1000.0,
-         "delta_mV": (va - vb) * 1000.0}
-    ia, ib = p.get("@m.xa.m0[id]"), p.get("@m.xb.m0[id]")
-    if ia is not None and ib is not None:
-        d["id_a"], d["id_b"] = ia, ib
-    return d
+    oa = (p["vg_a"] - p["vgint_a"]) * 1000.0
+    ob = (p["vg_b"] - p["vgint_b"]) * 1000.0
+    return {"vgint_a_mV": oa, "vgint_b_mV": ob, "delta_mV": oa - ob,
+            "id_a": p["id_a"], "id_b": p["id_b"]}
 
 
 def _do_mc(col: Collector, dev: str, pol: float, card: dict) -> None:
-    x3, ladder = MM_3SIGMA[dev]
+    x3 = local_mismatch()["_VDMOS"]["A_VT"]["ladder"][dev]
     wrapper_1sigma_mV = x3 / 3.0 * 1000.0        # mtot = 1 at W_REF
     cond = dict(W_um=W_UM, M=1, N=MC_N, temp_C=27, corner="TT",
-                MM_ON=1,
-                wrapper_dvth_3sigma_coeff=x3,
+                MM_ON=0,
+                stat_model_vth_3sigma_at_wref_V=x3,
                 wrapper_implied_per_device_1sigma_mV=wrapper_1sigma_mV,
-                mismatch_ladder=ladder,
-                ladder_note=("audit 2.6: ladder A (20/60/120 V + DNMOS20V) is "
-                             "the physical one at 0.65-0.82x the tox-based "
-                             "A_VT expectation; ladder B (40/80/200 V) is "
-                             "uniformly ~3x optimistic and is the defective "
-                             "one."),
                 pair="two identical W_REF instances at Vov = +0.5 V",
                 vgs_V=card["vto"] + pol * 0.5, vds_V=pol * 1.0,
-                quantity=("v(g_int) - v(g) of each instance IS that instance's "
+                quantity=("v(g) - v(g_int) of each instance IS that instance's "
                           "drawn Vth offset in volts, because the wrapper "
-                          "injects mismatch as Vshift g g_int DC {-DVTH_MM}. "
+                          "injects mismatch as Vshift g g_int DC {DVTH_MM}. "
                           "The common gate bias cancels in the pair delta and "
                           "does not move any standard deviation."),
                 per_device_rule="stdev(delta)/sqrt(2)")
     if dev in HAS_L:
         cond["L_um"] = 8.0
     try:
-        res = mc_run(lambda i: _deck_mc(dev, pol, card["vto"]), f"{dev}_mc",
-                     MC_N, _mc_extract, subdir=f"{SUBDIR}_mc")
+        res = driver_mc(_deck_mc(dev, pol, card["vto"]), MC_PROBES, f"{dev}_mc",
+                        MC_N, subdir=f"{SUBDIR}_mc")
+        res.samples = [_mc_post(x) for x in res.samples]
         cond = dict(cond, n_samples_returned=res.n, seed_note=res.seed_note)
         if res.n < 3:
             raise RuntimeError(f"only {res.n}/{MC_N} MC samples parsed")
         if res.degenerate:
             raise RuntimeError(
-                "MC DEGENERATE: every sample came back identical. ngspice is "
-                "not re-randomising the wrapper's .param AGAUSS draw across "
-                "invocations, so this sigma is meaningless. See char_lib "
-                "mc_run() and characterization-inventory.md 6.5 #22.")
+                "MC DEGENERATE: every sample came back identical: the mismatch "
+                "knob does not reach the device, so this sigma is meaningless.")
         s_pair = res.sigma("delta_mV")
         s_dev = s_pair / math.sqrt(2.0)
         col.measured(dev, "sigma_vth_1sigma_at_wref", s_dev, "mV",
@@ -1168,8 +1162,8 @@ def _do_mc(col: Collector, dev: str, pol: float, card: dict) -> None:
                            "on wrapper_implied_per_device_1sigma_mV = "
                            f"{wrapper_1sigma_mV:.3f} mV; ratio_to_wrapper_"
                            "prediction is the end-to-end check that the "
-                           "AGAUSS 3-sigma convention and the 1/sqrt(mtot) "
-                           "area scaling both behave. The two "
+                           "coefficient and the 1/sqrt(mtot) width scaling "
+                           "both behave. The two "
                            "single_instance_sigma_* entries confirm the two "
                            "instances draw independently."))
     except Exception as e:                                        # noqa: BLE001

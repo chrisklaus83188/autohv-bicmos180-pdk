@@ -115,7 +115,7 @@ def main() -> int:
         "purpose": ("Measured the PDK AS-IS. No model fixes landed in phase 2; "
                     "this is the before-picture every later fix is diffed against."),
         "ngspice_version": ver,
-        "ngspice_binary": cl.find_ngspice(),
+        "ngspice_binary": Path(cl.find_ngspice()).name,   # name only: no machine path
         "pdk_lib": str(cl.LIB_PATH.relative_to(cl.REPO_ROOT).as_posix()),
         "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "wall_seconds": wall,
@@ -126,11 +126,10 @@ def main() -> int:
                        "Decks are committed under "
                        "pdk_validation/characterization/decks/ and are "
                        "re-runnable standalone: ngspice -b <deck>."),
-        "mc_seeding": ("ngspice time-seeds .param AGAUSS per -b invocation and "
-                       "offers no settable seed (-D rndseed does not reach "
-                       ".param). MC runs are NOT bit-reproducible; each MC "
-                       "measurement records its N and the non-degeneracy check "
-                       "result instead."),
+        "mc_seeding": ("MC runs go through tools/mc_driver.py, which draws every "
+                       "sample itself (seed %d, scheme %s) and writes the draws "
+                       "into the deck, so MC is reproducible; .param AGAUSS is "
+                       "not used for MC." % (cl.MC_SEED, cl.MC_SCHEME)),
         "tag_meaning": {"measured": "read from a simulator output",
                         "derived": "computed from one or more measured values"},
     }

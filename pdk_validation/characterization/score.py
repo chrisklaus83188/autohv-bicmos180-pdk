@@ -225,7 +225,7 @@ def fmt(v, units=""):
 
 FAMILY = [
     ("BSIM3 MOS", lambda d: d.startswith(("NMOS", "PMOS"))),
-    ("VDMOS", lambda d: "DMOS" in d and not d.startswith(("NMOS", "PMOS"))),
+    ("VDMOS", lambda d: ("DMOS" in d or d.startswith("DNMOS")) and not d.startswith(("NMOS", "PMOS"))),
     ("BJT", lambda d: d.startswith(("NPN", "PNP"))),
     ("Diodes/zeners", lambda d: d.startswith(("DIO", "DZ"))),
     ("Passives", lambda d: d.startswith(("R", "C"))),

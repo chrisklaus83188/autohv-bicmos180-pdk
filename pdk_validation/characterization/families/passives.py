@@ -73,8 +73,8 @@ import statistics
 from pathlib import Path
 
 from char_lib import (header, run_deck, deck_path, parse_dc_sweep, parse_prints,
-                      ngspice_errored, Collector, linfit, tempco_ppm, mc_run,
-                      cap_from_ac, CORNER_CASE, load_anchors, REPO_ROOT, EPS0)
+                      ngspice_errored, Collector, linfit, tempco_ppm, driver_mc, local_mismatch,
+                      cap_from_ac, RES_CORNER_CASE, CASE_OF, load_anchors, REPO_ROOT, EPS0)
 
 DEVICES = ["RPOLY_HI", "RPOLY_LO", "RNWELL", "RNPLUS", "RPPLUS",
            "CMIM_STD", "CMIM_HI", "CMOM", "CFRINGE"]
@@ -117,39 +117,39 @@ TEMPS = [-40.0, 27.0, 150.0]
 # --------------------------------------------------------------------------
 # narrow/short: ngspice R-model edge de-bias, from
 #   autohv_bicmos180_case_models.inc  .model <DEV>_INT R
-# mm3s: the wrapper's own AGAUSS 3-sigma coefficient, from
-#   autohv_bicmos180_case.lib  .subckt <DEV>  .param RMM/CMM
+# The mismatch coefficients are NOT here: _predicted_1sigma reads them from
+#   models/stat_model.json (char_lib.local_mismatch) at run time.
 # vcr/vcc: the wrapper's own declared coefficients, for comparison only --
 #   this module MEASURES them, it does not consume them.
 RES = {
-    "RPOLY_HI": dict(narrow=1.2e-7, short=1.0e-7, mm3s=0.0075,
+    "RPOLY_HI": dict(narrow=1.2e-7, short=1.0e-7,
                      card_rsh=1200.0, card_tc1=6.0e-4, card_tc2=1e-6,
                      card_vcr1=200e-6, card_vcr2=10e-6),
-    "RPOLY_LO": dict(narrow=1.5e-7, short=1.2e-7, mm3s=0.003,
+    "RPOLY_LO": dict(narrow=1.5e-7, short=1.2e-7,
                      card_rsh=25.0, card_tc1=1.0e-3, card_tc2=2e-6,
                      card_vcr1=50e-6, card_vcr2=2e-6),
-    "RNWELL":   dict(narrow=1.8e-7, short=1.5e-7, mm3s=0.013,
+    "RNWELL":   dict(narrow=1.8e-7, short=1.5e-7,
                      card_rsh=1800.0, card_tc1=4.0e-3, card_tc2=5e-6,
                      card_vcr1=8000e-6, card_vcr2=400e-6),
-    "RNPLUS":   dict(narrow=1.8e-7, short=1.4e-7, mm3s=0.005,
+    "RNPLUS":   dict(narrow=1.8e-7, short=1.4e-7,
                      card_rsh=32.0, card_tc1=9.0e-4, card_tc2=1.5e-6,
                      card_vcr1=1500e-6, card_vcr2=80e-6),
-    "RPPLUS":   dict(narrow=1.8e-7, short=1.4e-7, mm3s=0.0055,
+    "RPPLUS":   dict(narrow=1.8e-7, short=1.4e-7,
                      card_rsh=58.0, card_tc1=1.1e-3, card_tc2=1.6e-6,
                      card_vcr1=1800e-6, card_vcr2=90e-6),
 }
 
 CAP = {
-    "CMIM_STD": dict(mm3s=0.0015, eps_r=7.0, dielectric="silicon nitride",
+    "CMIM_STD": dict(eps_r=7.0, dielectric="silicon nitride",
                      card_cj=1.0e-3, card_tc1=3.5e-5, card_tc2=5e-8,
                      card_vcc1=30e-6, card_vcc2=20e-6),
-    "CMIM_HI":  dict(mm3s=0.002, eps_r=7.0, dielectric="silicon nitride",
+    "CMIM_HI":  dict(eps_r=7.0, dielectric="silicon nitride",
                      card_cj=2.0e-3, card_tc1=4.5e-5, card_tc2=6e-8,
                      card_vcc1=60e-6, card_vcc2=40e-6),
-    "CMOM":     dict(mm3s=0.006, eps_r=4.0, dielectric="SiO2",
+    "CMOM":     dict(eps_r=4.0, dielectric="SiO2",
                      card_cj=3.5e-4, card_tc1=2.0e-5, card_tc2=3e-8,
                      card_vcc1=5e-6, card_vcc2=2e-6),
-    "CFRINGE":  dict(mm3s=0.0075, eps_r=4.0, dielectric="SiO2",
+    "CFRINGE":  dict(eps_r=4.0, dielectric="SiO2",
                      card_cj=1.8e-4, card_tc1=1.5e-5, card_tc2=2e-8,
                      card_vcc1=3e-6, card_vcc2=1e-6),
 }
@@ -295,7 +295,7 @@ def _deck_r_op(dev: str, v: float, corner: str = "TT",
     ttl = (f"{dev} R at Vp={v} V, L={R_L_UM}u W={R_W_UM}u, corner {corner}"
            + (f", T={temp} degC" if temp is not None else ""))
     d = header(ttl, instruments="Vp -- ideal DC source (forcing terminal bias)",
-               case=CORNER_CASE[corner], temp=temp)
+               case=CASE_OF[corner], temp=temp)
     d += f"Vp p 0 dc {_fnum(v)}\n"
     d += f"X1 p 0 {dev} L={R_L_UM}u W={R_W_UM}u\n"
     d += _ctl("op\nprint i(Vp)\n")
@@ -334,7 +334,7 @@ def _deck_c_cv(dev: str, temp: float | None = None,
            + (f", T={temp} degC" if temp is not None else ""))
     d = header(ttl,
                instruments="Vb<k> -- ideal DC bias + 1 V AC probe, one per bias",
-               case=CORNER_CASE[corner], temp=temp)
+               case=CASE_OF[corner], temp=temp)
     for k, v in enumerate(C_BIASES):
         d += f"Vb{k} p{k} 0 dc {_fnum(v)} ac 1\n"
         d += f"X{k} p{k} 0 {dev} L={C_L_UM}u W={C_W_UM}u\n"
@@ -348,63 +348,45 @@ def _deck_c_cv(dev: str, temp: float | None = None,
 # deck builder -- one Monte Carlo deck for all nine devices
 # --------------------------------------------------------------------------
 
-def _deck_mc(_i: int) -> str:
-    """All nine matched pairs in ONE deck, at W=L=10u (W*L = 100 um^2).
+MC_VR = 1e-3                # V across each resistor: VCR adds VCR1*1e-3 (< 1 ppm)
 
-    Each .subckt instance evaluates its own `.param RMM/CMM` AGAUSS draw, so
-    18 independent draws happen per invocation. Bundling them costs nothing in
-    accuracy (the instances share only ground) and turns 9 x 200 = 1800
-    ngspice invocations into 200.
 
-    Both families are read from a single AC analysis at 1 MHz with every
-    source at DC 0 and AC 1 V:
-        resistors   R = -1/real(i(V))   (at V=0 the VCR term contributes
-                                         VCR1*1e-3, i.e. <10 ppm)
-        capacitors  C = |imag(i(V))|/(2*pi*f)
+def _deck_mc() -> str:
+    """All nine matched pairs in ONE deck, at W=L=10u (W*L = 100 um^2), run through
+    tools/mc_driver.py --mode mismatch: every instance gets its own knob draw.
+
+    One operating point reads both families:
+        resistors   R = V/I with an ideal 1 mV source (body AND heads, the whole
+                    wrapper resistance the mismatch scales)
+        capacitors  the element's own capacitance readback, @c.<inst>.c0[capacitance],
+                    which carries the wrapper's L*KS x W*KS geometry and m
     """
     d = header(f"Monte Carlo matched pairs, all 9 passives, "
-               f"W=L={MC_W_UM}u (W*L={MC_AREA_UM2:g} um^2), MM_ON=1",
-               instruments="Vr*/Vc* -- ideal 1 V AC probes at DC 0", mm=1)
+               f"W=L={MC_W_UM}u (W*L={MC_AREA_UM2:g} um^2) (tools/mc_driver.py)",
+               instruments="Vr* -- ideal 1 mV sources; capacitors read back")
     for dev in RESISTORS:
         for s in ("a", "b"):
-            d += (f"V{dev}{s} n{dev}{s} 0 dc 0 ac 1\n"
+            d += (f"V{dev}{s} n{dev}{s} 0 dc {MC_VR:g}\n"
                   f"X{dev}{s} n{dev}{s} 0 {dev} "
                   f"L={MC_L_UM}u W={MC_W_UM}u\n")
     for dev in CAPACITORS:
         for s in ("a", "b"):
-            d += (f"V{dev}{s} n{dev}{s} 0 dc 0 ac 1\n"
-                  f"X{dev}{s} n{dev}{s} 0 {dev} "
-                  f"L={MC_L_UM}u W={MC_W_UM}u\n")
-    body = f"ac lin 1 {CAP_FREQ:g} {CAP_FREQ:g}\n"
-    for dev in RESISTORS:
-        body += f"print real(i(V{dev}a)) real(i(V{dev}b))\n"
-    for dev in CAPACITORS:
-        body += f"print imag(i(V{dev}a)) imag(i(V{dev}b))\n"
-    return d + _ctl(body)
+            d += f"X{dev}{s} n{dev}{s} 0 {dev} L={MC_L_UM}u W={MC_W_UM}u\n"
+            d += f"Rdc{dev}{s} n{dev}{s} 0 1e9\n"
+    return d
 
 
-def _mc_extract(out: str) -> dict[str, float]:
-    p = parse_prints(out)
-    vals: dict[str, float] = {}
+def _mc_probes() -> dict[str, str]:
+    p = {}
     for dev in RESISTORS:
         for s in ("a", "b"):
-            g = p.get(f"real(i(v{dev.lower()}{s}))")
-            if g is None or g == 0:
-                return {}
-            vals[f"{dev}_{s}"] = -1.0 / g
+            p[f"{dev}_{s}"] = f"-{MC_VR:g}/i(V{dev}{s})"
     for dev in CAPACITORS:
         for s in ("a", "b"):
-            im = p.get(f"imag(i(v{dev.lower()}{s}))")
-            if im is None:
-                return {}
-            # IN fF, NOT F. char_lib.mc_run's non-degeneracy check compares
-            # round(v, 15), i.e. quantizes to 1e-15 ABSOLUTE. A 10x10 um cap
-            # is ~1e-13 F, so every sample would round to the same value and
-            # a perfectly healthy MC run would be flagged degenerate. Working
-            # in fF puts the values at ~100 with ppm-level detail intact.
-            # Only relative spread is used downstream, so units cancel.
-            vals[f"{dev}_{s}"] = cap_from_ac(im, CAP_FREQ) / 1e-15
-    return vals
+            # fF, so the values sit near 100 rather than 1e-13; only relative
+            # spread is used downstream
+            p[f"{dev}_{s}"] = f"@c.x{dev.lower()}{s}.c0[capacitance]*1e15"
+    return p
 
 
 # --------------------------------------------------------------------------
@@ -569,12 +551,12 @@ def _run_resistor(col: Collector, dev: str, anchors: dict) -> None:
 
     # ---------------- rsh_corner_spread
     cond_c = dict(geom, bias_V=R_LOW_BIAS, temp_C=27,
-                  corners=list(CORNER_CASE), MM_ON=0,
+                  corners=list(RES_CORNER_CASE), MM_ON=0,
                   metric="max over corners of 100*|R_corner - R_TT|/R_TT")
     cdecks: dict[str, str] = {}
     try:
         rc: dict[str, float] = {}
-        for corner in CORNER_CASE:
+        for corner in RES_CORNER_CASE:
             n2 = f"{dev}_corner_{corner}"
             cdecks[corner] = deck_path(n2, SUBDIR)
             out, _ = run_deck(_deck_r_op(dev, R_LOW_BIAS, corner=corner),
@@ -595,9 +577,9 @@ def _run_resistor(col: Collector, dev: str, anchors: dict) -> None:
                     deck=cdecks.get("TT"),
                     note=("R is measured at each corner and normalized to TT. "
                           "Because the geometry is fixed, the R spread IS the "
-                          "rsh spread. FS and SF leave the passive rsh "
-                          "expressions untouched on every card, so the spread "
-                          "is set entirely by FF/SS."))
+                          "rsh spread. Corners are the resistor presets 7 and "
+                          "8; the MOS presets 1-4 do not move resistors since "
+                          "v3."))
     except Exception as e:                                    # noqa: BLE001
         col.derived(dev, "rsh_corner_spread", None, "percent",
                     conditions=cond_c, deck=cdecks.get("TT"), error=str(e))
@@ -761,13 +743,29 @@ def _run_capacitor(col: Collector, dev: str, anchors: dict) -> None:
 # Monte Carlo -- one run, all nine devices
 # --------------------------------------------------------------------------
 
-def _mc_conditions(dev: str, coeff: float) -> dict:
-    per_dev_sigma = coeff / 3.0 / math.sqrt(MC_AREA_UM2)
+def _predicted_1sigma(dev: str) -> float:
+    """Per-device 1-sigma relative mismatch at the MC geometry (W=L=10 um, NS=1, M=1),
+    from models/stat_model.json -- the closed forms the wrappers are generated from:
+      resistor   sqrt(A_RSH^2 + A_W^2 + A_LEND^2 + SIG_HEAD^2)/sqrt(W*L)
+      capacitor  sqrt(A_C^2/A + A_CPER^2/P)
+    """
+    lm = local_mismatch()
+    if dev in RESISTORS:
+        r = lm["_RESISTORS"]
+        tot = sum(r[t]["per_type"][dev] ** 2 for t in r["terms"])
+        return math.sqrt(tot) / math.sqrt(MC_AREA_UM2) / 100.0
+    c = lm["_CAPACITORS"]
+    perim = 2.0 * (MC_L_UM + MC_W_UM)
+    return math.sqrt(c["A_C"]["per_type"][dev] ** 2 / MC_AREA_UM2
+                     + c["A_CPER"]["per_type"][dev] ** 2 / perim) / 100.0
+
+
+def _mc_conditions(dev: str) -> dict:
+    per_dev_sigma = _predicted_1sigma(dev)
     return dict(
         L_um=MC_L_UM, W_um=MC_W_UM, M=1, area_um2=MC_AREA_UM2,
         sqrt_area_um=math.sqrt(MC_AREA_UM2),
-        N=MC_N, temp_C=27, corner="TT", MM_ON=1,
-        wrapper_3sigma_coeff=coeff,
+        N=MC_N, temp_C=27, corner="TT", MM_ON=0,
         wrapper_implied_per_device_1sigma_fraction=per_dev_sigma,
         wrapper_implied_per_device_1sigma_percent=per_dev_sigma * 100.0,
         wrapper_implied_pair_1sigma_percent=(per_dev_sigma * math.sqrt(2.0)
@@ -775,16 +773,13 @@ def _mc_conditions(dev: str, coeff: float) -> dict:
         wrapper_implied_A_pair_percent_um=(per_dev_sigma * math.sqrt(2.0)
                                            * 100.0 * math.sqrt(MC_AREA_UM2)),
         pair_definition="stdev((X1-X2)/mean(X1,X2)) over N samples",
-        freq_Hz=CAP_FREQ,
     )
 
 
 def _run_mc(col: Collector, anchors: dict) -> None:
     fom = {d: ("matching_A_R_pair_1sigma" if d in RESISTORS
                else "matching_A_C_pair_1sigma") for d in DEVICES}
-    coeffs = {d: (RES[d]["mm3s"] if d in RESISTORS else CAP[d]["mm3s"])
-              for d in DEVICES}
-    conds = {d: _mc_conditions(d, coeffs[d]) for d in DEVICES}
+    conds = {d: _mc_conditions(d) for d in DEVICES}
 
     def _fail(msg: str, deck: str | None = None, extra: dict | None = None):
         for d in DEVICES:
@@ -793,28 +788,24 @@ def _run_mc(col: Collector, anchors: dict) -> None:
                          deck=deck, sigma="1-sigma", error=msg)
 
     try:
-        res = mc_run(_deck_mc, "passives_mc", MC_N, _mc_extract,
-                     subdir=f"{SUBDIR}_mc")
+        res = driver_mc(_deck_mc(), _mc_probes(), "passives_mc", MC_N,
+                        subdir=f"{SUBDIR}_mc")
     except Exception as e:                                    # noqa: BLE001
         _fail(f"Monte Carlo driver failed: {e}")
         return
 
     extra = dict(n_samples_returned=res.n, seed_note=res.seed_note,
-                 mc_deck_note="all nine matched pairs live in ONE deck; each "
-                              ".subckt instance evaluates its own AGAUSS draw, "
-                              "so the 18 draws per invocation are independent")
+                 mc_deck_note="all nine matched pairs live in ONE deck; the "
+                              "driver draws each instance's knob independently")
     if res.n < 3:
         _fail(f"only {res.n}/{MC_N} MC samples parsed", res.deck, extra)
         return
     if res.degenerate:
-        # inventory 6.5 #22: `.param AGAUSS` is parsed before .control, so a
-        # reset/op loop inside ONE invocation reuses a single draw. mc_run
-        # spawns a process per sample specifically to avoid this; if it still
-        # trips, the numbers are meaningless and must not be reported.
-        _fail("MC DEGENERATE: all samples identical -- AGAUSS did not "
-              "re-randomize across -b invocations (inventory 6.5 #22). "
-              "Matching numbers suppressed rather than reported as zero.",
-              res.deck, extra)
+        # identical samples mean the knobs never reached the devices; the
+        # numbers would be meaningless and must not be reported as zero.
+        _fail("MC DEGENERATE: all samples identical -- the mismatch knobs do "
+              "not reach the devices. Matching numbers suppressed rather than "
+              "reported as zero.", res.deck, extra)
         return
 
     for d in DEVICES:
@@ -852,12 +843,10 @@ def _run_mc(col: Collector, anchors: dict) -> None:
                                "is 10x the measured pair sigma in percent. "
                                + MATCH_NOTE_TAIL
                                + " The measured pair sigma should land on "
-                                 "wrapper_implied_pair_1sigma_percent = "
-                                 "sqrt(2)*coeff/3/sqrt(W*L); agreement "
-                                 "confirms the AGAUSS 3-sigma reading of the "
-                                 "wrapper is correct and that the optimism "
-                                 "found in audit 5.2 is in the coefficient "
-                                 "itself, not in a convention mix-up."))
+                                 "wrapper_implied_pair_1sigma_percent, the "
+                                 "closed form from models/stat_model.json "
+                                 "(resistors: four-term Pelgrom sum; "
+                                 "capacitors: area plus perimeter)."))
         except Exception as e:                                # noqa: BLE001
             col.measured(d, fom[d], None, "%.um", conditions=cond,
                          deck=res.deck, sigma="1-sigma", error=str(e))

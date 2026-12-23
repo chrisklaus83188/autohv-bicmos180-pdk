@@ -1,49 +1,58 @@
 #!/usr/bin/env python3
-"""Generate docs/sizing-guide.{md,json} from the sizing sweep results + analytical R/C/BJT.
-Phase-3b: resistor rule defaults to RPOLY_HI (maintainer bug fix), DNMOS20V depletion row,
-post-O5 sigma columns. Regenerated, not patched."""
-import json, math, pathlib
+"""Generate docs/sizing-guide.{md,json} from the sizing sweep results, the characterization
+results, models/stat_model.json and pdk_validation/device_limits.csv. Nothing is typed:
+  MOS      W, Vgs, gm/Id and the Monte Carlo sigma(dI/I) from results/sizing_*.json
+  R, C     sheet resistance, tc1 and density as MEASURED (results/characterization-results.json);
+           mismatch from the stat_model closed forms the wrappers are generated from
+  BJT      Is and beta as measured; pair sigma(dVbe) from A_VBE
+  floors   fab minimums from device_limits.csv
+Until 2026-12-22 every one of these was a typed constant, several stale (pre-program 3-sigma
+mismatch coefficients, a +100 ppm/C error in RPOLY_LO's tc1, beta 140 vs a measured 113).
+Regenerated, not patched."""
+import csv, json, math, pathlib
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 res = HERE / "results"
+LM = json.loads((REPO/"models"/"stat_model.json").read_text(encoding="utf-8"))["local_mismatch"]
+CHAR = json.loads((res/"characterization-results.json").read_text(encoding="utf-8"))["devices"]
 
-# --- v2.2-defaults: fabrication floor + analog (matched-use) floor ------------
-VDMOS_WMIN = 3.0            # um, fabrication min gate finger (device_limits [grounded])
-BSIM_WMIN = {"NMOS1V8":0.22,"PMOS1V8":0.22,"NMOS3V3":0.30,"PMOS3V3":0.30,
-             "NMOS5V0":0.40,"PMOS5V0":0.40,"NMOS12V":0.22,"PMOS12V":0.22}
+
+def _limit(dev, param):
+    with open(REPO/"pdk_validation"/"device_limits.csv", encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            if row["device"] == dev and row["param"] == param:
+                return float(row["min"])
+    raise KeyError("%s %s not in device_limits.csv" % (dev, param))
+
+
+def _meas(dev, fom):
+    v = CHAR[dev][fom].get("value")
+    if v is None:
+        raise ValueError("characterization result %s.%s is missing" % (dev, fom))
+    return v
+
+
+# --- fabrication floor + analog (matched-use) floor ---------------------------
+VDMOS_WMIN = _limit("NDMOS20V", "W")     # one min gate finger, every VDMOS
+BSIM_WMIN = {d: _limit(d, "W") for d in ("NMOS1V8","PMOS1V8","NMOS3V3","PMOS3V3",
+                                         "NMOS5V0","PMOS5V0","NMOS12V","PMOS12V")}
 MOS_ANALOG_THRESH = 20.0   # % sigma(dI/I) matched-pair floor for MOS
 PASSIVE_ANALOG_THRESH = 1.0  # % sigma(dR/R, dC/C) matched floor for passives
-# 3-sigma Vth mismatch coefficients (same source as sizing_guide.py)
-MM_VDMOS={"NDMOS20V":0.024,"PDMOS20V":0.024,"DNMOS20V":0.024,"NDMOS40V":0.0255,"PDMOS40V":0.0255,
- "NDMOS60V":0.027,"PDMOS60V":0.027,"NDMOS80V":0.0285,"PDMOS80V":0.0285,"NDMOS120V":0.030,
- "PDMOS120V":0.030,"NDMOS200V":0.033,"PDMOS200V":0.033}
-MM_BSIM={"NMOS1V8":0.0105,"PMOS1V8":0.0105,"NMOS3V3":0.012,"PMOS3V3":0.012,
- "NMOS5V0":0.033,"PMOS5V0":0.033,"NMOS12V":0.093,"PMOS12V":0.093}
 
-def analog_W_mos(dev, gmid, L_um, vdmos):
-    """Min matched-pair W where sigma(dI/I) crosses MOS_ANALOG_THRESH (20%), at this
-    device's operating gm/Id. sigma_pair = gmid*sqrt(2)*(X/3)/sqrt(area)*100. Returns W (um)."""
-    X = MM_VDMOS.get(dev) if vdmos else MM_BSIM.get(dev)
-    if not X or not gmid or gmid != gmid:
+
+def analog_W_mos(p):
+    """Min matched-pair W where sigma(dI/I) crosses MOS_ANALOG_THRESH, scaled from the Monte
+    Carlo point by Pelgrom (sigma ~ 1/sqrt(W) at fixed L and gm/Id). Returns W (um)."""
+    sig, w = p.get("sigma_dI_pct"), p.get("sigma_at_W_um")
+    if not sig or not w:
         return None
-    area = (gmid*math.sqrt(2)*(X/3.0)*100.0/MOS_ANALOG_THRESH)**2   # um^2 (BSIM) or mtot (VDMOS)
-    W = 10.0*area if vdmos else area/max(L_um, 1e-9)                # VDMOS area=W/10 -> W=10*area
-    return round(W, 2)
+    return round(w * (sig / MOS_ANALOG_THRESH) ** 2, 2)
 
 def clamp_W(W, wmin):
     """Fab-floor clamp; returns (W_listed, clamped_bool)."""
     if W is None or W != W:
         return W, False
     return (round(wmin, 2), True) if W < wmin else (W, False)
-
-def sigma_di_at(dev, W, gmid, vdmos, L_um):
-    """Matched-pair sigma(dI/I) % at width W (same analytic form as sizing_guide.py).
-    Used to recompute sigma when a mirror width is Wmin-clamped (larger area = better match)."""
-    X = MM_VDMOS.get(dev) if vdmos else MM_BSIM.get(dev)
-    if not X or not gmid or gmid != gmid or not W:
-        return None
-    area = (W/10.0) if vdmos else (W*L_um)
-    return round(gmid*math.sqrt(2)*(X/3.0)/math.sqrt(max(area,1e-9))*100.0, 2)
 
 vd = json.loads((res/"sizing_vdmos.json").read_text())
 bs = json.loads((res/"sizing_bsim.json").read_text())
@@ -53,10 +62,14 @@ if dp.exists(): dep = json.loads(dp.read_text())
 
 g = {"_meta":{
     "purpose":"General-use sizing guide. MOS rows from the characterization harness (diode-connected "
-              "mirror, gm/Id ~6); R/C/BJT analytical from the fixed sheet/density/mismatch values. "
+              "mirror, gm/Id ~6) with Monte Carlo matched-pair sigma; R/C/BJT from measured "
+              "sheet/density/Is/beta and the stat_model mismatch closed forms. "
               "TT / 27C at class-nominal supply.",
-    "generated":"harness output + analytical; v2.2-defaults added fab-Wmin clamp + analog(matched) floor column",
-    "version":"5.0-v2.2-defaults"},
+    "generated":"harness output (sizing_guide.py, characterization run_all.py) + models/stat_model.json; "
+                "nothing typed",
+    "monte_carlo":"tools/mc_driver.py --mode mismatch --n 200 --seed 0 --scheme sobol, "
+                  "decks under pdk_validation/characterization/decks/sizing_mc/",
+    "version":"6.0-v3-stats"},
     "mos":{}, "resistors":{}, "capacitors":{}, "bjt":{}}
 
 for src in (vd, bs):
@@ -72,18 +85,13 @@ for src in (vd, bs):
             q["W_um"] = Wc
             if clamped:
                 q["wmin_clamped"] = True
-                # recompute sigma at the (larger) clamped area; gm/Id runs richer at
-                # fixed I but the area gain dominates matching -- listed sigma is a mild
-                # upper bound (holds the gm/Id-6 value).
-                rs = sigma_di_at(dev, Wc, p.get("gm_id"), vdmos, L_um)
-                if rs is not None:
-                    q["sigma_dI_pct"] = rs
+                # sizing_guide.py ran the Monte Carlo at the clamped width already
                 q["note"] = (f"Wmin-clamped to fab floor {wmin:g}um (gm/Id-6 width was "
                              f"{p['W_um']}um < floor); at {wmin:g}um the mirror runs richer than "
                              f"gm/Id~6 -- add source degeneration to trim.")
             pts[k] = q
         lo_k = min(d["points"], key=lambda x: float(x))
-        aW = analog_W_mos(dev, d["points"][lo_k].get("gm_id"), L_um, vdmos)
+        aW = analog_W_mos(d["points"][lo_k])
         g["mos"][dev]={"supply_V":d["supply"],
             "L_policy":("L=L_REF(8u)" if dev in ("NDMOS200V","PDMOS200V") else
                         ("process-min" if vdmos else "L=1.0um (2xLmin-class, analog default)")),
@@ -108,8 +116,11 @@ if dep:
         "selfbias_points":dpts}
 
 # --- resistors: RPOLY_HI default for ALL precision 1k-1M; RNWELL only as flagged alt ---
-RES={"RPOLY_HI":(1200,1.5,-1400),"RPOLY_LO":(300,1.5,-100),"RNWELL":(1800,4.0,4000),
-     "RNPLUS":(60,2.5,900),"RPPLUS":(110,2.5,1100)}
+# rsh and tc1 measured; Ar = the NS = 1 four-term Pelgrom sum from stat_model.json
+_RT = LM["_RESISTORS"]
+RES = {lay: (_meas(lay, "rsh"), math.sqrt(sum(_RT[t]["per_type"][lay] ** 2 for t in _RT["terms"])),
+             round(_meas(lay, "tc1")))
+       for lay in ("RPOLY_HI", "RPOLY_LO", "RNWELL", "RNPLUS", "RPPLUS")}
 Wr=2.0
 def rrow(lay,Rt):
     rsh,Ar,tc=RES[lay]; sq=Rt/rsh; area=sq*Wr*Wr; sig=Ar/math.sqrt(area) if area>0 else float('nan')
@@ -143,13 +154,33 @@ def fringe_pct(dens_fF_um2, side_um):
     return 100.0 * c_per / (c_area + c_per)
 
 
-CAP={"CMIM_HI":(2.0,0.75),"CMIM_STD":(1.0,0.75),"CMOM":(0.35,1.5),"CFRINGE":(0.18,1.5)}
+# density measured; sigma from the area + perimeter closed form (stat_model.json)
+_CT = LM["_CAPACITORS"]
+CAP = {lay: (round(_meas(lay, "density"), 4), _CT["A_C"]["per_type"][lay],
+             _CT["A_CPER"]["per_type"][lay])
+       for lay in ("CMIM_HI", "CMIM_STD", "CMOM", "CFRINGE")}
+
+
+def cap_sigma(lay, side):
+    """Per-device 1-sigma dC/C (%) of a square plate: sqrt(A_C^2/A + A_CPER^2/P)."""
+    _d, ac, ap = CAP[lay]
+    return math.sqrt(ac * ac / (side * side) + ap * ap / (4.0 * side))
+
+
+def cap_min_area(lay, target=PASSIVE_ANALOG_THRESH):
+    lo, hi = 1e-3, 1e4                      # side, um; sigma falls monotonically with side
+    for _ in range(200):
+        mid = math.sqrt(lo * hi)
+        lo, hi = (mid, hi) if cap_sigma(lay, mid) > target else (lo, mid)
+    return round(hi * hi, 2)
+
+
 for Ct in (100e-15,1e-12,10e-12):
     best=None
-    for lay,(dens,Ac) in CAP.items():
-        area=Ct*1e15/dens; side=math.sqrt(area); sig=Ac/math.sqrt(area)
+    for lay,(dens,_ac,_ap) in CAP.items():
+        area=Ct*1e15/dens; side=math.sqrt(area); sig=cap_sigma(lay, side)
         bits=round(-math.log2(sig/100*3.46),1) if sig>0 else 0
-        amin=round(Ac**2/(PASSIVE_ANALOG_THRESH**2),2)   # area where sigma(dC/C)=1%
+        amin=cap_min_area(lay)                           # area where sigma(dC/C)=1%
         cand=(lay,round(area,1),round(side,1),round(sig,3),bits,amin)
         if best is None or area<best[1]: best=cand
     g["capacitors"][f"{Ct*1e12:g}pF"]={"layer":best[0],"area_um2":best[1],"side_um":best[2],
@@ -158,11 +189,14 @@ for Ct in (100e-15,1e-12,10e-12):
 
 # --- BJT ---
 VT=0.02585
-BJTIS={"NPN_LV":(2e-16,140),"PNP_LAT":(8e-16,35),"NPN_HV":(4e-17,80),"PNP_HV":(1e-16,18)}
+A_VBE = LM["_BJT"]["A_VBE"]["value"]                  # mV.um, 1 sigma per device
+BJTIS={dev: (_meas(dev, "is_extracted"), round(_meas(dev, "beta")))
+       for dev in ("NPN_LV","PNP_LAT","NPN_HV","PNP_HV")}
 for dev,(iss,beta) in BJTIS.items():
     pts={}
     for Ic in (10e-6,100e-6,1e-3):
-        vbe=VT*math.log(Ic/(iss*1)); sig=(0.012/3)*VT*1000*math.sqrt(2)
+        # AREA = 1 is one 100 um^2 cell (ruling Q-E); pair = sqrt(2) x per-device
+        vbe=VT*math.log(Ic/(iss*1)); sig=math.sqrt(2)*A_VBE/math.sqrt(1*100.0)
         pts[f"{Ic*1e6:g}uA"]={"AREA_mult":1,"Vbe_V":round(vbe,3),"beta":beta,
                               "pair_sigma_dVbe_mV":round(sig,2),"eff_fT_GHz_note":"D4: ~1 GHz-class"}
     g["bjt"][dev]=pts
@@ -187,9 +221,11 @@ def _mirror_cells(pts):
 md=[]
 md.append("# Sizing Guide -- AutoHV BiCMOS180 PDK\n")
 md.append("**What sizes make sense at uA-level currents and nominal supplies.** MOS rows from the")
-md.append("characterization harness (diode-connected mirror, gm/Id ~ 6); R/C/BJT analytical from the")
-md.append("grounded sheet/density/mismatch values. TT / 27 C at class-nominal supply. Regenerated from the")
-md.append("final phase-4 model state -- **no known-optimistic columns**. BSIM3 rows are drawn at")
+md.append("characterization harness (diode-connected mirror, gm/Id ~ 6); R/C/BJT from the measured")
+md.append("sheet resistance, density, Is and beta and the statistical model's mismatch closed forms")
+md.append("(`models/stat_model.json`). TT / 27 C at class-nominal supply. Nothing in this guide is typed.")
+md.append("MOS sigma(dI/I) is a Monte Carlo of the matched pair at the drawn width (`tools/mc_driver.py`,")
+md.append("mismatch, seed 0, scrambled Sobol, N = 200), so it includes Vth, beta, W and L mismatch. BSIM3 rows are drawn at")
 md.append("**L = 1.0 um (2xLmin-class, analog default)**; VDMOS at the process cell (200 V at L_REF = 8 um).\n")
 md.append("**How to choose:** MOS -- your device + bias current gives the **mirror** width W (gm/Id ~ 6);")
 md.append("for a gm stage size ~2x narrower (gm/Id 12-16), low-power ~4x wider (>= 20). sigma(dI/I) is the")
@@ -251,7 +287,7 @@ md.append(f"Capacitance is `cj*area + cjsw*perimeter`, with the outline fringe d
           f"({CAP_WMIN_um:g} x {CAP_WMIN_um:g} um):\n")
 md.append("| layer | density (fF/um2) | fringe share at min geometry |")
 md.append("|---|---|---|")
-for _lay,(_d,_a) in CAP.items():
+for _lay,(_d,_a,_p) in CAP.items():
     md.append(f"| {_lay} | {_d} | {fringe_pct(_d, CAP_WMIN_um):.1f}% |")
 md.append("")
 md.append("**Do not instantiate a matching-critical capacitor at minimum geometry.** That is "

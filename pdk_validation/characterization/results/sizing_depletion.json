@@ -1,28 +1,28 @@
 {
  "supply": 10.0,
  "vdmos": true,
- "idss_per_um_A": 0.0001063531,
+ "idss_per_um_A": 0.00011844,
  "points": {
   "1e-06": {
-   "W_um": 0.009,
+   "W_um": 0.008,
    "Vgs": 0.0,
    "gm_id": null,
-   "sigma_dI_pct": 36.9,
-   "note": "W<1um drawn-min: use W=1um + source-degen R to trim Idss to target"
+   "sigma_dI_pct": 2.09,
+   "note": "W<3um drawn-min: use W=3um + source-degen R to trim Idss to target"
   },
   "1e-05": {
-   "W_um": 0.094,
+   "W_um": 0.084,
    "Vgs": 0.0,
    "gm_id": null,
-   "sigma_dI_pct": 11.67,
-   "note": "W<1um drawn-min: use W=1um + source-degen R to trim Idss to target"
+   "sigma_dI_pct": 2.09,
+   "note": "W<3um drawn-min: use W=3um + source-degen R to trim Idss to target"
   },
   "0.0001": {
-   "W_um": 0.94,
+   "W_um": 0.844,
    "Vgs": 0.0,
    "gm_id": null,
-   "sigma_dI_pct": 3.69,
-   "note": "W<1um drawn-min: use W=1um + source-degen R to trim Idss to target"
+   "sigma_dI_pct": 2.09,
+   "note": "W<3um drawn-min: use W=3um + source-degen R to trim Idss to target"
   }
  }
 }

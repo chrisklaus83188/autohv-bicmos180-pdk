@@ -4,22 +4,25 @@
   "vdmos": true,
   "points": {
    "1e-05": {
-    "W_um": 1.3,
-    "Vgs": 1.289,
-    "gm_id": 5.89,
-    "sigma_dI_pct": 18.51
+    "W_um": 1.1,
+    "Vgs": 1.308,
+    "gm_id": 6.37,
+    "sigma_dI_pct": 19.52,
+    "sigma_at_W_um": 3.0
    },
    "0.0001": {
-    "W_um": 13.4,
-    "Vgs": 1.304,
-    "gm_id": 6.37,
-    "sigma_dI_pct": 6.24
+    "W_um": 10.3,
+    "Vgs": 1.326,
+    "gm_id": 6.07,
+    "sigma_dI_pct": 6.29,
+    "sigma_at_W_um": 10.31
    },
    "0.001": {
     "W_um": 106.2,
-    "Vgs": 1.346,
-    "gm_id": 5.72,
-    "sigma_dI_pct": 1.99
+    "Vgs": 1.32,
+    "gm_id": 6.16,
+    "sigma_dI_pct": 1.99,
+    "sigma_at_W_um": 106.21
    }
   }
  },
@@ -28,22 +31,25 @@
   "vdmos": true,
   "points": {
    "1e-05": {
-    "W_um": 1.3,
-    "Vgs": 1.346,
-    "gm_id": 5.88,
-    "sigma_dI_pct": 19.64
+    "W_um": 1.1,
+    "Vgs": 1.369,
+    "gm_id": 6.4,
+    "sigma_dI_pct": 19.89,
+    "sigma_at_W_um": 3.0
    },
    "0.0001": {
-    "W_um": 13.4,
-    "Vgs": 1.363,
-    "gm_id": 6.39,
-    "sigma_dI_pct": 6.64
+    "W_um": 10.3,
+    "Vgs": 1.387,
+    "gm_id": 6.09,
+    "sigma_dI_pct": 6.26,
+    "sigma_at_W_um": 10.31
    },
    "0.001": {
     "W_um": 106.2,
-    "Vgs": 1.408,
-    "gm_id": 5.74,
-    "sigma_dI_pct": 2.12
+    "Vgs": 1.381,
+    "gm_id": 6.18,
+    "sigma_dI_pct": 1.99,
+    "sigma_at_W_um": 106.21
    }
   }
  },
@@ -52,22 +58,25 @@
   "vdmos": true,
   "points": {
    "1e-05": {
-    "W_um": 1.3,
-    "Vgs": 1.403,
-    "gm_id": 5.87,
-    "sigma_dI_pct": 20.77
+    "W_um": 1.1,
+    "Vgs": 1.43,
+    "gm_id": 6.42,
+    "sigma_dI_pct": 20.18,
+    "sigma_at_W_um": 3.0
    },
    "0.0001": {
-    "W_um": 13.4,
-    "Vgs": 1.422,
-    "gm_id": 6.4,
-    "sigma_dI_pct": 7.05
+    "W_um": 10.3,
+    "Vgs": 1.449,
+    "gm_id": 6.12,
+    "sigma_dI_pct": 6.22,
+    "sigma_at_W_um": 10.31
    },
    "0.001": {
     "W_um": 106.2,
-    "Vgs": 1.47,
-    "gm_id": 5.76,
-    "sigma_dI_pct": 2.25
+    "Vgs": 1.443,
+    "gm_id": 6.21,
+    "sigma_dI_pct": 1.97,
+    "sigma_at_W_um": 106.21
    }
   }
  },
@@ -76,22 +85,25 @@
   "vdmos": true,
   "points": {
    "1e-05": {
-    "W_um": 1.3,
-    "Vgs": 1.463,
-    "gm_id": 5.85,
-    "sigma_dI_pct": 21.83
+    "W_um": 1.1,
+    "Vgs": 1.495,
+    "gm_id": 6.42,
+    "sigma_dI_pct": 20.19,
+    "sigma_at_W_um": 3.0
    },
    "0.0001": {
-    "W_um": 13.4,
-    "Vgs": 1.485,
-    "gm_id": 6.4,
-    "sigma_dI_pct": 7.44
+    "W_um": 10.3,
+    "Vgs": 1.516,
+    "gm_id": 6.12,
+    "sigma_dI_pct": 6.05,
+    "sigma_at_W_um": 10.31
    },
    "0.001": {
     "W_um": 106.2,
-    "Vgs": 1.536,
-    "gm_id": 5.77,
-    "sigma_dI_pct": 2.38
+    "Vgs": 1.51,
+    "gm_id": 6.21,
+    "sigma_dI_pct": 1.92,
+    "sigma_at_W_um": 106.21
    }
   }
  },
@@ -100,22 +112,25 @@
   "vdmos": true,
   "points": {
    "1e-05": {
-    "W_um": 1.3,
-    "Vgs": 1.532,
-    "gm_id": 5.84,
-    "sigma_dI_pct": 22.95
+    "W_um": 1.1,
+    "Vgs": 1.573,
+    "gm_id": 6.45,
+    "sigma_dI_pct": 19.47,
+    "sigma_at_W_um": 3.0
    },
    "0.0001": {
-    "W_um": 13.4,
-    "Vgs": 1.558,
-    "gm_id": 6.42,
-    "sigma_dI_pct": 7.86
+    "W_um": 10.3,
+    "Vgs": 1.597,
+    "gm_id": 6.16,
+    "sigma_dI_pct": 5.57,
+    "sigma_at_W_um": 10.31
    },
    "0.001": {
     "W_um": 106.2,
-    "Vgs": 1.616,
-    "gm_id": 5.8,
-    "sigma_dI_pct": 2.52
+    "Vgs": 1.59,
+    "gm_id": 6.25,
+    "sigma_dI_pct": 1.77,
+    "sigma_at_W_um": 106.21
    }
   }
  },
@@ -124,22 +139,25 @@
   "vdmos": true,
   "points": {
    "1e-05": {
-    "W_um": 1.3,
-    "Vgs": 1.605,
-    "gm_id": 5.82,
-    "sigma_dI_pct": 25.16
+    "W_um": 1.1,
+    "Vgs": 1.656,
+    "gm_id": 6.47,
+    "sigma_dI_pct": 19.44,
+    "sigma_at_W_um": 3.0
    },
    "0.0001": {
-    "W_um": 13.4,
-    "Vgs": 1.635,
-    "gm_id": 6.43,
-    "sigma_dI_pct": 8.66
+    "W_um": 10.3,
+    "Vgs": 1.684,
+    "gm_id": 6.17,
+    "sigma_dI_pct": 5.32,
+    "sigma_at_W_um": 10.31
    },
    "0.001": {
     "W_um": 106.2,
-    "Vgs": 1.701,
-    "gm_id": 5.81,
-    "sigma_dI_pct": 2.77
+    "Vgs": 1.675,
+    "gm_id": 6.26,
+    "sigma_dI_pct": 1.69,
+    "sigma_at_W_um": 106.21
    }
   }
  },
@@ -148,22 +166,25 @@
   "vdmos": true,
   "points": {
    "1e-05": {
-    "W_um": 4.7,
-    "Vgs": 1.306,
-    "gm_id": 6.39,
-    "sigma_dI_pct": 10.5
+    "W_um": 2.8,
+    "Vgs": 1.384,
+    "gm_id": 5.71,
+    "sigma_dI_pct": 12.2,
+    "sigma_at_W_um": 3.0
    },
    "0.0001": {
-    "W_um": 37.7,
-    "Vgs": 1.359,
-    "gm_id": 6.1,
-    "sigma_dI_pct": 3.56
+    "W_um": 29.1,
+    "Vgs": 1.379,
+    "gm_id": 5.8,
+    "sigma_dI_pct": 3.85,
+    "sigma_at_W_um": 29.06
    },
    "0.001": {
-    "W_um": 388.1,
-    "Vgs": 1.356,
-    "gm_id": 6.23,
-    "sigma_dI_pct": 1.13
+    "W_um": 299.5,
+    "Vgs": 1.374,
+    "gm_id": 5.89,
+    "sigma_dI_pct": 1.22,
+    "sigma_at_W_um": 299.51
    }
   }
  },
@@ -172,22 +193,25 @@
   "vdmos": true,
   "points": {
    "1e-05": {
-    "W_um": 4.7,
-    "Vgs": 1.357,
-    "gm_id": 6.37,
-    "sigma_dI_pct": 11.13
+    "W_um": 2.8,
+    "Vgs": 1.437,
+    "gm_id": 5.74,
+    "sigma_dI_pct": 12.77,
+    "sigma_at_W_um": 3.0
    },
    "0.0001": {
-    "W_um": 37.7,
-    "Vgs": 1.411,
-    "gm_id": 6.12,
-    "sigma_dI_pct": 3.79
+    "W_um": 29.1,
+    "Vgs": 1.431,
+    "gm_id": 5.83,
+    "sigma_dI_pct": 4.03,
+    "sigma_at_W_um": 29.06
    },
    "0.001": {
-    "W_um": 388.1,
-    "Vgs": 1.408,
-    "gm_id": 6.25,
-    "sigma_dI_pct": 1.21
+    "W_um": 299.5,
+    "Vgs": 1.426,
+    "gm_id": 5.92,
+    "sigma_dI_pct": 1.27,
+    "sigma_at_W_um": 299.51
    }
   }
  },
@@ -196,22 +220,25 @@
   "vdmos": true,
   "points": {
    "1e-05": {
-    "W_um": 4.7,
-    "Vgs": 1.419,
-    "gm_id": 6.35,
-    "sigma_dI_pct": 11.75
+    "W_um": 2.8,
+    "Vgs": 1.513,
+    "gm_id": 5.77,
+    "sigma_dI_pct": 11.84,
+    "sigma_at_W_um": 3.0
    },
    "0.0001": {
-    "W_um": 37.7,
-    "Vgs": 1.48,
-    "gm_id": 6.13,
-    "sigma_dI_pct": 4.02
+    "W_um": 29.1,
+    "Vgs": 1.506,
+    "gm_id": 5.86,
+    "sigma_dI_pct": 3.72,
+    "sigma_at_W_um": 29.06
    },
    "0.001": {
-    "W_um": 388.1,
-    "Vgs": 1.477,
-    "gm_id": 6.27,
-    "sigma_dI_pct": 1.28
+    "W_um": 299.5,
+    "Vgs": 1.5,
+    "gm_id": 5.94,
+    "sigma_dI_pct": 1.18,
+    "sigma_at_W_um": 299.51
    }
   }
  },
@@ -220,22 +247,25 @@
   "vdmos": true,
   "points": {
    "1e-05": {
-    "W_um": 4.7,
-    "Vgs": 1.476,
-    "gm_id": 6.33,
-    "sigma_dI_pct": 12.35
+    "W_um": 2.8,
+    "Vgs": 1.58,
+    "gm_id": 5.78,
+    "sigma_dI_pct": 11.53,
+    "sigma_at_W_um": 3.0
    },
    "0.0001": {
-    "W_um": 37.7,
-    "Vgs": 1.543,
-    "gm_id": 6.14,
-    "sigma_dI_pct": 4.25
+    "W_um": 29.1,
+    "Vgs": 1.573,
+    "gm_id": 5.87,
+    "sigma_dI_pct": 3.62,
+    "sigma_at_W_um": 29.06
    },
    "0.001": {
     "W_um": 299.5,
-    "Vgs": 1.594,
-    "gm_id": 5.52,
-    "sigma_dI_pct": 1.36
+    "Vgs": 1.567,
+    "gm_id": 5.95,
+    "sigma_dI_pct": 1.15,
+    "sigma_at_W_um": 299.51
    }
   }
  },
@@ -244,22 +274,25 @@
   "vdmos": true,
   "points": {
    "1e-05": {
-    "W_um": 4.7,
-    "Vgs": 1.541,
-    "gm_id": 6.31,
-    "sigma_dI_pct": 12.97
+    "W_um": 2.8,
+    "Vgs": 1.662,
+    "gm_id": 5.81,
+    "sigma_dI_pct": 10.61,
+    "sigma_at_W_um": 3.0
    },
    "0.0001": {
-    "W_um": 37.7,
-    "Vgs": 1.616,
-    "gm_id": 6.16,
-    "sigma_dI_pct": 4.49
+    "W_um": 29.1,
+    "Vgs": 1.655,
+    "gm_id": 5.9,
+    "sigma_dI_pct": 3.32,
+    "sigma_at_W_um": 29.06
    },
    "0.001": {
     "W_um": 299.5,
-    "Vgs": 1.674,
-    "gm_id": 5.55,
-    "sigma_dI_pct": 1.44
+    "Vgs": 1.647,
+    "gm_id": 5.99,
+    "sigma_dI_pct": 1.05,
+    "sigma_at_W_um": 299.51
    }
   }
  },
@@ -268,22 +301,25 @@
   "vdmos": true,
   "points": {
    "1e-05": {
-    "W_um": 4.7,
-    "Vgs": 1.621,
-    "gm_id": 6.28,
-    "sigma_dI_pct": 14.2
+    "W_um": 2.8,
+    "Vgs": 1.766,
+    "gm_id": 5.83,
+    "sigma_dI_pct": 9.95,
+    "sigma_at_W_um": 3.0
    },
    "0.0001": {
-    "W_um": 37.7,
-    "Vgs": 1.708,
-    "gm_id": 6.17,
-    "sigma_dI_pct": 4.95
+    "W_um": 29.1,
+    "Vgs": 1.757,
+    "gm_id": 5.92,
+    "sigma_dI_pct": 3.11,
+    "sigma_at_W_um": 29.06
    },
    "0.001": {
     "W_um": 299.5,
-    "Vgs": 1.776,
-    "gm_id": 5.57,
-    "sigma_dI_pct": 1.58
+    "Vgs": 1.749,
+    "gm_id": 6.0,
+    "sigma_dI_pct": 0.99,
+    "sigma_at_W_um": 299.51
    }
   }
  }

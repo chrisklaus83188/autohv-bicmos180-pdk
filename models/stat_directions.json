@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "ngspice": "C:/Users/chris/SPICE/Qucs-S-25.2.0-win64/bin/ngspice_con.exe",
+  "ngspice": "ngspice-45",
   "model": "models/stat_model.json",
   "bench_rule": "classic = Vgs = Vds = class supply (ruling F8); metrics per ruling G3"
  },

@@ -713,7 +713,12 @@ def main(argv=None) -> int:
     # lever there, so the variable is dropped rather than carried as a near-zero.
     u0_zero = set(u0d.get("sigma_zero_devices", []))
     work = Path(tempfile.mkdtemp(prefix="statdir_"))
-    out = {"_meta": {"ngspice": ng, "model": "models/stat_model.json",
+    # The simulator's VERSION, never its path: a path names the machine (and the user's
+    # home directory) and this file is committed to a public repository.
+    ver = subprocess.run([ng, "--version"], capture_output=True, text=True).stdout
+    mv = re.search(r"ngspice-?\s*[\d.]+", ver, re.IGNORECASE)
+    out = {"_meta": {"ngspice": mv.group(0).replace(" ", "") if mv else "unknown",
+                     "model": "models/stat_model.json",
                      "bench_rule": "classic = Vgs = Vds = class supply (ruling F8); "
                                    "metrics per ruling G3"},
            "groups": {}}

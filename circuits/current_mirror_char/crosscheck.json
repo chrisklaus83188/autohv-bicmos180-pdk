@@ -1,10 +1,10 @@
 {
   "vsd_collapse_residual": {
-    "B_100n:MIR_S": 0.0,
-    "B_100n:MIR_CS": 0.0,
-    "B_100n:MIR_CW": 0.0,
-    "B_1u:MIR_S": 0.0,
-    "B_1u:MIR_CS": 0.0,
+    "B_100n:MIR_S": 7.434083440401227e-09,
+    "B_100n:MIR_CS": 7.562679610350281e-09,
+    "B_100n:MIR_CW": 7.499697920624715e-09,
+    "B_1u:MIR_S": 5.069828222761548e-10,
+    "B_1u:MIR_CS": 7.500164929899417e-10,
     "B_1u:MIR_CW": 0.0,
     "B_10u:MIR_S": 0.0,
     "B_10u:MIR_CS": 0.0,
@@ -13,7 +13,7 @@
     "B_100u:MIR_CS": 0.0,
     "B_100u:MIR_CW": 0.0,
     "A_100n:MIR_S": 0.0,
-    "A_100n:MIR_CS": 0.0,
+    "A_100n:MIR_CS": 7.522884241873243e-10,
     "A_100n:MIR_CW": 0.0,
     "A_1u:MIR_S": 0.0,
     "A_1u:MIR_CS": 0.0,
@@ -23,29 +23,29 @@
     "A_10u:MIR_CW": 0.0,
     "A_100u:MIR_S": 0.0,
     "A_100u:MIR_CS": 0.0,
-    "A_100u:MIR_CW": 2.9291250716984574e-16
+    "A_100u:MIR_CW": 1.4620642964962458e-16
   },
   "uvlo_compliance_vdd3v2": {
     "MIR_S": {
       "design": "B_10u",
-      "gain_at_vddhalf": 1.00698066,
-      "droop_0_to_vddhalf_pct": 2.7961518352110803,
-      "vmax_1pct": 0.5729099020313233,
-      "vmax_0p1pct": 0.05712772305653155
+      "gain_at_vddhalf": 1.0072995699999998,
+      "droop_0_to_vddhalf_pct": 2.8027461994318603,
+      "vmax_1pct": 0.5715895070927873,
+      "vmax_0p1pct": 0.05703494521829693
     },
     "MIR_CS": {
       "design": "B_10u",
-      "gain_at_vddhalf": 0.999967689,
-      "droop_0_to_vddhalf_pct": 0.004236057427620121,
-      "vmax_1pct": 2.4880482745370855,
-      "vmax_0p1pct": 1.9429280423130588
+      "gain_at_vddhalf": 0.9999685089999999,
+      "droop_0_to_vddhalf_pct": 0.004245053474227767,
+      "vmax_1pct": 2.501560572545923,
+      "vmax_0p1pct": 1.9586243419267237
     },
     "MIR_CW": {
       "design": "B_10u",
-      "gain_at_vddhalf": 1.00004446,
-      "droop_0_to_vddhalf_pct": 0.017661094955301326,
-      "vmax_1pct": 2.9008776721782663,
-      "vmax_0p1pct": 2.7702968266616375
+      "gain_at_vddhalf": 1.0000403599999999,
+      "droop_0_to_vddhalf_pct": 0.015340027256127708,
+      "vmax_1pct": 2.901524761661489,
+      "vmax_0p1pct": 2.7679530131785994
     }
   },
   "leakage_projection": {

@@ -6,7 +6,7 @@ Responsibilities
   * locate and invoke ngspice, recording the exact version string
   * template decks, write them to decks/ (committed for auditability), run them
   * parse ngspice batch output: `print` lines, `.meas` results, wrdata tables
-  * Monte Carlo driver that spawns ONE PROCESS PER SAMPLE
+  * Monte Carlo through tools/mc_driver.py (seeded, reproducible)
   * a Measurement record type carrying provenance
 
 Methodological conventions follow circuits/current_mirror_char/ (the repo's
@@ -16,12 +16,15 @@ high-water mark per characterization-inventory.md):
   - [measured] = read from a simulator output
     [derived]  = computed from one or more [measured] values
 
-MONTE CARLO WARNING (characterization-inventory.md 6.5 #22):
-ngspice re-randomizes `.param AGAUSS` draws only ACROSS `-b` invocations.
-`.param` is parsed before the `.control` block, so `set rndseed` cannot reach
-it and `-D rndseed=N` is silently ignored. A loop of `reset`/`op` inside ONE
-invocation yields IDENTICAL samples. mc_run() therefore spawns a subprocess per
-sample and asserts non-degeneracy before returning.
+MONTE CARLO (brief v3 S6, S9): driver_mc() runs tools/mc_driver.py on a deck with
+`*@probe` lines -- seed 0, scrambled Sobol, N as given -- so every MC number is
+byte-reproducible from its committed deck. The old path (native MM_ON=1, one
+time-seeded ngspice process per sample, characterization-inventory.md 6.5 #22) is
+gone: its numbers could not be re-derived, and its premise that no seed reaches
+`.param AGAUSS` was wrong (`.option seed=k` does; pdk_validation/liveness.py L1).
+
+DECKS ARE PORTABLE: every written deck includes the PDK by a path RELATIVE to the
+deck's own folder, so no absolute (user) path reaches the committed decks.
 
 Read-only with respect to the PDK: nothing here writes to
 autohv_bicmos180_case.lib or autohv_bicmos180_case_models.inc.
@@ -146,7 +149,7 @@ def run_deck(
     d = DECKS_DIR / subdir if subdir else DECKS_DIR
     d.mkdir(parents=True, exist_ok=True)
     path = d / f"{name}.cir"
-    path.write_text(deck, encoding="utf-8", newline="\n")
+    path.write_text(portable(deck, d), encoding="utf-8", newline="\n")
     t0 = time.time()
     try:
         proc = subprocess.run(
@@ -158,6 +161,22 @@ def run_deck(
     except subprocess.TimeoutExpired:
         out = f"__HARNESS_TIMEOUT__ after {timeout}s"
     return out, time.time() - t0
+
+
+def portable(deck: str, folder: Path) -> str:
+    """Rewrite absolute repo paths in a deck as paths relative to `folder`.
+
+    lib_include() works in absolute paths so a deck runs from anywhere while it is
+    being built; what is WRITTEN must not carry the machine's (user's) path, which
+    934 committed decks did until 2026-12-22. ngspice resolves a relative
+    `.include` against the deck's own directory, and run_deck runs with cwd there.
+    """
+    root = REPO_ROOT.as_posix()
+    rel = os.path.relpath(REPO_ROOT, folder).replace("\\", "/")
+    out = deck.replace(root + "/", rel + "/")
+    if root in out:
+        raise RuntimeError("deck still carries the absolute repo path after rewrite")
+    return out
 
 
 def deck_path(name: str, subdir: str = "") -> str:
@@ -440,61 +459,71 @@ class MCResult:
         return statistics.fmean(v) if v else float("nan")
 
 
-def mc_run(deck_fn: Callable[[int], str], name: str, n: int,
-           extract: Callable[[str], dict[str, float]],
-           subdir: str = "mc", timeout: int = DEFAULT_TIMEOUT) -> MCResult:
-    """Monte Carlo: ONE ngspice PROCESS PER SAMPLE.
+MC_SEED = 0
+MC_SCHEME = "sobol"          # tools/mc_driver.py default (D-2026-12-22-9)
 
-    This is mandatory, not an optimization. `.param AGAUSS` is evaluated at
-    parse time, so a loop inside one invocation re-uses a single draw and
-    every sample comes out identical (inventory 6.5 #22). We verify
-    non-degeneracy on the way out and flag it loudly if it trips.
 
-    Seeding: ngspice time-seeds its RNG per invocation and offers no way to
-    set the seed for `.param AGAUSS` (-D rndseed is silently ignored). So
-    runs are NOT bit-reproducible; we record that fact rather than pretend.
+def local_mismatch() -> dict:
+    """models/stat_model.json local_mismatch: the 1-sigma coefficients the wrappers are
+    generated from. MC predictions read them here -- never typed into a family module,
+    where they went stale (the 3-sigma pre-program values survived until 2026-12-22)."""
+    return json.loads((REPO_ROOT / "models" / "stat_model.json")
+                      .read_text(encoding="utf-8"))["local_mismatch"]
+
+
+def driver_mc(deck: str, probes: dict[str, str], name: str, n: int,
+              subdir: str = "mc", mode: str = "mismatch",
+              timeout: int = 1800) -> MCResult:
+    """Monte Carlo through tools/mc_driver.py.
+
+    `deck` is a netlist body WITHOUT an analysis, a .control block or .end (and with
+    MM_ON=0, which header() writes by default); `probes` maps a sample key to an
+    ngspice expression read after `.op`. The deck is committed under decks/<subdir>/
+    and is the whole provenance: the same command on it reproduces every sample.
     """
-    samples: list[dict[str, float]] = []
-    dpath = deck_path(f"{name}_s0", subdir)
-    for i in range(n):
-        deck = deck_fn(i)
-        out, _ = run_deck(deck, f"{name}_s{i}", subdir, timeout=timeout,
-                          keep=(i == 0))
-        if i > 0:
-            # keep only sample 0 on disk; the rest are identical modulo the
-            # RNG draw and would be 200 near-duplicate files per device
-            p = (DECKS_DIR / subdir / f"{name}_s{i}.cir")
-            try:
-                p.unlink()
-            except OSError:
-                pass
-        vals = extract(out)
-        if vals:
-            samples.append(vals)
-    # Degeneracy check, RELATIVE not absolute.
-    # An earlier version compared round(v, 15), an absolute 1e-15 quantum.
-    # Farad-scale values (~1e-13) all collapse to the same rounded number, so a
-    # perfectly healthy MC run was flagged degenerate. Compare spread against
-    # magnitude instead, so the check is unit-free.
-    degenerate = False
-    if len(samples) > 2:
-        for key in samples[0]:
-            vals = [s[key] for s in samples
-                    if key in s and s[key] is not None
-                    and not math.isnan(s[key])]
-            if len(vals) < 3:
-                continue
-            scale = max(abs(v) for v in vals)
-            spread = max(vals) - min(vals)
-            if scale == 0.0 or spread <= 1e-12 * scale:
-                degenerate = True
-                break
+    d = DECKS_DIR / subdir
+    d.mkdir(parents=True, exist_ok=True)
+    path = d / f"{name}.cir"
+    deck = deck.replace("* Re-run standalone:  ngspice -b <this file>\n",
+                        "* Re-run: python tools/mc_driver.py --deck <this file> --mode %s "
+                        "--n %d --seed %d --scheme %s\n" % (mode, n, MC_SEED, MC_SCHEME))
+    text = deck + "".join("*@probe %s %s\n" % (k, e) for k, e in probes.items())
+    text += ".op\n.end\n"
+    path.write_text(portable(text, d), encoding="utf-8", newline="\n")
+    out = d / f"{name}.mc.json"
+    cmd = [sys.executable, str(REPO_ROOT / "tools" / "mc_driver.py"),
+           "--deck", str(path), "--mode", mode, "--n", str(n), "--seed", str(MC_SEED),
+           "--scheme", MC_SCHEME, "--out", str(out), "--quiet", "--max-fail", "0.05"]
+    env = dict(os.environ, NGSPICE_BIN=find_ngspice())
+    try:
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout,
+                              env=env)
+        if proc.returncode not in (0, 2) or not out.exists():
+            raise RuntimeError("mc_driver exited %d: %s"
+                               % (proc.returncode, (proc.stderr or proc.stdout)[-400:]))
+        res = json.loads(out.read_text(encoding="utf-8"))
+    finally:
+        try:
+            out.unlink()           # bulky (every z-row); the deck reproduces it
+        except OSError:
+            pass
+    vals = {k: res["measures"][k.lower()]["values"] for k in probes}
+    samples = [{k: vals[k][i] for k in probes} for i in range(res["metadata"]["n"])
+               if all(vals[k][i] is not None for k in probes)]
+    # Degenerate = NOTHING varies: the knobs never reached the circuit. A single
+    # constant probe is not evidence (an ideal source's own voltage is constant by
+    # construction), so the test is over all probes together.
+    def _varies(k: str) -> bool:
+        v = [x[k] for x in samples]
+        scale = max((abs(x) for x in v), default=0.0)
+        return len(v) > 2 and scale > 0.0 and max(v) - min(v) > 1e-12 * scale
+    degenerate = len(samples) > 2 and not any(_varies(k) for k in probes)
+    rel = path.relative_to(REPO_ROOT).as_posix()
     return MCResult(n=len(samples),
-                    seed_note=("ngspice time-seeds .param AGAUSS per -b "
-                               "invocation; no settable seed exists "
-                               "(-D rndseed does not reach .param). "
-                               "Runs are not bit-reproducible."),
-                    samples=samples, degenerate=degenerate, deck=dpath)
+                    seed_note=("tools/mc_driver.py --deck %s --mode %s --n %d --seed %d "
+                               "--scheme %s (byte-reproducible)"
+                               % (rel, mode, n, MC_SEED, MC_SCHEME)),
+                    samples=samples, degenerate=degenerate, deck=rel)
 
 
 # --------------------------------------------------------------------------
@@ -559,7 +588,15 @@ def corner_names() -> list[str]:
     return ["TT", "FF", "SS", "FS", "SF"]
 
 
-CORNER_CASE = {"TT": 0, "FF": 1, "SS": 2, "FS": 3, "SF": 4}
+CORNER_CASE = {"TT": 0, "FF": 1, "SS": 2, "FS": 3, "SF": 4}     # MOS + VDMOS presets
+
+# Since the v3 preset table (models/corners.json, docs/corners.md) cases 1-4 move only the
+# 21 MOS/VDMOS groups. Resistors, BJTs and diodes have presets of their own; a spread
+# measured over 1-4 reads exactly 0 for them (it did, 2026-12-22: rsh_corner_spread 0.0,
+# beta_corner_spread 0.0).
+RES_CORNER_CASE = {"TT": 0, "R_LO": 7, "R_HI": 8}
+BJT_CORNER_CASE = {"TT": 0, "BJT_LO": 11, "BJT_HI": 12}
+CASE_OF = {**CORNER_CASE, **RES_CORNER_CASE, **BJT_CORNER_CASE}
 
 
 def header(title: str, instruments: str = "", case: int = 0,

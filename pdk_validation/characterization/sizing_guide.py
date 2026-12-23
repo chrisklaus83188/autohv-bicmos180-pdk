@@ -3,8 +3,14 @@
 
 For each MOS/VDMOS device: sweep width at a set of target currents, find the width
 that lands three operating targets (mirror gm/Id 5-8, gm-stage 12-16, low-power >=20),
-and report Vov, gm/Id, Vdsat, and matched-pair sigma(dI/I) (MC) at the mirror size.
-Runs at TT (and optionally corners). Emits docs/sizing-guide.{md,json}.
+and report Vov, gm/Id, Vdsat, and matched-pair sigma(dI/I) at the mirror size.
+Runs at TT. Writes results/sizing_{bsim,vdmos,depletion}.json; gen_sizing_docs.py then
+emits docs/sizing-guide.{md,json}.
+
+sigma(dI/I) is a Monte Carlo through tools/mc_driver.py (mismatch mode, seed 0, scrambled
+Sobol, N = 200; brief v3 S9), on a committed deck under decks/sizing_mc/. It replaced an
+analytic Vth-only estimate built on typed pre-program 3-sigma coefficients (2026-12-22):
+those were up to 2x off the current model, and the estimate ignored beta mismatch.
 
 Generated from harness output, not typed. Uses char_lib for ngspice invocation.
 """
@@ -17,31 +23,31 @@ import char_lib as cl
 
 VT = cl.K_B * 300.15 / cl.Q
 
-# 3-sigma mismatch Vth coefficients (from the fixed .lib), for analytical pair sigma(dI/I)
-MM_VDMOS={"NDMOS20V":0.024,"PDMOS20V":0.024,"DNMOS20V":0.024,"NDMOS40V":0.0255,"PDMOS40V":0.0255,
- "NDMOS60V":0.027,"PDMOS60V":0.027,"NDMOS80V":0.0285,"PDMOS80V":0.0285,"NDMOS120V":0.030,
- "PDMOS120V":0.030,"NDMOS200V":0.033,"PDMOS200V":0.033}
-MM_BSIM={"NMOS1V8":0.0105,"PMOS1V8":0.0105,"NMOS3V3":0.012,"PMOS3V3":0.012,
- "NMOS5V0":0.033,"PMOS5V0":0.033,"NMOS12V":0.093,"PMOS12V":0.093}
-def sigma_di_analytic(dev, W, gmid, vdmos, Lum=1.0):
-    if vdmos:
-        X=MM_VDMOS[dev]; area=W/10.0            # mtot
-    else:
-        X=MM_BSIM[dev]; area=W*Lum              # W*L um^2
-    sig_vth = (X/3.0)/math.sqrt(max(area,1e-9)) # 1-sigma per device, V
-    sig_pair = math.sqrt(2)*sig_vth             # pair difference
-    return gmid*sig_pair*100.0                  # percent
+MC_N = 200
+
+
+def wmin_of(dev):
+    """Drawn minimum W (um) from pdk_validation/device_limits.csv."""
+    import csv
+    with open(HERE.parents[0] / "device_limits.csv", encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            if row["device"] == dev and row["param"] == "W":
+                return float(row["min"])
+    raise KeyError("no W row for %s in device_limits.csv" % dev)
 
 # device: (name, kind, vto_sign, rated_supply, L policy, ports)
 # VDMOS: diode-connected mirror at Ibias, sweep W. BSIM3: same.
 VDMOS = ["NDMOS20V","NDMOS40V","NDMOS60V","NDMOS80V","NDMOS120V","NDMOS200V",
          "PDMOS20V","PDMOS40V","PDMOS60V","PDMOS80V","PDMOS120V","PDMOS200V"]
 BSIM = ["NMOS1V8","PMOS1V8","NMOS3V3","PMOS3V3","NMOS5V0","PMOS5V0","NMOS12V","PMOS12V"]
-SUPPLY = {"18":1.8,"33":3.3,"50":5.0,"12":12.0}
+SUPPLY = {"1V8":1.8,"3V3":3.3,"5V0":5.0,"12V":12.0}
 def supply_of(n):
+    """Class-nominal supply from the device name's voltage suffix. It used to match
+    endswith("18"/"33"/...), which no name has matched since the 2026-09 rename, so
+    every BSIM3 device fell through to a 5.0 V default (NMOS1V8 at 5 V)."""
     for k,v in SUPPLY.items():
         if n.endswith(k): return v
-    return 5.0
+    raise KeyError("no voltage class in device name %s" % n)
 def is_p(n): return n.startswith("P")
 
 def vdmos_supply(n):  # HV rail ~ class-nominal; use a safe operating rail
@@ -89,39 +95,41 @@ def find_width(dev, Ibias, vdmos, supply, gmid_target, wlo=1, whi=4000):
         if abs(gmid-gmid_target)/gmid_target < 0.08: break
     return best
 
-def mc_sigma_di(dev, W, Ibias, vdmos, supply, n=100):
-    """Matched-pair sigma(dI/I) at fixed Vgs, MM_ON=1."""
-    pol=-1 if is_p(dev) else 1
-    L="L=8u" if dev in ("NDMOS200V","PDMOS200V") else ("L=1u" if not vdmos else "")
-    def deck(i):
-        # first size a nominal Vgs via one op, then two devices at that Vgs
-        d=cl.header(f"mc {dev}",case=0,mm=1)
-        # bias one diode-connected to get Vgs, mirror onto two fixed-Vgs devices
-        ib=f"Ib 0 dg {Ibias:g}" if not is_p(dev) else f"Ib dg 0 {Ibias:g}"
-        d+=ib+"\n"
-        if vdmos:
-            d+="Vs 0 0 0\n"
-            d+=(f"X0 dg dg 0 {dev} W={W:g}u {L}\n"
-                f"Vd1 d1 0 {supply}\nVd2 d2 0 {supply}\n"
-                f"X1 d1 dg 0 {dev} W={W:g}u {L}\n"
-                f"X2 d2 dg 0 {dev} W={W:g}u {L}\n")
-        else:
-            d+=(f"X0 dg dg 0 0 {dev} W={W:g}u {L}\n"
-                f"Vd1 d1 0 {supply}\nVd2 d2 0 {supply}\n"
-                f"X1 d1 dg 0 0 {dev} W={W:g}u {L}\n"
-                f"X2 d2 dg 0 0 {dev} W={W:g}u {L}\n")
-        d+=(".control\nset noaskquit\nop\n"
-            "print i(Vd1) i(Vd2)\n.endc\n.end\n")
-        return d
-    def extract(out):
-        p=cl.parse_prints(out)
-        i1,i2=p.get("i(vd1)"),p.get("i(vd2)")
-        if i1 and i2: return {"i1":abs(i1),"i2":abs(i2)}
-        return {}
-    r=cl.mc_run(deck,f"mcsz_{dev}",n,extract,subdir="sizing_mc")
-    if r.degenerate or r.n<10: return float("nan")
-    d=[ (s["i1"]-s["i2"])/((s["i1"]+s["i2"])/2) for s in r.samples if "i1" in s]
-    return statistics.stdev(d)*100 if len(d)>2 else float("nan")
+def _pair_sigma(deck, name, n=MC_N):
+    """sigma((I1-I2)/mean) in percent from a driver MC of a deck probing i1, i2."""
+    r = cl.driver_mc(deck, {"i1": "abs(i(Vd1))", "i2": "abs(i(Vd2))"}, name, n,
+                     subdir="sizing_mc")
+    if r.degenerate or r.n < 10:
+        return float("nan")
+    d = [(x["i1"] - x["i2"]) / ((x["i1"] + x["i2"]) / 2) for x in r.samples]
+    return statistics.stdev(d) * 100
+
+
+def mc_sigma_di(dev, W, Ibias, vdmos, supply, n=MC_N):
+    """Matched-pair sigma(dI/I) %: a diode-connected reference X0 at Ibias sets Vgs for two
+    identical devices X1, X2 at Vds = supply; every instance draws its own mismatch."""
+    L = "L=8u" if dev in ("NDMOS200V","PDMOS200V") else ("L=1u" if not vdmos else "")
+    sg = -1 if is_p(dev) else 1
+    d = cl.header(f"sizing MC {dev} W={W:g}u I={Ibias:g}",
+                  instruments="Ib ideal reference current, Vd1/Vd2 ideal drain sources")
+    d += (f"Ib 0 dg {Ibias:g}\n" if not is_p(dev) else f"Ib dg 0 {Ibias:g}\n")
+    d += f"Vd1 d1 0 {sg*supply:g}\nVd2 d2 0 {sg*supply:g}\n"
+    if vdmos:
+        d += (f"X0 dg dg 0 {dev} W={W:g}u {L}\n"
+              f"X1 d1 dg 0 {dev} W={W:g}u {L}\nX2 d2 dg 0 {dev} W={W:g}u {L}\n")
+    else:
+        d += (f"X0 dg dg 0 0 {dev} W={W:g}u {L}\n"
+              f"X1 d1 dg 0 0 {dev} W={W:g}u {L}\nX2 d2 dg 0 0 {dev} W={W:g}u {L}\n")
+    return _pair_sigma(d, f"mcsz_{dev}_I{Ibias:g}", n)
+
+
+def mc_sigma_selfbias(dev, W, supply, n=MC_N):
+    """Depletion pair at Vgs = 0 (gate tied to source), Vds = supply: sigma(dI/I) %."""
+    d = cl.header(f"sizing MC {dev} self-bias W={W:g}u",
+                  instruments="Vd1/Vd2 ideal drain sources; gates at source")
+    d += (f"Vd1 d1 0 {supply:g}\nVd2 d2 0 {supply:g}\n"
+          f"X1 d1 0 0 {dev} W={W:g}u\nX2 d2 0 0 {dev} W={W:g}u\n")
+    return _pair_sigma(d, f"mcsz_{dev}_selfbias_W{W:g}", n)
 
 def measure_idss(dev, W, supply):
     """Depletion device (DNMOS20V, vto<0): Idss per um at Vgs=0."""
@@ -136,11 +144,12 @@ def run_depletion(dev="DNMOS20V", supply=10.0):
     _,idss1=measure_idss(dev,10.0,supply)         # 10um reference
     idss_per_um=idss1/10.0 if idss1==idss1 else float("nan")
     rows={"supply":supply,"vdmos":True,"idss_per_um_A":idss_per_um,"points":{}}
-    WMIN=3.0   # v2.2-defaults: VDMOS fab min gate finger (device_limits [grounded])
+    WMIN=wmin_of(dev)   # VDMOS fab min gate finger (device_limits [grounded])
     for I in (1e-6,10e-6,100e-6):
         W=I/idss_per_um if idss_per_um and idss_per_um>0 else float("nan")   # self-biased at Vgs=0
-        X=0.024; sig=math.sqrt(2)*(X/3)/math.sqrt(max(W/10.0,1e-9))*100 if W==W else float("nan")
         wr = round(W,3) if (W==W and W<1) else (round(W,1) if W==W else None)
+        # sigma at the width actually drawn: below the 3 um fab floor it is drawn at 3 um
+        sig = mc_sigma_selfbias(dev, max(W, WMIN), supply) if W==W else float("nan")
         note=None
         if W==W and W<WMIN:
             note=f"W<{WMIN:g}um drawn-min: use W={WMIN:g}um + source-degen R to trim Idss to target"
@@ -159,10 +168,13 @@ def run(devs, vdmos, currents):
             m=find_width(dev,I,vdmos,sup,gmid_target=6.0)   # mirror target
             if not m: continue
             W,vgs,gm,gmid=m
-            sig=sigma_di_analytic(dev,W,gmid,vdmos)
+            # MC at the width that is drawn: the fab floor if gm/Id ~ 6 lands below it
+            Wd=max(W,wmin_of(dev))
+            sig=mc_sigma_di(dev,Wd,I,vdmos,sup)
             rows[dev]["points"][f"{I:g}"]={
                 "W_um":round(W,1),"Vgs":round(vgs,3),"gm_id":round(gmid,2),
-                "sigma_dI_pct":round(sig,2) if sig and not math.isnan(sig) else None}
+                "sigma_dI_pct":round(sig,2) if sig and not math.isnan(sig) else None,
+                "sigma_at_W_um":round(Wd,2)}
             print(f"  {dev:9s} I={I*1e6:7.1f}uA  W={W:7.1f}um  Vgs={vgs:.3f}  gm/Id={gmid:.2f}"
                   + (f"  sig(dI/I)={sig:.1f}%" if sig else ""))
     return rows

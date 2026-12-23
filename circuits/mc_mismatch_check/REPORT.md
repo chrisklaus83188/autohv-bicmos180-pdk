@@ -1,5 +1,7 @@
 # Monte Carlo check + NMOS5V0 current-mirror mismatch
 
+> **Historical record (v2.2, frozen).** This is the MC-realism program's "before" evidence: the native `MM_ON`/`PROC_ON` drive patterns measured on the v2-grounded models, frozen into `pdk_validation/baselines/mc_baseline_v2.2.json`. It is not regenerated on later models, because re-running it would overwrite the baseline it records. Native process MC is retired (docs/DECISIONS.md D-2026-12-21-2); current MC goes through `tools/mc_driver.py` (`docs/mc-application-note.md`).
+
 Two questions, answered in order: does the PDK's Monte Carlo machinery actually
 randomize, and what does local mismatch do to a simple 10 uA mirror.
 

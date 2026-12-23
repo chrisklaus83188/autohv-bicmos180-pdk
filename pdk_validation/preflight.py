@@ -220,13 +220,14 @@ def check_undeclared_instance_params() -> list:
 # the pristine template the generator strips. Anything else must cite the decision.
 PROC_ON_HISTORY = ("docs/backlog/", "docs/handoffs/", "docs/CHANGELOG.md", "docs/DECISIONS.md",
                    "docs/characterization-inventory.md", "pdk_validation/baselines/",
-                   "autohv_bicmos180_case_models.inc.in")
+                   "autohv_bicmos180_case_models.inc.in",
+                   # the v2.2 "before" evidence of the MC program, frozen with the baseline
+                   "circuits/mc_mismatch_check/results/")
 # Generated artifacts made with native PROC_ON that regenerate in Phase 7. Listed as
 # warnings until then; Phase 7 empties this tuple, which turns any leftover into a failure.
 PROC_ON_PHASE7 = ("pdk_validation/characterization/decks/", "pdk_validation/characterization/results/",
                   "circuits/current_mirror_char/netlists/", "circuits/current_mirror_char/MIRROR_CHAR.md",
-                  "circuits/delay_pulse_design/decks/", "circuits/delay_pulse_design/CHARACTERIZATION.md",
-                  "circuits/mc_mismatch_check/results/")
+                  "circuits/delay_pulse_design/decks/", "circuits/delay_pulse_design/CHARACTERIZATION.md")
 PROC_ON_CITE = "D-2026-12-21-2"
 
 
@@ -263,16 +264,40 @@ _CSEL_RE = re.compile(r"(?<![\w])c_([A-Z][A-Z0-9_]*)\s*=\s*\{?\s*(-?\d+)", re.I)
 _DECK_SUFFIXES = (".cir", ".sp", ".spice", ".net", ".spi")
 
 
+_ANALYSIS_RE = re.compile(r"^\s*(tran|op|dc|ac|noise|run)\b", re.I)
+
+
 def case_with_group_selectors(text: str) -> list[str]:
     """Selectors c_<GROUP> act only at case = -1 (docs/corners.md): with any other case the
     .inc ignores them WITHOUT a warning, so a deck asking for `case=1` plus `c_NMOS5V0=2`
-    silently gets plain case 1. Returns the offending assignments, empty if legal."""
-    body = "\n".join(l for l in text.splitlines() if not l.lstrip().startswith("*"))
-    cases = {int(v) for v in _CASE_RE.findall(body)}
-    sels = [(g, int(v)) for g, v in _CSEL_RE.findall(body) if int(v) != 0]
-    if sels and any(c != -1 for c in cases):
-        return ["case=%s with %s" % (sorted(cases), ", ".join("c_%s=%d" % s for s in sels))]
-    return []
+    silently gets plain case 1. Returns the offending assignments, empty if legal.
+
+    The check follows the deck in order: `.param` and control-mode `alterparam` update one
+    state, and the state is checked at every control-mode analysis line and at the end of
+    the file. A deck that runs case 0..4 and then case=-1 with selectors is legal; a
+    file-wide set of values cannot tell it from a mixed one (D-2026-12-22-14 note)."""
+    state_case = None
+    sels: dict[str, int] = {}
+    bad: list[str] = []
+
+    def check(where: str) -> None:
+        on = sorted((g, v) for g, v in sels.items() if v != 0)
+        if on and state_case is not None and state_case != -1:
+            msg = "case=%d with %s%s" % (state_case, ", ".join("c_%s=%d" % s for s in on), where)
+            if msg not in bad:
+                bad.append(msg)
+
+    for n, line in enumerate(text.splitlines(), 1):
+        if line.lstrip().startswith("*"):
+            continue
+        for v in _CASE_RE.findall(line):
+            state_case = int(v)
+        for g, v in _CSEL_RE.findall(line):
+            sels[g.upper()] = int(v)
+        if _ANALYSIS_RE.match(line):
+            check(" (at line %d)" % n)
+    check("")
+    return bad
 
 
 def check_case_with_c() -> list[str]:

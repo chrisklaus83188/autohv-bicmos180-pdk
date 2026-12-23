@@ -496,7 +496,8 @@ def spread(vals) -> float:
 
 
 def provenance() -> dict:
-    return {"ngspice": ngspice_version(), "ngspice_bin": find_ngspice(),
+    # the binary NAME only: a full path names the machine and its user (public repo)
+    return {"ngspice": ngspice_version(), "ngspice_bin": Path(find_ngspice()).name,
             "models_inc": MODELS_INC.relative_to(REPO_ROOT).as_posix(),
             "kT_over_q_at_300p15K_V": VT_300,
             "boltzmann_floor_mV_per_dec": S_IDEAL_MV_DEC}

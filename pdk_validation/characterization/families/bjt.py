@@ -46,7 +46,7 @@ from __future__ import annotations
 import math
 
 from char_lib import (header, run_deck, deck_path, parse_dc_sweep, parse_prints,
-                      ngspice_errored, Collector, linfit, CORNER_CASE,
+                      ngspice_errored, Collector, linfit, BJT_CORNER_CASE, CASE_OF,
                       load_anchors, T300, Q, K_B)
 
 DEVICES = ["NPN_LV", "PNP_LAT", "NPN_HV", "PNP_HV"]
@@ -218,7 +218,7 @@ def _deck_gummel(dev: str, corner: str = "TT") -> str:
     d = header(f"{dev} Gummel plot, Vcb=0 and Vce=2 V, AREA=1, corner {corner}",
                instruments="Vb (base sweep), Ecb/Eb2 unity VCVS replicas, "
                            "Vc1/Vc2/Vb2 0 V ammeters -- all ideal",
-               case=CORNER_CASE[corner])
+               case=CASE_OF[corner])
     d += "Vb b 0 dc 0\n"
     # --- bench 1: Vcb = 0
     d += f"XQ1 c1 b 0 {dev} AREA=1\n"
@@ -1027,7 +1027,7 @@ def _run_device(col: Collector, dev: str, anchors: dict) -> None:
 
     # ================= 6/7. corner spreads ===============================
     corner_decks = {"TT": deck_path(f"{dev}_gummel_TT", SUBDIR)}
-    for corner in CORNER_CASE:
+    for corner in BJT_CORNER_CASE:
         if corner == "TT":
             continue
         nm = f"{dev}_gummel_{corner}"
@@ -1058,23 +1058,23 @@ def _run_device(col: Collector, dev: str, anchors: dict) -> None:
         if vv is not None:
             vbes[k] = vv
 
-    cond_bs = dict(base_cond, corners=list(CORNER_CASE), vcb_V=0.0,
+    cond_bs = dict(base_cond, corners=list(BJT_CORNER_CASE), vcb_V=0.0,
                    metric="max over corners of |beta_corner - beta_TT| / "
                           "beta_TT, in percent",
                    decks=corner_decks, beta_by_corner=betas)
     try:
         if "TT" not in betas:
             raise RuntimeError("TT beta unavailable")
-        missing = sorted(set(CORNER_CASE) - set(betas))
+        missing = sorted(set(BJT_CORNER_CASE) - set(betas))
         if missing:
             raise RuntimeError(f"beta missing at corners {missing}")
         tt = betas["TT"]
         spread = max(abs(betas[k] - tt) for k in betas) / tt * 100.0
         col.derived(dev, "beta_corner_spread", spread, "percent",
                     conditions=cond_bs, deck=corner_decks["TT"],
-                    note="FS/SF are bipolar-neutral on these cards (bf tracks "
-                         "the MOS fast/slow axis), so the spread is set by "
-                         "FF/SS and is symmetric by construction.")
+                    note="corners are the BJT/diode presets 11 and 12 (per-"
+                         "variable 3 sigma on every BJT/diode group); the MOS "
+                         "presets 1-4 do not move bipolar cards since v3.")
     except Exception as e:                                        # noqa: BLE001
         col.derived(dev, "beta_corner_spread", None, "percent",
                     conditions=cond_bs, deck=corner_decks.get("TT"),
@@ -1084,13 +1084,13 @@ def _run_device(col: Collector, dev: str, anchors: dict) -> None:
     for m in col.items:
         if m.device == dev and m.fom == "n_ideality" and m.value:
             n_meas = m.value
-    cond_is = dict(base_cond, corners=list(CORNER_CASE), ic_A=100e-6,
+    cond_is = dict(base_cond, corners=list(BJT_CORNER_CASE), ic_A=100e-6,
                    vcb_V=0.0, decks=corner_decks,
                    vbe_by_corner_V=vbes,
-                   metric="max(Vbe) - min(Vbe) across the five corners at a "
+                   metric="max(Vbe) - min(Vbe) across TT and presets 11/12 at a "
                           "fixed Ic of 100 uA")
     try:
-        missing = sorted(set(CORNER_CASE) - set(vbes))
+        missing = sorted(set(BJT_CORNER_CASE) - set(vbes))
         if missing:
             raise RuntimeError(f"Vbe(100 uA) missing at corners {missing}")
         spread_mV = (max(vbes.values()) - min(vbes.values())) * 1000.0
@@ -1112,10 +1112,10 @@ def _run_device(col: Collector, dev: str, anchors: dict) -> None:
                           "compresses a large `is` spread into a small "
                           "voltage. The percent-of-is form is carried in "
                           "conditions as is_spread_percent (converted with the "
-                          "MEASURED n, in conditions as n_used). Audit 4.1: "
-                          "the card's ~6%/-5% `is` corner is 3-5x tighter than "
-                          "the 10-30% industry range, which is why the Vbe "
-                          "spread lands near 1.5 mV instead of 5-15 mV.")
+                          "MEASURED n, in conditions as n_used). Audit 4.1 "
+                          "compared the July card's ~6%/-5% `is` corner with "
+                          "the 10-30% industry range; the v3 corners are "
+                          "per-variable 3 sigma, so read the percent here.")
     except Exception as e:                                        # noqa: BLE001
         col.measured(dev, "is_corner_spread", None, "mV", conditions=cond_is,
                      deck=corner_decks.get("TT"), error=str(e))

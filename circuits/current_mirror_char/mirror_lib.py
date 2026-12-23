@@ -28,7 +28,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))       # -> repo root (for local fi
 LIB  = "../../../autohv_bicmos180_case.lib"          # relative .include (from netlists/ or raw/)
 NETLISTS = os.path.join(HERE, "netlists")
 
-MODEL_TAG = "v2-grounded"       # frozen model tag (requal ground rule 1)
+MODEL_TAG = "v3.0-stats"        # model tag of the regenerated results (was v2-grounded until Phase 7)
 
 
 def _find_ngspice():
@@ -72,7 +72,7 @@ for d in (NETLISTS, RAW):
 # ---------------------------------------------------------------------------
 # device-instance emitter.  geometry goes in the deck, never in a script param.
 # ---------------------------------------------------------------------------
-def _dev(name, d, g, s, b, W, L, M):
+def _dev(name, d, g, s, b, W, L, M, z=None):
     """One mirror device, with the deterministic mismatch knob passed EXPLICITLY.
 
     It has to be on the instance. A subckt parameter default shadows a same-named
@@ -82,34 +82,43 @@ def _dev(name, d, g, s, b, W, L, M):
     Z_VT=3 read 1.2643069248e-02. Every mirror run labelled with a non-zero mm_sigma
     was therefore measuring the TYPICAL device.
 
-    MMS is defined in the header, so the existing mm_sigma= argument keeps working and now
-    actually does something.
+    The knob is now DIFFERENTIAL (ruled 2026-10-16, done in Phase 7): build_core(diff=True)
+    gives the reference device Z_VT={MMS} and the output device Z_VT={-MMS}; every other
+    device, and every device when diff=False, carries no Z_VT (its default 0). A common-mode
+    shift moves both halves of a ratio together and measured 0.04 % on the gain, so it was
+    not a mismatch corner. Monte Carlo decks must carry no Z_VT at all: tools/mc_driver.py
+    binds each instance's own draw.
     """
-    return (f"X{name} {d} {g} {s} {b} PMOS5V0 W={W:.6g} L={L:.6g} M={int(M)}"
-            " Z_VT={MMS}")
+    knob = "" if z is None else f" Z_VT={{{z}}}"
+    return f"X{name} {d} {g} {s} {b} PMOS5V0 W={W:.6g} L={L:.6g} M={int(M)}{knob}"
 
 
-def build_core(topo, geom, node_out="nout"):
+def build_core(topo, geom, node_out="nout", diff=False):
     """Return (lines, out_node) for the mirror core.  geom is a dict with
     Win,Lin,Min (input diode device), Wout,Lout,Mout (output device),
     Wc,Lc,Mc (cascode device, MIR_CS/CW only), and for MIR_CW: vbias (V below Vdd
-    for the cascode gate)."""
+    for the cascode gate).  diff=True puts the differential Z_VT knob (+MMS on the
+    reference device "in", -MMS on the output device "out"); cascodes carry none."""
     L = []
+
+    def dev(name, *a):
+        z = {"in": "MMS", "out": "-MMS"}.get(name) if diff else None
+        return _dev(name, *a, z=z)
     if topo == "MIR_S":
-        L.append(_dev("in",  "nin", "nin", "vdd", "vdd",
+        L.append(dev("in",  "nin", "nin", "vdd", "vdd",
                       geom["Win"], geom["Lin"], geom["Min"]))
-        L.append(_dev("out", node_out, "nin", "vdd", "vdd",
+        L.append(dev("out", node_out, "nin", "vdd", "vdd",
                       geom["Wout"], geom["Lout"], geom["Mout"]))
     elif topo == "MIR_CS":
         # input diode stack: vdd -> n1 (top diode) -> n2 (cascode diode) -> Iin
-        L.append(_dev("in",   "n1", "n1", "vdd", "vdd",
+        L.append(dev("in",   "n1", "n1", "vdd", "vdd",
                       geom["Win"], geom["Lin"], geom["Min"]))
-        L.append(_dev("incs", "n2", "n2", "n1",  "vdd",
+        L.append(dev("incs", "n2", "n2", "n1",  "vdd",
                       geom["Wc"], geom["Lc"], geom["Mc"]))
         # output stack: vdd -> n3 (top, gate=n1) -> nout (cascode, gate=n2)
-        L.append(_dev("out",  "n3", "n1", "vdd", "vdd",
+        L.append(dev("out",  "n3", "n1", "vdd", "vdd",
                       geom["Wout"], geom["Lout"], geom["Mout"]))
-        L.append(_dev("outcs", node_out, "n2", "n3", "vdd",
+        L.append(dev("outcs", node_out, "n2", "n3", "vdd",
                       geom["Wc"], geom["Lc"], geom["Mc"]))
     elif topo == "MIR_CW":
         # high-swing (Sooch) cascode.  Mirror gate 'ng' is taken at the TOP of the
@@ -118,33 +127,33 @@ def build_core(topo, geom, node_out="nout"):
         # cascode, so BOTH top devices sit at V_SD = V_ov (input matches output).
         #   input top  Xin  : S=vdd  G=ng  D=nA
         #   input casc Xincw : S=nA   G=ncw D=ng   (Iin sinks from ng)
-        L.append(_dev("in",   "nA", "ng", "vdd", "vdd",
+        L.append(dev("in",   "nA", "ng", "vdd", "vdd",
                       geom["Win"], geom["Lin"], geom["Min"]))
-        L.append(_dev("incw", "ng", "ncw", "nA", "vdd",
+        L.append(dev("incw", "ng", "ncw", "nA", "vdd",
                       geom["Wc"], geom["Lc"], geom["Mc"]))
         # ideal wide-swing bias: ncw = vdd - vbias
         L.append(f"Vbcw vdd ncw {geom['vbias']:.6g}")
         #   output top  Xout  : S=vdd G=ng  D=nB
         #   output casc Xoutcw: S=nB  G=ncw D=nout
-        L.append(_dev("out",  "nB", "ng", "vdd", "vdd",
+        L.append(dev("out",  "nB", "ng", "vdd", "vdd",
                       geom["Wout"], geom["Lout"], geom["Mout"]))
-        L.append(_dev("outcw", node_out, "ncw", "nB", "vdd",
+        L.append(dev("outcw", node_out, "ncw", "nB", "vdd",
                       geom["Wc"], geom["Lc"], geom["Mc"]))
     elif topo == "MIR_CW_SB":
         # self-biased high-swing: ncw generated by a W/4 diode branch carrying a
         # copy of Iin.  A quarter-width device has ~2x the overdrive, so its VSG =
         # Vth + 2*Vov, placing ncw = vdd-(Vth+2Vov) = vdd-(VSG+Vov): the exact
         # wide-swing bias, with no ideal source.
-        L.append(_dev("in",   "nA", "ng", "vdd", "vdd",
+        L.append(dev("in",   "nA", "ng", "vdd", "vdd",
                       geom["Win"], geom["Lin"], geom["Min"]))
-        L.append(_dev("incw", "ng", "ncw", "nA", "vdd",
+        L.append(dev("incw", "ng", "ncw", "nA", "vdd",
                       geom["Wc"], geom["Lc"], geom["Mc"]))
         L.append(f"Ibias ncw 0 {geom['Iin']:.9g}")
-        L.append(_dev("bias", "ncw", "ncw", "vdd", "vdd",
+        L.append(dev("bias", "ncw", "ncw", "vdd", "vdd",
                       geom["Wc"]/4.0, geom["Lc"], geom["Mc"]))
-        L.append(_dev("out",  "nB", "ng", "vdd", "vdd",
+        L.append(dev("out",  "nB", "ng", "vdd", "vdd",
                       geom["Wout"], geom["Lout"], geom["Mout"]))
-        L.append(_dev("outcw", node_out, "ncw", "nB", "vdd",
+        L.append(dev("outcw", node_out, "ncw", "nB", "vdd",
                       geom["Wc"], geom["Lc"], geom["Mc"]))
     else:
         raise ValueError(topo)
@@ -187,6 +196,41 @@ def deck_dc(title, topo, geom, Iin, Vdd, vstart, vstop, vstep,
         ".end",
     ]
     return "\n".join(lines) + "\n", outfile
+
+
+def deck_mc(title, topo, geom, Iin, Vdd, vstep=0.1, diff=False, mms=0.0):
+    """A .dc sweep of V_out whose metrics are .meas cards, for tools/mc_driver.py
+    --analysis dc (and, with diff=True, the deterministic differential pair).
+
+    i_mid   = I_out at V_out = Vdd/2 (analysis.band_metrics "I_at_vddhalf").
+    lam_eff = analysis.band_metrics "lambda_eff" REPRODUCED EXACTLY: the least-squares
+              slope of the sweep points in [0, min(VBAND, Vdd-1)] divided by their mean,
+              as FIND points ib00.. plus a param= measure (the driver turns param= into
+              a control-mode `let`). Checked: driver 0.0191421 vs polyfit 0.0191429 on
+              B_10u MIR_S."""
+    from analysis import VBAND
+    lines = _header(title, 0, 0, 27, mms)
+    lines += [f"Vdd vdd 0 {Vdd:.6g}", f"Iin nin_or 0 {Iin:.9g}"]
+    core, outn = build_core(topo, geom, node_out="nout", diff=diff)
+    sink = {"MIR_S":"nin","MIR_CS":"n2","MIR_CW":"ng","MIR_CW_SB":"ng"}[topo]
+    lines = [l.replace("nin_or", sink) for l in lines]
+    lines += core
+    lines.append(f"Vout {outn} 0 0")
+    hi = min(VBAND, Vdd - 1.0)
+    npts = int(round(hi / vstep)) + 1
+    vs = [k * vstep for k in range(npts)]
+    vbar = sum(vs) / npts
+    sxx = sum((v - vbar) ** 2 for v in vs)
+    lines.append(f".dc Vout 0 {Vdd:.6g} {vstep:.6g}")
+    lines.append(f".meas dc i_mid FIND i(Vout) AT={Vdd/2:.6g}")
+    for k, v in enumerate(vs):
+        lines.append(f".meas dc ib{k:02d} FIND i(Vout) AT={v:.6g}")
+    num = " + ".join(f"({v - vbar:.12g})*ib{k:02d}" for k, v in enumerate(vs)
+                     if abs(v - vbar) > 1e-12)
+    den = " + ".join(f"ib{k:02d}" for k in range(npts))
+    lines.append(f".meas dc lam_eff param='-(({num})/{sxx:.12g})/(({den})/{npts})'")
+    lines.append(".end")
+    return "\n".join(lines) + "\n"
 
 
 def deck_op(title, topo, geom, Iin, Vdd, vout, case=0, mm=0, temp=27):

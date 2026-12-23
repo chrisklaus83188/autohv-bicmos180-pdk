@@ -56,7 +56,7 @@
 .param Cth=1e-06     ; J/K: thermal capacitance
 Vshift g g_int DC {DVTH_MM}
 Rgmin  g g_int 1e9   ; gmin shunt: breaks the singular matrix when MM_ON=0 (DVTH_MM=0V) for cascoded LDMOS
-Rcond  g_int s 1e6   ; gives g_int a DC path to determined s -- fixes multi-instance floating-mirror singularity (HANDOFF_dmos200_vshift_multiinstance_REPLY)
+Rcond  g_int s 1e9   ; DC path g_int->s (multi-instance floating-mirror singularity, HANDOFF_dmos200_vshift_multiinstance_REPLY); 1e9 not 1e6: 1e6 drew Vgs/1Meg ~1.3 uA of gate current per device
 .if (SH_ON==1)
 * Self-heating ON (item #3): Vth shift + Pdiss-to-TJ thermal network.
 B_thvth g_int g_th V={TC_VTO_NDMOS20V*V(TJ)}
@@ -79,7 +79,7 @@ M0 d g_int s NDMOS20V_INT m={mtot}
 .param Cth=1e-06     ; J/K: thermal capacitance
 Vshift g g_int DC {DVTH_MM}
 Rgmin  g g_int 1e9   ; gmin shunt: breaks the singular matrix when MM_ON=0 (DVTH_MM=0V) for cascoded LDMOS
-Rcond  g_int s 1e6   ; gives g_int a DC path to determined s -- fixes multi-instance floating-mirror singularity (HANDOFF_dmos200_vshift_multiinstance_REPLY)
+Rcond  g_int s 1e9   ; DC path g_int->s (multi-instance floating-mirror singularity, HANDOFF_dmos200_vshift_multiinstance_REPLY); 1e9 not 1e6: 1e6 drew Vgs/1Meg ~1.3 uA of gate current per device
 .if (SH_ON==1)
 * Self-heating ON (item #3): Vth shift + Pdiss-to-TJ thermal network.
 B_thvth g_int g_th V={TC_VTO_PDMOS20V*V(TJ)}
@@ -102,7 +102,7 @@ M0 d g_int s PDMOS20V_INT m={mtot}
 .param Cth=2e-06     ; J/K: thermal capacitance
 Vshift g g_int DC {DVTH_MM}
 Rgmin  g g_int 1e9   ; gmin shunt: breaks the singular matrix when MM_ON=0 (DVTH_MM=0V) for cascoded LDMOS
-Rcond  g_int s 1e6   ; gives g_int a DC path to determined s -- fixes multi-instance floating-mirror singularity (HANDOFF_dmos200_vshift_multiinstance_REPLY)
+Rcond  g_int s 1e9   ; DC path g_int->s (multi-instance floating-mirror singularity, HANDOFF_dmos200_vshift_multiinstance_REPLY); 1e9 not 1e6: 1e6 drew Vgs/1Meg ~1.3 uA of gate current per device
 .if (SH_ON==1)
 * Self-heating ON (item #3): Vth shift + Pdiss-to-TJ thermal network.
 B_thvth g_int g_th V={TC_VTO_NDMOS60V*V(TJ)}
@@ -125,7 +125,7 @@ M0 d g_int s NDMOS60V_INT m={mtot}
 .param Cth=2e-06     ; J/K: thermal capacitance
 Vshift g g_int DC {DVTH_MM}
 Rgmin  g g_int 1e9   ; gmin shunt: breaks the singular matrix when MM_ON=0 (DVTH_MM=0V) for cascoded LDMOS
-Rcond  g_int s 1e6   ; gives g_int a DC path to determined s -- fixes multi-instance floating-mirror singularity (HANDOFF_dmos200_vshift_multiinstance_REPLY)
+Rcond  g_int s 1e9   ; DC path g_int->s (multi-instance floating-mirror singularity, HANDOFF_dmos200_vshift_multiinstance_REPLY); 1e9 not 1e6: 1e6 drew Vgs/1Meg ~1.3 uA of gate current per device
 .if (SH_ON==1)
 * Self-heating ON (item #3): Vth shift + Pdiss-to-TJ thermal network.
 B_thvth g_int g_th V={TC_VTO_PDMOS60V*V(TJ)}
@@ -148,7 +148,7 @@ M0 d g_int s PDMOS60V_INT m={mtot}
 .param Cth=4e-06     ; J/K: thermal capacitance
 Vshift g g_int DC {DVTH_MM}
 Rgmin  g g_int 1e9   ; gmin shunt: breaks the singular matrix when MM_ON=0 (DVTH_MM=0V) for cascoded LDMOS
-Rcond  g_int s 1e6   ; gives g_int a DC path to determined s -- fixes multi-instance floating-mirror singularity (HANDOFF_dmos200_vshift_multiinstance_REPLY)
+Rcond  g_int s 1e9   ; DC path g_int->s (multi-instance floating-mirror singularity, HANDOFF_dmos200_vshift_multiinstance_REPLY); 1e9 not 1e6: 1e6 drew Vgs/1Meg ~1.3 uA of gate current per device
 .if (SH_ON==1)
 * Self-heating ON (item #3): Vth shift + Pdiss-to-TJ thermal network.
 B_thvth g_int g_th V={TC_VTO_NDMOS120V*V(TJ)}
@@ -171,7 +171,7 @@ M0 d g_int s NDMOS120V_INT m={mtot}
 .param Cth=4e-06     ; J/K: thermal capacitance
 Vshift g g_int DC {DVTH_MM}
 Rgmin  g g_int 1e9   ; gmin shunt: breaks the singular matrix when MM_ON=0 (DVTH_MM=0V) for cascoded LDMOS
-Rcond  g_int s 1e6   ; gives g_int a DC path to determined s -- fixes multi-instance floating-mirror singularity (HANDOFF_dmos200_vshift_multiinstance_REPLY)
+Rcond  g_int s 1e9   ; DC path g_int->s (multi-instance floating-mirror singularity, HANDOFF_dmos200_vshift_multiinstance_REPLY); 1e9 not 1e6: 1e6 drew Vgs/1Meg ~1.3 uA of gate current per device
 .if (SH_ON==1)
 * Self-heating ON (item #3): Vth shift + Pdiss-to-TJ thermal network.
 B_thvth g_int g_th V={TC_VTO_PDMOS120V*V(TJ)}
@@ -194,7 +194,7 @@ M0 d g_int s PDMOS120V_INT m={mtot}
 .param Cth=1.5e-06     ; J/K: thermal capacitance
 Vshift g g_int DC {DVTH_MM}
 Rgmin  g g_int 1e9   ; gmin shunt: breaks the singular matrix when MM_ON=0 (DVTH_MM=0V) for cascoded LDMOS
-Rcond  g_int s 1e6   ; gives g_int a DC path to determined s -- fixes multi-instance floating-mirror singularity (HANDOFF_dmos200_vshift_multiinstance_REPLY)
+Rcond  g_int s 1e9   ; DC path g_int->s (multi-instance floating-mirror singularity, HANDOFF_dmos200_vshift_multiinstance_REPLY); 1e9 not 1e6: 1e6 drew Vgs/1Meg ~1.3 uA of gate current per device
 .if (SH_ON==1)
 * Self-heating ON (item #3): Vth shift + Pdiss-to-TJ thermal network.
 B_thvth g_int g_th V={TC_VTO_NDMOS40V*V(TJ)}
@@ -217,7 +217,7 @@ M0 d g_int s NDMOS40V_INT m={mtot}
 .param Cth=1.5e-06     ; J/K: thermal capacitance
 Vshift g g_int DC {DVTH_MM}
 Rgmin  g g_int 1e9   ; gmin shunt: breaks the singular matrix when MM_ON=0 (DVTH_MM=0V) for cascoded LDMOS
-Rcond  g_int s 1e6   ; gives g_int a DC path to determined s -- fixes multi-instance floating-mirror singularity (HANDOFF_dmos200_vshift_multiinstance_REPLY)
+Rcond  g_int s 1e9   ; DC path g_int->s (multi-instance floating-mirror singularity, HANDOFF_dmos200_vshift_multiinstance_REPLY); 1e9 not 1e6: 1e6 drew Vgs/1Meg ~1.3 uA of gate current per device
 .if (SH_ON==1)
 * Self-heating ON (item #3): Vth shift + Pdiss-to-TJ thermal network.
 B_thvth g_int g_th V={TC_VTO_PDMOS40V*V(TJ)}
@@ -240,7 +240,7 @@ M0 d g_int s PDMOS40V_INT m={mtot}
 .param Cth=3e-06     ; J/K: thermal capacitance
 Vshift g g_int DC {DVTH_MM}
 Rgmin  g g_int 1e9   ; gmin shunt: breaks the singular matrix when MM_ON=0 (DVTH_MM=0V) for cascoded LDMOS
-Rcond  g_int s 1e6   ; gives g_int a DC path to determined s -- fixes multi-instance floating-mirror singularity (HANDOFF_dmos200_vshift_multiinstance_REPLY)
+Rcond  g_int s 1e9   ; DC path g_int->s (multi-instance floating-mirror singularity, HANDOFF_dmos200_vshift_multiinstance_REPLY); 1e9 not 1e6: 1e6 drew Vgs/1Meg ~1.3 uA of gate current per device
 .if (SH_ON==1)
 * Self-heating ON (item #3): Vth shift + Pdiss-to-TJ thermal network.
 B_thvth g_int g_th V={TC_VTO_NDMOS80V*V(TJ)}
@@ -263,7 +263,7 @@ M0 d g_int s NDMOS80V_INT m={mtot}
 .param Cth=3e-06     ; J/K: thermal capacitance
 Vshift g g_int DC {DVTH_MM}
 Rgmin  g g_int 1e9   ; gmin shunt: breaks the singular matrix when MM_ON=0 (DVTH_MM=0V) for cascoded LDMOS
-Rcond  g_int s 1e6   ; gives g_int a DC path to determined s -- fixes multi-instance floating-mirror singularity (HANDOFF_dmos200_vshift_multiinstance_REPLY)
+Rcond  g_int s 1e9   ; DC path g_int->s (multi-instance floating-mirror singularity, HANDOFF_dmos200_vshift_multiinstance_REPLY); 1e9 not 1e6: 1e6 drew Vgs/1Meg ~1.3 uA of gate current per device
 .if (SH_ON==1)
 * Self-heating ON (item #3): Vth shift + Pdiss-to-TJ thermal network.
 B_thvth g_int g_th V={TC_VTO_PDMOS80V*V(TJ)}
@@ -291,7 +291,7 @@ M0 d g_int s PDMOS80V_INT m={mtot}
 .param Cth=5e-06     ; J/K: thermal capacitance
 Vshift g g_int DC {DVTH_MM}
 Rgmin  g g_int 1e9   ; gmin shunt: breaks the singular matrix when MM_ON=0 (DVTH_MM=0V) for cascoded LDMOS
-Rcond  g_int s 1e6   ; gives g_int a DC path to determined s -- fixes multi-instance floating-mirror singularity (HANDOFF_dmos200_vshift_multiinstance_REPLY)
+Rcond  g_int s 1e9   ; DC path g_int->s (multi-instance floating-mirror singularity, HANDOFF_dmos200_vshift_multiinstance_REPLY); 1e9 not 1e6: 1e6 drew Vgs/1Meg ~1.3 uA of gate current per device
 Rdrift d dd {RDRIFT}
 .if (SH_ON==1)
 * Self-heating ON (item #3): Vth shift + Pdiss-to-TJ thermal network.
@@ -322,7 +322,7 @@ M0 dd g_int s NDMOS200V_INT m={mtot}
 .param Cth=5e-06     ; J/K: thermal capacitance
 Vshift g g_int DC {DVTH_MM}
 Rgmin  g g_int 1e9   ; gmin shunt: breaks the singular matrix when MM_ON=0 (DVTH_MM=0V) for cascoded LDMOS
-Rcond  g_int s 1e6   ; gives g_int a DC path to determined s -- fixes multi-instance floating-mirror singularity (HANDOFF_dmos200_vshift_multiinstance_REPLY)
+Rcond  g_int s 1e9   ; DC path g_int->s (multi-instance floating-mirror singularity, HANDOFF_dmos200_vshift_multiinstance_REPLY); 1e9 not 1e6: 1e6 drew Vgs/1Meg ~1.3 uA of gate current per device
 Rdrift d dd {RDRIFT}
 .if (SH_ON==1)
 * Self-heating ON (item #3): Vth shift + Pdiss-to-TJ thermal network.
@@ -346,7 +346,7 @@ M0 dd g_int s PDMOS200V_INT m={mtot}
 .param Cth=1e-06     ; J/K: thermal capacitance
 Vshift g g_int DC {DVTH_MM}
 Rgmin  g g_int 1e9   ; gmin shunt: breaks the singular matrix when MM_ON=0 (DVTH_MM=0V) for cascoded LDMOS
-Rcond  g_int s 1e6   ; gives g_int a DC path to determined s -- fixes multi-instance floating-mirror singularity (HANDOFF_dmos200_vshift_multiinstance_REPLY)
+Rcond  g_int s 1e9   ; DC path g_int->s (multi-instance floating-mirror singularity, HANDOFF_dmos200_vshift_multiinstance_REPLY); 1e9 not 1e6: 1e6 drew Vgs/1Meg ~1.3 uA of gate current per device
 .if (SH_ON==1)
 * Self-heating ON (item #3): Vth shift + Pdiss-to-TJ thermal network.
 B_thvth g_int g_th V={TC_VTO_DNMOS20V*V(TJ)}
@@ -391,12 +391,15 @@ M0 d g_int s DNMOS20V_INT m={mtot}
 *KEEP the ~6.2 V zero-TC crossover sits just above this 5.6 V part. Implemented as a series B-source
 *KEEP adding TC*(temper-27) to the terminal breakdown (the built-in D model ignores tbv1 in ngspice-45);
 *KEEP zero at 27 C, so no nominal side effect. Zeners operate in reverse; the mV forward shift at T != 27 is negligible.
+*KEEPLINE B_tc c ci V={1.7e-3*(temper-27)}
 
 * <<<DIO_WRAPPER DZ_12V AREA=0.04>>>
 *KEEP bv tempco (phase-4 Step 2.4): +8 mV/C [extrapolated], above the ~6.2 V zero-TC crossover. See DZ_5V6.
+*KEEPLINE B_tc c ci V={8e-3*(temper-27)}
 
 * <<<DIO_WRAPPER DZ_24V AREA=0.04>>>
 *KEEP bv tempco (phase-4 Step 2.4): +20 mV/C [extrapolated], strong positive avalanche TC. See DZ_5V6.
+*KEEPLINE B_tc c ci V={20e-3*(temper-27)}
 
 * <<<RES_WRAPPER RPOLY_HI L=0.5u W=0.5u>>>
 *KEEP High-sheet poly: matching coeff worse than low-sheet poly (US Pat 12,464,737:

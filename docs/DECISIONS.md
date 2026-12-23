@@ -9,6 +9,130 @@ Each entry: the decision, the evidence, and what it replaces. Newest first.
 
 ---
 
+## D-2026-12-22-14 — VDMOS `Rcond` 1e6 -> 1e9: the gate leak was eating µA bias currents
+
+Found while sanity-checking the regenerated sizing guide. PDMOS20V at 10 µA gave σ(dI/I) =
+15.3 %, against 11.3 % from gm/I_D·√2·σ_VT. Cause: every DMOS wrapper carries
+`Rcond g_int s 1e6`, and `g_int` sits at about V_gs, so each gate draws V_gs/1 MΩ ≈ 1.3 µA.
+In the sizing pair, three gates share a 10 µA reference: the reference device ran at about
+6.5 µA and the outputs mirrored 6.55 µA. After the change they mirror 10.60 µA; the remaining
++6 % is channel-length modulation at V_ds = 10 V against the diode's V_gs.
+
+- **What the record got wrong.** The 2026-06-06 CHANGELOG entry estimated the leak as
+  "~1 µA per V of DVTH_MM", i.e. ~5 nA. But Rcond runs from `g_int` to `s`, not across
+  `Vshift`, so the leak scales with the whole V_gs. The phase-2 harness measured it correctly
+  (`rcond_gate_current`, 5.0 µA at 5 V), but filed it as a known artifact rather than as a
+  bias error.
+- **Why 1e9, and what was checked.** The value is the same as `Rgmin`. The leak becomes
+  1.3 nA per gate, ≤ 0.4 % at a 1 µA reference with three gates.
+  - The 4-front-end acceptance test from the original handoff converges at 1e6, 1e7, 1e9 and
+    1e12, and also with Rcond removed (MM_ON=0 and MM_ON=1). V_out moves 2.525 -> 2.633 V from
+    1e6 to 1e9, the same 4 % gate-current error.
+  - `regression/transients/multi_mirror_floating.cir` gives TRAN_OK in 2 s at both 1e6 and
+    1e9.
+  - The four root-level micro-stepping reproducers (`repro_{slew,delay}_vin{100,200}.cir`)
+    time out at 600 s at **both** values, so 1e6 no longer rescues them. Phase 3b's
+    drift-R re-ladder had already made that topology's fast 0 -> 200 V transient a
+    documented numerical limit (CHANGELOG 2026-07-24).
+  - SH_ON=1 fails the 4-front-end test at every Rcond value, including with it removed.
+    That failure predates this change and is not addressed by it.
+- **Rcond is still needed.** With it removed, SH_ON=1 reports a singular `vshift#branch`.
+- **What changed downstream.** Characterization: only the 13 `rcond_gate_current` values
+  moved (5.0 µA -> 5.0 nA); the other 542 measurements are bit-identical, and the scorecard
+  is unchanged. Sizing guide: the DMOS 10 µA points drop to σ 19–20 % (N) and 10–13 % (P) at
+  the 3 µm floor, matching the closed form. The `vdmos.py` probe now reads Rcond from the lib
+  instead of typing 1e6.
+
+## D-2026-12-22-13 — mirror regeneration: geometry held, differential pair, self-bias finding
+
+The PMOS current-mirror study (`circuits/current_mirror_char`) is regenerated on v3.0-stats:
+phase 0, the DC matrix, metrics, plots and the Monte Carlo.
+
+- **The geometry is held; `build_designs.py` is not re-run.** The designs were sized on
+  v2-grounded and the geometry is the design. On v3 the same geometry runs at V_ov = 188–193 mV
+  (sized for 200), and MIRROR_CHAR §2 says so instead of re-sizing silently.
+- **MC through the driver.** `mismatch` = `--mode mismatch`, `procmm` = `--mode both`, seed 0,
+  Sobol, `--analysis dc` on the deck's own `.meas` cards. λ_eff is the band-metric
+  least-squares slope reproduced exactly, as 21 FIND points plus a `param=` measure (driver
+  0.0191421 against polyfit 0.0191429). Checked against the closed form
+  (gm/I_D)·√(2/WL)·√(A_VT² + (A_β/(gm/I_D))²): 0.741/7.24/1.572 % predicted against
+  0.758/7.39/1.581 % measured for B_10u/B_100n/A_100n.
+- **Differential pair (ruled 2026-10-16) with k = 3/√2.** The reference device gets `+k` and
+  the output `−k` (and the reverse), so the pair's ΔV_th is 3σ of the *difference*
+  distribution and is comparable with 3× the MC σ/µ. Measured: 2.253 % against 2.275 %
+  (B_10u MIR_S); within 7 % everywhere.
+- **Finding: the self-biased wide-swing build does not reproduce the ideal bias.** The report
+  quoted "gain 1.001, V_out,max 4.50 V" for it with no script or data behind it. Measured
+  (`run_sb_check.py`): gain 1.0031, λ 2.4×10⁻³ and V_out,max 4.13 V, against 1.0001,
+  9.5×10⁻⁵ and 4.70 V with the ideal source. W/4 sets the top devices exactly at V_SD = V_ov.
+  MIRROR_CHAR now states the ideal-bias MIR_CW as a best case.
+- **Report defect:** the `mirror_dc` table had no Vdd filter and showed the 5.5 V row as
+  "nominal" (gain 1.0278 against 1.0237). The phase-0, PVT and UVLO tables are now generated
+  too.
+
+## D-2026-12-22-12 — RC-timed cells get RC-extremal PVT points; delay MC is process + mismatch
+
+Since the v3 preset table, cases 1–4 move only the MOS groups, plus the poly resistors through
+the shared poly CD. v2's FF/SS also moved Rsh (−10/+12 %) and the MIM Cj (+3/−3 %). The delay
+and pulse cells (`circuits/delay_pulse_design`) are RC-timed, so cases 1–4 alone would
+understate their PVT spread. Their process axis is now TT/FF/SS/FS/SF plus two per-group points:
+
+- `SS_RC`: slow NMOS and PMOS of the domain, with RPOLY_HI and CMIM_HI high.
+- `FF_RC`: fast NMOS and PMOS of the domain, with RPOLY_HI and CMIM_HI low.
+
+In both, the MOS and the poly resistor pull the shared `DL_POLY` opposite ways, so it sits at
+typical (the set-not-sum rule). One group alone (`c_NMOS1V8=2`) reproduces `case=2` exactly, in
+both Id and R. These are local process-point labels, not PDK case numbers.
+
+The delay MC runs `tools/mc_driver.py --mode both`, which is what the report always described
+("PROC_ON=1 + MM_ON=1"). Native PROC_ON drew per use rather than per die (D-2026-12-21-2), and
+the native loop's time-seeded RNG made it unrepeatable. Cell sizing (`results.json`,
+`REPORT.md`, `cells.lib`) is the v2 design record and is not re-run, because re-running it would
+re-size L_R.
+
+## D-2026-12-22-11 — characterization harness: rename fallout, per-family corners, no machine paths
+
+The characterization results had not been regenerated since the September device rename, and
+the harness had broken in four places that nothing reported:
+
+- `_cls` matched `dev[-2:]`.
+- VDMOS `_vclass` matched `endswith("20")`, which threw 26 errors: every VDMOS lost its
+  strong-inversion and V_A blocks.
+- The 12 V companion decks matched `endswith("12")`, so the L = 1 µm companion was never run.
+- `score.py` put DNMOS20V in "Other".
+
+**The corner spreads were measured on presets that cannot move the device.** BJT β and I_s
+spreads, and resistor Rsh spreads, ran over presets 1–4. Since v3 those move only MOS, so the
+spreads read exactly 0.0. They now use their own family's presets: 7/8 for resistors and 11/12
+for BJTs and diodes. Results: RPOLY_HI +22 %, RNWELL +31 %, NPN_LV β ±27 %, V_BE 12 mV.
+
+**No machine paths in committed output.** Decks are written with a relative `.include`. The
+results JSON and `models/stat_directions.json` record the ngspice name and version, not its
+path. Two docs quoting another user's home directory are redacted to `<user>`. The ~900 decks
+committed before this still carry the path in git history; rewriting history is not done here.
+
+61 orphaned generated files were removed: the old MOS-preset BJT and resistor corner decks,
+the native-MC `_s0` decks, an untraceable `idsschk` deck and two stale isolation models.
+
+## D-2026-12-22-10 — the Zener BV tempco sources are restored; the generator guards `*KEEPLINE`
+
+Phase 3h (8900a64) generated the diode wrappers from the template, but the diode emitter never
+placed `*KEEPLINE` lines. All three Zeners lost their series `B_tc` source, the breakdown
+tempco that ngspice-45's D model cannot carry (`tbv1` is ignored). The template comments that
+described it survived, so the file still read as if it modelled the tempco. Measured BV tempco:
+
+| | before Phase 3h | Phase 3h – now | restored |
+|---|---|---|---|
+| DZ_5V6 | +0.53 mV/K | −1.17 | +0.53 |
+| DZ_12V | +7.12 | −0.88 | +7.12 |
+| DZ_24V | +19.27 | −0.73 | +19.27 |
+
+The values are the pre-3h sources, restored unchanged; no recalibration. `gen_wrappers.py` now
+fails if any `*KEEPLINE` in the template is missing from the generated library, matched on its
+first two tokens so that BVCR's deliberate node re-point still matches. Negative control:
+removing the B_tc lines from the output trips it. Found by regenerating the characterization:
+the scorecard carried the sign flip as a `warn`, because the anchor is tagged `[industry]`.
+
 ## D-2026-12-22-9 — A14 band retired; scrambled Sobol is the default scheme (Chris)
 
 **Decision 1 — corners stay per-variable 3σ; A14's 3–4.3σ band is retired.** The FF/SS presets

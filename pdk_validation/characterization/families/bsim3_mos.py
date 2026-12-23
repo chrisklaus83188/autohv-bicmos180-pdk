@@ -31,12 +31,14 @@ currents are magnitudes, matching the (positive) anchor bands.
 from __future__ import annotations
 
 import math
+import re
+from pathlib import Path
 import statistics
 
 from char_lib import (header, run_deck, deck_path, parse_dc_sweep, parse_prints,
                       parse_meas, parse_table, ngspice_errored, Collector,
                       vth_max_gm, subthreshold_slope, linfit, cap_from_ac,
-                      tempco_ppm, mc_run, CORNER_CASE, load_anchors)
+                      tempco_ppm, driver_mc, local_mismatch, CORNER_CASE, load_anchors)
 
 DEVICES = ["NMOS1V8", "PMOS1V8", "NMOS3V3", "PMOS3V3", "NMOS5V0", "PMOS5V0",
            "NMOS12V", "PMOS12V"]
@@ -47,20 +49,21 @@ SUBDIR = "bsim3_mos"
 # pole, well above nothing that matters -- capacitance is frequency-flat here).
 CAP_FREQ = 1.0e6
 
-# Monte Carlo sample count (fixed by the brief; one ngspice process per sample).
+# Monte Carlo sample count (brief v3 S9: N = 200, seed 0, through tools/mc_driver.py).
 MC_N = 200
 
 # Per-class constants.
 #   vrated   rated Vds/Vgs for the class
-#   lmin     Lmin from pdk_validation/device_limits.csv (um)
+#   Lmin is read per DEVICE from pdk_validation/device_limits.csv (_lmin); a typed
+#   0.15 um for the 12 V class (rated 0.5 um) survived here until 2026-12-22.
 #   vds_lin  low-Vds bias for the linear-region Id-Vg sweep
-#   mm3s     the wrapper's own DVTH_MM 3-sigma coefficient, read from
-#            autohv_bicmos180_case.lib (units V.um, divided by sqrt(W*L))
+# The mismatch coefficient is NOT here: it is read from models/stat_model.json at run
+# time (char_lib.local_mismatch), so it cannot go stale against the wrappers.
 CLASS = {
-    "18": dict(vrated=1.8, lmin=0.18, vds_lin=0.05, mm3s=0.0105),
-    "33": dict(vrated=3.3, lmin=0.35, vds_lin=0.05, mm3s=0.012),
-    "50": dict(vrated=5.0, lmin=0.50, vds_lin=0.05, mm3s=0.0135),
-    "12": dict(vrated=12.0, lmin=0.15, vds_lin=0.10, mm3s=0.018),
+    "18": dict(vrated=1.8, vds_lin=0.05),
+    "33": dict(vrated=3.3, vds_lin=0.05),
+    "50": dict(vrated=5.0, vds_lin=0.05),
+    "12": dict(vrated=12.0, vds_lin=0.10),
 }
 
 # Geometry assumed when converting a measured drain-bulk capacitance into
@@ -77,8 +80,28 @@ VTH_NOTE = ("max-gm extrapolation on a short-channel device; the anchor band "
             "vth_model_internal.")
 
 
+_CLASS_OF = {"1V8": "18", "3V3": "33", "5V0": "50", "12V": "12"}
+
+
+def _lmin(dev: str) -> float:
+    """Drawn minimum L (um) for this device, read from pdk_validation/device_limits.csv."""
+    import csv
+    path = Path(__file__).resolve().parents[2] / "device_limits.csv"
+    with open(path, encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            if row["device"] == dev and row["param"] == "L":
+                return float(row["min"])
+    raise KeyError("no L row for %s in device_limits.csv" % dev)
+
+
 def _cls(dev: str) -> dict:
-    return CLASS[dev[-2:]]
+    """Per-class constants plus this device's Lmin. The class is the voltage suffix of
+    the name (NMOS1V8 -> 1V8). It used to be dev[-2:], which stopped matching every
+    device when the names gained their explicit voltage class (2026-09 rename)."""
+    m = re.search(r"(1V8|3V3|5V0|12V)$", dev)
+    if not m:
+        raise KeyError("no voltage class in device name %s" % dev)
+    return dict(CLASS[_CLASS_OF[m.group(1)]], lmin=_lmin(dev))
 
 
 def _sign(dev: str) -> float:
@@ -123,14 +146,14 @@ def _deck_idsat(dev: str) -> str:
     d = header(f"{dev} Idsat at Vgs=Vds={vr} V, W=10u L={lmin}u",
                instruments="Vd, Vg -- ideal sources")
     d += f"XM1 d g 0 0 {dev} W=10u L={lmin}u\n"
-    if dev.endswith("12"):
+    if dev.endswith("12V"):
         d += f"XM3 d3 g 0 0 {dev} W=10u L=1u\n"
         d += f"Vd3 d3 0 dc {_fnum(s * vr)}\n"
     d += f"Vd d 0 dc {_fnum(s * vr)}\n"
     d += f"Vg g 0 dc {_fnum(s * vr)}\n"
     d += ".control\nop\n"
     d += "print @m.xm1.m0[id]"
-    if dev.endswith("12"):
+    if dev.endswith("12V"):
         d += " @m.xm3.m0[id]"
     d += "\n.endc\n.end\n"
     return d
@@ -237,24 +260,27 @@ def _deck_corner(dev: str, corner: str, temp: float | None = None) -> str:
     return d
 
 
+MC_PROBES = {"id1": "@m.xm1.m0[id]", "id2": "@m.xm2.m0[id]",
+             "vth1": "@m.xm1.m0[vth]", "vth2": "@m.xm2.m0[vth]",
+             "dvto1": "@m.xm1.m0[delvto]", "dvto2": "@m.xm2.m0[delvto]"}
+
+
 def _deck_mc(dev: str) -> str:
-    """Matched pair, W/L = 10u/1u, MM_ON=1 both in saturation."""
+    """Matched pair, W/L = 10u/1u, both in saturation; run through tools/mc_driver.py
+    (mismatch mode), which draws each instance's knobs. No analysis card: driver_mc
+    appends the probes and `.op`."""
     c = _cls(dev)
     s = _sign(dev)
     vr = c["vrated"]
     vg = s * vr / 2.0
     vd = s * vr / 2.0
-    d = header(f"{dev} Monte Carlo matched pair, W/L=10u/1u, MM_ON=1",
-               instruments="Vd1, Vd2, Vg -- ideal sources", mm=1)
+    d = header(f"{dev} Monte Carlo matched pair, W/L=10u/1u (tools/mc_driver.py --mode mismatch)",
+               instruments="Vd1, Vd2, Vg -- ideal sources")
     d += f"XM1 d1 g 0 0 {dev} W=10u L=1u\n"
     d += f"XM2 d2 g 0 0 {dev} W=10u L=1u\n"
     d += f"Vd1 d1 0 dc {_fnum(vd)}\n"
     d += f"Vd2 d2 0 dc {_fnum(vd)}\n"
     d += f"Vg g 0 dc {_fnum(vg)}\n"
-    d += ".control\nop\n"
-    d += ("print @m.xm1.m0[id] @m.xm2.m0[id] "
-          "@m.xm1.m0[vth] @m.xm2.m0[vth]\n")
-    d += ".endc\n.end\n"
     return d
 
 
@@ -400,11 +426,8 @@ def _run_device(col: Collector, dev: str, anchors: dict) -> None:
         idsat = abs(_need(p, "@m.xm1.m0[id]", nm))
         col.measured(dev, "idsat_density", idsat / W_UM * 1e3, "mA/um",
                      conditions=cond_i, deck=dp,
-                     note=("Lmin from pdk_validation/device_limits.csv"
-                           + (" -- 0.15u on a 20 nm oxide is itself a phase-1"
-                              " finding (audit 3.3)" if dev.endswith("12")
-                              else "")))
-        if dev.endswith("12"):
+                      note="Lmin from pdk_validation/device_limits.csv")
+        if dev.endswith("12V"):
             id1 = abs(_need(p, "@m.xm3.m0[id]", nm))
             col.measured(dev, "idsat_density_L1u", id1 / W_UM * 1e3, "mA/um",
                          conditions=dict(cond_i, L_um=1.0), deck=dp,
@@ -415,7 +438,7 @@ def _run_device(col: Collector, dev: str, anchors: dict) -> None:
     except Exception as e:                                    # noqa: BLE001
         col.measured(dev, "idsat_density", None, "mA/um", conditions=cond_i,
                      deck=dp, error=str(e))
-        if dev.endswith("12"):
+        if dev.endswith("12V"):
             col.measured(dev, "idsat_density_L1u", None, "mA/um",
                          conditions=dict(cond_i, L_um=1.0), deck=dp,
                          error=str(e))
@@ -621,18 +644,12 @@ def _run_device(col: Collector, dev: str, anchors: dict) -> None:
     _run_mc(col, dev, anchors)
 
 
-def _mc_extract(out: str) -> dict[str, float]:
-    p = parse_prints(out)
-    try:
-        i1 = p["@m.xm1.m0[id]"]
-        i2 = p["@m.xm2.m0[id]"]
-        v1 = p["@m.xm1.m0[vth]"]
-        v2 = p["@m.xm2.m0[vth]"]
-    except KeyError:
-        return {}
+def _mc_post(p: dict[str, float]) -> dict[str, float]:
+    i1, i2, v1, v2 = p["id1"], p["id2"], p["vth1"], p["vth2"]
     mean_i = (i1 + i2) / 2.0
     d = {"id1": i1, "id2": i2, "vth1": v1, "vth2": v2,
-         "dvth_mV": (v1 - v2) * 1000.0}
+         "dvth_mV": (v1 - v2) * 1000.0,
+         "ddelvto_mV": (p["dvto1"] - p["dvto2"]) * 1000.0}
     if mean_i != 0:
         d["di_over_i_pct"] = (i1 - i2) / mean_i * 100.0
     return d
@@ -641,18 +658,18 @@ def _mc_extract(out: str) -> dict[str, float]:
 def _run_mc(col: Collector, dev: str, anchors: dict) -> None:
     c = _cls(dev)
     vr = c["vrated"]
-    mm3s = c["mm3s"]
+    a_vt = local_mismatch()[dev]["A_VT"]["value"]           # mV.um, 1 sigma
     W_UM, L_UM = 10.0, 1.0
     area = W_UM * L_UM
 
     # what the wrapper itself predicts, and what the anchor expects
-    wrapper_1sigma_mV = mm3s / 3.0 / math.sqrt(area) * 1000.0
+    wrapper_1sigma_mV = a_vt / math.sqrt(area)
     avt = anchors.get(dev, {}).get("avt_1sigma", {}).get("target")
     pelgrom_1sigma_mV = (avt / math.sqrt(area)) if avt else None
 
     cond = dict(W_um=W_UM, L_um=L_UM, M=1, N=MC_N, temp_C=27, corner="TT",
-                MM_ON=1, vgs_V=vr / 2, vds_V=vr / 2,
-                wrapper_dvth_3sigma_coeff=mm3s,
+                MM_ON=0, vgs_V=vr / 2, vds_V=vr / 2,
+                stat_model_A_VT_1sigma_mV_um=a_vt,
                 wrapper_implied_per_device_1sigma_mV=wrapper_1sigma_mV,
                 anchor_avt_1sigma_mV_um=avt,
                 pelgrom_prediction_per_device_1sigma_mV=pelgrom_1sigma_mV,
@@ -666,8 +683,9 @@ def _run_mc(col: Collector, dev: str, anchors: dict) -> None:
              "mc_avt_implied_1sigma": "mV.um"}
 
     try:
-        res = mc_run(lambda i: _deck_mc(dev), f"{dev}_mc", MC_N, _mc_extract,
-                     subdir=f"{SUBDIR}_mc")
+        res = driver_mc(_deck_mc(dev), MC_PROBES, f"{dev}_mc", MC_N,
+                        subdir=f"{SUBDIR}_mc")
+        res.samples = [_mc_post(x) for x in res.samples]
         cond = dict(cond, n_samples_returned=res.n, seed_note=res.seed_note)
         if res.n < 3:
             raise RuntimeError(f"only {res.n}/{MC_N} MC samples parsed")
@@ -676,10 +694,13 @@ def _run_mc(col: Collector, dev: str, anchors: dict) -> None:
                 col.measured(dev, k, None, units[k], conditions=cond,
                              deck=res.deck, sigma="1-sigma",
                              error="MC DEGENERATE: all samples identical - "
-                                   "AGAUSS not re-randomizing")
+                                   "the mismatch knobs do not reach the devices")
             return
         s_pair = res.sigma("dvth_mV")
         s_dev = s_pair / math.sqrt(2.0)
+        s_draw = res.sigma("ddelvto_mV") / math.sqrt(2.0)
+        cond = dict(cond, delvto_per_device_1sigma_mV=s_draw,
+                    delvto_over_wrapper_prediction=s_draw / wrapper_1sigma_mV)
         s_ii = res.sigma("di_over_i_pct")
         col.measured(dev, "mc_sigma_dvth_1sigma", s_pair, "mV",
                      conditions=dict(cond, quantity="stdev(vth1-vth2)"),
@@ -690,9 +711,12 @@ def _run_mc(col: Collector, dev: str, anchors: dict) -> None:
         col.measured(dev, "mc_sigma_vth_per_device_1sigma", s_dev, "mV",
                      conditions=dict(cond, quantity="stdev(vth1-vth2)/sqrt(2)"),
                      deck=res.deck, sigma="1-sigma",
-                     note="end-to-end check of the wrapper's AGAUSS 3-sigma "
-                          "convention: this should land on "
-                          "wrapper_implied_per_device_1sigma_mV.")
+                     note="end-to-end check: should sit near "
+                          "wrapper_implied_per_device_1sigma_mV (A_VT/sqrt(WL)). "
+                          "The vth readback also carries the W and L draws "
+                          "through short/narrow-channel terms, so it may exceed "
+                          "the bare delvto draw (delvto_per_device_1sigma_mV), "
+                          "which equals the prediction to sampling accuracy.")
         col.measured(dev, "mc_sigma_di_over_i", s_ii, "percent",
                      conditions=dict(cond, quantity="stdev((I1-I2)/mean(I))"),
                      deck=res.deck, sigma="1-sigma")
