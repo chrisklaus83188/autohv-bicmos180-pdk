@@ -26,7 +26,8 @@ A deck for either tool is an ordinary ngspice netlist with three rules:
   ngspice vector expression). For `tran` and `ac`, keep the analysis card and write `.meas`
   cards; the driver turns them into control-mode `meas` commands. `--probe NAME=EXPR` on the
   command line also works.
-- **Leave the randomness to the tool.** The deck must not set `MM_ON`, `PROC_ON`, any `ZP_*`
+- **Leave the randomness to the tool.** The deck must not set `MM_ON`, `PROC_ON` (retired,
+  D-2026-12-21-2), any `ZP_*`
   or `mz_*` parameter, an instance's mismatch knobs (`Z_VT`, `Z_BETA`, …) in a mismatch run, or
   call `agauss`/`gauss`/`unif`. The tools refuse such a deck with a message saying why: an
   unseeded draw inside ngspice would make the run irreproducible, or would add to the tool's own
