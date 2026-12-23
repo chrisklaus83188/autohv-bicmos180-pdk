@@ -9,6 +9,32 @@ Each entry: the decision, the evidence, and what it replaces. Newest first.
 
 ---
 
+## D-2026-12-22-9 — A14 band retired; scrambled Sobol is the default scheme (Chris)
+
+**Decision 1 — corners stay per-variable 3σ; A14's 3–4.3σ band is retired.** The FF/SS presets
+keep putting every process variable at its own 3σ (`z_corner`). A single device's metric then
+sits at, to first order, 3·Σ|gᵢ|/√Σgᵢ² MC-sigma from the process mean: ≥ 3 by construction and
+up to 3√k for k levers. A14 assumed one lever per device; with the 4–6 levers the cards now
+carry it cannot hold, and it was never re-ruled after ruling U1 retired the ρ-decomposition it
+came from. B9 now **reports** each corner's distance per device and **gates** the mean of the FF
+and SS distances against that linear prediction within 15 % — the presets and the process MC
+must move the same levers by the same amounts. Curvature makes FF sit farther than SS for
+Idsat; the mean cancels it to first order. The joint-3σ point (`z_direction`) stays available
+for anyone who wants a "3σ of this metric" corner. Replaces ruling A14's band and D-8's open
+item. Measured (N = 200, Sobol): FF/SS 7.06/5.82 (NMOS1V8), 6.95/5.45 (PMOS1V8), 6.04/5.35
+(NMOS5V0), 5.83/5.20 (NMOS12V), 6.21/5.32 (NDMOS20V); the means sit −1.8 % to +1.2 % from the
+predictions 6.48 / 6.13 / 5.80 / 5.61 / 5.72.
+
+**Decision 2 — `mc_driver.py --scheme` defaults to `sobol` (scrambled, seeded PCG64).** LHS
+fixes each column's marginal but leaves chance correlation between columns (|0.24| at N = 200),
+so σ of a multi-term output wandered 6.9 % seed to seed; scrambled Sobol balances the columns
+jointly and wandered 1.1 % on the same output. Every column is still N(0,1) through the normal
+inverse CDF; `lhs` and `iid` remain selectable. The acceptance suite and `run_mc.py --axis proc`
+now run under Sobol, and B9c gates the variance identity at N = 200 too. Replaces the brief's
+LHS default and D-8's open item. Measured at seed 0, N = 200: B9c identity 1.032 (LHS 1.252);
+B8 MC/RSS 0.988 / 1.005 / 0.996 on op / tran / ac (LHS 1.011 / 1.064 / 0.993). Driver wall time
+is unchanged (mirror, 200 samples: 9.0 / 8.8 s Sobol vs 9.0 / 8.8 s LHS, back to back).
+
 ## D-2026-12-22-8 — acceptance B1–B11 as scripts; three items reported, not forced
 
 **Decision.** Acceptance (brief §10) runs from `pdk_validation/acceptance/`, one script per
@@ -25,7 +51,7 @@ measured value and bound. Three items are reported as written rather than bent t
   preset puts every variable at its own 3σ, so a single device's metric sits at
   3·Σ|g|/|g| — 5.6–6.5σ from the recorded levers, which the measurement follows. A14 dates
   from the ρ-decomposition era that ruling U1 retired (`docs/corners.md`, History); it was never
-  re-ruled. **Open for Chris** (Stop B).
+  re-ruled. **Resolved by D-2026-12-22-9** (Chris: band retired, distance reported).
 - **B8 timing.** 200 `op` samples take ~7 s wall here (12 ms marginal per sample plus ~4.7 s
   start-up on this loaded machine) against the brief's "< 2 s", which was set elsewhere. Reported.
 
@@ -34,8 +60,8 @@ output: it fixes each column's marginal but leaves chance correlations of |0.16�
 columns, and σ wanders ±7 % seed to seed (1.275 / 1.144 / 1.052 / 1.198 / 1.174 µA around a
 true 1.176). The driver itself is exact — on the z it drew, σ equals the linear prediction to
 0.4 % — so B9c gates that, plus the identity at N = 2000 (1.019). Scrambled Sobol at N = 200
-spreads 1.1 % instead of 6.9 %; whether it should replace LHS as the default is **open for
-Chris** (the brief chose LHS).
+spreads 1.1 % instead of 6.9 %; **resolved by D-2026-12-22-9**: Sobol is the default (the
+brief had chosen LHS).
 
 ## D-2026-12-22-7 — `_DIODES.A_IS` (2.0 %·µm) marked superseded
 

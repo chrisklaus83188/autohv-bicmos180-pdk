@@ -1,23 +1,25 @@
 #!/usr/bin/env python3
-"""B9: process Monte Carlo (brief v3 S10; ruling A14 band).
+"""B9: process Monte Carlo (brief v3 S10; A14 band retired by D-2026-12-22-9).
 
   a. NMOS5V0 mirror: process sigma/mu << mismatch sigma/mu (a mirror cancels what both
      devices share; bound: process < 0.3 x mismatch).
   b. single-device Idsat, at the classic bench recorded in models/stat_directions.json:
-     FF (case 1) and SS (case 2) sit 3 - 4.3 sigma from the process-MC mean (ruling A14:
-     band 3 - 4.3 sigma, value reported). Alongside, the linear prediction
-     3*sum|g_i| / sqrt(sum g_i^2) from the recorded levers: a preset puts EVERY variable at
-     its own 3 sigma, so it is >= 3 sigma by construction and up to 3*sqrt(k).
+     the distance of FF (case 1) and SS (case 2) from the process-MC mean, in MC sigma,
+     REPORTED per corner. A preset puts EVERY variable at its own 3 sigma, so to first
+     order the distance is 3*sum|g_i| / sqrt(sum g_i^2) from the recorded levers: >= 3 by
+     construction and up to 3*sqrt(k). Ruling A14's 3 - 4.3 sigma band assumed one lever
+     per device and cannot hold for k = 4-6 levers (D-2026-12-22-9 retires it). GATED: the
+     mean of the FF and SS distances equals that linear prediction within 15 % -- the
+     presets and the process MC move the same levers by the same amounts. Curvature makes
+     FF and SS asymmetric (FF farther for Idsat), and cancels to first order in the mean.
   c. --mode both variance = process variance + mismatch variance, on a small single device
-     where the two are comparable. Two parts, because at N=200 plain LHS cannot resolve
-     10 % on a 12-term output: LHS fixes each column's marginal but not the correlation
-     BETWEEN columns, which reaches |0.16-0.24| at N=200, and sigma then wanders +-7 %
-     (seed to seed: 1.275/1.144/1.052/1.198/1.174 uA around a true 1.176). So:
+     where the two are comparable:
        - exactness: on the very z-matrix the driver drew, sigma equals the linear
          prediction sigma(z @ g) from the sensitivity levers within 2 % -- the driver adds
          the process and mismatch columns correctly;
-       - the variance identity itself, at N=2000 (LHS), within 10 %;
-       - the N=200 seed-0 LHS ratio, reported.
+       - the variance identity at N=200 within 10 % (scrambled Sobol; under plain LHS the
+         cross-column correlation reached |0.24| at N=200 and this ratio read 1.25);
+       - the identity at N=2000 within 10 %.
   d. --at-case 1: a mismatch MC centred on FF has its mean at the FF operating point
      (bound 0.5 %); a process MC centred on FF is reported (its mean moves by the
      curvature of the response over a ~5 % spread).
@@ -35,7 +37,7 @@ from _accept import ROOT, Check, N, SCHEME, SEED, driver, main_for, op_runs, val
 
 DIRS = ROOT / "models" / "stat_directions.json"
 IDSAT = ("NMOS1V8", "PMOS1V8", "NMOS5V0", "NMOS12V", "NDMOS20V")
-BAND = (3.0, 4.3)
+MEAN_DIST_TOL = 0.15
 
 
 def bench(group: str, rec: dict) -> list[str]:
@@ -83,14 +85,18 @@ def run() -> list[Check]:
                                           [{"case": 1}, {"case": 2}]))
         gs = list(rec["g_classic"].values())
         pred = 3 * sum(abs(x) for x in gs) / math.sqrt(sum(x * x for x in gs))
+        dists = []
         for name, val in (("FF", ff), ("SS", ss)):
             dist = abs(val - mu) / s
-            rows.append(Check("B9", "%s Idsat %s at %.2f sigma (MC sigma/mu %.2f %%, %s %+.2f %%; "
-                              "linear prediction %.2f, %d terms)"
-                              % (g, name, dist, 100 * s / mu, name, 100 * (val / mu - 1), pred,
-                                 len(gs)),
-                              "%.2f" % dist, "%g - %g sigma (A14)" % BAND,
-                              BAND[0] <= dist <= BAND[1]))
+            dists.append(dist)
+            rows.append(Check("B9", "%s Idsat %s at %.2f sigma (MC sigma/mu %.2f %%, %s %+.2f %%)"
+                              % (g, name, dist, 100 * s / mu, name, 100 * (val / mu - 1)),
+                              "%.2f" % dist, "reported", None))
+        e = statistics.mean(dists) / pred - 1
+        rows.append(Check("B9", "%s Idsat mean FF/SS distance %.2f vs linear prediction %.2f "
+                          "(%d levers)" % (g, statistics.mean(dists), pred, len(gs)),
+                          "%+.1f %%" % (100 * e), "+-%g %%" % (100 * MEAN_DIST_TOL),
+                          abs(e) <= MEAN_DIST_TOL))
 
     # c. both = process + mismatch
     small = ["Vd1 d1 0 2.5", "Vg1 g1 0 1.5", "XM1 d1 g1 0 0 NMOS5V0 W=1u L=0.5u"]
@@ -111,11 +117,10 @@ def run() -> list[Check]:
                                              *(("--n", str(n)) if n != N else ())))
                for m in ("process", "mismatch", "both")}
         r = var["both"] / (var["process"] + var["mismatch"])
-        rows.append(Check("B9", "N=%d LHS: Idsat variance both / (process + mismatch); "
-                          "sigma %.3g / %.3g / %.3g uA" % ((n,) + tuple(
+        rows.append(Check("B9", "N=%d %s: Idsat variance both / (process + mismatch); "
+                          "sigma %.3g / %.3g / %.3g uA" % ((n, SCHEME) + tuple(
                               1e6 * math.sqrt(var[m]) for m in ("process", "mismatch", "both"))),
-                          "%.4f" % r, "1 +-10 %" if n != N else "reported (sampling-limited)",
-                          abs(r - 1) <= 0.10 if n != N else None))
+                          "%.4f" % r, "1 +-10 %", abs(r - 1) <= 0.10))
 
     # d. --at-case 1
     ffop = op_runs(small, {"m": "abs(i(Vd1))"}, [{"case": 1}])[0]["m"]

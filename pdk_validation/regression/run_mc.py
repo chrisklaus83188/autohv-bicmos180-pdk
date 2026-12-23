@@ -330,7 +330,7 @@ def proc_axis(lib: Path, n: int) -> int:
         env = dict(os.environ, AUTOHV_PDK_LIB=str(lib))
         r = subprocess.run([sys.executable, str(REPO_ROOT / "tools" / "mc_driver.py"),
                             "--deck", str(deck), "--mode", "process", "--n", str(n),
-                            "--seed", "0", "--scheme", "lhs", "--out", str(out)],
+                            "--seed", "0", "--scheme", "sobol", "--out", str(out)],
                            env=env, capture_output=True, text=True)
         print(r.stdout, end="")
         if r.returncode != 0:

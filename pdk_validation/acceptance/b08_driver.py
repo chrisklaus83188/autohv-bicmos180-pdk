@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """B8: the Monte Carlo driver (brief v3 S10).
 
-  a. byte-identical output on a repeat run (N=200, seed 0, LHS) -- and a different seed
+  a. byte-identical output on a repeat run (N=200, seed 0, Sobol) -- and a different seed
      differs.
   b. op / tran / ac, one deck each:
        op    NMOS5V0 mirror, sigma(Iout)/Iout;

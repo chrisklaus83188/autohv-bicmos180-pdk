@@ -30,7 +30,7 @@ DRIVER = ROOT / "tools" / "mc_driver.py"
 SWEEP = ROOT / "tools" / "corner_sweep.py"
 STAT_MODEL = ROOT / "models" / "stat_model.json"
 
-N, SEED, SCHEME = 200, 0, "lhs"          # brief S10 defaults
+N, SEED, SCHEME = 200, 0, "sobol"        # brief S10 N and seed; scheme per D-2026-12-22-9
 
 
 @dataclass

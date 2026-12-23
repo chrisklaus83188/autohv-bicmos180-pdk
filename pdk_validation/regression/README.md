@@ -262,8 +262,9 @@ python pdk_validation/regression/run_mc.py -n 1000
 0.826 % intended from the deterministic knobs; vth, W and L draws each read back within
 tolerance. See docs/DECISIONS.md D-2026-12-21-1.
 
-**PROC axis** (`tools/mc_driver.py --mode process`, N = 20, seed 0, LHS, 2026-12-21):
-per-device σ(I)/I 4.92 %; the two identical devices are **identical in every sample**
+**PROC axis** (`tools/mc_driver.py --mode process`, N = 20, seed 0, scrambled Sobol,
+2026-12-22): per-device σ(I)/I 5.29 % (4.92 % under LHS on 2026-12-21; N = 20 draws, so the
+two differ by sampling only); the two identical devices are **identical in every sample**
 (I, vth, W and L, relative difference exactly 0). A scratch library that re-draws
 `DL_POLY` per instance fails it (1.28 % current difference). Native `PROC_ON=1` failed
 this test at 0.52 % and is retired (docs/DECISIONS.md D-2026-12-21-2).

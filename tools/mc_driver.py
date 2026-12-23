@@ -3,7 +3,7 @@
 
     python tools/mc_driver.py --deck x.cir --mode {mismatch,process,both,sensitivity}
         [--sens-of {mismatch,process,both}] --analysis {op,tran,ac}
-        [--probe NAME=EXPR ...] --n 200 --seed 0 --scheme {iid,lhs,sobol}
+        [--probe NAME=EXPR ...] --n 200 --seed 0 [--scheme {sobol,lhs,iid}]
         [--at-case K | --at-groups G=s,...] [--spec NAME:LO:HI ...] --out r.json
 
 WHAT IT DRAWS
@@ -28,6 +28,13 @@ HOW
 FAILURES
   A failed analysis or measure marks its sample failed; it is never averaged. More than
   --max-fail (default 1 %) failed samples exits 2 after writing the output.
+
+SAMPLING (default scrambled Sobol, D-2026-12-22-9)
+  Every scheme maps uniforms through the normal inverse CDF, so each column is N(0,1).
+  LHS fixes each column's marginal but not the correlation BETWEEN columns: at N = 200
+  that reaches |0.24|, and sigma of a 12-term output wandered 6.9 % seed to seed.
+  Scrambled Sobol balances the columns jointly; the same output wandered 1.1 %. Sobol is
+  best at N a power of two but stays unbiased at any N. `--scheme lhs` and `iid` remain.
 
 REPRODUCIBILITY
   Draws come from numpy's PCG64 seeded with --seed; nothing random happens inside ngspice
@@ -183,7 +190,8 @@ def parse_args(argv=None):
                     help="NAME=EXPR, an ngspice vector expression read after the analysis")
     ap.add_argument("--n", type=int, default=200)
     ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--scheme", choices=("iid", "lhs", "sobol"), default="lhs")
+    ap.add_argument("--scheme", choices=("iid", "lhs", "sobol"), default="sobol",
+                    help="sampling scheme (default sobol: scrambled Sobol; see SAMPLING)")
     ap.add_argument("--at-case", type=int, default=None)
     ap.add_argument("--at-groups", default=None, help="G=state,... with state typ/fast/slow")
     ap.add_argument("--spec", action="append", default=[], help="NAME:LO:HI for yield")

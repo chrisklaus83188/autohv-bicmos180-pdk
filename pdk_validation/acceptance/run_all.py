@@ -53,8 +53,8 @@ def main() -> int:
             "- git: `%s`" % _accept.deckkit.git_sha(),
             "- ngspice: %s" % ng,
             "- date: %s" % datetime.date.today().isoformat(),
-            "- defaults: N = %d, seed %d, %s (brief S10) unless a row says otherwise" %
-            (_accept.N, _accept.SEED, _accept.SCHEME.upper()), "",
+            "- defaults: N = %d, seed %d, scheme %s (D-2026-12-22-9) unless a row says otherwise" %
+            (_accept.N, _accept.SEED, _accept.SCHEME), "",
             "| item | gated | FAIL | reported | wall |", "|---|---|---|---|---|"]
     head += ["| %s | %d | %d | %d | %.0f s |" % s for s in summary]
     text = "\n".join(head + ["", _accept.table(rows), ""])

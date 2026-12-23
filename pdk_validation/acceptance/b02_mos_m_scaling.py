@@ -7,7 +7,7 @@ on an NMOS5V0 mirror, one LV PMOS (PMOS3V3), one 1.8 V device (NMOS1V8) and NMOS
 
 Two independent paths, because they can fail independently:
 
-  driver   tools/mc_driver.py --mode mismatch, N=200, seed 0, LHS. The same seed draws the
+  driver   tools/mc_driver.py --mode mismatch, N=200, seed 0, Sobol. The same seed draws the
            same z for the same instance names, so the ratio isolates the wrapper's area norm
            (AUM2 = W*L*M) and should be 0.5 to rounding. Also reported: the mirror's output
            sigma(Iout)/Iout, which carries all four knobs (VT, BETA, W, L) through the circuit.

@@ -1,5 +1,16 @@
 ## [unreleased] -- corners set shared variables; process MC through the driver; every declared term reaches its card
 
+### 2026-12-22 -- Stop B: A14 band retired; Sobol is the default scheme (Chris, D-2026-12-22-9)
+
+- **Corners stay per-variable 3 sigma.** Ruling A14's 3-4.3 sigma FF/SS band is retired: with
+  4-6 levers per device a per-variable preset sits at 3*sum|g|/sqrt(sum g^2) = 5.6-6.5 sigma.
+  B9 reports each distance and gates the FF/SS mean against that prediction (+-15 %; measured
+  -1.8 % .. +1.2 %).
+- **`mc_driver.py --scheme` defaults to `sobol`** (scrambled). The acceptance suite and
+  `run_mc.py --axis proc` follow; B9c's N = 200 variance identity is now gated (1.032; LHS read
+  1.252). `--scheme lhs` and `iid` remain.
+- Acceptance: all 11 items pass (B9 10 gated, 0 FAIL).
+
 ### 2026-12-22 -- acceptance B1-B11; two wrapper defects found by it (D-2026-12-22-5 .. -8)
 
 - **Acceptance B1-B11 as scripts** (`pdk_validation/acceptance/`, `run_all.py` ->
