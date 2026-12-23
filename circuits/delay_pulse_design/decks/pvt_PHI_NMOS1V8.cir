@@ -25,24 +25,138 @@ XO1 out nnd vdd vdd PMOS1V8 W=0.7u L=0.18u
 XO2 out nnd 0   0   NMOS1V8 W=0.3u L=0.18u
 CL out 0 5.0f
 .control
-foreach cs 0 1 2 3 4
- foreach vd 1.620 1.800 1.980
-  foreach tp -55 27 150
-   alterparam case=$cs
-   reset
-   alter Vdd dc=$vd
-   alter Vin pulse=[ 0 $vd 20n 0.02n 0.02n 80n 400n ]
-   option temp=$tp
-   let h=$vd/2
-   let v10=0.1*$vd
-   let v90=0.9*$vd
-   tran 0.05n 200n
+alterparam case=0
+foreach vd 1.620 1.800 1.980
+ foreach tp -55 27 150
+  reset
+  alter Vdd dc=$vd
+  alter Vin pulse=[ 0 $vd 20n 0.02n 0.02n 80n 400n ]
+  option temp=$tp
+  let h=$vd/2
+  let v10=0.1*$vd
+  let v90=0.9*$vd
+  tran 0.05n 200n
    meas tran m trig v(out) val=$&h rise=1 td=19n targ v(out) val=$&h fall=1 td=19n
    meas tran fe trig v(in) val=$&h fall=1 targ v(out) val=$&h fall=1
    meas tran tr trig v(out) val=$&v10 rise=1 td=19n targ v(out) val=$&v90 rise=1 td=19n
    meas tran tf trig v(out) val=$&v90 fall=1 td=19n targ v(out) val=$&v10 fall=1 td=19n
-   echo "RES cs=$cs vd=$vd tp=$tp m=$&m fe=$&fe tr=$&tr tf=$&tf"
-  end
+  echo "RES cs=0 vd=$vd tp=$tp m=$&m fe=$&fe tr=$&tr tf=$&tf"
+ end
+end
+alterparam case=1
+foreach vd 1.620 1.800 1.980
+ foreach tp -55 27 150
+  reset
+  alter Vdd dc=$vd
+  alter Vin pulse=[ 0 $vd 20n 0.02n 0.02n 80n 400n ]
+  option temp=$tp
+  let h=$vd/2
+  let v10=0.1*$vd
+  let v90=0.9*$vd
+  tran 0.05n 200n
+   meas tran m trig v(out) val=$&h rise=1 td=19n targ v(out) val=$&h fall=1 td=19n
+   meas tran fe trig v(in) val=$&h fall=1 targ v(out) val=$&h fall=1
+   meas tran tr trig v(out) val=$&v10 rise=1 td=19n targ v(out) val=$&v90 rise=1 td=19n
+   meas tran tf trig v(out) val=$&v90 fall=1 td=19n targ v(out) val=$&v10 fall=1 td=19n
+  echo "RES cs=1 vd=$vd tp=$tp m=$&m fe=$&fe tr=$&tr tf=$&tf"
+ end
+end
+alterparam case=2
+foreach vd 1.620 1.800 1.980
+ foreach tp -55 27 150
+  reset
+  alter Vdd dc=$vd
+  alter Vin pulse=[ 0 $vd 20n 0.02n 0.02n 80n 400n ]
+  option temp=$tp
+  let h=$vd/2
+  let v10=0.1*$vd
+  let v90=0.9*$vd
+  tran 0.05n 200n
+   meas tran m trig v(out) val=$&h rise=1 td=19n targ v(out) val=$&h fall=1 td=19n
+   meas tran fe trig v(in) val=$&h fall=1 targ v(out) val=$&h fall=1
+   meas tran tr trig v(out) val=$&v10 rise=1 td=19n targ v(out) val=$&v90 rise=1 td=19n
+   meas tran tf trig v(out) val=$&v90 fall=1 td=19n targ v(out) val=$&v10 fall=1 td=19n
+  echo "RES cs=2 vd=$vd tp=$tp m=$&m fe=$&fe tr=$&tr tf=$&tf"
+ end
+end
+alterparam case=3
+foreach vd 1.620 1.800 1.980
+ foreach tp -55 27 150
+  reset
+  alter Vdd dc=$vd
+  alter Vin pulse=[ 0 $vd 20n 0.02n 0.02n 80n 400n ]
+  option temp=$tp
+  let h=$vd/2
+  let v10=0.1*$vd
+  let v90=0.9*$vd
+  tran 0.05n 200n
+   meas tran m trig v(out) val=$&h rise=1 td=19n targ v(out) val=$&h fall=1 td=19n
+   meas tran fe trig v(in) val=$&h fall=1 targ v(out) val=$&h fall=1
+   meas tran tr trig v(out) val=$&v10 rise=1 td=19n targ v(out) val=$&v90 rise=1 td=19n
+   meas tran tf trig v(out) val=$&v90 fall=1 td=19n targ v(out) val=$&v10 fall=1 td=19n
+  echo "RES cs=3 vd=$vd tp=$tp m=$&m fe=$&fe tr=$&tr tf=$&tf"
+ end
+end
+alterparam case=4
+foreach vd 1.620 1.800 1.980
+ foreach tp -55 27 150
+  reset
+  alter Vdd dc=$vd
+  alter Vin pulse=[ 0 $vd 20n 0.02n 0.02n 80n 400n ]
+  option temp=$tp
+  let h=$vd/2
+  let v10=0.1*$vd
+  let v90=0.9*$vd
+  tran 0.05n 200n
+   meas tran m trig v(out) val=$&h rise=1 td=19n targ v(out) val=$&h fall=1 td=19n
+   meas tran fe trig v(in) val=$&h fall=1 targ v(out) val=$&h fall=1
+   meas tran tr trig v(out) val=$&v10 rise=1 td=19n targ v(out) val=$&v90 rise=1 td=19n
+   meas tran tf trig v(out) val=$&v90 fall=1 td=19n targ v(out) val=$&v10 fall=1 td=19n
+  echo "RES cs=4 vd=$vd tp=$tp m=$&m fe=$&fe tr=$&tr tf=$&tf"
+ end
+end
+alterparam case=-1
+alterparam c_NMOS1V8=2
+alterparam c_PMOS1V8=2
+alterparam c_RPOLY_HI=1
+alterparam c_CMIM_HI=1
+foreach vd 1.620 1.800 1.980
+ foreach tp -55 27 150
+  reset
+  alter Vdd dc=$vd
+  alter Vin pulse=[ 0 $vd 20n 0.02n 0.02n 80n 400n ]
+  option temp=$tp
+  let h=$vd/2
+  let v10=0.1*$vd
+  let v90=0.9*$vd
+  tran 0.05n 200n
+   meas tran m trig v(out) val=$&h rise=1 td=19n targ v(out) val=$&h fall=1 td=19n
+   meas tran fe trig v(in) val=$&h fall=1 targ v(out) val=$&h fall=1
+   meas tran tr trig v(out) val=$&v10 rise=1 td=19n targ v(out) val=$&v90 rise=1 td=19n
+   meas tran tf trig v(out) val=$&v90 fall=1 td=19n targ v(out) val=$&v10 fall=1 td=19n
+  echo "RES cs=5 vd=$vd tp=$tp m=$&m fe=$&fe tr=$&tr tf=$&tf"
+ end
+end
+alterparam case=-1
+alterparam c_NMOS1V8=1
+alterparam c_PMOS1V8=1
+alterparam c_RPOLY_HI=2
+alterparam c_CMIM_HI=2
+foreach vd 1.620 1.800 1.980
+ foreach tp -55 27 150
+  reset
+  alter Vdd dc=$vd
+  alter Vin pulse=[ 0 $vd 20n 0.02n 0.02n 80n 400n ]
+  option temp=$tp
+  let h=$vd/2
+  let v10=0.1*$vd
+  let v90=0.9*$vd
+  tran 0.05n 200n
+   meas tran m trig v(out) val=$&h rise=1 td=19n targ v(out) val=$&h fall=1 td=19n
+   meas tran fe trig v(in) val=$&h fall=1 targ v(out) val=$&h fall=1
+   meas tran tr trig v(out) val=$&v10 rise=1 td=19n targ v(out) val=$&v90 rise=1 td=19n
+   meas tran tf trig v(out) val=$&v90 fall=1 td=19n targ v(out) val=$&v10 fall=1 td=19n
+  echo "RES cs=6 vd=$vd tp=$tp m=$&m fe=$&fe tr=$&tr tf=$&tf"
  end
 end
 .endc

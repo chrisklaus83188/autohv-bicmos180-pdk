@@ -20,7 +20,8 @@ def pvt_dir(res):
     """Dominant slowest/fastest corner + relative spread, from char.json pvt['m'].
     Tracks the actual models (RPOLY_HI tc1 sign-flip moved slowest hot->cold)."""
     from collections import Counter
-    slow, fast, los, his = Counter(), Counter(), [], []
+    slow, fast, sproc, los, his = Counter(), Counter(), Counter(), [], []
+    span = {}
     for dk in ("1v8", "3v3", "5v0"):
         for a in D.ARCHES:
             pm = res[dk][a]["pvt"]["m"]; nomv = res[dk][a]["nominal"].get("m")
@@ -28,9 +29,13 @@ def pvt_dir(res):
                 continue
             slow[pm["max_at"].split(",")[-1]] += 1
             fast[pm["min_at"].split(",")[-1]] += 1
+            sproc[pm["max_at"].split(",")[0]] += 1
             los.append(pm["min"] / nomv - 1); his.append(pm["max"] / nomv - 1)
+            span[dk] = max(span.get(dk, 0), (pm["max"] - pm["min"]) / nomv)
     return dict(lo_pct=min(los) * 100, hi_pct=max(his) * 100,
-                slow=slow.most_common(1)[0][0], fast=fast.most_common(1)[0][0])
+                slow=slow.most_common(1)[0][0], fast=fast.most_common(1)[0][0],
+                slow_proc=sproc.most_common(1)[0][0],
+                widest=DOMTAG[max(span, key=span.get)])
 
 
 def area_exact(arch, dkey, lr, cl, cw):
@@ -108,7 +113,7 @@ def dly_section(res):
     A("\n<sub>One fewer transistor than `DLYR`/`DLYF` (the bypass FET is gone); "
       "area is otherwise identical -- still RC-bound at ~55 um^2.</sub>\n")
 
-    A("### 8.2  PVT envelope (both edges, 45 points/cell)\n")
+    A("### 8.2  PVT envelope (both edges, 63 points/cell)\n")
     A("| Cell | edge | nominal | min (corner) | max (corner) | t_rise/fall max |")
     A("|---|---|---|---|---|---|")
     for dk in doms:
@@ -160,7 +165,7 @@ def report(res):
     _p = res.get("_provenance", {})
     A(f"<sub>Models: **{_p.get('model_tag','v2-grounded')}** (frozen) · simulator: "
       f"**{_p.get('ngspice_version','ngspice-45')}** · {_p.get('n_mc',200)}-run MC.</sub>\n")
-    A("Full PVT corner characterization plus 200-run Monte Carlo for the "
+    A(f"Full PVT corner characterization plus {_p.get('n_mc', 200)}-sample Monte Carlo for the "
       "edge-asymmetric delay and pulse cells in "
       "`circuits/delay_pulse_design/cells.lib`. All results are from ngspice "
       "transient analysis on the unmodified PDK device models (BSIM3 core "
@@ -184,22 +189,28 @@ def report(res):
       "high/low duration for pulse cells), at the 50% level; `passthrough` = "
       "the fast (non-delayed) edge, input->output at 50% (delay cells); "
       "`t_rise`/`t_fall` = output 10-90% / 90-10% edge rate into a 5 fF load.\n")
-    A("**PVT matrix** (45 points/cell):")
+    A("**PVT matrix** (63 points/cell):")
     A("")
     A("| Axis | Values |")
     A("|---|---|")
-    A("| Process | TT, FF, SS, FS, SF (all 5 corners) |")
+    A("| Process | TT, FF, SS, FS, SF (PDK presets 0-4) + SS_RC, FF_RC (per-group: slow/fast MOS of the domain with RPOLY_HI and CMIM_HI hi/lo) |")
     A("| Temperature | -55, 27, 150 C |")
     A("| Supply (1.8 V) | 1.62, 1.80, 1.98 V (+-10%) |")
     A("| Supply (3.3 V) | 2.97, 3.30, 3.63 V (+-10%) |")
     A("| Supply (5.0 V) | 3.20, 5.00, 5.50 V |")
     A("")
-    A("**Monte Carlo**: typical corner (case=0/TT, nominal supply, 27 C), "
-      f"**{res['1v8']['DLYR']['mc']['m']['n']} iterations**, per-device local "
-      "mismatch (`MM_ON=1`). Each iteration re-draws every mismatch AGAUSS via "
-      "`reset` (the PDK's RNG is time-seeded per run). The BSIM3 core devices, "
-      "the poly resistor and the MIM cap all carry their matching terms. "
-      "Die-to-die process MC runs through `tools/mc_driver.py`.\n")
+    A("Since the v3 corner table, presets 1-4 move only the MOS groups (and the poly "
+      "resistor through the shared poly CD); v2's FF/SS also moved Rsh (-10/+12 %) "
+      "and the MIM Cj (+3/-3 %). These cells are RC-timed, so the two RC-extremal "
+      "points are added with `case=-1` per-group control "
+      "(`dp_lib.corner_params`).\n")
+    A("**Monte Carlo**: typical corner (TT, nominal supply, 27 C), "
+      f"**{res['1v8']['DLYR']['mc']['m']['n']} samples**, through "
+      "`tools/mc_driver.py --mode both`: one die-to-die process draw per sample plus "
+      "every device's own local mismatch, seed 0, scrambled Sobol, so every sample "
+      "re-runs exactly. The BSIM3 core devices, the poly resistor and the MIM cap all "
+      "carry their process and matching terms. The command is in each "
+      "`decks/mc_*.cir` header.\n")
 
     # ------------------------------------------------------------ AREA
     A("## 3. Area\n")
@@ -253,7 +264,7 @@ def report(res):
               f"{min(sp):+.0f}% .. {max(sp):+.0f}%.</sub>\n")
 
     # ------------------------------------------------------------ MC
-    A("## 5. Monte Carlo results (process + mismatch, TT, 200 runs)\n")
+    A(f"## 5. Monte Carlo results (process + mismatch, TT, {_p.get('n_mc', 200)} samples)\n")
     for dk in ("1v8", "3v3", "5v0"):
         A(f"### 5.{('1v8','3v3','5v0').index(dk)+1}  {DOMTAG[dk]} domain\n")
         A("| Cell | mean | sigma | sigma/mean | min | max | 1%..99% | +-3sigma band |")
@@ -263,22 +274,25 @@ def report(res):
             if not m:
                 A(f"| {cell(dk,a)} | n/a |"); continue
             lo3 = (m["mean"] - 3*m["std"]); hi3 = (m["mean"] + 3*m["std"])
-            A(f"| {cell(dk,a)} | {ns(m['mean'])} ns | {m['std']*1e12:.0f} ps "
+            _nn = "" if m["n"] == _p.get("n_mc", m["n"]) else f" (n={m['n']})"
+            A(f"| {cell(dk,a)}{_nn} | {ns(m['mean'])} ns | {m['std']*1e12:.0f} ps "
               f"| {m['rel']*100:.2f}% | {ns(m['min'])} | {ns(m['max'])} "
               f"| {ns(m['p1'])}..{ns(m['p99'])} | {ns(lo3)}..{ns(hi3)} ns |")
         A("")
 
     # ------------------------------------------------------------ histograms
     A("## 6. Monte Carlo distributions (delay / pulse width)\n")
-    A("Each histogram: 200 runs, x-axis bins in ns, bar length proportional to "
-      "count.\n")
+    A(f"Each histogram: {_p.get('n_mc', 200)} samples unless marked (a sample whose "
+      "transient fails to converge is dropped and counted; the driver aborts above "
+      "5%), x-axis bins in ns, bar length proportional to count.\n")
     for dk in ("1v8", "3v3", "5v0"):
         for a in D.ARCHES:
             m = res[dk][a]["mc"]["m"]
             if not m or "samples" not in m:
                 continue
             samp = [float(x) for x in m["samples"]]
-            A(f"**{cell(dk,a)}** ({METRIC_NAME[a]}): mean {ns(m['mean'])} ns, "
+            _nn = "" if m["n"] == _p.get("n_mc", m["n"]) else f", n={m['n']}"
+            A(f"**{cell(dk,a)}** ({METRIC_NAME[a]}{_nn}): mean {ns(m['mean'])} ns, "
               f"sigma {m['std']*1e12:.0f} ps ({m['rel']*100:.2f}%)")
             A("```")
             for ln in histogram(samp):
@@ -294,24 +308,25 @@ def report(res):
                 if res[dk][a]["mc"]["m"]]
     rels = [res[dk][a]["mc"]["m"]["rel"]*100 for dk in _DOMS for a in D.ARCHES
             if res[dk][a]["mc"]["m"]]
-    A(f"- **MC spread is tight**: 1-sigma on the delay/width is "
+    A(f"- **MC spread is set by the RC, die to die**: 1-sigma on the delay/width is "
       f"{min(rels):.1f}-{max(rels):.1f}% of the mean across the 12 edge-"
       f"asymmetric cells (the two-sided DLY family is in section 8). The "
-      "timing is an RC product and the MIM cap (sigma_Cj ~ 0.1%) and poly Rsh "
-      "are well controlled; most of the statistical spread comes from the "
-      "Schmitt-trip (device Vth mismatch) rather than the RC itself.")
+      "timing is an RC product, and the per-die process terms dominate: "
+      "RPOLY_HI sheet 6.7% (20% 3-sigma), MIM density 4.0% (12% 3-sigma) and the "
+      "poly CD on the 0.26 um effective resistor width 1.3% give sigma(RC) ~ 7.9% "
+      "by root-sum-square. Local mismatch of R and C at these sizes is ~0.2% and "
+      "~0.1%; the Schmitt trip adds a little, most at 1.8 V. See docs/stat-model.md "
+      "sections 2.5-2.8.")
     _pd = pvt_dir(res)
     A(f"- **PVT dominates over statistics**: the corner-to-corner delay swing "
       f"(roughly {_pd['lo_pct']:.0f}%/+{_pd['hi_pct']:.0f}% of nominal, worst case "
-      f"SS / {_pd['slow']} / low-Vdd) is much larger than the +-3-sigma MC band. For "
-      f"a fixed-corner design the MC band is what matters; for a multi-corner design, "
-      f"budget the PVT envelope.")
-    A(f"- **Temperature & supply**: under v2-grounded the `RPOLY_HI` tc1 is negative, "
-      f"so poly Rsh is *highest at cold* and the slowest corner is **{_pd['slow']} / "
-      f"low-supply** (the resistor's cold-increase now outweighs the opposing device "
-      f"tempco). This flipped the worst-case temperature from hot to cold vs the "
-      f"pre-tc1-sign-flip characterization. The 5 V domain still shows the widest PVT "
-      f"envelope because its supply axis (3.2-5.5 V) is the widest.")
+      f"{_pd['slow_proc']} / {_pd['slow']} / low-Vdd) is much larger than the "
+      f"+-3-sigma MC band. For a fixed-corner design the MC band is what matters; for "
+      f"a multi-corner design, budget the PVT envelope.")
+    A(f"- **Temperature & supply**: the `RPOLY_HI` tc1 is negative, so poly Rsh is "
+      f"*highest at cold* and the slowest corner is **{_pd['slow']} / low-supply** "
+      f"(the resistor's cold increase outweighs the opposing device tempco). The "
+      f"widest PVT envelope is the {_pd['widest']} domain.")
     A("- **Output edges stay sharp**: the Schmitt output drives clean 10-90% "
       "edges (tens to a few hundred ps into 5 fF) regardless of the slow RC "
       "ramp, so downstream timing sees a real digital edge, not the RC slope.")
@@ -334,7 +349,7 @@ def report(res):
 
 
 if __name__ == "__main__":
-    res = json.load(open(D.WORK / "char.json"))
-    with open(D.WORK / "CHARACTERIZATION.md", "w", newline="\n") as f:
+    res = json.load(open(D.WORK / "char.json", encoding="utf-8"))
+    with open(D.WORK / "CHARACTERIZATION.md", "w", encoding="utf-8", newline="\n") as f:
         f.write(report(res))
     print("wrote CHARACTERIZATION.md")

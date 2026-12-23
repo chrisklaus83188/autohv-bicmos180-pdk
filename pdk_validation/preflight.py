@@ -225,9 +225,7 @@ PROC_ON_HISTORY = ("docs/backlog/", "docs/handoffs/", "docs/CHANGELOG.md", "docs
                    "circuits/mc_mismatch_check/results/")
 # Generated artifacts made with native PROC_ON that regenerate in Phase 7. Listed as
 # warnings until then; Phase 7 empties this tuple, which turns any leftover into a failure.
-PROC_ON_PHASE7 = ("pdk_validation/characterization/decks/", "pdk_validation/characterization/results/",
-                  "circuits/current_mirror_char/netlists/", "circuits/current_mirror_char/MIRROR_CHAR.md",
-                  "circuits/delay_pulse_design/decks/", "circuits/delay_pulse_design/CHARACTERIZATION.md")
+PROC_ON_PHASE7 = ()  # emptied 2026-12-23: characterization, mirrors and delay/pulse regenerated
 PROC_ON_CITE = "D-2026-12-21-2"
 
 

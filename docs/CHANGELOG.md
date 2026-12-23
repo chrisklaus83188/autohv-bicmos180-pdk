@@ -34,7 +34,14 @@
 - **Delay/pulse cells (D-2026-12-22-12):**
   - PVT gains two RC-extremal points (`SS_RC`, `FF_RC`).
   - MC is driver process + mismatch.
-  - The sizing record is untouched.
+  - The sizing record is untouched; `dp_char_dly` refreshes only DLY's timing fields in `results.json`.
+  - Results: MC σ/µ 6.5–8.2 % (was 5.3–6.1 %), matching σ(RC) ≈ 7.9 % from the per-die
+    Rsh and MIM density. The PVT window is −42/+75 % (was −31/+46 %). DLYR_3V3 has n=198.
+  - The MC results are cached by content, so an interrupted run resumes.
+  - There are no fixed timeouts.
+  - File I/O is explicitly UTF-8. The report had been written in cp1252, so its `·` showed as `�`.
+- **`PROC_ON_PHASE7` emptied:** every native-PROC_ON artifact is regenerated, so any new one
+  now fails preflight.
 - **`circuits/mc_mismatch_check`** is marked as the frozen v2.2 "before" evidence; preflight
   treats its results as history.
 - **No machine paths in committed output:** relative `.include` in decks, and the ngspice

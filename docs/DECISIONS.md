@@ -90,6 +90,13 @@ the native loop's time-seeded RNG made it unrepeatable. Cell sizing (`results.js
 `REPORT.md`, `cells.lib`) is the v2 design record and is not re-run, because re-running it would
 re-size L_R.
 
+**Result (2026-12-23, 15 cells, 63 PVT points and 200 MC samples each).** These are v2-grounded → v3.0-stats changes:
+
+- **Nominal:** down 0.2–1.0 ns (−1 to −5 %). The drop is largest at 1.8 V, so it comes from the MOS recalibration, not the RC.
+- **MC σ/µ:** 5.3–6.1 % → 6.5–8.2 %. A root-sum-square of the per-die terms predicts σ(RC) ≈ 7.9 %: RPOLY_HI sheet 6.7 %, MIM density 4.0 %, and 1.3 % from the poly CD on the 0.26 µm effective width. R and C mismatch are about 0.2 % and 0.1 %. The old report text credited the spread to Schmitt-trip mismatch; the generated observation now says the die-to-die RC sets it.
+- **PVT window:** widens from about −31/+46 % to −42/+75 % of nominal (1.8 V domain). The extremes are now FF_RC/150 °C/high Vdd and SS_RC/−55 °C/low Vdd. RC at +3σ is ×1.38 (R ×1.22, C ×1.13), against v2's ×1.15.
+- **Failed samples:** DLYR_3V3 lost 2 of 200 (samples 85 and 161, no transient). Their largest draws are moderate MOS terms plus JS_MOS −3.1σ, which is irrelevant to delay. Neither is an RC tail draw, so σ is not biased by dropping them. The report marks the cell n=198.
+
 ## D-2026-12-22-11 — characterization harness: rename fallout, per-family corners, no machine paths
 
 The characterization results had not been regenerated since the September device rename, and

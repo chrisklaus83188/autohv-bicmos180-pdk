@@ -1,6 +1,6 @@
 """Full characterization driver: for every cell (sized L_R taken from
 results.json) run the enriched PVT sweep + a 200-run Monte Carlo at the
-typical corner (local mismatch, MM_ON=1; process MC goes through tools/mc_driver.py). Writes char.json with PVT min/max
+typical corner (tools/mc_driver.py --mode both: process per die + local mismatch). Writes char.json with PVT min/max
 envelopes, MC statistics, and the raw MC delay/width samples (for histograms).
 Pure ngspice; full BSIM3 / VDMOS / behavioral-R-C models, no simplifications."""
 import dp_lib as D
@@ -64,7 +64,7 @@ def main(domains=("1v8", "3v3", "5v0"), arches=D.ARCHES, workers=8, threads=2):
     iters) are the long pole, so they are submitted first."""
     import concurrent.futures as cf
     D.NUM_THREADS = threads
-    src = json.load(open(D.WORK / "results.json"))
+    src = json.load(open(D.WORK / "results.json", encoding="utf-8"))
     jobs = []   # (dkey, arch, kind, lr)
     for dkey in domains:
         for arch in arches:
@@ -115,7 +115,7 @@ def main(domains=("1v8", "3v3", "5v0"), arches=D.ARCHES, workers=8, threads=2):
                 pvt={k: pvt_stat(pvt, k) for k in METRICS},
                 mc={k: mc_stat(mc, k, keep_samples=(k == "m")) for k in METRICS})
     out["_provenance"] = D.provenance({"n_mc": NMC, "cl_um": CL, "cw_um": CW})
-    with open(D.WORK / "char.json", "w") as f:
+    with open(D.WORK / "char.json", "w", encoding="utf-8", newline="\n") as f:
         json.dump(out, f, indent=1, default=str)
     print(f"saved char.json  [model={D.MODEL_TAG} ngspice={D.ngspice_version()} n_mc={NMC}]")
     return out

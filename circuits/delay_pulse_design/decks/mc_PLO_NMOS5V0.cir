@@ -1,8 +1,7 @@
-.title mc_PLO
+.title mc_PLO_NMOS5V0
 .include "../../../autohv_bicmos180_case.lib"
+* Monte Carlo deck: python tools/mc_driver.py --deck circuits/delay_pulse_design/decks/mc_PLO_NMOS5V0.cir --mode both --analysis tran --n 200 --seed 0 --scheme sobol --max-fail 0.05
 .param case=0
-.param PROC_ON=1
-.param MM_ON=1
 .option num_threads=2
 Vdd vdd 0 5.0
 Vin in 0 PULSE(0 5.0 20n 0.02n 0.02n 80n 400n)
@@ -26,22 +25,10 @@ XG4 nnr dbar 0   0   NMOS5V0 W=0.5u L=0.5u
 XO1 out nnr vdd vdd PMOS5V0 W=1.15u L=0.5u
 XO2 out nnr 0   0   NMOS5V0 W=0.5u L=0.5u
 CL out 0 5.0f
-.control
-let nmc = 200
-let i = 0
-dowhile i < nmc
-  reset
-  option temp=27
-  let h=2.5
-  let v10=0.5
-  let v90=4.5
-  tran 0.05n 180n
-  meas tran m trig v(out) val=$&h fall=1 td=99n targ v(out) val=$&h rise=1 td=99n
-  meas tran fe trig v(in) val=$&h rise=1 targ v(out) val=$&h rise=1
-  meas tran tr trig v(out) val=$&v10 rise=1 td=99n targ v(out) val=$&v90 rise=1 td=99n
-  meas tran tf trig v(out) val=$&v90 fall=1 td=99n targ v(out) val=$&v10 fall=1 td=99n
-  echo "RES it=$&i m=$&m fe=$&fe tr=$&tr tf=$&tf"
-  let i = i + 1
-end
-.endc
+.options temp=27
+.tran 0.05n 180n
+.meas tran m trig v(out) val=2.5 fall=1 td=99n targ v(out) val=2.5 rise=1 td=99n
+.meas tran fe trig v(in) val=2.5 rise=1 targ v(out) val=2.5 rise=1
+.meas tran tr trig v(out) val=0.5 rise=1 td=99n targ v(out) val=4.5 rise=1 td=99n
+.meas tran tf trig v(out) val=4.5 fall=1 td=99n targ v(out) val=0.5 fall=1 td=99n
 .end
