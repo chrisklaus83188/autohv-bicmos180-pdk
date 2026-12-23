@@ -1,5 +1,25 @@
 ## [unreleased] -- corners set shared variables; process MC through the driver; every declared term reaches its card
 
+### 2026-12-22 -- Phase 6 documents
+
+- **New:** `docs/mc-application-note.md` (how to run MC, sensitivity and corners; what M, NF, NS
+  and AREA do to the spread; sensitivity vs sampled sigma; tails; the retired traps) and
+  `docs/mc-eval-task-recipe.md` (spec type -> tool; what to disclose; thresholds off the noise
+  floor; what to withhold).
+- **`docs/MISMATCH_CORNERS.md` rewritten** for the four independent MOS knobs and the
+  driver's sensitivity mode. Three errors in the old text corrected: the diff-pair offset
+  formula carried a spurious gm/Id factor; "2 sigma joint probability ~4.6 % at 3 devices" was
+  the single-variable two-sided figure (joint ~1e-4); AGAUSS's third argument was described as
+  a clip.
+- **`docs/corners.md`:** the three ways to run corners; measured FF/SS distances (B9); A14
+  history. **`docs/stat-model.md`:** status (was "Stop A draft, nothing generated"), corners use
+  `z_corner`, 136 variables (was 131), closed items moved out of "not done".
+  **README:** 17 presets, per-group control, the driver, the full size-parameter table.
+- **`docs/stat-model-inventory.md`:** the Phase-0 plan columns are replaced by geometry and knob
+  columns read from the library; resistor and capacitor mismatch terms (symbolic coefficients)
+  now listed instead of "none"; resistor contact heads reported; three completed follow-ups
+  removed.
+
 ### 2026-12-22 -- Stop B: A14 band retired; Sobol is the default scheme (Chris, D-2026-12-22-9)
 
 - **Corners stay per-variable 3 sigma.** Ruling A14's 3-4.3 sigma FF/SS band is retired: with

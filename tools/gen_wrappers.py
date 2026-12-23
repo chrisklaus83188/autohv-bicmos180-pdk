@@ -19,10 +19,13 @@ WHAT IT OWNS
   .param mtot               VDMOS width multiplicity
   .param RMM / CMM          resistor / capacitor mismatch
   .param BVCBO              BJT breakdown (ruling AD1)
+  .param DIS/DBF/AREAEFF    BJT and diode Is and beta mismatch (ruling Q4, Phase 3h)
 
-  .param AREAEFF is NOT owned yet: the BJT/diode wrappers fold everything into one area
-  perturbation, and the brief replaces it with three independent terms (A_VBE, A_BF,
-  A_IS). Passed through until that rewrite, rather than half-converted.
+  The MOS, capacitor, resistor, BJT and diode wrapper bodies are generated (mos_wrapper,
+  cap_wrapper, res_wrapper, bjt_wrapper, dio_wrapper); authored device structure the
+  model does not describe -- VCR/VCC terms, avalanche generators, sense sources -- rides
+  through as `*KEEPLINE` lines in the template. The list above is the parameters the
+  generated bodies carry.
 
 TWO CONVENTIONS THIS FIXES
 --------------------------

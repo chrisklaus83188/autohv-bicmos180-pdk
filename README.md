@@ -7,8 +7,10 @@ target simulator.
 
 - **40 devices** across seven families (core MOSFETs, HV DMOS/LDMOS, BJTs, diodes,
   Zeners, resistors, capacitors)
-- **5 process corners** selected by one global parameter
-- **Process + mismatch statistics** via two orthogonal global switches (Monte Carlo)
+- **17 process corner presets** (typical, FF/SS/FS/SF, and module and sign-off corners)
+  selected by one global parameter, plus per-group control and an exhaustive sweep
+- **Process and mismatch Monte Carlo** through a seeded external driver
+  (`tools/mc_driver.py`): reproducible, with every sample's draws recorded
 - **Deterministic mismatch corners** via per-instance σ-knobs — one per independent
   mismatch term, an alternative to MC for CI-gating and worst-case sign-off. See
   [`docs/MISMATCH_CORNERS.md`](docs/MISMATCH_CORNERS.md)
@@ -48,18 +50,21 @@ updating, since the symbol is baked in at placement time.
 
 ## Quick usage
 
-In a simulation deck, reference the `.lib` and keep the `.inc` beside it. Two
-global parameters control a run:
+In a simulation deck, reference the `.lib` and keep the `.inc` beside it. The corner is
+set by global parameters:
 
 | Parameter | Default | Purpose |
 |-----------|---------|---------|
-| `case`    | 0       | Process corner: 0=TT, 1=FF, 2=SS, 3=FS, 4=SF |
-| `MM_ON`   | 0       | 1 = enable local device mismatch (Monte Carlo, per-instance random) |
+| `case`    | 0       | Process corner preset: 0=TT, 1=FF, 2=SS, 3=FS, 4=SF, 5–16 module and sign-off corners ([`docs/corners.md`](docs/corners.md)); −1 = per-group control |
+| `c_<GROUP>` | 0     | With `case=-1`: that device group typical (0), fast/hi (1) or slow/lo (2) |
+| `MM_ON`   | 0       | 1 = native per-instance mismatch draws inside ngspice (a quick look; the driver below is the supported path) |
 
-Process (die-to-die) Monte Carlo runs through `tools/mc_driver.py`, which draws from a
-seeded generator and writes every sample's z-values: see `examples/03_monte_carlo.cir`.
-The old `PROC_ON` switch is retired (docs/DECISIONS.md D-2026-12-21-2): ngspice drew its
-variables once per use rather than once per die.
+**Monte Carlo.** ngspice has no Monte Carlo directive. Process and mismatch MC, and
+sensitivity analysis, run through `tools/mc_driver.py`; corner lists and exhaustive corner
+sweeps through `tools/corner_sweep.py`. How to use them:
+[`docs/mc-application-note.md`](docs/mc-application-note.md). Writing a statistical spec
+into a design task: [`docs/mc-eval-task-recipe.md`](docs/mc-eval-task-recipe.md). The
+statistical model itself: [`docs/stat-model.md`](docs/stat-model.md).
 
 ```spice
 .include "autohv_bicmos180_case.lib"
@@ -95,16 +100,15 @@ Useful for worst-case bracketing, CI gating, and sensitivity analysis. Set
 `MM_ON=0` when using them (the two terms add, so don't enable both at once).
 
 ```spice
-* Worst-case differential pair input offset:
+* Differential pair input offset, Vth and beta at opposing 3 sigma:
 .param case=0 MM_ON=0
-XM1 d1 g1 s b NMOS5V0 W=100u L=2u Z_VT=+3 Z_W=+3 Z_L=+3   ; +3σ Vth shift
-XM2 d2 g2 s b NMOS5V0 W=100u L=2u Z_VT=-3 Z_W=-3 Z_L=-3   ; -3σ Vth shift, opposing
+XM1 d1 g1 s b NMOS5V0 W=100u L=2u Z_VT=+3 Z_BETA=-3
+XM2 d2 g2 s b NMOS5V0 W=100u L=2u Z_VT=-3 Z_BETA=+3
 ```
 
-Full flow (sensitivity scan → compose worst-case pattern → lock as testbench
-corner suite), canonical patterns (diff pair, simple/cascoded current mirror,
-cascode chain), and caveats (joint-σ probability, linear sensitivity, sign-flip
-across operating points) are in
+Full flow (sensitivity from `mc_driver.py --mode sensitivity` → compose the worst-case
+pattern → lock it in the testbench), canonical patterns, and caveats (joint-σ probability,
+linearity, sign changes across operating points) are in
 **[`docs/MISMATCH_CORNERS.md`](docs/MISMATCH_CORNERS.md)**.
 
 ## Examples
@@ -112,8 +116,9 @@ across operating points) are in
 Runnable ngspice decks in `examples/` (each `.include`s the library via `../`):
 
 - `01_nominal_op.cir` — typical-corner operating point
-- `02_corner_sweep.cir` — step `case` over all five corners
-- `03_monte_carlo.cir` — process + mismatch on a current mirror
+- `02_corner_sweep.cir` — step `case` over the classic five corners (0–4)
+- `03_monte_carlo.cir` — process + mismatch on a current mirror, run through
+  `tools/mc_driver.py` (instructions in the deck)
 - `04_ndmos200_sizing.cir` — 200 V LDMOS on-resistance vs drift length
 
 ```
@@ -125,14 +130,16 @@ ngspice -b 01_nominal_op.cir
 
 | Family | Ports | Size parameters |
 |--------|-------|-----------------|
-| Core MOSFET (NMOS/PMOS 12/18/33/50) | d g s b | `W`, `L`, `M` |
+| Core MOSFET (NMOS/PMOS 12/18/33/50) | d g s b | `W` (total), `L`, `M`, `NF` (fingers) |
 | HV DMOS/LDMOS (N/PDMOS 20–200, DNMOS20V) | d g s | `W`, `M` (plus `L` on `NDMOS200V`/`PDMOS200V`) |
-| Bipolar (NPN/PNP)                   | c b e   | `AREA` |
-| Diode / Zener                       | a c     | `AREA` |
-| Resistor                            | p n     | `L`, `W` |
-| Capacitor                           | p n     | `L`, `W` |
+| Bipolar (NPN/PNP)                   | c b e   | `AREA` (× 100 µm²), `M` |
+| Diode / Zener                       | a c     | `AREA` (× 100 µm²), `M` |
+| Resistor                            | p n     | `L`, `W`, `NS` (series segments), `M` |
+| Capacitor                           | p n     | `L`, `W`, `M` |
 
-Ports are listed in pin order; that order is what the generated netlist uses.
+Ports are listed in pin order; that order is what the generated netlist uses. How
+`M`, `NF` and `NS` change the nominal and the statistical spread is in
+[`docs/mc-application-note.md`](docs/mc-application-note.md) §5.
 Every device also accepts optional per-instance σ-knobs (default 0) for
 deterministic mismatch corners — see the table above and
 [`docs/MISMATCH_CORNERS.md`](docs/MISMATCH_CORNERS.md).

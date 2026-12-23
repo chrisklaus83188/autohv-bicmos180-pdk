@@ -7,8 +7,27 @@ Generated from `models/corners.json` by `tools/build_corners.py`. Do not edit th
 Presets set each participating variable to ±3σ, as foundry corner libraries do. The joint distance
 is reported so the pessimism is visible; it is not a target. A single-group corner sits at `3·√k`
 for *k* contributing variables — see `per_group.mahalanobis_corner` in `models/corners.json`.
-`case 1–4` are multi-group worst cases; `case 13–16` are multi-module worst cases. Yield questions
-are answered by MC, not by corners.
+`case 1–4` are multi-group worst cases; `case 13–16` are multi-module worst cases.
+**Cases 13–16 are deliberately pessimistic sign-off corners.** Yield questions are answered by MC,
+not by corners (`docs/mc-application-note.md`).
+
+## Three ways to run corners
+
+| way | how | runs | use it for |
+|---|---|---|---|
+| **preset** | `.param case=N` in the deck (0 = typical, 1–16 below), or `tools/corner_sweep.py --preset 0-16` | 1 per preset | the standard sign-off list |
+| **per group** | `.param case=-1` and `c_<GROUP>=0\|1\|2` (typical / fast or hi / slow or lo) for each group, or `corner_sweep.py --groups NMOS5V0=slow,RPOLY_HI=hi` | 1 per combination | a specific combination, e.g. fast NMOS with high-R poly |
+| **exhaustive** | `corner_sweep.py --exhaustive` finds the k groups the deck instantiates and runs all 3^k combinations | 3^k (refused above `--max-runs`, default 6561) | finding the worst corner for *this* circuit |
+
+A group not named in full-control mode is typical. `corner_sweep.py` reports, for every measure,
+the minimum and maximum and the run that produced each, and lists shared-variable conflicts
+(below) per run. On a comparator, the exhaustive sweep's worst offset equalled the worst preset's
+(acceptance B10) — the presets are a good list, but the exhaustive sweep is how to know that for a
+given circuit. Monte Carlo centred on a corner: `mc_driver.py --at-case N` or `--at-groups`.
+
+The deck must set `case`/`c_<GROUP>` itself *or* hand them to a tool, never both. A non-zero
+`c_<GROUP>` is ignored unless `case = -1`; preflight fails any tracked deck that sets one with
+`case ≠ -1`.
 
 ### Two 3σ points, and why the corner is the pessimistic one
 
@@ -28,6 +47,21 @@ roughly `√k`, and that margin is the point of a sign-off corner rather than an
 A consequence worth stating plainly: because the corner is more pessimistic than the joint 3σ, a
 device's corner spread is wider than its measured 3σ swing. NMOS1V8's measured 3σ swing is 10.5 %;
 its FF/SS corner spread is +25.0 / −20.5 % (`docs/case-table.md`), and both numbers are correct — they answer different questions.
+
+**Measured against the process Monte Carlo** (acceptance B9, N = 200, seed 0, Sobol; single-device
+Idsat at the classic bench). To first order a preset sits `3·Σ|gᵢ|/√Σgᵢ²` MC-σ from the process
+mean; curvature puts FF farther out than SS, and their mean follows the prediction:
+
+| device | FF | SS | mean | prediction (levers) |
+|---|---|---|---|---|
+| NMOS1V8 | 7.06σ | 5.82σ | 6.44 | 6.48 (6) |
+| PMOS1V8 | 6.95σ | 5.45σ | 6.20 | 6.13 (6) |
+| NMOS5V0 | 6.04σ | 5.35σ | 5.70 | 5.80 (6) |
+| NMOS12V | 5.83σ | 5.20σ | 5.51 | 5.61 (6) |
+| NDMOS20V | 6.21σ | 5.32σ | 5.76 | 5.72 (4) |
+
+B9 gates the mean against the prediction (±15 %); the distances themselves are reported, not
+targeted (D-2026-12-22-9).
 
 ### Shared variables are set, never summed
 
@@ -115,3 +149,8 @@ perfectly current and still be built from a direction that quietly lost terms.
 The `≈ 3` expectation once attached to compound presets belonged to the ρ-decomposition of masters,
 which ruling U1 retired in favour of binary sharing. It is void: with independent unit normals the
 distance of a *k*-variable worst case is `3·√k` and always was.
+
+Ruling A14's band — single-device FF/SS Idsat "within 3–4.3σ" of the process-MC mean — came from
+the same era and assumed one or two levers per device. With the 4–6 levers the cards now carry, a
+per-variable preset sits at 5–7σ (table above). Chris retired the band on 2026-12-22 and kept the
+per-variable presets (D-2026-12-22-9); the joint-3σ point remains available as `z_direction`.

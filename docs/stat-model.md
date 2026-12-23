@@ -6,25 +6,32 @@ form is `models/stat_model.json`; this document is the reading copy. Corner dire
 `tools/measure_stat_directions.py`.
 
 Program: brief v3 (`docs/backlog/HANDOFF_v3_stats_brief.md`) as amended by the Phase 0 and
-Phase 1 replies. **Status: Stop A draft — approved by nobody yet, and nothing is generated from
-it.**
+Phase 1 replies and the rulings and decisions since (`docs/DECISIONS.md`). **Status: implemented.**
+The model cards are generated from it by `tools/gen_models.py`, the device wrappers by
+`tools/gen_wrappers.py` and the corners by `tools/build_corners.py`, each guarded by a `--check`
+gate in CI; acceptance B1–B11 checks the result (`docs/acceptance-results.md`). How to *use* the
+model — Monte Carlo, corners, geometry — is in `docs/mc-application-note.md`.
 
 ## 1. Shape of the model
 
 Two layers, kept separate because they answer different questions:
 
-- **Global variables** — what moves die-to-die and lot-to-lot. 131 of them across the 40 device
-  groups. These build the corners and drive process Monte Carlo. Every model parameter that
+- **Global variables** — what moves die-to-die and lot-to-lot. 136 of them across the 40 device
+  groups (acceptance B1 reads every one), of which 103 enter a corner direction; the other 33
+  (breakdown voltages, diode `CJ`/`RS`, Zener `VF`, `JS_MOS`, `RSH_GATE`) have no lever on their
+  group's DC metric and are recorded exclusions — still drawn in process Monte Carlo. These build the corners and drive process Monte Carlo. Every model parameter that
   varies is one expression in a unit-normal `Z`: additive for voltages, multiplicative
   (lognormal) for positive-definite quantities like mobility, sheet resistance and capacitance
   density.
 - **Local mismatch** — what differs between two devices drawn side by side. Pelgrom form, 1σ
   coefficients in foundry units, per device.
 
-A corner is a *direction* in the global space, not a list of hand-picked multipliers. Each
-group's fast direction is measured (§4), scaled to a Mahalanobis length of exactly 3, and
-recorded. `SPD_<group>` names that direction; it is never sampled. Monte Carlo samples the
-independent variables underneath it.
+A corner is built from measured sensitivities, not hand-picked multipliers. Each group's
+sensitivity vector g is measured (§4); from it come two points: the joint-3σ direction
+`3·g/|g|` (Mahalanobis length exactly 3) and the per-variable corner `3·sign(g)` (every
+contributing variable at its own 3σ). **The presets use the per-variable corner**, as foundry
+corner libraries do (`docs/corners.md`). `SPD_<group>` names the direction; it is never sampled.
+Monte Carlo samples the independent variables underneath it.
 
 ## 1.1 Which doping the model uses
 
@@ -91,8 +98,8 @@ Four separate oxide growths, so four independent variables: 4.25, 6.75, 11 and 3
 Each at 4 % 3σ, lognormal, `literature:0.18um-BCD-class`, ±50 %.
 
 The reference process states no oxide-thickness tolerance anywhere (checked for ruling F4), so the number is
-literature rather than grounded — hence the wide error bar. It is 4× what today's cards move
-(±1 % across FF/SS), which is why every capacitance, gm and AC number moves when this lands.
+literature rather than grounded — hence the wide error bar. It is 4× what the pre-program cards moved
+(±1 % across FF/SS), which is why every capacitance, gm and AC number moved when it landed.
 
 **Which oxide each device uses is set by the gate rating, not the drain rating.** Every AutoHV
 VDMOS is rated ±5.5 V DC on the gate, so all 13 sit on `TOX_50` — AutoHV's own **11 nm** 5 V
@@ -300,9 +307,9 @@ intended:
   card, and they must always change together: if the two disagree, the cards and the measured
   directions describe different distributions and nothing reports it.
 
-Today's cards move `IS` ±6 %, which is a
+The pre-program cards moved `IS` ±6 %, a
 ±1.5 mV Vbe shift — far tighter than any real bipolar process. Current gain `BF` is 25 % 3σ from
-The reference process's β band. `RPAR_<bjt>` covers `rb`/`rc`/`re` together at 20 % 3σ, since they come from one
+the reference process's β band. `RPAR_<bjt>` covers `rb`/`rc`/`re` together at 20 % 3σ, since they come from one
 module.
 
 ### 2.10 Breakdown and junctions — `BV_<vdmos>`, `JS_MOS`
@@ -322,9 +329,11 @@ TT. `BVCBO` follows `BV` one-for-one — the same avalanche physics.
 ## 3. Local mismatch
 
 1σ Pelgrom coefficients. MOS: `A_VT` per device, **derived** (below), `A_BETA` 1.5 %·µm (new),
-`A_W` 0.25 %·µm and `A_L` 0.15 %·µm carried over. BJT `A_VBE` 1.0 mV·µm, which reproduces today's
+`A_W` 0.25 %·µm and `A_L` 0.15 %·µm carried over. BJT `A_VBE` 1.0 mV·µm, which reproduces the pre-program
 0.15 mV pair σ. Areas follow the `AREA × 100 µm²` convention (ruling Q-E), so `AREA = 0.04` means
 4 µm². VDMOS mismatch is **not** a Pelgrom coefficient — see §3.2.
+How each family's σ scales with `M`, `NF`, `NS` and `AREA` — and the per-finger edge bias — is in
+`docs/mc-application-note.md` §5.
 
 ### 3.1 `A_VT`, derived from RDF physics
 
@@ -406,19 +415,19 @@ not the worst point for a gm/Id-biased analog circuit, which is exactly why the 
 and Monte Carlo exist alongside the presets.
 
 Direction: `g_i = d ln(metric)/d z_i` for every variable the group depends on, then
-`z_fast = 3·g/|g|`, `z_slow = −z_fast`. Length is 3 by construction.
+`z_direction = 3·g/|g|` (length 3 by construction) and `z_corner = 3·sign(g)` (length `3·√k`),
+with slow the negative of fast. The presets use `z_corner`; a single device's Idsat then sits
+5–7 MC-σ from the process mean (`docs/corners.md`, acceptance B9).
 
 ## 5. What is not done yet
 
-- **`k3`** is proposed for grounding at 2.0 in `docs/bsim3-defaults-audit.md`; the model assumes
-  that lands.
-- **The couplings in §2.2a are a generator contract, not yet generated.** They are recorded in
-  `dependent_parameters` and honoured in Phase 2; nothing writes perturbed cards from them today.
 - **The 3.3 V class reports a plausibility miss** (≈0.3× its comparable magnitude). Reported, not
   chased.
 - **The 1.8 V and 12 V classes have no comparable magnitude at all**, so their plausibility
   entries carry `band: null`. Their justification is the derivation itself, plus the fact that the
   same three-term formula lands in band for every class that *can* be checked.
 
-Closed since the last revision: all 40 groups now have measured directions; the preset table and
-its Mahalanobis distances exist (`models/corners.json`, 17 cases); `A_VT` is ruled and derived.
+Closed: all 40 groups have measured directions; the preset table and its Mahalanobis distances
+exist (`models/corners.json`, 17 cases); `A_VT` is ruled and derived; `k3 = 2` is on the MOS cards;
+the §2.2a couplings are generated and gated (D-2026-12-22-1); ruling A14's FF/SS band is retired
+in favour of reporting the distance (D-2026-12-22-9).
