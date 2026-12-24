@@ -26,7 +26,7 @@ import subprocess
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-MODEL_TAG = "v2-grounded"
+MODEL_TAG = "v3.0-stats"
 
 
 def find_ngspice():
@@ -57,9 +57,17 @@ def ngspice_version():
         return "unknown"
 
 
+TIMEOUT_S = 1800
+
+
 def run(deck):
-    r = subprocess.run([NG, "-b", deck], cwd=str(HERE), capture_output=True,
-                       text=True, timeout=400)
+    """Run a deck; a timeout is returned as a marker, not raised, so a transient that
+    micro-steps instead of aborting is recorded as non-convergence like an abort is."""
+    try:
+        r = subprocess.run([NG, "-b", deck], cwd=str(HERE), capture_output=True,
+                           text=True, timeout=TIMEOUT_S)
+    except subprocess.TimeoutExpired:
+        return "@@TIMEOUT@@"
     return r.stdout + "\n" + r.stderr
 
 
@@ -81,6 +89,19 @@ def parse_results(out):
     return states
 
 
+def op_states_ok(op, prov, tol=0.5):
+    """A state counts only if ngspice returned numbers, and set/reset resolve the latch to
+    opposite rails (Q at SW / QB at BOOT and vice versa) within `tol` volts. Key presence
+    alone passed an empty, non-converged run."""
+    sw, boot = prov["vhv"], prov["vhv"] + prov["vboot"]
+    num = lambda s, k: isinstance(op.get(s, {}).get(k), float)
+    if not all(num(s, k) for s in ("idle", "set", "reset") for k in ("q", "qb", "iboot")):
+        return False
+    near = lambda x, y: abs(x - y) <= tol
+    return (near(op["set"]["q"], sw) and near(op["set"]["qb"], boot)
+            and near(op["reset"]["q"], boot) and near(op["reset"]["qb"], sw))
+
+
 def main():
     res = {"_provenance": {"model_tag": MODEL_TAG, "ngspice_version": ngspice_version(),
                            "vhv": 200, "vboot": 12, "vddl": 5}}
@@ -89,7 +110,7 @@ def main():
     op_out = run("tb_levelshifter_op.cir")
     op = parse_results(op_out)
     res["op"] = op
-    op_ok = all(s in op for s in ("idle", "set", "reset"))
+    op_ok = op_states_ok(op, res["_provenance"])
 
     # ---- full transient (switching) : expected to fail convergence -----------
     tr_out = run("tb_levelshifter.cir")
@@ -99,22 +120,28 @@ def main():
     if m:
         tstop = float(m.group(1))
     trouble = re.search(r'trouble with node "([^"]+)"', tr_out)
-    tr_ok = bool(tr.get("state")) and tstop is None and "aborted" not in tr_out.lower()
+    timed_out = tr_out == "@@TIMEOUT@@"
+    tr_ok = (not timed_out and bool(tr.get("state")) and tstop is None
+             and "aborted" not in tr_out.lower())
     res["transient"] = {
         "converged": tr_ok,
+        "timed_out_s": TIMEOUT_S if timed_out else None,
         "abort_time_s": tstop,
         "trouble_node": trouble.group(1) if trouble else None,
         "measured": tr if tr_ok else {},
     }
 
-    (HERE / "lvlsh_results.json").write_text(json.dumps(res, indent=2))
+    (HERE / "lvlsh_results.json").write_text(json.dumps(res, indent=2) + "\n",
+                                         encoding="utf-8", newline="\n")
     print(f"wrote lvlsh_results.json  [model={MODEL_TAG} ngspice={ngspice_version()}]")
     print(f"  OP verification at 200 V: {'PASS' if op_ok else 'FAIL'}")
     if tr_ok:
         print("  transient (switching):    converged")
     else:
         node = res["transient"]["trouble_node"]
-        print(f"  transient (switching):    DID NOT CONVERGE (abort t={tstop}, node {node})")
+        why = (f"no result within {TIMEOUT_S} s" if timed_out
+               else f"abort t={tstop}, node {node}")
+        print(f"  transient (switching):    DID NOT CONVERGE ({why})")
     write_report(res, op_ok, tr_ok)
     return res
 
@@ -153,17 +180,22 @@ def write_report(res, op_ok, tr_ok):
     A("- **Set** (ON=5 V): `ON_HS` → 212 V (BOOT, high-side driver on), `OFF_HS` → 200 V (SW). Latch "
       "Q/QB = 200/212 V.")
     A("- **Reset** (OFF=5 V): outputs flip — `ON_HS` → 200 V, `OFF_HS` → 212 V; Q/QB = 212/200 V.")
-    A("- **Idle** (ON=OFF=0): the cross-coupled latch sits metastable-symmetric (Q ≈ QB ≈ 210.7 V); "
-      "set/reset resolves it deterministically.")
+    A(f"- **Idle** (ON=OFF=0): the cross-coupled latch sits metastable-symmetric "
+      f"(Q ≈ QB ≈ {v(op,'idle','q'):.1f} V); set/reset resolves it deterministically.")
     A(f"- **Bias current** from the 12 V bootstrap: ~{v(op,'idle','iboot')*1e3:.2f} mA standing "
       f"(idle, through the R1/R2 bias resistors + mirror legs), ~{v(op,'set','iboot')*1e6:.0f} µA in "
       f"the resolved set/reset states.\n")
 
     A("## 2. Switching (transient) — DOES NOT CONVERGE (redesign scope)\n")
     t = res["transient"]
+    if t.get("timed_out_s"):
+        how = (f"it micro-steps from the start and returns no result within "
+               f"{t['timed_out_s']} s (no `timestep too small` abort is reported)")
+    else:
+        how = (f"the timestep collapses to ~1e-20 s at t ≈ {t['abort_time_s']:.2e} s"
+               + (f" on node `{t['trouble_node']}`" if t['trouble_node'] else ""))
     A(f"The full switching transient (SW ramped to 200 V, then ON/OFF one-shots) **fails to complete**: "
-      f"the timestep collapses to ~1e-20 s at t ≈ {t['abort_time_s']:.2e} s"
-      + (f" on node `{t['trouble_node']}`" if t['trouble_node'] else "") + ". This is *not* a sizing "
+      f"{how}. This is *not* a sizing "
       "problem and is left for a later redesign (Step-0 ruling 4 — do not redesign here).\n")
     A("**Failure mode.** The stall originates in the `DELAY_CELL` block: its series `RPOLY_HI` resistors "
       "carry a behavioral voltage-coefficient branch (BVCR), and in combination with the floating HV "
@@ -187,7 +219,7 @@ def write_report(res, op_ok, tr_ok):
     A("- Design: `levelshifter_top.spice` (top), `levelshifter.spice`, `buffer.spice`, `delay_cell.spice`, "
       "`inv.spice` (unchanged — no redesign in this program).")
 
-    (HERE / "REPORT.md").write_text("\n".join(L), encoding="utf-8")
+    (HERE / "REPORT.md").write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
     print("wrote REPORT.md")
 
 

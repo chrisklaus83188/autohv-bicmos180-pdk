@@ -36,7 +36,7 @@ RESULTS.mkdir(exist_ok=True)
 # decks/ -> transmission_gates/ -> circuits/ -> repo root
 LIB = "../../../autohv_bicmos180_case.lib"
 
-MODEL_TAG = "v2-grounded"
+MODEL_TAG = "v3.0-stats"
 
 
 def _find_ngspice() -> str:

@@ -1,0 +1,17 @@
+* circuits/comparators/general_purpose_1v8 nin_fast: Monte Carlo input offset (generated; do not edit)
+* Run from the repository root: python tools/mc_driver.py --deck circuits/comparators/general_purpose_1v8/decks/mc_nin_fast.cir --mode mismatch --analysis dc --n 200 --seed 0 --scheme sobol --max-fail 0.05 --out <out.json>
+.include "../../../../autohv_bicmos180_case.lib"
+.include "../../../async_logic_design/cells.lib"
+.include "../cmp_gp.lib"
+.param case=0 MM_ON=0
+.param VDD=1.8
+Vdd vdd 0 1.8
+Vcm cm 0 1.08
+Vinn inn cm 0
+Vinp inp cm 0
+X1 inp inn out vdd 0 ibp_5uA vdd CMP_NIN IREF=1e-05 WSCALE=0.5 WIN=2e-05 LIN=1e-06 LANA=1e-06 FIN=1 HYSK=0
+Ib vdd ibp_5uA 1e-05
+CL out 0 1p
+.dc Vinp -0.05 0.05 0.00005
+.meas dc vtrip when v(out)=0.9
+.end

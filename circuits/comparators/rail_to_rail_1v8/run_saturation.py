@@ -81,7 +81,7 @@ def find_ngspice() -> str:
 
 
 NG = None
-MODEL_TAG = "v2-grounded"       # frozen model tag (circuits requal ground rule 1)
+MODEL_TAG = "v3.0-stats"       # model tag the results were simulated on
 _NGVER = None
 
 
@@ -107,7 +107,7 @@ def run_deck(text: str) -> str:
         path = f.name
     try:
         return subprocess.run([NG, "-b", path], capture_output=True, text=True,
-                              timeout=120).stdout
+                              timeout=1800).stdout
     finally:
         os.unlink(path)
 

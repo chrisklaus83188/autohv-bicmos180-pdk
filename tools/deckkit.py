@@ -261,8 +261,15 @@ def load_deck(path: Path) -> Deck:
             deck.notes.append("the deck's .control block was dropped; the driver "
                               "supplies its own")
             continue
-        if low.startswith(".end") and not low.startswith(".ends"):
+        if low.split()[0] == ".end":
+            # exactly `.end`: a prefix test also swallowed `.endif`, leaving every
+            # .if in a subckt unterminated (comparators, 2026-12-23)
             continue
+        if re.match(r"\.(if|elseif|else|endif)\b", low) and not any(
+                "conditional" in n for n in deck.notes):
+            deck.notes.append("the deck has .if/.endif conditionals: they are kept verbatim "
+                              "and ngspice resolves them, but the driver enumerates (and "
+                              "draws knobs for) every device in every branch")
         if low.startswith(".subckt"):
             if cur is not None:
                 raise DeckError("nested .subckt definitions are not supported (%s inside %s)"
@@ -494,27 +501,35 @@ def _parse(stdout: str, outputs: list[str], start: int, n: int
            ) -> tuple[dict[int, Sample], int | None]:
     """Samples seen in this invocation, and the sample in progress when it ended."""
     got: dict[int, Sample] = {}
-    cur, in_print, vals = None, False, {}
+    cur, in_print, vals, err = None, False, {}, ""
     want = set(outputs)
     for line in stdout.splitlines():
         m = re.match(r"@@([SPE]) (\d+)\s*$", line.strip())
         if m:
             tag, k = m.group(1), int(m.group(2))
             if tag == "S":
-                cur, in_print, vals = k, False, {}
+                cur, in_print, vals, err = k, False, {}, ""
             elif tag == "P" and k == cur:
                 in_print = True
             elif tag == "E" and k == cur:
                 missing = [o for o in outputs if o not in vals]
                 bad = [o for o in outputs if o in vals and vals[o] is None]
                 reason = ""
-                if missing:
+                if err:
+                    # ngspice reports a failed measure as an Error line and then still
+                    # prints the measure as 0 (comparators, 2026-12-23): never a value
+                    reason = "ngspice error during the sample: %s" % err
+                elif missing:
                     reason = "no value for %s (analysis or measure failed)" % ", ".join(missing)
                 elif bad:
                     reason = "non-finite or non-scalar value for %s" % ", ".join(bad)
                 got[k] = Sample({o: vals.get(o) for o in outputs}, not reason, reason)
                 cur, in_print = None, False
             continue
+        if cur is not None and not err:
+            em = re.search(r"\bError:\s*(.*)$", line)
+            if em:
+                err = em.group(1).strip()[:120] or "Error"
         if cur is not None and in_print:
             pm = re.match(r"\s*(\w+)\s*=\s*(\S+)\s*(.*)$", line)
             if pm and pm.group(1).lower() in want:

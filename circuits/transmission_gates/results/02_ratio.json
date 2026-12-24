@@ -1,6 +1,6 @@
 {
  "provenance": {
-  "model_tag": "v2-grounded",
+  "model_tag": "v3.0-stats",
   "ngspice_version": "ngspice-45",
   "step": "02_ratio",
   "case": "TT",
@@ -32,91 +32,91 @@
        "ratio": 1.0,
        "wn_um": 1.0,
        "wp_um": 1.0,
-       "ron_peak_ohm": 6515.37349,
-       "worst_level_V": 1.17,
-       "ron_at_0_ohm": 1054.37058,
-       "ron_at_vdd_ohm": 3494.74406
+       "ron_peak_ohm": 4857.4281,
+       "worst_level_V": 1.26,
+       "ron_at_0_ohm": 979.304796,
+       "ron_at_vdd_ohm": 3199.53868
       },
       {
        "ratio": 1.5,
        "wn_um": 0.8,
        "wp_um": 1.2,
-       "ron_peak_ohm": 5627.02024,
-       "worst_level_V": 1.134,
-       "ron_at_0_ohm": 1329.94231,
-       "ron_at_vdd_ohm": 2886.11318
+       "ron_peak_ohm": 4143.33368,
+       "worst_level_V": 1.224,
+       "ron_at_0_ohm": 1230.49734,
+       "ron_at_vdd_ohm": 2653.7221
       },
       {
        "ratio": 2.0,
        "wn_um": 0.6666666666666666,
        "wp_um": 1.3333333333333333,
-       "ron_peak_ohm": 5230.43339,
-       "worst_level_V": 1.098,
-       "ron_at_0_ohm": 1608.35801,
-       "ron_at_vdd_ohm": 2584.34879
+       "ron_peak_ohm": 3805.22065,
+       "worst_level_V": 1.206,
+       "ron_at_0_ohm": 1484.16351,
+       "ron_at_vdd_ohm": 2382.68179
       },
       {
        "ratio": 2.5,
        "wn_um": 0.5714285714285714,
        "wp_um": 1.4285714285714286,
-       "ron_peak_ohm": 5047.82407,
-       "worst_level_V": 1.08,
-       "ron_at_0_ohm": 1889.4436,
-       "ron_at_vdd_ohm": 2404.16305
+       "ron_peak_ohm": 3618.75395,
+       "worst_level_V": 1.188,
+       "ron_at_0_ohm": 1740.2871,
+       "ron_at_vdd_ohm": 2220.64785
       },
       {
        "ratio": 3.0,
        "wn_um": 0.5,
        "wp_um": 1.5,
-       "ron_peak_ohm": 4978.04864,
-       "worst_level_V": 1.044,
-       "ron_at_0_ohm": 2173.10944,
-       "ron_at_vdd_ohm": 2284.42711
+       "ron_peak_ohm": 3511.93007,
+       "worst_level_V": 1.152,
+       "ron_at_0_ohm": 1998.86022,
+       "ron_at_vdd_ohm": 2112.87509
       },
       {
        "ratio": 3.5,
        "wn_um": 0.4444444444444444,
        "wp_um": 1.5555555555555556,
-       "ron_peak_ohm": 5287.28633,
-       "worst_level_V": 0.81,
-       "ron_at_0_ohm": 2459.30791,
-       "ron_at_vdd_ohm": 2199.09409
+       "ron_peak_ohm": 3777.12669,
+       "worst_level_V": 0.702,
+       "ron_at_0_ohm": 2259.87849,
+       "ron_at_vdd_ohm": 2036.01267
       },
       {
        "ratio": 4.0,
        "wn_um": 0.4,
        "wp_um": 1.6,
-       "ron_peak_ohm": 5768.04192,
-       "worst_level_V": 0.774,
-       "ron_at_0_ohm": 2748.0123,
-       "ron_at_vdd_ohm": 2135.21705
+       "ron_peak_ohm": 4160.58889,
+       "worst_level_V": 0.684,
+       "ron_at_0_ohm": 2523.33786,
+       "ron_at_vdd_ohm": 1978.44325
       },
       {
        "ratio": 5.0,
        "wn_um": 0.3333333333333333,
        "wp_um": 1.6666666666666667,
-       "ron_peak_ohm": 6763.88705,
-       "worst_level_V": 0.756,
-       "ron_at_0_ohm": 3332.95614,
-       "ron_at_vdd_ohm": 2045.94045
+       "ron_peak_ohm": 4943.37136,
+       "worst_level_V": 0.666,
+       "ron_at_0_ohm": 3057.62971,
+       "ron_at_vdd_ohm": 1897.93052
       },
       {
        "ratio": 6.0,
        "wn_um": 0.2857142857142857,
        "wp_um": 1.7142857142857142,
-       "ron_peak_ohm": 7783.38749,
-       "worst_level_V": 0.738,
-       "ron_at_0_ohm": 3928.00649,
-       "ron_at_vdd_ohm": 1986.53429
+       "ron_peak_ohm": 5735.98747,
+       "worst_level_V": 0.648,
+       "ron_at_0_ohm": 3601.81915,
+       "ron_at_vdd_ohm": 1844.31981
       },
       {
        "ratio": 8.0,
        "wn_um": 0.2222222222222222,
        "wp_um": 1.7777777777777777,
-       "ron_peak_ohm": 9858.34714,
-       "worst_level_V": 0.702,
-       "ron_at_0_ohm": 5149.11763,
-       "ron_at_vdd_ohm": 1912.40743
+       "ron_peak_ohm": 7355.11908,
+       "worst_level_V": 0.63,
+       "ron_at_0_ohm": 4720.46927,
+       "ron_at_vdd_ohm": 1777.38047
       }
      ],
      "best_ratio": 3.0
@@ -127,91 +127,91 @@
        "ratio": 1.0,
        "wn_um": 10.0,
        "wp_um": 10.0,
-       "ron_peak_ohm": 506.435671,
-       "worst_level_V": 1.224,
-       "ron_at_0_ohm": 98.0776879,
-       "ron_at_vdd_ohm": 319.646864
+       "ron_peak_ohm": 470.295837,
+       "worst_level_V": 1.26,
+       "ron_at_0_ohm": 96.0344478,
+       "ron_at_vdd_ohm": 311.689789
       },
       {
        "ratio": 1.5,
        "wn_um": 8.0,
        "wp_um": 12.0,
-       "ron_peak_ohm": 434.30591,
-       "worst_level_V": 1.206,
-       "ron_at_0_ohm": 123.161045,
-       "ron_at_vdd_ohm": 265.312087
+       "ron_peak_ohm": 401.468628,
+       "worst_level_V": 1.224,
+       "ron_at_0_ohm": 120.111174,
+       "ron_at_vdd_ohm": 259.610742
       },
       {
        "ratio": 2.0,
        "wn_um": 6.666666666666667,
        "wp_um": 13.333333333333334,
-       "ron_peak_ohm": 400.985398,
-       "worst_level_V": 1.17,
-       "ron_at_0_ohm": 148.418508,
-       "ron_at_vdd_ohm": 238.283983
+       "ron_peak_ohm": 368.938145,
+       "worst_level_V": 1.206,
+       "ron_at_0_ohm": 144.214876,
+       "ron_at_vdd_ohm": 233.591362
       },
       {
        "ratio": 2.5,
        "wn_um": 5.714285714285714,
        "wp_um": 14.285714285714286,
-       "ron_peak_ohm": 383.82155,
-       "worst_level_V": 1.152,
-       "ron_at_0_ohm": 173.831724,
-       "ron_at_vdd_ohm": 222.113008
+       "ron_peak_ohm": 350.756074,
+       "worst_level_V": 1.188,
+       "ron_at_0_ohm": 168.345552,
+       "ron_at_vdd_ohm": 217.985282
       },
       {
        "ratio": 3.0,
        "wn_um": 5.0,
        "wp_um": 15.0,
-       "ron_peak_ohm": 374.709294,
-       "worst_level_V": 1.116,
-       "ron_at_0_ohm": 199.385283,
-       "ron_at_vdd_ohm": 211.352372
+       "ron_peak_ohm": 339.97142,
+       "worst_level_V": 1.17,
+       "ron_at_0_ohm": 192.503274,
+       "ron_at_vdd_ohm": 207.583867
       },
       {
        "ratio": 3.5,
        "wn_um": 4.444444444444445,
        "wp_um": 15.555555555555555,
-       "ron_peak_ohm": 400.68798,
-       "worst_level_V": 0.72,
-       "ron_at_0_ohm": 225.065832,
-       "ron_at_vdd_ohm": 203.675744
+       "ron_peak_ohm": 360.2332,
+       "worst_level_V": 0.702,
+       "ron_at_0_ohm": 216.687863,
+       "ron_at_vdd_ohm": 200.155148
       },
       {
        "ratio": 4.0,
        "wn_um": 4.0,
        "wp_um": 16.0,
-       "ron_peak_ohm": 440.981973,
-       "worst_level_V": 0.702,
-       "ron_at_0_ohm": 250.86146,
-       "ron_at_vdd_ohm": 197.924833
+       "ron_peak_ohm": 395.41556,
+       "worst_level_V": 0.684,
+       "ron_at_0_ohm": 240.898708,
+       "ron_at_vdd_ohm": 194.585311
       },
       {
        "ratio": 5.0,
        "wn_um": 3.3333333333333335,
        "wp_um": 16.666666666666668,
-       "ron_peak_ohm": 523.231005,
-       "worst_level_V": 0.684,
-       "ron_at_0_ohm": 302.76235,
-       "ron_at_vdd_ohm": 189.88039
+       "ron_peak_ohm": 466.45133,
+       "worst_level_V": 0.666,
+       "ron_at_0_ohm": 289.400866,
+       "ron_at_vdd_ohm": 186.787372
       },
       {
        "ratio": 6.0,
        "wn_um": 2.857142857142857,
        "wp_um": 17.142857142857142,
-       "ron_peak_ohm": 606.117948,
-       "worst_level_V": 0.666,
-       "ron_at_0_ohm": 355.023742,
-       "ron_at_vdd_ohm": 184.522873
+       "ron_peak_ohm": 537.475503,
+       "worst_level_V": 0.648,
+       "ron_at_0_ohm": 338.00858,
+       "ron_at_vdd_ohm": 181.589569
       },
       {
        "ratio": 8.0,
        "wn_um": 2.2222222222222223,
        "wp_um": 17.77777777777778,
-       "ron_peak_ohm": 773.560793,
-       "worst_level_V": 0.648,
-       "ron_at_0_ohm": 460.445532,
-       "ron_at_vdd_ohm": 177.832318
+       "ron_peak_ohm": 679.695316,
+       "worst_level_V": 0.63,
+       "ron_at_0_ohm": 435.539034,
+       "ron_at_vdd_ohm": 175.093386
       }
      ],
      "best_ratio": 3.0
@@ -224,94 +224,94 @@
        "ratio": 1.0,
        "wn_um": 1.0,
        "wp_um": 1.0,
-       "ron_peak_ohm": 16657.8883,
-       "worst_level_V": 1.026,
-       "ron_at_0_ohm": 1054.37258,
-       "ron_at_vdd_ohm": 3494.72208
+       "ron_peak_ohm": 8674.04654,
+       "worst_level_V": 1.098,
+       "ron_at_0_ohm": 979.306522,
+       "ron_at_vdd_ohm": 3199.52027
       },
       {
        "ratio": 1.5,
        "wn_um": 0.8,
        "wp_um": 1.2,
-       "ron_peak_ohm": 15598.4363,
-       "worst_level_V": 0.99,
-       "ron_at_0_ohm": 1329.94549,
-       "ron_at_vdd_ohm": 2886.09819
+       "ron_peak_ohm": 7659.03197,
+       "worst_level_V": 1.062,
+       "ron_at_0_ohm": 1230.50006,
+       "ron_at_vdd_ohm": 2653.70943
       },
       {
        "ratio": 2.0,
        "wn_um": 0.6666666666666666,
        "wp_um": 1.3333333333333333,
-       "ron_peak_ohm": 15579.517,
-       "worst_level_V": 0.972,
-       "ron_at_0_ohm": 1608.36266,
-       "ron_at_vdd_ohm": 2584.33677
+       "ron_peak_ohm": 7271.0918,
+       "worst_level_V": 1.044,
+       "ron_at_0_ohm": 1484.16748,
+       "ron_at_vdd_ohm": 2382.67157
       },
       {
        "ratio": 2.5,
        "wn_um": 0.5714285714285714,
        "wp_um": 1.4285714285714286,
-       "ron_peak_ohm": 15997.0915,
-       "worst_level_V": 0.954,
-       "ron_at_0_ohm": 1889.45003,
-       "ron_at_vdd_ohm": 2404.15265
+       "ron_peak_ohm": 7159.56616,
+       "worst_level_V": 1.008,
+       "ron_at_0_ohm": 1740.29255,
+       "ron_at_vdd_ohm": 2220.63898
       },
       {
        "ratio": 3.0,
        "wn_um": 0.5,
        "wp_um": 1.5,
-       "ron_peak_ohm": 16639.0069,
-       "worst_level_V": 0.936,
-       "ron_at_0_ohm": 2173.11794,
-       "ron_at_vdd_ohm": 2284.41772
+       "ron_peak_ohm": 7253.34412,
+       "worst_level_V": 0.972,
+       "ron_at_0_ohm": 1998.86742,
+       "ron_at_vdd_ohm": 2112.86706
       },
       {
        "ratio": 3.5,
        "wn_um": 0.4444444444444444,
        "wp_um": 1.5555555555555556,
-       "ron_peak_ohm": 17382.8426,
-       "worst_level_V": 0.936,
-       "ron_at_0_ohm": 2459.3188,
-       "ron_at_vdd_ohm": 2199.08539
+       "ron_peak_ohm": 7598.26092,
+       "worst_level_V": 0.9,
+       "ron_at_0_ohm": 2259.88769,
+       "ron_at_vdd_ohm": 2036.00521
       },
       {
        "ratio": 4.0,
        "wn_um": 0.4,
        "wp_um": 1.6,
-       "ron_peak_ohm": 18335.2216,
-       "worst_level_V": 0.918,
-       "ron_at_0_ohm": 2748.02589,
-       "ron_at_vdd_ohm": 2135.20885
+       "ron_peak_ohm": 8127.41982,
+       "worst_level_V": 0.882,
+       "ron_at_0_ohm": 2523.34932,
+       "ron_at_vdd_ohm": 1978.4362
       },
       {
        "ratio": 5.0,
        "wn_um": 0.3333333333333333,
        "wp_um": 1.6666666666666667,
-       "ron_peak_ohm": 20272.4837,
-       "worst_level_V": 0.9,
-       "ron_at_0_ohm": 3332.97614,
-       "ron_at_vdd_ohm": 2045.93291
+       "ron_peak_ohm": 9337.4823,
+       "worst_level_V": 0.846,
+       "ron_at_0_ohm": 3057.64654,
+       "ron_at_vdd_ohm": 1897.92404
       },
       {
        "ratio": 6.0,
        "wn_um": 0.2857142857142857,
        "wp_um": 1.7142857142857142,
-       "ron_peak_ohm": 22300.0857,
-       "worst_level_V": 0.882,
-       "ron_at_0_ohm": 3928.03427,
-       "ron_at_vdd_ohm": 1986.52718
+       "ron_peak_ohm": 10616.4017,
+       "worst_level_V": 0.828,
+       "ron_at_0_ohm": 3601.84251,
+       "ron_at_vdd_ohm": 1844.31369
       },
       {
        "ratio": 8.0,
        "wn_um": 0.2222222222222222,
        "wp_um": 1.7777777777777777,
-       "ron_peak_ohm": 26582.113,
-       "worst_level_V": 0.864,
-       "ron_at_0_ohm": 5149.16536,
-       "ron_at_vdd_ohm": 1912.40085
+       "ron_peak_ohm": 13260.8581,
+       "worst_level_V": 0.81,
+       "ron_at_0_ohm": 4720.50938,
+       "ron_at_vdd_ohm": 1777.37479
       }
      ],
-     "best_ratio": 2.0
+     "best_ratio": 2.5
     },
     "20.0": {
      "rows": [
@@ -319,94 +319,94 @@
        "ratio": 1.0,
        "wn_um": 10.0,
        "wp_um": 10.0,
-       "ron_peak_ohm": 958.047602,
-       "worst_level_V": 1.08,
-       "ron_at_0_ohm": 98.0777052,
-       "ron_at_vdd_ohm": 319.646681
+       "ron_peak_ohm": 827.996556,
+       "worst_level_V": 1.098,
+       "ron_at_0_ohm": 96.0344644,
+       "ron_at_vdd_ohm": 311.689616
       },
       {
        "ratio": 1.5,
        "wn_um": 8.0,
        "wp_um": 12.0,
-       "ron_peak_ohm": 857.862492,
-       "worst_level_V": 1.044,
-       "ron_at_0_ohm": 123.161072,
-       "ron_at_vdd_ohm": 265.311961
+       "ron_peak_ohm": 729.10389,
+       "worst_level_V": 1.08,
+       "ron_at_0_ohm": 120.1112,
+       "ron_at_vdd_ohm": 259.610622
       },
       {
        "ratio": 2.0,
        "wn_um": 6.666666666666667,
        "wp_um": 13.333333333333334,
-       "ron_peak_ohm": 826.442525,
-       "worst_level_V": 1.026,
-       "ron_at_0_ohm": 148.418547,
-       "ron_at_vdd_ohm": 238.283881
+       "ron_peak_ohm": 690.503785,
+       "worst_level_V": 1.044,
+       "ron_at_0_ohm": 144.214914,
+       "ron_at_vdd_ohm": 233.591265
       },
       {
        "ratio": 2.5,
        "wn_um": 5.714285714285714,
        "wp_um": 14.285714285714286,
-       "ron_peak_ohm": 829.599897,
-       "worst_level_V": 0.99,
-       "ron_at_0_ohm": 173.831779,
-       "ron_at_vdd_ohm": 222.11292
+       "ron_peak_ohm": 677.095764,
+       "worst_level_V": 1.026,
+       "ron_at_0_ohm": 168.345603,
+       "ron_at_vdd_ohm": 217.985197
       },
       {
        "ratio": 3.0,
        "wn_um": 5.0,
        "wp_um": 15.0,
-       "ron_peak_ohm": 854.546298,
-       "worst_level_V": 0.954,
-       "ron_at_0_ohm": 199.385355,
-       "ron_at_vdd_ohm": 211.352292
+       "ron_peak_ohm": 680.93808,
+       "worst_level_V": 0.99,
+       "ron_at_0_ohm": 192.503341,
+       "ron_at_vdd_ohm": 207.58379
       },
       {
        "ratio": 3.5,
        "wn_um": 4.444444444444445,
        "wp_um": 15.555555555555555,
-       "ron_peak_ohm": 900.206046,
+       "ron_peak_ohm": 708.719046,
        "worst_level_V": 0.918,
-       "ron_at_0_ohm": 225.065923,
-       "ron_at_vdd_ohm": 203.67567
+       "ron_at_0_ohm": 216.687948,
+       "ron_at_vdd_ohm": 200.155076
       },
       {
        "ratio": 4.0,
        "wn_um": 4.0,
        "wp_um": 16.0,
-       "ron_peak_ohm": 959.436099,
-       "worst_level_V": 0.9,
-       "ron_at_0_ohm": 250.861573,
-       "ron_at_vdd_ohm": 197.924763
+       "ron_peak_ohm": 755.51964,
+       "worst_level_V": 0.882,
+       "ron_at_0_ohm": 240.898812,
+       "ron_at_vdd_ohm": 194.585243
       },
       {
        "ratio": 5.0,
        "wn_um": 3.3333333333333335,
        "wp_um": 16.666666666666668,
-       "ron_peak_ohm": 1099.62922,
-       "worst_level_V": 0.864,
-       "ron_at_0_ohm": 302.762515,
-       "ron_at_vdd_ohm": 189.880325
+       "ron_peak_ohm": 862.525801,
+       "worst_level_V": 0.846,
+       "ron_at_0_ohm": 289.401017,
+       "ron_at_vdd_ohm": 186.787309
       },
       {
        "ratio": 6.0,
        "wn_um": 2.857142857142857,
        "wp_um": 17.142857142857142,
-       "ron_peak_ohm": 1248.80047,
-       "worst_level_V": 0.846,
-       "ron_at_0_ohm": 355.023969,
-       "ron_at_vdd_ohm": 184.522812
+       "ron_peak_ohm": 974.294472,
+       "worst_level_V": 0.828,
+       "ron_at_0_ohm": 338.008786,
+       "ron_at_vdd_ohm": 181.589509
       },
       {
        "ratio": 8.0,
        "wn_um": 2.2222222222222223,
        "wp_um": 17.77777777777778,
-       "ron_peak_ohm": 1555.6949,
-       "worst_level_V": 0.828,
-       "ron_at_0_ohm": 460.445914,
-       "ron_at_vdd_ohm": 177.832262
+       "ron_peak_ohm": 1201.13357,
+       "worst_level_V": 0.81,
+       "ron_at_0_ohm": 435.539376,
+       "ron_at_vdd_ohm": 175.093331
       }
      ],
-     "best_ratio": 2.0
+     "best_ratio": 2.5
     }
    }
   },
@@ -418,73 +418,73 @@
        "ratio": 1.0,
        "wn_um": 1.0,
        "wp_um": 1.0,
-       "ron_peak_ohm": 9221.10223,
-       "worst_level_V": 2.475,
-       "ron_at_0_ohm": 2357.52781,
-       "ron_at_vdd_ohm": 7280.04575
+       "ron_peak_ohm": 8016.65745,
+       "worst_level_V": 2.607,
+       "ron_at_0_ohm": 2216.718,
+       "ron_at_vdd_ohm": 6795.88804
       },
       {
        "ratio": 1.5,
        "wn_um": 0.8,
        "wp_um": 1.2,
-       "ron_peak_ohm": 7684.76903,
-       "worst_level_V": 2.442,
-       "ron_at_0_ohm": 2988.92378,
-       "ron_at_vdd_ohm": 5992.7351
+       "ron_peak_ohm": 6673.57673,
+       "worst_level_V": 2.574,
+       "ron_at_0_ohm": 2802.1256,
+       "ron_at_vdd_ohm": 5611.8202
       },
       {
        "ratio": 2.0,
        "wn_um": 0.6666666666666666,
        "wp_um": 1.3333333333333333,
-       "ron_peak_ohm": 6933.25934,
-       "worst_level_V": 2.442,
-       "ron_at_0_ohm": 3634.22657,
-       "ron_at_vdd_ohm": 5358.208
+       "ron_peak_ohm": 6021.33433,
+       "worst_level_V": 2.574,
+       "ron_at_0_ohm": 3400.55129,
+       "ron_at_vdd_ohm": 5027.70854
       },
       {
        "ratio": 2.5,
        "wn_um": 0.5714285714285714,
        "wp_um": 1.4285714285714286,
-       "ron_peak_ohm": 6498.55821,
-       "worst_level_V": 2.409,
-       "ron_at_0_ohm": 4293.48053,
-       "ron_at_vdd_ohm": 4980.46547
+       "ron_peak_ohm": 5633.38496,
+       "worst_level_V": 2.541,
+       "ron_at_0_ohm": 4012.32236,
+       "ron_at_vdd_ohm": 4679.72875
       },
       {
        "ratio": 3.0,
        "wn_um": 0.5,
        "wp_um": 1.5,
-       "ron_peak_ohm": 6535.96099,
-       "worst_level_V": 0.957,
-       "ron_at_0_ohm": 4966.8989,
-       "ron_at_vdd_ohm": 4729.9093
+       "ron_peak_ohm": 5654.02191,
+       "worst_level_V": 0.858,
+       "ron_at_0_ohm": 4637.79869,
+       "ron_at_vdd_ohm": 4448.77974
       },
       {
        "ratio": 3.5,
        "wn_um": 0.4444444444444444,
        "wp_um": 1.5555555555555556,
-       "ron_peak_ohm": 7392.00663,
-       "worst_level_V": 0.957,
-       "ron_at_0_ohm": 5654.78609,
-       "ron_at_vdd_ohm": 4551.56323
+       "ron_peak_ohm": 6399.87949,
+       "worst_level_V": 0.825,
+       "ron_at_0_ohm": 5277.36291,
+       "ron_at_vdd_ohm": 4284.31295
       },
       {
        "ratio": 4.0,
        "wn_um": 0.4,
        "wp_um": 1.6,
-       "ron_peak_ohm": 8254.70011,
-       "worst_level_V": 0.924,
-       "ron_at_0_ohm": 6357.49871,
-       "ron_at_vdd_ohm": 4418.17799
+       "ron_peak_ohm": 7159.9862,
+       "worst_level_V": 0.825,
+       "ron_at_0_ohm": 5931.41398,
+       "ron_at_vdd_ohm": 4161.26103
       },
       {
        "ratio": 5.0,
        "wn_um": 0.3333333333333333,
        "wp_um": 1.6666666666666667,
-       "ron_peak_ohm": 10038.6606,
-       "worst_level_V": 0.924,
-       "ron_at_0_ohm": 7809.17905,
-       "ron_at_vdd_ohm": 4231.92108
+       "ron_peak_ohm": 8715.75345,
+       "worst_level_V": 0.792,
+       "ron_at_0_ohm": 7284.8249,
+       "ron_at_vdd_ohm": 3989.35892
       }
      ],
      "best_ratio": 2.5
@@ -495,91 +495,91 @@
        "ratio": 1.0,
        "wn_um": 10.0,
        "wp_um": 10.0,
-       "ron_peak_ohm": 796.206768,
-       "worst_level_V": 2.574,
-       "ron_at_0_ohm": 216.754211,
-       "ron_at_vdd_ohm": 660.138888
+       "ron_peak_ohm": 765.544002,
+       "worst_level_V": 2.607,
+       "ron_at_0_ohm": 212.907627,
+       "ron_at_vdd_ohm": 647.015338
       },
       {
        "ratio": 1.5,
        "wn_um": 8.0,
        "wp_um": 12.0,
-       "ron_peak_ohm": 667.018744,
-       "worst_level_V": 2.541,
-       "ron_at_0_ohm": 272.172284,
-       "ron_at_vdd_ohm": 548.098023
+       "ron_peak_ohm": 642.039291,
+       "worst_level_V": 2.607,
+       "ron_at_0_ohm": 266.434326,
+       "ron_at_vdd_ohm": 538.689221
       },
       {
        "ratio": 2.0,
        "wn_um": 6.666666666666667,
        "wp_um": 13.333333333333334,
-       "ron_peak_ohm": 603.699779,
-       "worst_level_V": 2.541,
-       "ron_at_0_ohm": 327.985121,
-       "ron_at_vdd_ohm": 492.347615
+       "ron_peak_ohm": 580.771364,
+       "worst_level_V": 2.574,
+       "ron_at_0_ohm": 320.080998,
+       "ron_at_vdd_ohm": 484.601034
       },
       {
        "ratio": 2.5,
        "wn_um": 5.714285714285714,
        "wp_um": 14.285714285714286,
-       "ron_peak_ohm": 566.850536,
-       "worst_level_V": 2.508,
-       "ron_at_0_ohm": 384.158486,
-       "ron_at_vdd_ohm": 458.985575
+       "ron_peak_ohm": 544.193276,
+       "worst_level_V": 2.574,
+       "ron_at_0_ohm": 373.847963,
+       "ron_at_vdd_ohm": 452.170183
       },
       {
        "ratio": 3.0,
        "wn_um": 5.0,
        "wp_um": 15.0,
-       "ron_peak_ohm": 555.018334,
-       "worst_level_V": 0.891,
-       "ron_at_0_ohm": 440.663799,
-       "ron_at_vdd_ohm": 436.782587
+       "ron_peak_ohm": 527.176036,
+       "worst_level_V": 0.858,
+       "ron_at_0_ohm": 427.735712,
+       "ron_at_vdd_ohm": 430.55948
       },
       {
        "ratio": 3.5,
        "wn_um": 4.444444444444445,
        "wp_um": 15.555555555555555,
-       "ron_peak_ohm": 624.753576,
-       "worst_level_V": 0.858,
-       "ron_at_0_ohm": 497.476328,
-       "ron_at_vdd_ohm": 420.941489
+       "ron_peak_ohm": 591.59939,
+       "worst_level_V": 0.825,
+       "ron_at_0_ohm": 481.744175,
+       "ron_at_vdd_ohm": 415.127202
       },
       {
        "ratio": 4.0,
        "wn_um": 4.0,
        "wp_um": 16.0,
-       "ron_peak_ohm": 694.685576,
-       "worst_level_V": 0.858,
-       "ron_at_0_ohm": 554.57394,
-       "ron_at_vdd_ohm": 409.073349
+       "ron_peak_ohm": 656.323754,
+       "worst_level_V": 0.825,
+       "ron_at_0_ohm": 535.872313,
+       "ron_at_vdd_ohm": 403.557704
       },
       {
        "ratio": 5.0,
        "wn_um": 3.3333333333333335,
        "wp_um": 16.666666666666668,
-       "ron_peak_ohm": 835.254471,
+       "ron_peak_ohm": 785.175043,
        "worst_level_V": 0.825,
-       "ron_at_0_ohm": 669.560087,
-       "ron_at_vdd_ohm": 392.470788
+       "ron_at_0_ohm": 644.492732,
+       "ron_at_vdd_ohm": 387.361744
       },
       {
        "ratio": 6.0,
        "wn_um": 2.857142857142857,
        "wp_um": 17.142857142857142,
-       "ron_peak_ohm": 977.308547,
-       "worst_level_V": 0.825,
-       "ron_at_0_ohm": 785.505196,
-       "ron_at_vdd_ohm": 381.412808
+       "ron_peak_ohm": 915.257589,
+       "worst_level_V": 0.792,
+       "ron_at_0_ohm": 753.59698,
+       "ron_at_vdd_ohm": 376.567239
       },
       {
        "ratio": 8.0,
        "wn_um": 2.2222222222222223,
        "wp_um": 17.77777777777778,
-       "ron_peak_ohm": 1262.80079,
+       "ron_peak_ohm": 1175.00806,
        "worst_level_V": 0.792,
-       "ron_at_0_ohm": 1019.94493,
-       "ron_at_vdd_ohm": 367.602445
+       "ron_at_0_ohm": 973.263828,
+       "ron_at_vdd_ohm": 363.077563
       }
      ],
      "best_ratio": 3.0
@@ -592,73 +592,73 @@
        "ratio": 1.0,
        "wn_um": 1.0,
        "wp_um": 1.0,
-       "ron_peak_ohm": 14753.555,
-       "worst_level_V": 2.112,
-       "ron_at_0_ohm": 2357.54615,
-       "ron_at_vdd_ohm": 7279.87086
+       "ron_peak_ohm": 11660.588,
+       "worst_level_V": 2.244,
+       "ron_at_0_ohm": 2216.73422,
+       "ron_at_vdd_ohm": 6795.73564
       },
       {
        "ratio": 1.5,
        "wn_um": 0.8,
        "wp_um": 1.2,
-       "ron_peak_ohm": 12449.7013,
-       "worst_level_V": 2.079,
-       "ron_at_0_ohm": 2988.95326,
-       "ron_at_vdd_ohm": 5992.61659
+       "ron_peak_ohm": 9796.07906,
+       "worst_level_V": 2.211,
+       "ron_at_0_ohm": 2802.15152,
+       "ron_at_vdd_ohm": 5611.71627
       },
       {
        "ratio": 2.0,
        "wn_um": 0.6666666666666666,
        "wp_um": 1.3333333333333333,
-       "ron_peak_ohm": 11374.8219,
-       "worst_level_V": 2.079,
-       "ron_at_0_ohm": 3634.27015,
-       "ron_at_vdd_ohm": 5358.11326
+       "ron_peak_ohm": 8887.00309,
+       "worst_level_V": 2.178,
+       "ron_at_0_ohm": 3400.58945,
+       "ron_at_vdd_ohm": 5027.62512
       },
       {
        "ratio": 2.5,
        "wn_um": 0.5714285714285714,
        "wp_um": 1.4285714285714286,
-       "ron_peak_ohm": 10775.2367,
-       "worst_level_V": 2.046,
-       "ron_at_0_ohm": 4293.54136,
-       "ron_at_vdd_ohm": 4980.38361
+       "ron_peak_ohm": 8382.22099,
+       "worst_level_V": 2.178,
+       "ron_at_0_ohm": 4012.37549,
+       "ron_at_vdd_ohm": 4679.65648
       },
       {
        "ratio": 3.0,
        "wn_um": 0.5,
        "wp_um": 1.5,
-       "ron_peak_ohm": 10755.4825,
-       "worst_level_V": 1.386,
-       "ron_at_0_ohm": 4966.98031,
-       "ron_at_vdd_ohm": 4729.83547
+       "ron_peak_ohm": 8361.46543,
+       "worst_level_V": 1.254,
+       "ron_at_0_ohm": 4637.86967,
+       "ron_at_vdd_ohm": 4448.71443
       },
       {
        "ratio": 3.5,
        "wn_um": 0.4444444444444444,
        "wp_um": 1.5555555555555556,
-       "ron_peak_ohm": 12068.5127,
-       "worst_level_V": 1.353,
-       "ron_at_0_ohm": 5654.89162,
-       "ron_at_vdd_ohm": 4551.49487
+       "ron_peak_ohm": 9411.8861,
+       "worst_level_V": 1.254,
+       "ron_at_0_ohm": 5277.45482,
+       "ron_at_vdd_ohm": 4284.25238
       },
       {
        "ratio": 4.0,
        "wn_um": 0.4,
        "wp_um": 1.6,
-       "ron_peak_ohm": 13392.7025,
-       "worst_level_V": 1.32,
-       "ron_at_0_ohm": 6357.6321,
-       "ron_at_vdd_ohm": 4418.11358
+       "ron_peak_ohm": 10482.3685,
+       "worst_level_V": 1.221,
+       "ron_at_0_ohm": 5931.53008,
+       "ron_at_vdd_ohm": 4161.20389
       },
       {
        "ratio": 5.0,
        "wn_um": 0.3333333333333333,
        "wp_um": 1.6666666666666667,
-       "ron_peak_ohm": 16146.4814,
-       "worst_level_V": 1.32,
-       "ron_at_0_ohm": 7809.3803,
-       "ron_at_vdd_ohm": 4231.86198
+       "ron_peak_ohm": 12685.3603,
+       "worst_level_V": 1.221,
+       "ron_at_0_ohm": 7285.00004,
+       "ron_at_vdd_ohm": 3989.3064
       }
      ],
      "best_ratio": 3.0
@@ -669,91 +669,91 @@
        "ratio": 1.0,
        "wn_um": 10.0,
        "wp_um": 10.0,
-       "ron_peak_ohm": 1184.31439,
-       "worst_level_V": 2.211,
-       "ron_at_0_ohm": 216.754366,
-       "ron_at_vdd_ohm": 660.13745
+       "ron_peak_ohm": 1111.63714,
+       "worst_level_V": 2.244,
+       "ron_at_0_ohm": 212.907777,
+       "ron_at_vdd_ohm": 647.013956
       },
       {
        "ratio": 1.5,
        "wn_um": 8.0,
        "wp_um": 12.0,
-       "ron_peak_ohm": 1001.41656,
-       "worst_level_V": 2.178,
-       "ron_at_0_ohm": 272.172529,
-       "ron_at_vdd_ohm": 548.097031
+       "ron_peak_ohm": 937.957555,
+       "worst_level_V": 2.211,
+       "ron_at_0_ohm": 266.43456,
+       "ron_at_vdd_ohm": 538.688263
       },
       {
        "ratio": 2.0,
        "wn_um": 6.666666666666667,
        "wp_um": 13.333333333333334,
-       "ron_peak_ohm": 913.726958,
-       "worst_level_V": 2.145,
-       "ron_at_0_ohm": 327.985476,
-       "ron_at_vdd_ohm": 492.346815
+       "ron_peak_ohm": 854.219757,
+       "worst_level_V": 2.211,
+       "ron_at_0_ohm": 320.081336,
+       "ron_at_vdd_ohm": 484.600259
       },
       {
        "ratio": 2.5,
        "wn_um": 5.714285714285714,
        "wp_um": 14.285714285714286,
-       "ron_peak_ohm": 865.04316,
-       "worst_level_V": 2.145,
-       "ron_at_0_ohm": 384.158973,
-       "ron_at_vdd_ohm": 458.98488
+       "ron_peak_ohm": 805.489898,
+       "worst_level_V": 2.178,
+       "ron_at_0_ohm": 373.848424,
+       "ron_at_vdd_ohm": 452.169508
       },
       {
        "ratio": 3.0,
        "wn_um": 5.0,
        "wp_um": 15.0,
-       "ron_peak_ohm": 846.390706,
-       "worst_level_V": 1.287,
-       "ron_at_0_ohm": 440.664439,
-       "ron_at_vdd_ohm": 436.781957
+       "ron_peak_ohm": 779.315147,
+       "worst_level_V": 1.254,
+       "ron_at_0_ohm": 427.736316,
+       "ron_at_vdd_ohm": 430.558869
       },
       {
        "ratio": 3.5,
        "wn_um": 4.444444444444445,
        "wp_um": 15.555555555555555,
-       "ron_peak_ohm": 947.403093,
-       "worst_level_V": 1.287,
-       "ron_at_0_ohm": 497.477145,
-       "ron_at_vdd_ohm": 420.940904
+       "ron_peak_ohm": 870.434822,
+       "worst_level_V": 1.254,
+       "ron_at_0_ohm": 481.744941,
+       "ron_at_vdd_ohm": 415.126634
       },
       {
        "ratio": 4.0,
        "wn_um": 4.0,
        "wp_um": 16.0,
-       "ron_peak_ohm": 1051.56471,
-       "worst_level_V": 1.254,
-       "ron_at_0_ohm": 554.574955,
-       "ron_at_vdd_ohm": 409.072797
+       "ron_peak_ohm": 961.566355,
+       "worst_level_V": 1.221,
+       "ron_at_0_ohm": 535.87326,
+       "ron_at_vdd_ohm": 403.557166
       },
       {
        "ratio": 5.0,
        "wn_um": 3.3333333333333335,
        "wp_um": 16.666666666666668,
-       "ron_peak_ohm": 1258.31568,
+       "ron_peak_ohm": 1145.65423,
        "worst_level_V": 1.221,
-       "ron_at_0_ohm": 669.561566,
-       "ron_at_vdd_ohm": 392.47028
+       "ron_at_0_ohm": 644.494102,
+       "ron_at_vdd_ohm": 387.361248
       },
       {
        "ratio": 6.0,
        "wn_um": 2.857142857142857,
        "wp_um": 17.142857142857142,
-       "ron_peak_ohm": 1470.91269,
-       "worst_level_V": 1.221,
-       "ron_at_0_ohm": 785.507233,
-       "ron_at_vdd_ohm": 381.412328
+       "ron_peak_ohm": 1328.51517,
+       "worst_level_V": 1.188,
+       "ron_at_0_ohm": 753.598854,
+       "ron_at_vdd_ohm": 376.566771
       },
       {
        "ratio": 8.0,
        "wn_um": 2.2222222222222223,
        "wp_um": 17.77777777777778,
-       "ron_peak_ohm": 1893.41799,
-       "worst_level_V": 1.221,
-       "ron_at_0_ohm": 1019.94837,
-       "ron_at_vdd_ohm": 367.601999
+       "ron_peak_ohm": 1699.46764,
+       "worst_level_V": 1.188,
+       "ron_at_0_ohm": 973.266954,
+       "ron_at_vdd_ohm": 363.077128
       }
      ],
      "best_ratio": 3.0
@@ -768,64 +768,64 @@
        "ratio": 1.0,
        "wn_um": 1.0,
        "wp_um": 1.0,
-       "ron_peak_ohm": 18203.7267,
-       "worst_level_V": 3.95,
-       "ron_at_0_ohm": 5628.0937,
-       "ron_at_vdd_ohm": 15506.6155
+       "ron_peak_ohm": 16094.6042,
+       "worst_level_V": 4.15,
+       "ron_at_0_ohm": 5288.39115,
+       "ron_at_vdd_ohm": 14483.2658
       },
       {
        "ratio": 1.5,
        "wn_um": 0.8,
        "wp_um": 1.2,
-       "ron_peak_ohm": 15003.0794,
-       "worst_level_V": 3.9,
-       "ron_at_0_ohm": 7227.06409,
-       "ron_at_vdd_ohm": 12651.2395
+       "ron_peak_ohm": 13254.7857,
+       "worst_level_V": 4.1,
+       "ron_at_0_ohm": 6774.52891,
+       "ron_at_vdd_ohm": 11848.5897
       },
       {
        "ratio": 2.0,
        "wn_um": 0.6666666666666666,
        "wp_um": 1.3333333333333333,
-       "ron_peak_ohm": 13440.209,
-       "worst_level_V": 3.85,
-       "ron_at_0_ohm": 8903.71254,
-       "ron_at_vdd_ohm": 11262.1069
+       "ron_peak_ohm": 11880.4232,
+       "worst_level_V": 4.1,
+       "ron_at_0_ohm": 8335.46035,
+       "ron_at_vdd_ohm": 10566.8075
       },
       {
        "ratio": 2.5,
        "wn_um": 0.5714285714285714,
        "wp_um": 1.4285714285714286,
-       "ron_peak_ohm": 12691.8891,
-       "worst_level_V": 1.2,
-       "ron_at_0_ohm": 10662.7599,
-       "ron_at_vdd_ohm": 10440.8004
+       "ron_peak_ohm": 11217.0879,
+       "worst_level_V": 1.0,
+       "ron_at_0_ohm": 9976.73057,
+       "ron_at_vdd_ohm": 9808.7372
       },
       {
        "ratio": 3.0,
        "wn_um": 0.5,
        "wp_um": 1.5,
-       "ron_peak_ohm": 14770.3622,
-       "worst_level_V": 1.2,
-       "ron_at_0_ohm": 12509.8547,
-       "ron_at_vdd_ohm": 9898.34398
+       "ron_peak_ohm": 13076.2438,
+       "worst_level_V": 1.0,
+       "ron_at_0_ohm": 11704.5303,
+       "ron_at_vdd_ohm": 9307.88168
       },
       {
        "ratio": 3.5,
        "wn_um": 0.4444444444444444,
        "wp_um": 1.5555555555555556,
-       "ron_peak_ohm": 16915.2172,
-       "worst_level_V": 1.2,
-       "ron_at_0_ohm": 14451.4593,
-       "ron_at_vdd_ohm": 9513.34327
+       "ron_peak_ohm": 15009.8803,
+       "worst_level_V": 1.0,
+       "ron_at_0_ohm": 13525.7526,
+       "ron_at_vdd_ohm": 8952.30047
       },
       {
        "ratio": 4.0,
        "wn_um": 0.4,
        "wp_um": 1.6,
-       "ron_peak_ohm": 19143.9644,
-       "worst_level_V": 1.15,
-       "ron_at_0_ohm": 16494.8358,
-       "ron_at_vdd_ohm": 9226.00798
+       "ron_peak_ohm": 17022.2399,
+       "worst_level_V": 1.0,
+       "ron_at_0_ohm": 15448.0681,
+       "ron_at_vdd_ohm": 8686.85287
       }
      ],
      "best_ratio": 2.5
@@ -836,91 +836,91 @@
        "ratio": 1.0,
        "wn_um": 10.0,
        "wp_um": 10.0,
-       "ron_peak_ohm": 1531.58212,
-       "worst_level_V": 4.1,
-       "ron_at_0_ohm": 495.031627,
-       "ron_at_vdd_ohm": 1341.86333
+       "ron_peak_ohm": 1478.20769,
+       "worst_level_V": 4.15,
+       "ron_at_0_ohm": 485.921265,
+       "ron_at_vdd_ohm": 1314.6451
       },
       {
        "ratio": 1.5,
        "wn_um": 8.0,
        "wp_um": 12.0,
-       "ron_peak_ohm": 1278.21494,
-       "worst_level_V": 4.05,
-       "ron_at_0_ohm": 622.390545,
-       "ron_at_vdd_ohm": 1113.14486
+       "ron_peak_ohm": 1233.909,
+       "worst_level_V": 4.15,
+       "ron_at_0_ohm": 608.792032,
+       "ron_at_vdd_ohm": 1093.6394
       },
       {
        "ratio": 2.0,
        "wn_um": 6.666666666666667,
        "wp_um": 13.333333333333334,
-       "ron_peak_ohm": 1152.49734,
-       "worst_level_V": 4.05,
-       "ron_at_0_ohm": 750.968441,
-       "ron_at_vdd_ohm": 999.481549
+       "ron_peak_ohm": 1113.9061,
+       "worst_level_V": 4.1,
+       "ron_at_0_ohm": 732.224732,
+       "ron_at_vdd_ohm": 983.425539
       },
       {
        "ratio": 2.5,
        "wn_um": 5.714285714285714,
        "wp_um": 14.285714285714286,
-       "ron_peak_ohm": 1079.70438,
-       "worst_level_V": 4.0,
-       "ron_at_0_ohm": 880.687959,
-       "ron_at_vdd_ohm": 931.509758
+       "ron_peak_ohm": 1041.66299,
+       "worst_level_V": 4.1,
+       "ron_at_0_ohm": 856.222962,
+       "ron_at_vdd_ohm": 917.385636
       },
       {
        "ratio": 3.0,
        "wn_um": 5.0,
        "wp_um": 15.0,
-       "ron_peak_ohm": 1183.80305,
-       "worst_level_V": 1.05,
-       "ron_at_0_ohm": 1011.48497,
-       "ron_at_vdd_ohm": 886.292744
+       "ron_peak_ohm": 1128.43903,
+       "worst_level_V": 1.0,
+       "ron_at_0_ohm": 980.790739,
+       "ron_at_vdd_ohm": 873.397198
       },
       {
        "ratio": 3.5,
        "wn_um": 4.444444444444445,
        "wp_um": 15.555555555555555,
-       "ron_peak_ohm": 1336.11486,
-       "worst_level_V": 1.05,
-       "ron_at_0_ohm": 1143.30438,
-       "ron_at_vdd_ohm": 854.041376
+       "ron_peak_ohm": 1270.26522,
+       "worst_level_V": 1.0,
+       "ron_at_0_ohm": 1105.93082,
+       "ron_at_vdd_ohm": 841.993745
       },
       {
        "ratio": 4.0,
        "wn_um": 4.0,
        "wp_um": 16.0,
-       "ron_peak_ohm": 1489.00137,
-       "worst_level_V": 1.05,
-       "ron_at_0_ohm": 1276.0972,
-       "ron_at_vdd_ohm": 829.883855
+       "ron_peak_ohm": 1412.25748,
+       "worst_level_V": 1.0,
+       "ron_at_0_ohm": 1231.64374,
+       "ron_at_vdd_ohm": 818.45557
       },
       {
        "ratio": 5.0,
        "wn_um": 3.3333333333333335,
        "wp_um": 16.666666666666668,
-       "ron_peak_ohm": 1796.23935,
-       "worst_level_V": 1.05,
-       "ron_at_0_ohm": 1544.46376,
-       "ron_at_vdd_ohm": 796.096917
+       "ron_peak_ohm": 1696.74898,
+       "worst_level_V": 1.0,
+       "ron_at_0_ohm": 1484.81186,
+       "ron_at_vdd_ohm": 785.511801
       },
       {
        "ratio": 6.0,
        "wn_um": 2.857142857142857,
        "wp_um": 17.142857142857142,
-       "ron_peak_ohm": 2109.00456,
-       "worst_level_V": 1.0,
-       "ron_at_0_ohm": 1816.33358,
-       "ron_at_vdd_ohm": 773.598285
+       "ron_peak_ohm": 1983.70626,
+       "worst_level_V": 0.95,
+       "ron_at_0_ohm": 1740.31921,
+       "ron_at_vdd_ohm": 763.559491
       },
       {
        "ratio": 8.0,
        "wn_um": 2.2222222222222223,
        "wp_um": 17.77777777777778,
-       "ron_peak_ohm": 2743.2507,
-       "worst_level_V": 1.0,
-       "ron_at_0_ohm": 2369.91073,
-       "ron_at_vdd_ohm": 745.505084
+       "ron_peak_ohm": 2565.38446,
+       "worst_level_V": 0.95,
+       "ron_at_0_ohm": 2258.46636,
+       "ron_at_vdd_ohm": 736.131192
       }
      ],
      "best_ratio": 2.5
@@ -933,64 +933,64 @@
        "ratio": 1.0,
        "wn_um": 1.0,
        "wp_um": 1.0,
-       "ron_peak_ohm": 27308.122,
-       "worst_level_V": 3.35,
-       "ron_at_0_ohm": 5628.25208,
-       "ron_at_vdd_ohm": 15505.4133
+       "ron_peak_ohm": 22249.4671,
+       "worst_level_V": 3.55,
+       "ron_at_0_ohm": 5288.53099,
+       "ron_at_vdd_ohm": 14482.217
       },
       {
        "ratio": 1.5,
        "wn_um": 0.8,
        "wp_um": 1.2,
-       "ron_peak_ohm": 22669.1261,
-       "worst_level_V": 3.3,
-       "ron_at_0_ohm": 7227.32525,
-       "ron_at_vdd_ohm": 12650.4392
+       "ron_peak_ohm": 18459.4699,
+       "worst_level_V": 3.5,
+       "ron_at_0_ohm": 6774.75839,
+       "ron_at_vdd_ohm": 11847.8877
       },
       {
        "ratio": 2.0,
        "wn_um": 0.6666666666666666,
        "wp_um": 1.3333333333333333,
-       "ron_peak_ohm": 20484.447,
-       "worst_level_V": 3.3,
-       "ron_at_0_ohm": 8904.10893,
-       "ron_at_vdd_ohm": 11261.4728
+       "ron_peak_ohm": 16616.5062,
+       "worst_level_V": 3.5,
+       "ron_at_0_ohm": 8335.80776,
+       "ron_at_vdd_ohm": 10566.2492
       },
       {
        "ratio": 2.5,
        "wn_um": 0.5714285714285714,
        "wp_um": 1.4285714285714286,
-       "ron_peak_ohm": 19225.5339,
-       "worst_level_V": 3.25,
-       "ron_at_0_ohm": 10663.3284,
-       "ron_at_vdd_ohm": 10440.2554
+       "ron_peak_ohm": 15561.4177,
+       "worst_level_V": 1.7,
+       "ron_at_0_ohm": 9977.22827,
+       "ron_at_vdd_ohm": 9808.25617
       },
       {
        "ratio": 3.0,
        "wn_um": 0.5,
        "wp_um": 1.5,
-       "ron_peak_ohm": 22130.3284,
-       "worst_level_V": 1.85,
-       "ron_at_0_ohm": 12510.6372,
-       "ron_at_vdd_ohm": 9897.85412
+       "ron_peak_ohm": 18024.2954,
+       "worst_level_V": 1.7,
+       "ron_at_0_ohm": 11705.2154,
+       "ron_at_vdd_ohm": 9307.44851
       },
       {
        "ratio": 3.5,
        "wn_um": 0.4444444444444444,
        "wp_um": 1.5555555555555556,
-       "ron_peak_ohm": 25196.7231,
-       "worst_level_V": 1.85,
-       "ron_at_0_ohm": 14452.5036,
-       "ron_at_vdd_ohm": 9512.89077
+       "ron_peak_ohm": 20577.3745,
+       "worst_level_V": 1.65,
+       "ron_at_0_ohm": 13526.6674,
+       "ron_at_vdd_ohm": 8951.89977
       },
       {
        "ratio": 4.0,
        "wn_um": 0.4,
        "wp_um": 1.6,
-       "ron_peak_ohm": 28366.755,
-       "worst_level_V": 1.8,
-       "ron_at_0_ohm": 16496.1964,
-       "ron_at_vdd_ohm": 9225.5824
+       "ron_peak_ohm": 23261.7529,
+       "worst_level_V": 1.65,
+       "ron_at_0_ohm": 15449.2614,
+       "ron_at_vdd_ohm": 8686.47558
       }
      ],
      "best_ratio": 2.5
@@ -1001,91 +1001,91 @@
        "ratio": 1.0,
        "wn_um": 10.0,
        "wp_um": 10.0,
-       "ron_peak_ohm": 2173.15436,
-       "worst_level_V": 3.5,
-       "ron_at_0_ohm": 495.032853,
-       "ron_at_vdd_ohm": 1341.85433
+       "ron_peak_ohm": 2054.43635,
+       "worst_level_V": 3.55,
+       "ron_at_0_ohm": 485.922445,
+       "ron_at_vdd_ohm": 1314.63646
       },
       {
        "ratio": 1.5,
        "wn_um": 8.0,
        "wp_um": 12.0,
-       "ron_peak_ohm": 1824.08244,
-       "worst_level_V": 3.45,
-       "ron_at_0_ohm": 622.392482,
-       "ron_at_vdd_ohm": 1113.13866
+       "ron_peak_ohm": 1721.42889,
+       "worst_level_V": 3.5,
+       "ron_at_0_ohm": 608.793885,
+       "ron_at_vdd_ohm": 1093.63342
       },
       {
        "ratio": 2.0,
        "wn_um": 6.666666666666667,
        "wp_um": 13.333333333333334,
-       "ron_peak_ohm": 1652.96885,
-       "worst_level_V": 3.45,
-       "ron_at_0_ohm": 750.971261,
-       "ron_at_vdd_ohm": 999.476554
+       "ron_peak_ohm": 1560.60096,
+       "worst_level_V": 3.5,
+       "ron_at_0_ohm": 732.227413,
+       "ron_at_vdd_ohm": 983.420704
       },
       {
        "ratio": 2.5,
        "wn_um": 5.714285714285714,
        "wp_um": 14.285714285714286,
-       "ron_peak_ohm": 1557.80331,
-       "worst_level_V": 3.4,
-       "ron_at_0_ohm": 880.691837,
-       "ron_at_vdd_ohm": 931.505419
+       "ron_peak_ohm": 1462.96346,
+       "worst_level_V": 3.5,
+       "ron_at_0_ohm": 856.226627,
+       "ron_at_vdd_ohm": 917.381428
       },
       {
        "ratio": 3.0,
        "wn_um": 5.0,
        "wp_um": 15.0,
-       "ron_peak_ohm": 1694.22625,
-       "worst_level_V": 1.75,
-       "ron_at_0_ohm": 1011.49008,
-       "ron_at_vdd_ohm": 886.288816
+       "ron_peak_ohm": 1577.39365,
+       "worst_level_V": 1.7,
+       "ron_at_0_ohm": 980.795549,
+       "ron_at_vdd_ohm": 873.393384
       },
       {
        "ratio": 3.5,
        "wn_um": 4.444444444444445,
        "wp_um": 15.555555555555555,
-       "ron_peak_ohm": 1908.41595,
+       "ron_peak_ohm": 1768.95492,
        "worst_level_V": 1.7,
-       "ron_at_0_ohm": 1143.31092,
-       "ron_at_vdd_ohm": 854.037729
+       "ron_at_0_ohm": 1105.93694,
+       "ron_at_vdd_ohm": 841.9902
       },
       {
        "ratio": 4.0,
        "wn_um": 4.0,
        "wp_um": 16.0,
-       "ron_peak_ohm": 2126.14012,
-       "worst_level_V": 1.7,
-       "ron_at_0_ohm": 1276.10534,
-       "ron_at_vdd_ohm": 829.880412
+       "ron_peak_ohm": 1964.25581,
+       "worst_level_V": 1.65,
+       "ron_at_0_ohm": 1231.65132,
+       "ron_at_vdd_ohm": 818.452221
       },
       {
        "ratio": 5.0,
        "wn_um": 3.3333333333333335,
        "wp_um": 16.666666666666668,
-       "ron_peak_ohm": 2562.5297,
-       "worst_level_V": 1.7,
-       "ron_at_0_ohm": 1544.47568,
-       "ron_at_vdd_ohm": 796.093748
+       "ron_peak_ohm": 2356.40326,
+       "worst_level_V": 1.65,
+       "ron_at_0_ohm": 1484.82288,
+       "ron_at_vdd_ohm": 785.508716
       },
       {
        "ratio": 6.0,
        "wn_um": 2.857142857142857,
        "wp_um": 17.142857142857142,
-       "ron_peak_ohm": 3000.44637,
+       "ron_peak_ohm": 2748.27755,
        "worst_level_V": 1.65,
-       "ron_at_0_ohm": 1816.35007,
-       "ron_at_vdd_ohm": 773.595292
+       "ron_at_0_ohm": 1740.33435,
+       "ron_at_vdd_ohm": 763.556576
       },
       {
        "ratio": 8.0,
        "wn_um": 2.2222222222222223,
        "wp_um": 17.77777777777778,
-       "ron_peak_ohm": 3906.74852,
-       "worst_level_V": 1.65,
-       "ron_at_0_ohm": 2369.93881,
-       "ron_at_vdd_ohm": 745.502305
+       "ron_peak_ohm": 3535.18262,
+       "worst_level_V": 1.6,
+       "ron_at_0_ohm": 2258.49187,
+       "ron_at_vdd_ohm": 736.128483
       }
      ],
      "best_ratio": 2.5

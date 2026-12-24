@@ -41,6 +41,8 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+import cmp_mc as CM   # noqa: E402  (driver MC, shared by the six families)
 PDK_LIB = (HERE / ".." / ".." / ".." / "autohv_bicmos180_case.lib").resolve()
 CMP_LIB = (HERE / "cmp_rr.lib").resolve()
 CELLS_LIB = (HERE / ".." / ".." / "async_logic_design" / "cells.lib").resolve()   # EN buffer: PDK INV cells
@@ -90,7 +92,7 @@ def find_ngspice() -> str:
 NG = None  # filled in main()
 
 # Frozen model tag this characterization runs against (circuits requal ground rule 1).
-MODEL_TAG = "v2-grounded"
+MODEL_TAG = "v3.0-stats"
 _NGVER = None
 
 
@@ -139,7 +141,7 @@ def run_deck(text: str) -> str:
         path = f.name
     try:
         out = subprocess.run([NG, "-b", path], capture_output=True, text=True,
-                             timeout=120).stdout
+                             timeout=1800).stdout
     finally:
         os.unlink(path)
     return out
@@ -181,6 +183,17 @@ def dc_deck(v: dict, case: int, cm: float, mm: int = 0) -> str:
             f"  meas dc vin_lo when v(out)={VLO:g}\n"
             f"  meas dc vin_hi when v(out)={VHI:g}\n"
             ".endc\n.end\n")
+
+
+def mc_body(v: dict, case: int, cm: float) -> str:
+    """The DC trip deck for tools/mc_driver.py: the same sweep and measure as
+    dc_deck, as dot cards, with MM_ON=0 (the driver binds each device's own draw)."""
+    return (f'.include "../{CMP_LIB.name}"\n'
+            f".param case={case} MM_ON=0\n.param VDD={VSUP:g}\nVdd vdd 0 {VSUP:g}\n"
+            f"Vcm cm 0 {cm}\nVinn inn cm 0\nVinp inp cm 0\n" +
+            inst_line(v) + "\n" + bias_line(v) + "\n"
+            "CL out 0 1p\n.dc Vinp -0.05 0.05 0.00005\n"
+            f".meas dc vtrip when v(out)={TRIP:g}\n")
 
 
 def tran_deck(v: dict, case: int, cm: float) -> str:
@@ -246,15 +259,12 @@ def characterize(name: str, v: dict, case: int, mc_n: int) -> dict:
 
     # Monte Carlo random offset at mid-rail
     if mc_n > 0:
-        trips = []
-        for _ in range(mc_n):
-            o = run_deck(dc_deck(v, case, CMS["mid"], mm=1))
-            t = meas(o, "vtrip")
-            if t is not None:
-                trips.append(t)
-        if len(trips) > 2:
-            r["vos_sigma_mV"] = statistics.pstdev(trips) * 1e3
-            r["mc_runs"] = len(trips)
+        res = CM.run(CM.write_deck(HERE, name, mc_body(v, case, CMS["mid"]), mc_n), mc_n)
+        if res["sigma"] is not None:
+            r["vos_sigma_mV"] = res["sigma"] * 1e3
+            r["mc_runs"] = res["n"]
+            if res["failed"]:
+                r["mc_failed_samples"] = res["failed"]
     return r
 
 
@@ -271,7 +281,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", nargs="+")
     ap.add_argument("--case", type=int, default=0)
-    ap.add_argument("--mc-n", type=int, default=200)
+    ap.add_argument("--mc-n", type=int, default=CM.MC_N)
     ap.add_argument("--no-mc", action="store_true")
     ap.add_argument("--json", default="comparator_results.json")
     args = ap.parse_args()
@@ -306,7 +316,9 @@ def main():
               f" {fmt(vs.get('mid'),'{:+.2f}'):>7s} /"
               f" {fmt(vs.get('hi'),'{:+.2f}'):>7s}")
 
-    payload = {"_provenance": provenance({"case": args.case, "mc_n": mc_n, "vsup": VSUP}),
+    payload = {"_provenance": provenance({"case": args.case, "mc_n": mc_n, "vsup": VSUP,
+                                          "mc_tool": "tools/mc_driver.py", "mc_mode": CM.MC_MODE,
+                                          "mc_seed": CM.MC_SEED, "mc_scheme": CM.MC_SCHEME}),
                "results": rows}
     Path(HERE / args.json).write_text(json.dumps(payload, indent=2))
     print(f"\nWrote {args.json}  [model={MODEL_TAG} ngspice={ngspice_version()} "

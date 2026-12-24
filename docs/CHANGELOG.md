@@ -1,5 +1,57 @@
 ## [unreleased] -- corners set shared variables; process MC through the driver; every declared term reaches its card
 
+### 2026-12-23 -- Phase 7 (part 3): every remaining circuit library re-simulated on v3.0-stats
+
+- **PDK fix: resistor contact heads lead the chain (D-2026-12-23-5).** Since Phase 3d the
+  200 V level shifter's operating point had failed every gmin and source-stepping method.
+  ngspice fell back to its transient-OP search, about 30 min per run. Bisected to the
+  heads sitting after the VCR source. They now lead the chain (`RHD p ph`, `R0 ph mid`,
+  `BVCR mid n`). On the bisect-point library that restores the 1 s OP of v2.2. The
+  current library still fails, because of VDMOS `Rcond` = 1e9 (D-2026-12-22-14); that
+  part is open. Series order models nothing
+  differently: passive goldens 9/9 (≤ 2.6e-4), B5 and B8 0 FAIL, delay/pulse timing
+  identical to 6 digits.
+- **Driver fixes (D-2026-12-23-1).** Elaboration no longer drops `.endif`, and an ngspice
+  `Error:` during a sample marks it failed instead of accepting the 0 that ngspice prints.
+  None of the 11,992 earlier delay/pulse values is an exact zero.
+- **Comparators (D-2026-12-23-2):** all six families re-measured. Offset MC runs through
+  the driver (N = 200, seed 0, Sobol); all 45 variants returned 200/200 samples.
+  - 5 V σ roughly halves, e.g. `nin_gp` 4.11 → 2.32 mV, from the RDF-derived A_VT. The
+    1.8 and 3.3 V families rise 0–36 %. Closed forms agree (3.3 V `nin_gp` 1.87 vs 1.85 mV).
+  - Hysteresis windows rise 2–2.7× (5 V `nin_hyst` 10.1 → 27.2 mV). The 1 µm steering
+    tail now carries 90 % of its design current, against 32 % under the BSIM3-default
+    `K3`.
+  - Rail-to-rail Iq falls 9–12 %, the same narrow-width cause: with `K3` = 80 in a scratch
+    copy it is 91.7 µA vs v2's 91.9.
+- **Async logic (D-2026-12-23-3, Chris):** `cells.lib` is now written from the
+  characterized July 6.5 fF widths and re-characterized without re-sizing. Worst Cin is
+  5.77 fF. Slowest-corner edges are 6–20 % faster (narrower v3 MOS corners). The 24 logic
+  schematics were regenerated, and malformed `Z_VT=0} Z_W=0} Z_L=0}` knob text from
+  b67004c was repaired in two example sheets.
+- **Delay-cell voltage ramp:** new `run_ramp.py`, and an AUTOGEN slope table (v2 values in
+  parentheses). Below 100 µA every slope is within 0.5 % of v2.
+  - At 100 µA, `S` drops 7.7 %. Its single 795 µm mirror finger has 1.06 kΩ of gate
+    resistance (ruling Q-B); removing the resistor gives 54.2 V/µs.
+  - `CS`/`CW` rise about 3 % from the Q1 drain perimeter.
+  - `gen_delay_cells.py` now writes LF.
+- **Transmission gates:** re-measured; `06_verify` reports 0 mismatches.
+  - The 1.8 V dead zone falls from 94–243× to 60–62× typical, and the 1K/100R step from
+    34× to 10.4× (≈ 1/W), both from the `K3` grounding.
+  - 10R injected charge falls about 30 %, two-thirds of it from gate resistance (attributed
+    by removal); the rest is not attributed.
+  - The report generator's hard-coded v2 tables and prose (§5–§7, §11) are now computed
+    from the JSON.
+  - Its double-encoded source was repaired; the report regenerates byte-identically.
+- **HV level shifter: NOT regenerated; results stay at v2.** The OP fails on the current
+  library: idle is a metastable latch, and `Rcond` = 1e9 leaves the HV gates without a DC
+  path. The switching transient micro-steps instead of aborting. The harness now records
+  a timeout as non-convergence, and its OP check requires numeric, rail-resolved set/reset
+  states; the old check had passed an empty run.
+- **Attribution rule (D-2026-12-23-4):** every mover beyond the statistics is traced by
+  removing its cause from a scratch library copy.
+- **Acceptance labels:** B3 and B4 no longer describe `K3`/`W0` as BSIM3 defaults; they
+  have been grounded since 2026-09-19.
+
 ### 2026-12-22 -- Phase 7: consumers regenerated on v3.0-stats; native PROC_ON gone from the tree
 
 - **PDK fix: Zener BV tempco restored (D-2026-12-22-10).** Phase 3h's generated diode wrappers

@@ -1,6 +1,6 @@
 {
   "_provenance": {
-    "model_tag": "v2-grounded",
+    "model_tag": "v3.0-stats",
     "ngspice_version": "ngspice-45",
     "variant": "gp",
     "thresh": 1.4,
@@ -27,22 +27,22 @@
   "results": [
     {
       "vdd": 3.2,
-      "always_on_min": 2.11,
-      "active_pair_min": 0.58,
+      "always_on_min": 2.7,
+      "active_pair_min": 1.21,
       "binding_corner": "SS / +125 C",
       "pass": true
     },
     {
       "vdd": 5.0,
-      "always_on_min": 3.09,
-      "active_pair_min": 2.07,
+      "always_on_min": 3.16,
+      "active_pair_min": 2.8,
       "binding_corner": "FF / +125 C",
       "pass": true
     },
     {
       "vdd": 5.5,
-      "always_on_min": 3.04,
-      "active_pair_min": 2.4,
+      "always_on_min": 3.11,
+      "active_pair_min": 3.14,
       "binding_corner": "FF / +125 C",
       "pass": true
     }

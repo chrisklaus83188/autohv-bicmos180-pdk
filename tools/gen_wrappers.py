@@ -514,18 +514,26 @@ def res_wrapper(dev: str, l_def: str, w_def: str, keep: list[str], lm: dict,
         ".param NARROW=%s" % fmt(ec.get("narrow", 0.0)),
         ".param LDRAWN={(L-2*SHORT)*RMM + 2*SHORT}",
         ".param WDRAWN={M*(WEFF-2*NARROW) + 2*NARROW}",
-        "R0   p mid %s_INT L={LDRAWN} W={WDRAWN}" % dev,
+        "* two contact heads per segment, so the head term is the only NS-dependent nominal.",
+        "* The heads lead the chain (p -> ph); the body R0 + BVCR follows and ends on `n`, so",
+        "* the authored VCR law sees exactly the body, as before the heads existed.",
+        "RHD  p ph {NS*2*RHEAD*RMM/M}",
+        "R0   ph mid %s_INT L={LDRAWN} W={WDRAWN}" % dev,
     ]
-    # The authored BVCR source ends on `n`. The contact heads go in series AFTER it, so its
-    # far node is re-pointed to the internal `nh`: that keeps V(p,mid) spanning exactly the
-    # resistor body, as it did before, while the heads sit at the far end of the chain.
+    # The authored BVCR source spans the body from `p` to `n`. With the heads in front, the
+    # body starts at the internal `ph`, so its controlling voltages are re-pointed from
+    # V(p,.) to V(ph,.) and its far node stays `n`. (D-2026-12-23-5: with the heads at the
+    # far end instead -- BVCR ending on an internal `nh` -- the 200 V level shifter's
+    # operating point stopped converging; series order is otherwise immaterial.)
     for k in keep:
         if k.startswith("*KEEPLINE ") and k[len("*KEEPLINE "):].startswith("BVCR"):
-            tok = k[len("*KEEPLINE "):].split(None, 3)
-            body.append(" ".join([tok[0], tok[1], "nh", tok[3]]))
+            line = k[len("*KEEPLINE "):]
+            moved = line.replace("V(p,", "V(ph,")
+            if moved == line or "V(p," in moved:
+                raise SystemExit("gen_wrappers: %s BVCR does not reference V(p,.) as "
+                                 "expected: %s" % (dev, line))
+            body.append(moved)
     body += [
-        "* two contact heads per segment, so the head term is the only NS-dependent nominal.",
-        "RHD  nh n {NS*2*RHEAD*RMM/M}",
         ".ends %s" % dev,
     ]
     return body

@@ -11,7 +11,7 @@ Driven exactly as the driver drives it: alterparam on the numeric ZP_<VAR> hook,
 Before 2026-12-22 the wrapper added the width bias to the TOTAL width and then divided by NF,
 so an NF-finger device got 1/NF of its bias; this check measured 1.00x instead of 4x.
 
-The 4x is geometric. Narrow-width Vth (K3/W0 at BSIM3 defaults) makes dId/dW per finger a
+The 4x is geometric. Narrow-width Vth (K3 = 2, W0 = 0.25 um) makes dId/dW per finger a
 little steeper at W/NF = 5 um than at 20 um, so the ratio lands slightly ABOVE 4; the bound
 is +-10 % and the measured value is reported.
 """

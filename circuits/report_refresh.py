@@ -31,6 +31,7 @@ Fence types (dispatched by the first token after AUTOGEN:):
     mirror_mc                                       -- MIRROR_CHAR MC sigma table
     mirror_pair                                     -- MIRROR_CHAR differential Z_VT pair
     mirror_phase0 / mirror_pvt / mirror_uvlo        -- MIRROR_CHAR L sweep, PVT ranges, UVLO
+    dlyramp_slope                                   -- voltage-ramp delay-cell slope table
 """
 from __future__ import annotations
 import argparse
@@ -383,7 +384,33 @@ def gen_rr_sat(args: dict) -> str:
     return "\n".join(out)
 
 
+def gen_dlyramp_slope(args: dict) -> str:
+    """Voltage-ramp delay cells: 1->3 V slope per bias and topology (run_ramp.py)."""
+    path = HERE / "delay_cells_voltage_ramp" / "results.json"
+    d = json.load(open(path, encoding="utf-8"))
+    cur, prev = d["slope_V_per_us"], d.get("previous", {})
+    pv = prev.get("slope_V_per_us", {})
+    label = {"100n": ("100 nA", 0.1), "1u": ("1 µA", 1.0), "10u": ("10 µA", 10.0),
+             "100u": ("100 µA", 100.0)}
+    out = ["| bias | ideal I/C | S | CS | CW |", "|-----:|----------:|--:|---:|---:|"]
+    for k, (lab, ideal) in label.items():
+        cells = []
+        for t in ("s", "cs", "cw"):
+            c = f"{cur[k][t]:.3g}"
+            if k in pv:
+                c += f" ({pv[k][t]:.3g})"
+            cells.append(c)
+        out.append(f"| {lab} | {ideal:g} V/µs | " + " | ".join(cells) + " |")
+    out.append("")
+    if pv:
+        out.append(f"<sub>In parentheses: the previous re-measure on "
+                   f"**{prev.get('model_tag', '?')}**.</sub>")
+    out.append(_prov_from(path))
+    return "\n".join(out)
+
+
 GENERATORS = {
+    "dlyramp_slope": gen_dlyramp_slope,
     "cmp_variant": gen_cmp_variant, "cmp_fin": gen_cmp_fin,
     "sat_margin": gen_sat_margin, "sat_icmr": gen_sat_icmr, "sat_joint": gen_sat_joint,
     "rr_sat": gen_rr_sat,
@@ -404,6 +431,7 @@ REPORTS = [
     "comparators/rail_to_rail_1v8/README.md",
     "comparators/rail_to_rail_3v3/README.md",
     "current_mirror_char/MIRROR_CHAR.md",
+    "delay_cells_voltage_ramp/README.md",
 ]
 
 

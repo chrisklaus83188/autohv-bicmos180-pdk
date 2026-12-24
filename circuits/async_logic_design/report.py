@@ -30,7 +30,8 @@ w()
 w(f"<sub>Models: **{PROV.get('model_tag','v2-grounded')}** (frozen) · "
   f"simulator: **{PROV.get('ngspice_version','ngspice-45')}** · "
   f"input-cap contract: **<={hh(CAP_HARD)} fF hard / {hh(CAP_TGT)} fF sizing target** "
-  f"(Step-0 decision 1: relaxed from 5.0 fF for the v2-grounded re-qualification).</sub>")
+  f"(Step-0 decision 1: relaxed from 5.0 fF for the v2-grounded re-qualification)." +
+  (f" Sized on **{PROV['sized_on']}**; re-characterized, not re-sized." if PROV.get("sized_on") else "") + "</sub>")
 w()
 w("## 1. Design approach & test conditions")
 w()
@@ -148,10 +149,14 @@ else:
 w("- **NOR2/OR2 and XOR2/XNOR2 are intrinsically slower**: the series-PMOS pull-up (NOR/OR) "
   "and the small cap-budgeted core devices feeding a 2-high stack (XOR/XNOR) limit drive. "
   "This is fundamental to a light-input-load, mid-supply static design, not a sizing error. "
-  "Their fall edge slowed ~45-60% vs the pre-F6 characterization (series-PMOS/2-high pull "
-  "networks now loaded by real drain/source junction caps); simpler cells are roughly flat "
-  "(+/-~10%) as the wider devices the relaxed budget allows offset the added junction load.")
-w("- **V_M tracks supply well**: across all corners/temperatures V_M stays ~0.45-0.56 of the "
+  "At the July 2026 re-qualification (v2-grounded) their fall edge slowed ~45-60% vs the "
+  "pre-F6 characterization (series-PMOS/2-high pull networks loaded by real drain/source "
+  "junction caps), while simpler cells stayed roughly flat (+/-~10%). Re-characterized on "
+  "v3.0-stats without re-sizing, every slow-corner edge is 6-20% faster than on v2, because "
+  "the v3 MOS corners are narrower.")
+_vfr=[f for dk in ("1v8","3v3","5v0") for c in ("INV","BUF","NAND2","AND2","XOR2","XNOR2")
+      for m in r[dk][c]["vm"].values() for f in (m["fracmin"], m["fracmax"])]
+w(f"- **V_M tracks supply well**: across all corners/temperatures V_M stays ~{min(_vfr):.2f}-{max(_vfr):.2f} of the "
   "instantaneous supply for INV/BUF/NAND/AND/XOR/XNOR; temperature drift of V_M is small "
   "(the design is close to the zero-temp-coefficient bias).")
 w("- Rise/fall asymmetry (t_fall > t_rise on several cells) follows directly from the "
@@ -163,5 +168,5 @@ w("- `async_lib.py` - deck generators + ngspice driver. `async_run.py` - sizing 
 w("- `results.json` - full numeric results. `decks/` - every generated ngspice deck.")
 
 txt="\n".join(out)
-open(A.os.path.join(A.WORK,"REPORT.md"),"w",encoding="utf-8").write(txt)
+open(A.os.path.join(A.WORK,"REPORT.md"),"w",encoding="utf-8",newline="\n").write(txt)
 print(txt)

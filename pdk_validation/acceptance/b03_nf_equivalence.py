@@ -5,7 +5,8 @@
      capacitance; diffusion caps differ by design -- shared stripes, ruling Q1).
   b. Id delta vs NF=1 reported against the analytic -2(NF-1)*wint/(W-2*wint): each finger
      loses 2*wint of width, so NF fingers lose NF times what one wide device loses. Reported,
-     not gated -- narrow-width Vth (K3/W0 at BSIM3 defaults, CHANGELOG) adds to it.
+     not gated -- narrow-width Vth (K3 = 2, W0 = 0.25 um, literature-grounded +-100 %,
+     docs/bsim3-defaults-audit.md S4) adds to it.
   c. sigma(delvto) invariant with NF (exact: the area norm is W*L*M, NF does not enter).
   d. total drain+source junction capacitance decreases monotonically with NF.
   e. gate resistance proportional to 1/NF^2 (exact: RSH*(W/NF)/(3*L*NF)).
@@ -73,7 +74,7 @@ def run() -> list[Check]:
                               "%.4f %% (pred %.4f %%)" % (100 * meas, 100 * pred),
                               "reported", None))
         rows.append(Check("B3", "%s Vth magnitude rise NF=2/4/8 vs NF=1 (narrow-width roll-up, "
-                          "K3/W0 at BSIM3 defaults)" % dev,
+                          "K3 = 2, W0 = 0.25 um)" % dev,
                           " / ".join("%+.2f" % (1e3 * (v["vth%d" % n] - v["vth1"]))
                                      for n in NFS[1:]) + " mV", "reported", None))
         want = a_vt[dev] * 1e-3 / (W * L) ** 0.5

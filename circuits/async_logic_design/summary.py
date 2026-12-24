@@ -36,7 +36,8 @@ w("This library provides eight asynchronous (combinational) logic cells - invert
 w()
 w(f"<sub>Models: **{PROV.get('model_tag','v2-grounded')}** (frozen) · simulator: "
   f"**{PROV.get('ngspice_version','ngspice-45')}** · input-cap contract **<={hh(CAP_HARD)} fF hard / "
-  f"{hh(CAP_TGT)} fF target** (Step-0 decision 1: relaxed from 5.0 fF).</sub>")
+  f"{hh(CAP_TGT)} fF target** (Step-0 decision 1: relaxed from 5.0 fF)." +
+  (f" Sized on **{PROV['sized_on']}**; re-characterized, not re-sized." if PROV.get("sized_on") else "") + "</sub>")
 w()
 w("## 1. Scope and verification conditions")
 w()
@@ -118,7 +119,8 @@ w()
 
 w("## 4. Key results and trade-offs")
 w()
-w("- **Threshold centering:** V_M holds within ~0.43-0.58 of the instantaneous supply for "
+_fr=[vm_span(r[dk][c])[2:] for dk in ("1v8","3v3","5v0") for c in ORDER]
+w(f"- **Threshold centering:** V_M holds within ~{min(a for a,b in _fr):.2f}-{max(b for a,b in _fr):.2f} of the instantaneous supply for "
   "every cell across all 45 PVT points, and within a few percent of 0.50 Vdd at nominal. "
   "Temperature drift of V_M is small (devices sit near the zero-temperature-coefficient bias).")
 _allcin=[max(r[dk][c]["caps"].values()) for dk in ("1v8","3v3","5v0") for c in ORDER]
@@ -138,9 +140,11 @@ else:
 w(f"- **Speed ranking** (fastest to slowest): INV ~ BUF ~ AND2 < NAND2 < "
   "OR2 < NOR2 << XOR2 ~ XNOR2. NOR/OR (series PMOS) and especially XOR/XNOR (small "
   "cap-budgeted core driving a 2-high stack) are the slow cells - inherent to a light-input-"
-  "load, mid-supply static design rather than a sizing deficiency. The NOR2/OR2/XOR/XNOR "
-  "fall edges slowed ~45-60% vs the pre-F6 numbers (junction caps now load the output); "
-  "simpler cells stay within ~+/-10% as the wider devices the relaxed budget allows offset it.")
+  "load, mid-supply static design rather than a sizing deficiency. (History: at the July 2026 "
+  "re-qualification on v2-grounded, the NOR2/OR2/XOR/XNOR fall edges slowed ~45-60% vs the "
+  "pre-F6 numbers as junction caps began loading the output; simpler cells stayed within "
+  "~+/-10%. On v3.0-stats the same netlists are 6-20% faster at the slow corner, because the "
+  "v3 MOS corners are narrower.)")
 w("- **Sizing intuition:** PMOS is wider than NMOS on most cells (Wp/Wn ~ 2.7-4.7 on the "
   "inverter) to offset this PDK's lower hole mobility and |Vtp| > Vtn. NAND2 inverts that "
   "(wider NMOS) because of its series pull-down; NOR2 is the extreme opposite.")
@@ -153,5 +157,5 @@ w("- `results.json` - complete numeric results (per-PVT min/max and worst-case c
 w("- `async_lib.py`, `async_run.py`, `report.py` - generators/driver; `decks/` - all ngspice decks.")
 
 txt="\n".join(out)
-open(A.os.path.join(A.WORK,"SUMMARY.md"),"w",encoding="utf-8").write(txt)
+open(A.os.path.join(A.WORK,"SUMMARY.md"),"w",encoding="utf-8",newline="\n").write(txt)
 print(txt)

@@ -47,7 +47,7 @@ NGSPICE = _find_ngspice()
 # ---------------------------------------------------------------- provenance
 # Frozen model tag these decks characterise (Step-0 ground rule 1: the models,
 # anchors and declarations are frozen at v2-grounded for this program).
-MODEL_TAG = "v2-grounded"
+MODEL_TAG = "v3.0-stats"
 
 _NGVER = None
 def ngspice_version() -> str:
@@ -97,7 +97,7 @@ def run(deck_text, tag):
     r = subprocess.run(
         [NGSPICE, "-b", path.name],
         cwd=str(DECK),
-        capture_output=True, text=True, timeout=600,
+        capture_output=True, text=True, timeout=3600,
     )
     return r.stdout + "\n" + r.stderr
 

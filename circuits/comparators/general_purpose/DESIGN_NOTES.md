@@ -90,7 +90,7 @@ These use the existing knobs (`IREF`, `WSCALE`, `WIN/LIN`, `LANA`, `FIN`, `HYSK`
 ### Lower input offset
 - **`FIN` up.** Scales stage-1 (pair + load) W and L together → area ∝ FIN²,
   σ ∝ 1/FIN, while ICMR/gm/gain hold. This is `gp`→`lo`→`lo2`. Continuous — set
-  `FIN=6` for ~0.3 mV. Costs area and a little input capacitance (slower).
+  `FIN=6` for ~0.4 mV (`nin`). Costs area and a little input capacitance (slower).
 - Floor: matching only. For **sub-100 µV** you need dynamic cancellation
   (auto-zero / chopper) — a different cell, not a sizing change.
 
@@ -134,7 +134,11 @@ These use the existing knobs (`IREF`, `WSCALE`, `WIN/LIN`, `LANA`, `FIN`, `HYSK`
 
 ### Add / tune hysteresis
 - **`HYSK`** (fraction of IREF steered back into stage 1). Window ≈ HYSK·IREF/gm_in;
-  bounded (HYSK<1) so it can't latch. `hyst` uses 0.2 (~10–13 mV). Continuous.
+  bounded (HYSK<1) so it can't latch. `hyst` uses 0.2 (~27–30 mV at 5 V,
+  ~20–25 mV at 1.8/3.3 V). Continuous. The steering tail is 1 µm wide, so the
+  window depends on the narrow-width threshold model: on the v2 models
+  (BSIM3-default `K3` = 80) the tail carried a third of its design current and the
+  window was 10–13 mV.
 
 ### Different common-mode region
 - Pick the flavor: `CMP_NIN` (high CM), `CMP_PIN` (low CM). They are sized

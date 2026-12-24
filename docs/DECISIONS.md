@@ -9,6 +9,142 @@ Each entry: the decision, the evidence, and what it replaces. Newest first.
 
 ---
 
+## D-2026-12-23-5 — resistor contact heads lead the chain; the 200 V level shifter is still open
+
+**Finding.** The level shifter's DC operating point at 200 V (`tb_levelshifter_op.cir`)
+converged on v2.2 in 7 s: dynamic gmin stepping failed, then true gmin stepping succeeded.
+On v3 every stepping method failed. ngspice fell back to its transient-OP search, which
+took about 30 min per run. In the Phase 7 pipeline that time, plus the transient timeout,
+stopped the harness.
+
+**Bisect.** Running the idle OP on each commit's library: good at 5d442df (3 s), bad at
+547ede0, Phase 3d, which put the contact heads `RHD` in series *after* the VCR source. The
+source was re-pointed to end on an internal node `nh`, while its controlling voltage
+V(p,n) still ran to the terminal beyond the heads.
+
+**Tests on a scratch copy of HEAD.**
+
+| variant | idle OP |
+|---|---|
+| as shipped | no result in 150 s |
+| `RHD` removed | 3 s |
+| VCR controlled by V(p,mid) | 3 s |
+| VCR controlled by V(p,nh) (exactly the body) | 146 s, transient-OP fallback |
+| `VDMOS Rcond` back to 1e6 | no result in 600 s |
+| **heads first: `RHD p ph`, `R0 ph mid`, `BVCR mid n` controlled by V(ph,.)** | **1 s, true gmin stepping, as v2.2** |
+
+**Decision.** Generate the last variant for all five resistors. A series chain is
+indifferent to element order, so nothing is modelled differently. The body R0 + BVCR
+returns to the pre-3d structure, ending on the terminal, and its VCR law spans exactly
+the body, as the generator comment already intended. `gen_wrappers.py` raises if an
+authored BVCR stops referencing V(p,.). The V(p,mid) variant was rejected: it redefines
+the VCR law at second order, 0.27 % on RNWELL at 5 V, which fails the 1e-3 passive goldens.
+
+**Evidence.**
+- Passive regression: 9/9, largest R(V) deviation 2.6e-4 (RNPLUS, −5 V).
+- B5: 35 gated, 0 FAIL. B8: 9 gated, 0 FAIL.
+- `gen_wrappers.py --check` passes.
+- Two delay/pulse decks (`DLYR_NMOS5V0`, `DLYF_NMOS1V8`) give identical timing on the
+  old and new library to 6 digits, so the committed delay/pulse results stand.
+- Level-shifter idle OP on the 4db0d40 library with the heads moved: Q 210.69 V (v2 210.65),
+  I_BOOT 707.6 µA (v2 690.8).
+
+**Second cause, open.** On the current library the OP still fails, because of VDMOS
+`Rcond` = 1e9 (D-2026-12-22-14). With `Rcond` back at 1e6 the idle OP converges in 1 s
+to the values above. With 1e9 it does not.
+
+`rshunt` as a testbench aid did not settle it. At 1e10 and 1e12 there was no result.
+At 1e11 the OP converged, but I_BOOT was 14.6 µA instead of 707.6. The idle state is
+a metastable latch with more than one DC solution, so its operating point depends on
+the numerical path. The three-state deck also gave no result within 200 s at
+`Rcond` = 1e6 and 1e7; those runs were cut off by a timeout, so their output may have
+been lost.
+
+D-14's reason stands: 1e6 leaked about 1.3 µA per gate into µA mirrors. The
+level-shifter results stay at their v2 values until this is settled. The harness's OP
+check passed an empty run, because it tested only that the keys existed. It now
+requires numeric values and set/reset latch voltages within 0.5 V of the rails.
+
+**Not fixed.** The switching transient still does not converge. On v2 it aborted at
+0.50 µs with "timestep too small"; on v3 it micro-steps from the start and gives no result
+within 10 min even with tstop = 1 µs. This was already the recorded redesign scope. The
+harness now records a timeout as non-convergence instead of raising.
+
+## D-2026-12-23-4 — circuit re-measures: every mover attributed by removing its cause
+
+**Decision.** Phase 7 part 3 re-simulates the remaining circuit libraries on v3.0-stats
+without re-sizing. A value that moves by more than the v3 statistics explain is traced to
+the model change that moved it. The trace removes that one change from a scratch copy of
+the library and reruns the same deck. A mover is not explained until the scratch run gets
+the v2 value back.
+
+**Movers and their causes:**
+
+| circuit | v2 → v3 | cause | check |
+|---|---|---|---|
+| comparator `*_hyst` window | 10.1 → 27.2 mV (5 V `nin`) | `K3`/`W0` grounding (bsim3-defaults-audit §4) | 1 µm steering tail: 0.32 → 0.90 µA of 1.0 µA design |
+| comparator Vos σ, 5 V | 4.11 → 2.32 mV (`nin_gp`) | A_VT 11.0 → 5.96 mV·µm (stat-model §3.1) | closed form 2.2 mV |
+| comparator Vos σ, 3.3 V | 1.36 → 1.85 mV (`nin_gp`) | A_VT 4.0 → 4.51, plus the new A_β | closed form 1.87 mV |
+| RR comparator Iq | 91.9 → 80.9 µA (5 V) | `K3`/`W0` grounding | `K3` = 80 in scratch: 91.7 µA |
+| ramp `S_100U` slope | 52.7 → 48.7 V/µs | gate resistance (ruling Q-B) on one 795 µm finger, 1.06 kΩ | RG removed: 54.2 |
+| ramp `CS/CW_100U` slope | +2.8 / +3.0 % | drain perimeter (ruling Q1) | v2 PD formula: 51.0 / 57.0 |
+| TG 1.8 V dead zone | 94–243× → 60–62× typical | `K3`/`W0` grounding | 1K/100R step 34× → 10.4× (≈ 1/W) |
+| TG 10R injected charge | 5.44 → 3.90 pC (5 V) | gate resistance slows the turn-off edge | RG removed: 4.88 pC; the remaining 10 % is not attributed |
+| async slowest-corner edges | −6 to −20 % | narrower v3 MOS corners (NMOS3V3 SS vth0 +60 mV, was +80) | — |
+
+**Report text.** Hard-coded v2 numbers in the TG report generator (§5–§7, §11) and in the
+async generators are replaced by values computed from the results JSON. The TG §7
+finding ("narrow-width Vth is uncalibrated, the dead zone scales worse than 1/W") is
+rewritten as history, because the grounding resolved it. `transmission_gates/report.py`
+was stored double-encoded (UTF-8 read as cp1252, then saved again). It produced correct
+output only because `write_text` defaults to cp1252 on Windows. It is repaired, writes
+UTF-8 explicitly, and regenerates REPORT.md byte-identically.
+
+**Sizing is not revisited.** The ramp mirror's single 795 µm finger and the TG classes
+(`TG_1K_*` now 970–1002 Ω) are reported as measured. Fingering the mirror (NF = 8 cuts RG
+to ≈ 17 Ω) is a layout choice and is not made here.
+
+## D-2026-12-23-3 — async `cells.lib` is written from the characterized widths (Chris)
+
+**Decision.** `cells.lib` held the June 5 fF sizing, hand-edited after dd13f73. The July
+6.5 fF re-qualification (9e8f6ae) characterized different widths and never wrote them
+back, so the netlist consumers used was not the one characterized. Chris chose to update
+`cells.lib`. All 24 bodies are now generated from `results.json` by
+`async_lib.cell_netlist`, the builder the characterization uses. Masking W, the structure
+is identical, with 142 device lines changed. `async_char.py` re-characterizes without
+re-sizing; provenance records `sized_on: v2-grounded`.
+
+**Follow-on.** The 24 `xschem/logic/*.sch` were regenerated from the new `cells.lib`.
+Only W values changed. The regeneration also removed malformed knob text. Commit
+b67004c's mass replace of the retired single-knob default had left `Z_VT=0} Z_W=0} Z_L=0}` in those
+sheets and in two example sheets (`device_sheet.sch`, `tb_nmos12_idvg.sch`); the two
+examples were repaired by hand. The consumers (comparators, ramp) re-ran on the new
+library.
+
+## D-2026-12-23-2 — comparator offset MC runs through the driver
+
+**Decision.** The six comparator families' Vos σ comes from `tools/mc_driver.py`: mismatch
+mode, N = 200, seed 0, Sobol, `--max-fail 0.05`, through `comparators/cmp_mc.py`. The DC
+trip `.meas` is the measured quantity. It replaces the native `MM_ON=1` loop, whose
+clock-seeded draws could not be reproduced. All 45 variants (36 general-purpose, 9 rail-to-rail) returned 200/200 samples.
+
+## D-2026-12-23-1 — the driver keeps `.endif` and fails a sample on an ngspice error
+
+**Decision.** Two `tools/deckkit.py` defects, found when the first comparator MC smoke
+gave σ = 0.00 mV:
+
+1. **Elaboration dropped every `.endif`.** The `.end` filter used
+   `startswith(".end") and not startswith(".ends")`, so any subckt with `.if` was left
+   unterminated. It now matches the `.end` card exactly.
+2. **An errored measure was accepted as 0.** ngspice prints a failed `.meas` as 0 and
+   carries on. The parser now marks the sample failed on any `Error:` line between the
+   sample's markers, with reason "ngspice error during the sample: …".
+
+Elaboration also notes `.if` blocks, because the driver enumerates (and draws knobs for)
+the devices in every branch. **Exposure check:** the 11,992 cached delay/pulse values
+include no exact zero, so earlier results are unaffected. B8 after the change: 13 checks,
+9 gated, 0 FAIL, byte-identical repeat.
+
 ## D-2026-12-22-14 — VDMOS `Rcond` 1e6 -> 1e9: the gate leak was eating µA bias currents
 
 Found while sanity-checking the regenerated sizing guide. PDMOS20V at 10 µA gave σ(dI/I) =

@@ -1,6 +1,6 @@
 {
  "provenance": {
-  "model_tag": "v2-grounded",
+  "model_tag": "v3.0-stats",
   "ngspice_version": "ngspice-45",
   "step": "05_limits",
   "ceiling_x_nominal": 3.0
@@ -13,58 +13,54 @@
    "body": {
     "rail": {
      "1K": {
-      "ok": "0..0.680 and 1.021..1.620",
+      "ok": "0..0.729 and 0.988..1.620",
       "excluded_band_V": [
-       0.6804,
-       1.0206
+       0.729,
+       0.9882
       ],
-      "excluded_frac": 0.21,
+      "excluded_frac": 0.16,
       "ceiling_ohm": 3000.0,
-      "ron_peak_ohm": 308026.03
+      "ron_peak_ohm": 60431.9761
      },
      "100R": {
-      "ok": "0..0.713 and 1.004..1.620",
+      "ok": "0..0.729 and 0.988..1.620",
       "excluded_band_V": [
-       0.7128,
-       1.0044
+       0.729,
+       0.9882
       ],
-      "excluded_frac": 0.18,
+      "excluded_frac": 0.16,
       "ceiling_ohm": 300.0,
-      "ron_peak_ohm": 9834.11738
+      "ron_peak_ohm": 5787.56923
      },
      "10R": {
-      "ok": "0..0.713 and 1.004..1.620",
+      "ok": "0..0.729 and 0.988..1.620",
       "excluded_band_V": [
-       0.7128,
-       1.0044
+       0.729,
+       0.9882
       ],
-      "excluded_frac": 0.18,
+      "excluded_frac": 0.16,
       "ceiling_ohm": 30.0,
-      "ron_peak_ohm": 922.76327
+      "ron_peak_ohm": 577.549256
      }
     },
     "srcbody": {
      "1K": {
-      "ok": "0..0.794 and 0.907..1.620",
-      "excluded_band_V": [
-       0.7938,
-       0.9072
-      ],
-      "excluded_frac": 0.07,
+      "ok": "full 0..vdd",
+      "excluded_band_V": null,
       "ceiling_ohm": 3000.0,
-      "ron_peak_ohm": 5012.84534
+      "ron_peak_ohm": 1810.25434
      },
      "100R": {
       "ok": "full 0..vdd",
       "excluded_band_V": null,
       "ceiling_ohm": 300.0,
-      "ron_peak_ohm": 275.608298
+      "ron_peak_ohm": 177.254674
      },
      "10R": {
       "ok": "full 0..vdd",
       "excluded_band_V": null,
       "ceiling_ohm": 30.0,
-      "ron_peak_ohm": 26.6312252
+      "ron_peak_ohm": 17.7076335
      }
     }
    }
@@ -79,19 +75,19 @@
       "ok": "full 0..vdd",
       "excluded_band_V": null,
       "ceiling_ohm": 3000.0,
-      "ron_peak_ohm": 2253.91415
+      "ron_peak_ohm": 1929.41262
      },
      "100R": {
       "ok": "full 0..vdd",
       "excluded_band_V": null,
       "ceiling_ohm": 300.0,
-      "ron_peak_ohm": 206.684667
+      "ron_peak_ohm": 191.657373
      },
      "10R": {
       "ok": "full 0..vdd",
       "excluded_band_V": null,
       "ceiling_ohm": 30.0,
-      "ron_peak_ohm": 20.5069833
+      "ron_peak_ohm": 19.1550337
      }
     },
     "srcbody": {
@@ -99,19 +95,19 @@
       "ok": "full 0..vdd",
       "excluded_band_V": null,
       "ceiling_ohm": 3000.0,
-      "ron_peak_ohm": 1453.98009
+      "ron_peak_ohm": 1263.06418
      },
      "100R": {
       "ok": "full 0..vdd",
       "excluded_band_V": null,
       "ceiling_ohm": 300.0,
-      "ron_peak_ohm": 137.953914
+      "ron_peak_ohm": 125.605443
      },
      "10R": {
       "ok": "full 0..vdd",
       "excluded_band_V": null,
       "ceiling_ohm": 30.0,
-      "ron_peak_ohm": 13.7286903
+      "ron_peak_ohm": 12.5544265
      }
     }
    }
@@ -126,19 +122,19 @@
       "ok": "full 0..vdd",
       "excluded_band_V": null,
       "ceiling_ohm": 3000.0,
-      "ron_peak_ohm": 2156.06623
+      "ron_peak_ohm": 1951.54173
      },
      "100R": {
       "ok": "full 0..vdd",
       "excluded_band_V": null,
       "ceiling_ohm": 300.0,
-      "ron_peak_ohm": 206.040995
+      "ron_peak_ohm": 194.296029
      },
      "10R": {
       "ok": "full 0..vdd",
       "excluded_band_V": null,
       "ceiling_ohm": 30.0,
-      "ron_peak_ohm": 20.5521799
+      "ron_peak_ohm": 19.4219259
      }
     },
     "srcbody": {
@@ -146,19 +142,19 @@
       "ok": "full 0..vdd",
       "excluded_band_V": null,
       "ceiling_ohm": 3000.0,
-      "ron_peak_ohm": 1492.42128
+      "ron_peak_ohm": 1341.65338
      },
      "100R": {
       "ok": "full 0..vdd",
       "excluded_band_V": null,
       "ceiling_ohm": 300.0,
-      "ron_peak_ohm": 145.116349
+      "ron_peak_ohm": 133.647056
      },
      "10R": {
       "ok": "full 0..vdd",
       "excluded_band_V": null,
       "ceiling_ohm": 30.0,
-      "ron_peak_ohm": 14.4844628
+      "ron_peak_ohm": 13.359039
      }
     }
    }
@@ -168,52 +164,52 @@
   "1v8": {
    "1K": {
     "wtot_um": 14.0,
-    "off_fF": 16.676099999999998,
-    "on_fF": 21.364
+    "off_fF": 15.5479,
+    "on_fF": 20.674799999999998
    },
    "100R": {
     "wtot_um": 140.0,
-    "off_fF": 165.38400000000001,
-    "on_fF": 216.352
+    "off_fF": 154.10199999999998,
+    "on_fF": 205.564
    },
    "10R": {
     "wtot_um": 1400.0,
-    "off_fF": 1653.3700000000001,
-    "on_fF": 2163.83
+    "off_fF": 1540.55,
+    "on_fF": 2055.1
    }
   },
   "3v3": {
    "1K": {
     "wtot_um": 16.1,
-    "off_fF": 16.0078,
-    "on_fF": 24.7741
+    "off_fF": 14.8122,
+    "on_fF": 23.624499999999998
    },
    "100R": {
     "wtot_um": 161.0,
-    "off_fF": 158.909,
-    "on_fF": 247.12099999999998
+    "off_fF": 146.953,
+    "on_fF": 235.255
    },
    "10R": {
     "wtot_um": 1610.0,
-    "off_fF": 1588.1899999999998,
-    "on_fF": 2470.83
+    "off_fF": 1468.64,
+    "on_fF": 2351.69
    }
   },
   "5v0": {
    "1K": {
     "wtot_um": 29.4,
-    "off_fF": 24.6717,
-    "on_fF": 37.8614
+    "off_fF": 22.6013,
+    "on_fF": 35.8078
    },
    "100R": {
     "wtot_um": 294.0,
-    "off_fF": 245.70100000000002,
-    "on_fF": 377.915
+    "off_fF": 224.99800000000002,
+    "on_fF": 357.252
    },
    "10R": {
     "wtot_um": 2940.0,
-    "off_fF": 2456.38,
-    "on_fF": 3778.7500000000005
+    "off_fF": 2249.34,
+    "on_fF": 3571.79
    }
   }
  }

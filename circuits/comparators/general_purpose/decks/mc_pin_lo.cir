@@ -1,0 +1,17 @@
+* circuits/comparators/general_purpose pin_lo: Monte Carlo input offset (generated; do not edit)
+* Run from the repository root: python tools/mc_driver.py --deck circuits/comparators/general_purpose/decks/mc_pin_lo.cir --mode mismatch --analysis dc --n 200 --seed 0 --scheme sobol --max-fail 0.05 --out <out.json>
+.include "../../../../autohv_bicmos180_case.lib"
+.include "../../../async_logic_design/cells.lib"
+.include "../cmp_gp.lib"
+.param case=0 MM_ON=0
+.param VDD=5
+Vdd vdd 0 5
+Vcm cm 0 1.5
+Vinn inn cm 0
+Vinp inp cm 0
+X1 inp inn out vdd 0 ibn_5uA vdd CMP_PIN IREF=5e-06 WSCALE=0.5 WIN=4e-05 LIN=1e-06 LANA=1e-06 FIN=2 HYSK=0
+Ib ibn_5uA 0 5e-06
+CL out 0 1p
+.dc Vinp -0.05 0.05 0.00005
+.meas dc vtrip when v(out)=2.5
+.end

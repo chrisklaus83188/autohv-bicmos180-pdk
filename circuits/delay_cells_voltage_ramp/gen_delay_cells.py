@@ -153,12 +153,12 @@ def main():
     for lbl, iref, w, vb in CURRENTS:
         for tag, fn in TOPO:
             path = os.path.join(CELLS, f"dlyramp_{tag}_{lbl}.lib")
-            with open(path, "w") as f:
+            with open(path, "w", encoding="utf-8", newline="\n") as f:
                 f.write(fn(lbl, iref, w, vb))
             n += 1
     for lbl, iref, _w, _vb in CURRENTS:
         path = os.path.join(TB, f"tb_{lbl}.cir")
-        with open(path, "w") as f:
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
             f.write(testbench(lbl, iref))
     print(f"wrote {n} cell netlists to cells/ and {len(CURRENTS)} testbenches to tb/")
 
