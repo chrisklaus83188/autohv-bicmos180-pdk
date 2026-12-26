@@ -169,7 +169,7 @@
     "W_um": 2.8,
     "Vgs": 1.384,
     "gm_id": 5.71,
-    "sigma_dI_pct": 12.19,
+    "sigma_dI_pct": 12.2,
     "sigma_at_W_um": 3.0
    },
    "0.0001": {
@@ -291,7 +291,7 @@
     "W_um": 299.5,
     "Vgs": 1.647,
     "gm_id": 5.99,
-    "sigma_dI_pct": 1.05,
+    "sigma_dI_pct": 1.06,
     "sigma_at_W_um": 299.51
    }
   }

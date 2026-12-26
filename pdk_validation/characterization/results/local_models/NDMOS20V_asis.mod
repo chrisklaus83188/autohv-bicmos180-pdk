@@ -13,7 +13,7 @@
 + rd={RD_NDMOS20V_STAT*(1+TC_RD_NDMOS20V*(temper-27))}
 + rs={RS_NDMOS20V_STAT*(1+TC_RS_NDMOS20V*(temper-27))}
 + rg=2
-+ rds=1e+09
++ rds={6.667e+11/(exp(1.5*ln((temper+273.15)/300.15))*exp(6499*(1/300.15-1/(temper+273.15)))))}
 + cgdmax=3.13922e-14
 + cgdmin=7.84803e-15
 + a=0.32

@@ -347,6 +347,12 @@
 * ~+/-40% absolute) and the high-sheet-implant tolerance note in US Pat 6,313,516.
 
 
+* === VDMOS off-state leakage `rds` (D-2026-12-26-4) =========================
+* rds = Vclass / (3 pA/um * 10 um W_REF cell) at 27 C: 3 pA/um is the 0.18 um BCD LDMOS
+* off-state current (Dongbu HiTek BD180LV); the initial-commit ladder (1e9..2e10, i.e.
+* 1-2 nA/um) had no source. Scales with n_i(T) ~ T^1.5*exp(-Eg/2kT), Eg = 1.12 eV
+* (generation leakage): ~900x lower R at 150 C. Linear in V: a stand-in for a
+* depletion-width (~sqrt V) law, exact at the class voltage.
 * === VDMOS temperature coefficients (deterministic; CALIBRATE) ===========
 * Applied via runtime 'temper' to vto/kp/rd/rs of each HV drift-MOS card.
 * Sign convention: rd,rs rise with T (+), kp falls (-), vto falls (-).
@@ -1016,7 +1022,7 @@
 + rd={RD_NDMOS20V_STAT*(1+TC_RD_NDMOS20V*(temper-27))}
 + rs={RS_NDMOS20V_STAT*(1+TC_RS_NDMOS20V*(temper-27))}
 + rg=2
-+ rds=1e+09
++ rds={6.667e+11/(exp(1.5*ln((temper+273.15)/300.15))*exp(6499*(1/300.15-1/(temper+273.15)))))}
 + cgdmax=3.13922e-14
 + cgdmin=7.84803e-15
 + a=0.32
@@ -1042,7 +1048,7 @@
 + rd={RD_PDMOS20V_STAT*(1+TC_RD_PDMOS20V*(temper-27))}
 + rs={RS_PDMOS20V_STAT*(1+TC_RS_PDMOS20V*(temper-27))}
 + rg=3
-+ rds=1e+09
++ rds={6.667e+11/(exp(1.5*ln((temper+273.15)/300.15))*exp(6499*(1/300.15-1/(temper+273.15)))))}
 + cgdmax=3.13922e-14
 + cgdmin=7.84803e-15
 + a=0.3
@@ -1068,7 +1074,7 @@
 + rd={RD_NDMOS60V_STAT*(1+TC_RD_NDMOS60V*(temper-27))}
 + rs={RS_NDMOS60V_STAT*(1+TC_RS_NDMOS60V*(temper-27))}
 + rg=3
-+ rds=5e+09
++ rds={2e+12/(exp(1.5*ln((temper+273.15)/300.15))*exp(6499*(1/300.15-1/(temper+273.15)))))}
 + cgdmax=3.13922e-14
 + cgdmin=7.84803e-15
 + a=0.28
@@ -1094,7 +1100,7 @@
 + rd={RD_PDMOS60V_STAT*(1+TC_RD_PDMOS60V*(temper-27))}
 + rs={RS_PDMOS60V_STAT*(1+TC_RS_PDMOS60V*(temper-27))}
 + rg=4
-+ rds=5e+09
++ rds={2e+12/(exp(1.5*ln((temper+273.15)/300.15))*exp(6499*(1/300.15-1/(temper+273.15)))))}
 + cgdmax=3.13922e-14
 + cgdmin=7.84803e-15
 + a=0.26
@@ -1120,7 +1126,7 @@
 + rd={RD_NDMOS120V_STAT*(1+TC_RD_NDMOS120V*(temper-27))}
 + rs={RS_NDMOS120V_STAT*(1+TC_RS_NDMOS120V*(temper-27))}
 + rg=5
-+ rds=1e+10
++ rds={4e+12/(exp(1.5*ln((temper+273.15)/300.15))*exp(6499*(1/300.15-1/(temper+273.15)))))}
 + cgdmax=3.13922e-14
 + cgdmin=7.84803e-15
 + a=0.24
@@ -1146,7 +1152,7 @@
 + rd={RD_PDMOS120V_STAT*(1+TC_RD_PDMOS120V*(temper-27))}
 + rs={RS_PDMOS120V_STAT*(1+TC_RS_PDMOS120V*(temper-27))}
 + rg=6
-+ rds=1e+10
++ rds={4e+12/(exp(1.5*ln((temper+273.15)/300.15))*exp(6499*(1/300.15-1/(temper+273.15)))))}
 + cgdmax=3.13922e-14
 + cgdmin=7.84803e-15
 + a=0.225
@@ -1172,7 +1178,7 @@
 + rd={RD_NDMOS40V_STAT*(1+TC_RD_NDMOS40V*(temper-27))}
 + rs={RS_NDMOS40V_STAT*(1+TC_RS_NDMOS40V*(temper-27))}
 + rg=3
-+ rds=2e+09
++ rds={1.333e+12/(exp(1.5*ln((temper+273.15)/300.15))*exp(6499*(1/300.15-1/(temper+273.15)))))}
 + cgdmax=3.13922e-14
 + cgdmin=7.84803e-15
 + a=0.30
@@ -1198,7 +1204,7 @@
 + rd={RD_PDMOS40V_STAT*(1+TC_RD_PDMOS40V*(temper-27))}
 + rs={RS_PDMOS40V_STAT*(1+TC_RS_PDMOS40V*(temper-27))}
 + rg=3
-+ rds=2e+09
++ rds={1.333e+12/(exp(1.5*ln((temper+273.15)/300.15))*exp(6499*(1/300.15-1/(temper+273.15)))))}
 + cgdmax=3.13922e-14
 + cgdmin=7.84803e-15
 + a=0.285
@@ -1224,7 +1230,7 @@
 + rd={RD_NDMOS80V_STAT*(1+TC_RD_NDMOS80V*(temper-27))}
 + rs={RS_NDMOS80V_STAT*(1+TC_RS_NDMOS80V*(temper-27))}
 + rg=4
-+ rds=7e+09
++ rds={2.667e+12/(exp(1.5*ln((temper+273.15)/300.15))*exp(6499*(1/300.15-1/(temper+273.15)))))}
 + cgdmax=3.13922e-14
 + cgdmin=7.84803e-15
 + a=0.26
@@ -1250,7 +1256,7 @@
 + rd={RD_PDMOS80V_STAT*(1+TC_RD_PDMOS80V*(temper-27))}
 + rs={RS_PDMOS80V_STAT*(1+TC_RS_PDMOS80V*(temper-27))}
 + rg=5
-+ rds=7e+09
++ rds={2.667e+12/(exp(1.5*ln((temper+273.15)/300.15))*exp(6499*(1/300.15-1/(temper+273.15)))))}
 + cgdmax=3.13922e-14
 + cgdmin=7.84803e-15
 + a=0.245
@@ -1276,7 +1282,7 @@
 + rd={RD_NDMOS200V_STAT*(1+TC_RD_NDMOS200V*(temper-27))}
 + rs={RS_NDMOS200V_STAT*(1+TC_RS_NDMOS200V*(temper-27))}
 + rg=6
-+ rds=2e+10
++ rds={6.667e+12/(exp(1.5*ln((temper+273.15)/300.15))*exp(6499*(1/300.15-1/(temper+273.15)))))}
 + cgdmax=3.13922e-14
 + cgdmin=7.84803e-15
 + a=0.22
@@ -1302,7 +1308,7 @@
 + rd={RD_PDMOS200V_STAT*(1+TC_RD_PDMOS200V*(temper-27))}
 + rs={RS_PDMOS200V_STAT*(1+TC_RS_PDMOS200V*(temper-27))}
 + rg=7.5
-+ rds=2e+10
++ rds={6.667e+12/(exp(1.5*ln((temper+273.15)/300.15))*exp(6499*(1/300.15-1/(temper+273.15)))))}
 + cgdmax=3.13922e-14
 + cgdmin=7.84803e-15
 + a=0.21
@@ -1328,7 +1334,7 @@
 + rd={RD_DNMOS20V_STAT*(1+TC_RD_DNMOS20V*(temper-27))}
 + rs={RS_DNMOS20V_STAT*(1+TC_RS_DNMOS20V*(temper-27))}
 + rg=2
-+ rds=1e+09
++ rds={6.667e+11/(exp(1.5*ln((temper+273.15)/300.15))*exp(6499*(1/300.15-1/(temper+273.15)))))}
 + cgdmax=3.13922e-14
 + cgdmin=7.84803e-15
 + a=0.3

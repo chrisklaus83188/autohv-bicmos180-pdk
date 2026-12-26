@@ -9,7 +9,107 @@ Each entry: the decision, the evidence, and what it replaces. Newest first.
 
 ---
 
+## D-2026-12-26-4 — VDMOS off-state leakage `rds` re-grounded: 3 pA/µm at the class voltage, n_i(T) law (Chris)
+
+**Decision.** All 13 VDMOS cards: `rds` = V_class / (3 pA/µm × 10 µm W_REF cell) at 27 °C,
+scaled by the intrinsic-carrier law n_i(T) ∝ T^1.5·exp(−Eg/2kT), Eg = 1.12 eV.
+
+| Class | old `rds` (Ω, any T) | new at 27 °C (Ω) |
+|---|---|---|
+| 20 V (N/P/DN) | 1e9 | 6.667e11 |
+| 40 V | 2e9 | 1.333e12 |
+| 60 V | 5e9 | 2e12 |
+| 80 V | 7e9 | 2.667e12 |
+| 120 V | 1e10 | 4e12 |
+| 200 V | 2e10 | 6.667e12 |
+
+**Basis.**
+- The old ladder came from the initial commit with no source: 1–2 nA/µm at the rated
+  voltage, at every temperature.
+- 3 pA/µm is the off-state current of the 0.18 µm BCD LDMOS (Dongbu HiTek BD180LV, 12 V
+  class). It is the nearest published integrated-LDMOS figure found; a 135 V SOI LDMOS
+  reports 0.92 pA/µm. No 200 V-class figure was found, so the class-voltage scaling is an
+  assumption.
+- Generation leakage follows n_i. The law gives R(150 °C) = R(27 °C)/906 and
+  R(−40 °C) = 25×R(27 °C). The old card had no temperature dependence, which understated hot
+  leakage once the 27 °C value is physical.
+- `rds` stays linear in V. That stands in for the depletion-width (≈√V) law and is exact
+  at the class voltage.
+
+**Check** (off, drain at the class voltage, 10 µm cell, gmin 1e-15):
+
+| Device | −40 °C | 27 °C | 150 °C |
+|---|---|---|---|
+| NDMOS200V | 0.23 pA | 30.1 pA | 100 nA |
+| NDMOS20V | 0.06 pA | 30.5 pA | 394 nA |
+
+At 150 °C `rds` supplies about 27 nA of the 200 V figure; the rest is the card's existing
+channel and body-diode leakage at temperature.
+
+**Effect.**
+- Characterization verdicts unchanged (hard-fail 24, warn 63, pass 306, 6 errors).
+- VDMOS subthreshold moved inside its bands: swing −1.9 to −8.1 mV/dec, gm/Id ceiling
+  +0.2 to +1.0 /V. The 20 V classes moved most: there the old nA floor sat closest to the
+  subthreshold currents being fitted. Example: NDMOS20V 92.29 → 86.18 mV/dec.
+- Level shifter: the latch low level is set by the balance of off-state leakages, so it
+  moves with this term (D-2026-12-26-2 addendum).
+
+**Replaces.** The initial-commit `rds` ladder, and the open model question in D-2026-12-26-2.
+
+## D-2026-12-26-3 — MIM/MOM voltage coefficient written as a charge: the C={…} form aborted transients
+
+**Finding.** With the legs clamped in a scratch test, the level-shifter transient still
+aborted at ≈20.8 µs. The reported node moved to `e.x1.xdelay.xcb.ecextra#branch`, inside
+the CMIM_STD wrapper in the delay cell, which switches at that time. Removing `Cextra`
+alone, the VCC term, let the unchanged circuit run the full 40 µs in about 1 s. Removing
+RPOLY_HI's `BVCR` did not.
+
+**Mechanism.** ngspice expands `C={expr(V)}` into an E source copying V(p,n) onto an
+internal 1 F capacitor, plus a B source injecting i(E)·C(V). On a 5 V edge that internal
+branch carries currents of order 1e8 A, and the timestep collapsed on it. Of all the
+reported abort nodes in D-2026-12-26-2, this was the real one. The C={…} form also
+under-read the VCC in transient-ramp measurements by 10×, as already recorded in
+`passives.py`.
+
+**Decision.** All four capacitor wrappers (CMIM_STD, CMIM_HI, CMOM, CFRINGE) now write
+the same law as a charge: `Q = C0NOM·(VCC1·½(V·√(V²+1e-6) + 1e-6·asinh(1e3·V)) + VCC2·V³/3)`.
+That is the exact integral of the old C(V). ngspice expands Q={…} through a G source and a
+1 H inductor, which conserves charge.
+
+**Check.**
+- AC capacitance at −5…+5 V: old and new identical to 6 digits on all four devices.
+- Transient-ramp charge at 5 V: identical. CMIM_STD reads 5.01447e-11 C on both forms,
+  against 5.01451e-11 C from integrating C(V) by hand.
+- Passives 9/9.
+- Delay/pulse cells: A/B old vs new library, 11 of 12 identical at 0.01 ns; DLYF_3V3
+  moves one count, 19.63 → 19.62 ns.
+- Voltage-ramp slopes identical to 6–7 digits.
+
+**Replaces.** The C={…} `Cextra` form, which the ngspice-compat pass had kept to preserve
+the VCC. The VCC is preserved.
+
 ## D-2026-12-26-2 — 200 V level shifter: v2 results were artifacts; two design gaps; regenerated as designed
+
+> **Addendum (2026-12-26, after D-2026-12-26-3/-4).** Superseded on three points:
+> - **Transient abort:** the cause was the MIM-cap VCC formulation (D-2026-12-26-3), not
+>   the floating legs. The transient now completes to 40 µs on default options.
+> - **Redesign framing:** withdrawn **(Chris)**. The level shifter is a PDK qualification
+>   vehicle. Its verdicts are simulation verdicts (OP converges with outputs resolved;
+>   transient completes). Latch and leg levels are reported as observations, and design
+>   changes are the designer's call.
+> - **rds question:** answered by D-2026-12-26-4. The transient test bench also drops the
+>   v2 convergence aids (`rshunt=1e10`, `gmin=1e-11`, gear): `rshunt` alone put 20 nA on
+>   every 200 V node, about 700× the device off-state leakage.
+>
+> Current results (27 °C, default options):
+> - OP: all three states converge; ON_HS/OFF_HS resolve to SW and BOOT. The latch low
+>   level is −64.4 V from SW in DC.
+> - Transient: set delay 34 ns; both outputs reach BOOT; Q/QB low −3.4/−3.6 V.
+> - −40 °C and 150 °C: both decks also simulate. At 150 °C the unbiased leg nodes charge
+>   to 88–206 V before the edge, and the set pulse does not flip the latch. That is a
+>   circuit observation on the physical leakage model.
+> - The 5 V BSIM3 cards carry no junction breakdown, which in silicon would clamp those
+>   nodes. Adding it is an open model question for Chris.
 
 **Finding.** With the PDK fix (D-2026-12-26-1) the level shifter simulates, and the results
 show the v2 numbers were simulation artifacts. Both v2 results came from the 1 MΩ `Rcond`:

@@ -793,6 +793,8 @@ BVCR mid n V={ V(ph,mid)*(VCR1*sqrt(V(ph,n)*V(ph,n)+1e-6) + VCR2*V(ph,n)*V(ph,n)
 * Standard MIM: best matching of the four (MIM >> MOM matching; measured
 * sigma ~0.1% vs ~0.65% for MOM, Subramanian et al.). Small VCC from the
 * nitride-like dielectric (~30 ppm/V + quadratic term).
+* VCC enters as a charge Q(V), the exact integral of C(V) = C0*(VCC1*sqrt(V^2+1e-6) + VCC2*V^2).
+* The C={...} form it replaces expanded to a 1 F internal cap and aborted transients (D-2026-12-26-3).
 * Phase 3e. 1-sigma coefficients from local_mismatch._CAPACITORS; densities from
 * its nominal_split, which holds total C at the 100x100 um golden geometry.
 .param AUM2={(L/1u)*(W/1u)}
@@ -812,13 +814,15 @@ BVCR mid n V={ V(ph,mid)*(VCR1*sqrt(V(ph,n)*V(ph,n)+1e-6) + VCR2*V(ph,n)*V(ph,n)
 .param VCC1=30e-6
 .param VCC2=20e-6
 C0     p n CMIM_STD_INT L={L*KS} W={W*KS} m={M}
-Cextra p n C={ M*C0NOM*(VCC1*sqrt(V(p,n)*V(p,n)+1e-6) + VCC2*V(p,n)*V(p,n)) }
+Cextra p n Q={ M*C0NOM*(VCC1*0.5*(V(p,n)*sqrt(V(p,n)*V(p,n)+1e-6) + 1e-6*asinh(1e3*V(p,n))) + VCC2*V(p,n)*V(p,n)*V(p,n)/3) }
 .ends CMIM_STD
 
 .subckt CMIM_HI p n params: L=2u W=2u M=1 Z_C=0
 * High-density MIM: thinner dielectric -> slightly worse matching than STD and
 * a higher voltage coefficient (~60 ppm/V; higher field accentuates dielectric
 * nonlinearity). Still far better matched than the metal caps.
+* VCC enters as a charge Q(V), the exact integral of C(V) = C0*(VCC1*sqrt(V^2+1e-6) + VCC2*V^2).
+* The C={...} form it replaces expanded to a 1 F internal cap and aborted transients (D-2026-12-26-3).
 * Phase 3e. 1-sigma coefficients from local_mismatch._CAPACITORS; densities from
 * its nominal_split, which holds total C at the 100x100 um golden geometry.
 .param AUM2={(L/1u)*(W/1u)}
@@ -838,12 +842,14 @@ Cextra p n C={ M*C0NOM*(VCC1*sqrt(V(p,n)*V(p,n)+1e-6) + VCC2*V(p,n)*V(p,n)) }
 .param VCC1=60e-6
 .param VCC2=40e-6
 C0     p n CMIM_HI_INT L={L*KS} W={W*KS} m={M}
-Cextra p n C={ M*C0NOM*(VCC1*sqrt(V(p,n)*V(p,n)+1e-6) + VCC2*V(p,n)*V(p,n)) }
+Cextra p n Q={ M*C0NOM*(VCC1*0.5*(V(p,n)*sqrt(V(p,n)*V(p,n)+1e-6) + 1e-6*asinh(1e3*V(p,n))) + VCC2*V(p,n)*V(p,n)*V(p,n)/3) }
 .ends CMIM_HI
 
 .subckt CMOM p n params: L=2u W=2u M=1 Z_C=0
 * Metal-oxide-metal: matches worse than MIM (~0.65% sigma class) but the SiO2
 * dielectric is very linear, so VCC is tiny (~5 ppm/V).
+* VCC enters as a charge Q(V), the exact integral of C(V) = C0*(VCC1*sqrt(V^2+1e-6) + VCC2*V^2).
+* The C={...} form it replaces expanded to a 1 F internal cap and aborted transients (D-2026-12-26-3).
 * Phase 3e. 1-sigma coefficients from local_mismatch._CAPACITORS; densities from
 * its nominal_split, which holds total C at the 100x100 um golden geometry.
 .param AUM2={(L/1u)*(W/1u)}
@@ -863,13 +869,15 @@ Cextra p n C={ M*C0NOM*(VCC1*sqrt(V(p,n)*V(p,n)+1e-6) + VCC2*V(p,n)*V(p,n)) }
 .param VCC1=5e-6
 .param VCC2=2e-6
 C0     p n CMOM_INT L={L*KS} W={W*KS} m={M}
-Cextra p n C={ M*C0NOM*(VCC1*sqrt(V(p,n)*V(p,n)+1e-6) + VCC2*V(p,n)*V(p,n)) }
+Cextra p n Q={ M*C0NOM*(VCC1*0.5*(V(p,n)*sqrt(V(p,n)*V(p,n)+1e-6) + 1e-6*asinh(1e3*V(p,n))) + VCC2*V(p,n)*V(p,n)*V(p,n)/3) }
 .ends CMOM
 
 .subckt CFRINGE p n params: L=2u W=2u M=1 Z_C=0
 * Lateral fringe cap: lowest density and worst matching of the four, but the
 * most linear (oxide dielectric, VCC ~3 ppm/V). C0NOM uses the area term only
 * as a first-order scale for the (very small) VCC increment.
+* VCC enters as a charge Q(V), the exact integral of C(V) = C0*(VCC1*sqrt(V^2+1e-6) + VCC2*V^2).
+* The C={...} form it replaces expanded to a 1 F internal cap and aborted transients (D-2026-12-26-3).
 * Phase 3e. 1-sigma coefficients from local_mismatch._CAPACITORS; densities from
 * its nominal_split, which holds total C at the 100x100 um golden geometry.
 .param AUM2={(L/1u)*(W/1u)}
@@ -889,6 +897,6 @@ Cextra p n C={ M*C0NOM*(VCC1*sqrt(V(p,n)*V(p,n)+1e-6) + VCC2*V(p,n)*V(p,n)) }
 .param VCC1=3e-6
 .param VCC2=1e-6
 C0     p n CFRINGE_INT L={L*KS} W={W*KS} m={M}
-Cextra p n C={ M*C0NOM*(VCC1*sqrt(V(p,n)*V(p,n)+1e-6) + VCC2*V(p,n)*V(p,n)) }
+Cextra p n Q={ M*C0NOM*(VCC1*0.5*(V(p,n)*sqrt(V(p,n)*V(p,n)+1e-6) + 1e-6*asinh(1e3*V(p,n))) + VCC2*V(p,n)*V(p,n)*V(p,n)/3) }
 .ends CFRINGE
 

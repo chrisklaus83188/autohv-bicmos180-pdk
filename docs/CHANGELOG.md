@@ -1,5 +1,42 @@
 ## [unreleased] -- corners set shared variables; process MC through the driver; every declared term reaches its card
 
+### 2026-12-26 -- 200 V level shifter simulates as drawn: MIM-cap VCC as a charge; DMOS leakage re-grounded
+
+- **PDK fix: capacitor voltage coefficient written as a charge (D-2026-12-26-3).**
+  - **Cause:** the level-shifter transient abort at ≈20.8 µs came from CMIM_STD's
+    `Cextra C={…V(p,n)…}` in the delay cell. ngspice expands that form onto a 1 F
+    internal capacitor, and the timestep collapsed on its ~1e8 A branch current.
+  - **Fix:** all four capacitor wrappers now state the same law as `Q={…}`, its exact
+    integral.
+  - **Check:** AC C(V) identical to 6 digits from −5 to +5 V; ramp charge identical;
+    passives 9/9.
+  - **Circuits:** delay/pulse A/B 11 of 12 cells identical at 0.01 ns, one moves one
+    count; ramp slopes identical to 6–7 digits (results.json regenerated).
+- **PDK fix: VDMOS `rds` re-grounded (D-2026-12-26-4, Chris).**
+  - **Old:** an unsourced initial-commit ladder, 1–2 nA/µm at rated voltage at every
+    temperature.
+  - **New:** 3 pA/µm at the class voltage at 27 °C (0.18 µm BCD LDMOS figure), scaled
+    with n_i(T), i.e. 906× lower R at 150 °C.
+  - **Characterization:** verdicts unchanged (24/63/306, 6 errors). VDMOS subthreshold
+    swing −1.9 to −8.1 mV/dec inside its bands; the old nA floor had bent the fits.
+  - **Sizing guide:** last-digit moves.
+  - **200 V reproducer decks:** run in 3–5 s, against 260–500 s, with delays within 1 %.
+    `multi_mirror_floating` TRAN_OK.
+- **Level shifter now simulates as drawn, design unchanged (D-2026-12-26-2 addendum):**
+  - The OP converges in idle, set and reset, and the outputs resolve to SW and BOOT.
+  - The transient completes 0 → 200 V ramp + set + reset in ~1 s; set delay 34 ns.
+    It also simulates at −40 and 150 °C.
+  - The harness now issues simulation verdicts (PASS/PASS) and reports the latch and leg
+    levels as observations; the "redesign scope" section is withdrawn.
+  - The transient test bench drops the v2 convergence aids (`rshunt=1e10`, `gmin=1e-11`,
+    gear).
+- **Gates:** gen_wrappers/gen_models `--check`, report_refresh `--check` (21 fences),
+  preflight, liveness, naming, plausibility; passives 9/9, transients 13/13, smoke
+  800/800, corners 76/76; acceptance B1–B11 133 gated, 0 FAIL.
+- **Open (Chris):** the 5 V BSIM3 cards model no drain/source junction breakdown. In the
+  level shifter the unbiased leg nodes (5 V NMOS drains) reach 25–58 V at 27 °C and
+  88–206 V at 150 °C, where silicon would clamp at roughly 10–15 V.
+
 ### 2026-12-26 -- 200 V DMOS convergence: root cause found and fixed
 
 - **PDK fix: 200 V `Rdrift` floor (D-2026-12-26-1).** At or below `L_REF`, which covers

@@ -13,7 +13,7 @@
 + rd={RD_NDMOS200V_STAT*(1+TC_RD_NDMOS200V*(temper-27))}
 + rs={RS_NDMOS200V_STAT*(1+TC_RS_NDMOS200V*(temper-27))}
 + rg=6
-+ rds=2e+10
++ rds={6.667e+12/(exp(1.5*ln((temper+273.15)/300.15))*exp(6499*(1/300.15-1/(temper+273.15)))))}
 + cgdmax=3.13922e-14
 + cgdmin=7.84803e-15
 + a=0.22

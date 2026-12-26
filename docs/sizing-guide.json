@@ -196,13 +196,13 @@
    "supply_V": 10.0,
    "L_policy": "process-min",
    "fab_Wmin_um": 3.0,
-   "analog_min_W_um": 1.11,
+   "analog_min_W_um": 1.12,
    "mirror_points": {
     "1e-05": {
      "W_um": 3.0,
      "Vgs": 1.384,
      "gm_id": 5.71,
-     "sigma_dI_pct": 12.19,
+     "sigma_dI_pct": 12.2,
      "sigma_at_W_um": 3.0,
      "wmin_clamped": true,
      "note": "Wmin-clamped to fab floor 3um (gm/Id-6 width was 2.8um < floor); at 3um the mirror runs richer than gm/Id~6 -- add source degeneration to trim."
@@ -342,7 +342,7 @@
      "W_um": 299.5,
      "Vgs": 1.647,
      "gm_id": 5.99,
-     "sigma_dI_pct": 1.05,
+     "sigma_dI_pct": 1.06,
      "sigma_at_W_um": 299.51
     }
    }

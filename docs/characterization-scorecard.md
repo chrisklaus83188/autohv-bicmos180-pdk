@@ -5,8 +5,8 @@ batches have landed; the PDK is measured against the amended, literature-grounde
 (`anchor-values.json` v4.0-phase4-grounded). Diff against the phase-2 baseline in git history.
 
 - ngspice: `ngspice-45 : Circuit level simulation program`
-- generated: 2026-12-26T14:17:17+00:00
-- wall time: 139.6 s
+- generated: 2026-12-26T20:56:26+00:00
+- wall time: 137.3 s
 - results: `pdk_validation/characterization/results/characterization-results.json`
 - anchors: `docs/anchor-values.json`
 - harness: `python pdk_validation/characterization/run_all.py`
@@ -236,13 +236,13 @@ batches have landed; the PDK is measured against the amended, literature-grounde
 | DNMOS20V | `cgdmax_per_cell` | 16 | fF | 3.8 – 34.5 | pass |  | `pdk_validation/characterization/decks/vdmos/DNMOS20V_cap_0p1.cir` |
 | DNMOS20V | `cgs_per_cell` | 28.25 | fF | 3.5 – 31 | pass |  | `pdk_validation/characterization/decks/vdmos/DNMOS20V_cap_0p1.cir` |
 | DNMOS20V | `cjo_per_cell` | 66 | fF | 16.6 – 149.1 | pass |  | `pdk_validation/characterization/decks/vdmos/DNMOS20V_cap_0p1.cir` |
-| DNMOS20V | `gm_over_id_ceiling` | 26.63 | 1/V | 24 – 32 | pass |  | `pdk_validation/characterization/decks/vdmos/DNMOS20V_subth.cir` |
+| DNMOS20V | `gm_over_id_ceiling` | 27.42 | 1/V | 24 – 32 | pass |  | `pdk_validation/characterization/decks/vdmos/DNMOS20V_subth.cir` |
 | DNMOS20V | `idsat_density` | 0.4779 | mA/um | 0.2 – 0.5 | pass |  | `pdk_validation/characterization/decks/vdmos/DNMOS20V_idsat.cir` |
 | DNMOS20V | `rd_tempco` | 1.303e+04 | ppm/degC | 8000 – 2e+04 | pass |  | `pdk_validation/characterization/decks/vdmos/DNMOS20V_ron_150.cir` |
 | DNMOS20V | `ron_times_w` | 9951 | Ohm.um | 3099 – 1.24e+04 | pass |  | `pdk_validation/characterization/decks/vdmos/DNMOS20V_ron_27.cir` |
 | DNMOS20V | `rsp_specific_ron` | 0.4975 | mOhm.cm^2 | 0.1549 – 0.7747 | pass |  | `pdk_validation/characterization/decks/vdmos/DNMOS20V_ron_27.cir` |
 | DNMOS20V | `sigma_vth_1sigma_at_wref` | 7.972 | mV | 4.8 – 12.8 | pass |  | `pdk_validation/characterization/decks/vdmos_mc/DNMOS20V_mc.cir` |
-| DNMOS20V | `subthreshold_swing` | 93.05 | mV/dec | 72 – 100 | pass |  | `pdk_validation/characterization/decks/vdmos/DNMOS20V_subth.cir` |
+| DNMOS20V | `subthreshold_swing` | 86.05 | mV/dec | 72 – 100 | pass |  | `pdk_validation/characterization/decks/vdmos/DNMOS20V_subth.cir` |
 | DNMOS20V | `theta` | 0.3697 | 1/V | 0.05 – 0.45 | pass |  | `pdk_validation/characterization/decks/vdmos/DNMOS20V_theta.cir` |
 | DNMOS20V | `va_class` | 248.7 | V | 130 – 2000 | pass |  | `pdk_validation/characterization/decks/vdmos/DNMOS20V_va_1.cir` |
 | DNMOS20V | `vto_tempco` | -1.984 | mV/degC | -3 – -1 | pass |  | `pdk_validation/characterization/decks/vdmos/DNMOS20V_vth_150.cir` |
@@ -259,13 +259,13 @@ batches have landed; the PDK is measured against the amended, literature-grounde
 | NDMOS120V | `cgdmin_per_cell` | 8.162 | fF | 1 – 8.6 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS120V_cap_121p5.cir` |
 | NDMOS120V | `cgs_per_cell` | 28.25 | fF | 3.5 – 31 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS120V_cap_0p1.cir` |
 | NDMOS120V | `cjo_per_cell` | 33 | fF | 21 – 188.7 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS120V_cap_0p1.cir` |
-| NDMOS120V | `gm_over_id_ceiling` | 24.86 | 1/V | 24 – 32 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS120V_subth.cir` |
+| NDMOS120V | `gm_over_id_ceiling` | 25.11 | 1/V | 24 – 32 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS120V_subth.cir` |
 | NDMOS120V | `idsat_density` | 0.241 | mA/um | 0.1 – 0.4 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS120V_idsat.cir` |
 | NDMOS120V | `rd_tempco` | 9154 | ppm/degC | 8000 – 2e+04 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS120V_ron_150.cir` |
 | NDMOS120V | `ron_times_w` | 3.401e+04 | Ohm.um | 2.336e+04 – 4.256e+04 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS120V_ron_27.cir` |
 | NDMOS120V | `rsp_specific_ron` | 5.101 | mOhm.cm^2 | 2.4 – 12 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS120V_ron_27.cir` |
 | NDMOS120V | `sigma_vth_1sigma_at_wref` | 9.965 | mV | 6 – 16 | pass |  | `pdk_validation/characterization/decks/vdmos_mc/NDMOS120V_mc.cir` |
-| NDMOS120V | `subthreshold_swing` | 95.72 | mV/dec | 72 – 100 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS120V_subth.cir` |
+| NDMOS120V | `subthreshold_swing` | 93.12 | mV/dec | 72 – 100 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS120V_subth.cir` |
 | NDMOS120V | `va_class` | 904.6 | V | 300 – 1000 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS120V_va_1.cir` |
 | NDMOS120V | `vto_tempco` | -2.356 | mV/degC | -3 – -1 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS120V_vth_150.cir` |
 | NDMOS200V | `theta` | 1.532 | 1/V | 0.05 – 0.3 | **hard-fail** | 10.2× | `pdk_validation/characterization/decks/vdmos/NDMOS200V_theta.cir` |
@@ -283,13 +283,13 @@ batches have landed; the PDK is measured against the amended, literature-grounde
 | NDMOS200V | `cgdmin_per_cell` | 8.054 | fF | 1 – 8.6 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS200V_cap_202p5.cir` |
 | NDMOS200V | `cgs_per_cell` | 28.25 | fF | 3.5 – 31 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS200V_cap_0p1.cir` |
 | NDMOS200V | `cjo_per_cell` | 20.74 | fF | 20.4 – 249.9 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS200V_cap_0p1.cir` |
-| NDMOS200V | `gm_over_id_ceiling` | 24.4 | 1/V | 24 – 32 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS200V_subth.cir` |
+| NDMOS200V | `gm_over_id_ceiling` | 24.58 | 1/V | 24 – 32 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS200V_subth.cir` |
 | NDMOS200V | `idsat_density` | 0.1821 | mA/um | 0.1 – 0.4 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS200V_idsat.cir` |
 | NDMOS200V | `rd_tempco` | 9966 | ppm/degC | 8000 – 2e+04 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS200V_ron_150.cir` |
 | NDMOS200V | `ron_times_w` | 4.731e+04 | Ohm.um | 3.3e+04 – 6e+04 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS200V_ron_27.cir` |
 | NDMOS200V | `rsp_specific_ron` | 10.41 | mOhm.cm^2 | 4.95 – 24.75 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS200V_ron_27.cir` |
 | NDMOS200V | `sigma_vth_1sigma_at_wref` | 10.96 | mV | 6.6 – 17.6 | pass |  | `pdk_validation/characterization/decks/vdmos_mc/NDMOS200V_mc.cir` |
-| NDMOS200V | `subthreshold_swing` | 96.97 | mV/dec | 72 – 100 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS200V_subth.cir` |
+| NDMOS200V | `subthreshold_swing` | 95.04 | mV/dec | 72 – 100 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS200V_subth.cir` |
 | NDMOS200V | `va_class` | 948.2 | V | 300 – 1000 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS200V_va_1.cir` |
 | NDMOS200V | `vto_tempco` | -2.684 | mV/degC | -3 – -1 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS200V_vth_150.cir` |
 | NDMOS20V | `cgdmin_per_cell` | 9.164 | fF | 1 – 8.6 | **hard-fail** | 3.16× | `pdk_validation/characterization/decks/vdmos/NDMOS20V_cap_21p6.cir` |
@@ -305,13 +305,13 @@ batches have landed; the PDK is measured against the amended, literature-grounde
 | NDMOS20V | `cgdmax_per_cell` | 21.94 | fF | 3.8 – 34.5 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS20V_cap_0p1.cir` |
 | NDMOS20V | `cgs_per_cell` | 28.25 | fF | 3.5 – 31 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS20V_cap_0p1.cir` |
 | NDMOS20V | `cjo_per_cell` | 132 | fF | 14.2 – 174 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS20V_cap_0p1.cir` |
-| NDMOS20V | `gm_over_id_ceiling` | 26.73 | 1/V | 24 – 32 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS20V_subth.cir` |
+| NDMOS20V | `gm_over_id_ceiling` | 27.42 | 1/V | 24 – 32 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS20V_subth.cir` |
 | NDMOS20V | `rd_tempco` | 1.137e+04 | ppm/degC | 8000 – 2e+04 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS20V_ron_150.cir` |
 | NDMOS20V | `ron_times_w` | 7942 | Ohm.um | 3099 – 1.24e+04 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS20V_ron_27.cir` |
 | NDMOS20V | `rsp_specific_ron` | 0.3971 | mOhm.cm^2 | 0.1549 – 0.7747 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS20V_ron_27.cir` |
 | NDMOS20V | `sigma_vth_1sigma_at_wref` | 7.972 | mV | 4.8 – 12.8 | pass |  | `pdk_validation/characterization/decks/vdmos_mc/NDMOS20V_mc.cir` |
-| NDMOS20V | `subthreshold_swing` | 92.29 | mV/dec | 72 – 100 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS20V_subth.cir` |
-| NDMOS20V | `theta` | 0.4382 | 1/V | 0.05 – 0.45 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS20V_theta.cir` |
+| NDMOS20V | `subthreshold_swing` | 86.18 | mV/dec | 72 – 100 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS20V_subth.cir` |
+| NDMOS20V | `theta` | 0.4381 | 1/V | 0.05 – 0.45 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS20V_theta.cir` |
 | NDMOS20V | `va_class` | 172.3 | V | 130 – 2000 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS20V_va_1.cir` |
 | NDMOS20V | `vto_tempco` | -1.997 | mV/degC | -3 – -1 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS20V_vth_150.cir` |
 | NDMOS40V | `theta` | 0.5605 | 1/V | 0.05 – 0.45 | **hard-fail** | 3.74× | `pdk_validation/characterization/decks/vdmos/NDMOS40V_theta.cir` |
@@ -328,12 +328,12 @@ batches have landed; the PDK is measured against the amended, literature-grounde
 | NDMOS40V | `cgdmin_per_cell` | 8.553 | fF | 1 – 8.6 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS40V_cap_43p2.cir` |
 | NDMOS40V | `cgs_per_cell` | 28.25 | fF | 3.5 – 31 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS40V_cap_0p1.cir` |
 | NDMOS40V | `cjo_per_cell` | 94.28 | fF | 16.4 – 147.6 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS40V_cap_0p1.cir` |
-| NDMOS40V | `gm_over_id_ceiling` | 26.29 | 1/V | 24 – 32 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS40V_subth.cir` |
+| NDMOS40V | `gm_over_id_ceiling` | 26.81 | 1/V | 24 – 32 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS40V_subth.cir` |
 | NDMOS40V | `rd_tempco` | 9874 | ppm/degC | 8000 – 2e+04 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS40V_ron_150.cir` |
 | NDMOS40V | `ron_times_w` | 1.221e+04 | Ohm.um | 5211 – 2.085e+04 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS40V_ron_27.cir` |
 | NDMOS40V | `rsp_specific_ron` | 0.8544 | mOhm.cm^2 | 0.3648 – 1.824 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS40V_ron_27.cir` |
 | NDMOS40V | `sigma_vth_1sigma_at_wref` | 8.47 | mV | 5.1 – 13.6 | pass |  | `pdk_validation/characterization/decks/vdmos_mc/NDMOS40V_mc.cir` |
-| NDMOS40V | `subthreshold_swing` | 92.86 | mV/dec | 72 – 100 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS40V_subth.cir` |
+| NDMOS40V | `subthreshold_swing` | 87.81 | mV/dec | 72 – 100 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS40V_subth.cir` |
 | NDMOS40V | `va_class` | 302.8 | V | 130 – 2000 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS40V_va_1.cir` |
 | NDMOS40V | `vto_tempco` | -2.138 | mV/degC | -3 – -1 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS40V_vth_150.cir` |
 | NDMOS60V | `theta` | 0.6791 | 1/V | 0.05 – 0.45 | **hard-fail** | 4.53× | `pdk_validation/characterization/decks/vdmos/NDMOS60V_theta.cir` |
@@ -350,12 +350,12 @@ batches have landed; the PDK is measured against the amended, literature-grounde
 | NDMOS60V | `cgdmin_per_cell` | 8.332 | fF | 1 – 8.6 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS60V_cap_67p5.cir` |
 | NDMOS60V | `cgs_per_cell` | 28.25 | fF | 3.5 – 31 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS60V_cap_0p1.cir` |
 | NDMOS60V | `cjo_per_cell` | 70.71 | fF | 16.9 – 151.8 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS60V_cap_0p1.cir` |
-| NDMOS60V | `gm_over_id_ceiling` | 25.87 | 1/V | 24 – 32 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS60V_subth.cir` |
+| NDMOS60V | `gm_over_id_ceiling` | 26.23 | 1/V | 24 – 32 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS60V_subth.cir` |
 | NDMOS60V | `rd_tempco` | 9511 | ppm/degC | 8000 – 2e+04 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS60V_ron_150.cir` |
 | NDMOS60V | `ron_times_w` | 1.677e+04 | Ohm.um | 1.095e+04 – 1.995e+04 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS60V_ron_27.cir` |
 | NDMOS60V | `rsp_specific_ron` | 1.509 | mOhm.cm^2 | 0.675 – 3.375 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS60V_ron_27.cir` |
 | NDMOS60V | `sigma_vth_1sigma_at_wref` | 8.968 | mV | 5.4 – 14.4 | pass |  | `pdk_validation/characterization/decks/vdmos_mc/NDMOS60V_mc.cir` |
-| NDMOS60V | `subthreshold_swing` | 93.06 | mV/dec | 72 – 100 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS60V_subth.cir` |
+| NDMOS60V | `subthreshold_swing` | 89.43 | mV/dec | 72 – 100 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS60V_subth.cir` |
 | NDMOS60V | `va_class` | 485.1 | V | 130 – 2000 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS60V_va_1.cir` |
 | NDMOS60V | `vto_tempco` | -2.194 | mV/degC | -3 – -1 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS60V_vth_150.cir` |
 | NDMOS80V | `theta` | 0.8381 | 1/V | 0.05 – 0.45 | **hard-fail** | 5.59× | `pdk_validation/characterization/decks/vdmos/NDMOS80V_theta.cir` |
@@ -371,13 +371,13 @@ batches have landed; the PDK is measured against the amended, literature-grounde
 | NDMOS80V | `cgdmin_per_cell` | 8.26 | fF | 1 – 8.6 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS80V_cap_85p5.cir` |
 | NDMOS80V | `cgs_per_cell` | 28.25 | fF | 3.5 – 31 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS80V_cap_0p1.cir` |
 | NDMOS80V | `cjo_per_cell` | 51.85 | fF | 18.3 – 165 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS80V_cap_0p1.cir` |
-| NDMOS80V | `gm_over_id_ceiling` | 25.36 | 1/V | 24 – 32 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS80V_subth.cir` |
+| NDMOS80V | `gm_over_id_ceiling` | 25.66 | 1/V | 24 – 32 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS80V_subth.cir` |
 | NDMOS80V | `idsat_density` | 0.3303 | mA/um | 0.2 – 0.4 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS80V_idsat.cir` |
 | NDMOS80V | `rd_tempco` | 8882 | ppm/degC | 8000 – 2e+04 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS80V_ron_150.cir` |
 | NDMOS80V | `ron_times_w` | 2.287e+04 | Ohm.um | 1.533e+04 – 2.793e+04 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS80V_ron_27.cir` |
 | NDMOS80V | `rsp_specific_ron` | 2.515 | mOhm.cm^2 | 1.155 – 5.775 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS80V_ron_27.cir` |
 | NDMOS80V | `sigma_vth_1sigma_at_wref` | 9.466 | mV | 5.7 – 15.2 | pass |  | `pdk_validation/characterization/decks/vdmos_mc/NDMOS80V_mc.cir` |
-| NDMOS80V | `subthreshold_swing` | 94.4 | mV/dec | 72 – 100 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS80V_subth.cir` |
+| NDMOS80V | `subthreshold_swing` | 91.32 | mV/dec | 72 – 100 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS80V_subth.cir` |
 | NDMOS80V | `va_class` | 748.1 | V | 130 – 2000 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS80V_va_1.cir` |
 | NDMOS80V | `vto_tempco` | -2.28 | mV/degC | -3 – -1 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS80V_vth_150.cir` |
 | PDMOS120V | `theta` | 1.056 | 1/V | 0.05 – 0.3 | **hard-fail** | 7.04× | `pdk_validation/characterization/decks/vdmos/PDMOS120V_theta.cir` |
@@ -393,13 +393,13 @@ batches have landed; the PDK is measured against the amended, literature-grounde
 | PDMOS120V | `cgdmin_per_cell` | 8.201 | fF | 1 – 8.6 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS120V_cap_115p2.cir` |
 | PDMOS120V | `cgs_per_cell` | 28.25 | fF | 3.5 – 31 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS120V_cap_0p1.cir` |
 | PDMOS120V | `cjo_per_cell` | 27.34 | fF | 21.5 – 193.8 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS120V_cap_0p1.cir` |
-| PDMOS120V | `gm_over_id_ceiling` | 24.7 | 1/V | 24 – 32 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS120V_subth.cir` |
+| PDMOS120V | `gm_over_id_ceiling` | 25.07 | 1/V | 24 – 32 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS120V_subth.cir` |
 | PDMOS120V | `idsat_density` | 0.08639 | mA/um | 0.05 – 0.25 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS120V_idsat.cir` |
 | PDMOS120V | `rd_tempco` | 9943 | ppm/degC | 8000 – 2e+04 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS120V_ron_150.cir` |
 | PDMOS120V | `ron_times_w` | 9.652e+04 | Ohm.um | 6.541e+04 – 1.192e+05 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS120V_ron_27.cir` |
 | PDMOS120V | `rsp_specific_ron` | 14.48 | mOhm.cm^2 | 6.72 – 33.6 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS120V_ron_27.cir` |
 | PDMOS120V | `sigma_vth_1sigma_at_wref` | 9.965 | mV | 6 – 16 | pass |  | `pdk_validation/characterization/decks/vdmos_mc/PDMOS120V_mc.cir` |
-| PDMOS120V | `subthreshold_swing` | 97.19 | mV/dec | 72 – 100 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS120V_subth.cir` |
+| PDMOS120V | `subthreshold_swing` | 93.62 | mV/dec | 72 – 100 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS120V_subth.cir` |
 | PDMOS120V | `va_class` | 905.1 | V | 300 – 1000 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS120V_va_1.cir` |
 | PDMOS120V | `vto_tempco` | -2.59 | mV/degC | -3 – -1 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS120V_vth_150.cir` |
 | PDMOS200V | `cjo_per_cell` | 16.97 | fF | 20.2 – 247.1 | **hard-fail** | 0.24× | `pdk_validation/characterization/decks/vdmos/PDMOS200V_cap_0p1.cir` |
@@ -416,13 +416,13 @@ batches have landed; the PDK is measured against the amended, literature-grounde
 | PDMOS200V | `cgdmax_per_cell` | 22.04 | fF | 3.8 – 34.5 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS200V_cap_0p1.cir` |
 | PDMOS200V | `cgdmin_per_cell` | 8.059 | fF | 1 – 8.6 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS200V_cap_207.cir` |
 | PDMOS200V | `cgs_per_cell` | 28.25 | fF | 3.5 – 31 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS200V_cap_0p1.cir` |
-| PDMOS200V | `gm_over_id_ceiling` | 24.28 | 1/V | 24 – 32 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS200V_subth.cir` |
+| PDMOS200V | `gm_over_id_ceiling` | 24.54 | 1/V | 24 – 32 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS200V_subth.cir` |
 | PDMOS200V | `idsat_density` | 0.06167 | mA/um | 0.05 – 0.25 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS200V_idsat.cir` |
 | PDMOS200V | `rd_tempco` | 1.052e+04 | ppm/degC | 8000 – 2e+04 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS200V_ron_150.cir` |
 | PDMOS200V | `ron_times_w` | 1.427e+05 | Ohm.um | 9.855e+04 – 1.796e+05 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS200V_ron_27.cir` |
 | PDMOS200V | `rsp_specific_ron` | 31.39 | mOhm.cm^2 | 14.85 – 74.25 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS200V_ron_27.cir` |
 | PDMOS200V | `sigma_vth_1sigma_at_wref` | 10.96 | mV | 6.6 – 17.6 | pass |  | `pdk_validation/characterization/decks/vdmos_mc/PDMOS200V_mc.cir` |
-| PDMOS200V | `subthreshold_swing` | 98.04 | mV/dec | 72 – 100 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS200V_subth.cir` |
+| PDMOS200V | `subthreshold_swing` | 95.57 | mV/dec | 72 – 100 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS200V_subth.cir` |
 | PDMOS200V | `va_class` | 949.7 | V | 300 – 1000 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS200V_va_1.cir` |
 | PDMOS200V | `vto_tempco` | -2.83 | mV/degC | -3 – -1 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS200V_vth_150.cir` |
 | PDMOS20V | `cgdmin_per_cell` | 9.376 | fF | 1 – 8.6 | **hard-fail** | 3.23× | `pdk_validation/characterization/decks/vdmos/PDMOS20V_cap_19p8.cir` |
@@ -438,13 +438,13 @@ batches have landed; the PDK is measured against the amended, literature-grounde
 | PDMOS20V | `cgdmax_per_cell` | 21.96 | fF | 3.8 – 34.5 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS20V_cap_0p1.cir` |
 | PDMOS20V | `cgs_per_cell` | 28.25 | fF | 3.5 – 31 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS20V_cap_0p1.cir` |
 | PDMOS20V | `cjo_per_cell` | 141.4 | fF | 14.8 – 181.7 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS20V_cap_0p1.cir` |
-| PDMOS20V | `gm_over_id_ceiling` | 26.36 | 1/V | 24 – 32 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS20V_subth.cir` |
+| PDMOS20V | `gm_over_id_ceiling` | 27.31 | 1/V | 24 – 32 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS20V_subth.cir` |
 | PDMOS20V | `rd_tempco` | 1.953e+04 | ppm/degC | 8000 – 2e+04 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS20V_ron_150.cir` |
 | PDMOS20V | `ron_times_w` | 1.278e+04 | Ohm.um | 2000 – 1.5e+04 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS20V_ron_27.cir` |
 | PDMOS20V | `rsp_specific_ron` | 0.6389 | mOhm.cm^2 | 0.1549 – 0.7747 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS20V_ron_27.cir` |
 | PDMOS20V | `sigma_vth_1sigma_at_wref` | 7.972 | mV | 4.8 – 12.8 | pass |  | `pdk_validation/characterization/decks/vdmos_mc/PDMOS20V_mc.cir` |
-| PDMOS20V | `subthreshold_swing` | 95.31 | mV/dec | 72 – 100 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS20V_subth.cir` |
-| PDMOS20V | `theta` | 0.2544 | 1/V | 0.05 – 0.45 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS20V_theta.cir` |
+| PDMOS20V | `subthreshold_swing` | 87.21 | mV/dec | 72 – 100 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS20V_subth.cir` |
+| PDMOS20V | `theta` | 0.2543 | 1/V | 0.05 – 0.45 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS20V_theta.cir` |
 | PDMOS20V | `va_class` | 155.6 | V | 130 – 2000 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS20V_va_1.cir` |
 | PDMOS20V | `vto_tempco` | -1.666 | mV/degC | -3 – -1 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS20V_vth_150.cir` |
 | PDMOS40V | `cgdmin_per_cell` | 8.639 | fF | 1 – 8.6 | **hard-fail** | 2.98× | `pdk_validation/characterization/decks/vdmos/PDMOS40V_cap_40p5.cir` |
@@ -460,12 +460,12 @@ batches have landed; the PDK is measured against the amended, literature-grounde
 | PDMOS40V | `cgdmax_per_cell` | 21.97 | fF | 3.8 – 34.5 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS40V_cap_0p1.cir` |
 | PDMOS40V | `cgs_per_cell` | 28.25 | fF | 3.5 – 31 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS40V_cap_0p1.cir` |
 | PDMOS40V | `cjo_per_cell` | 99 | fF | 16.9 – 152.4 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS40V_cap_0p1.cir` |
-| PDMOS40V | `gm_over_id_ceiling` | 26 | 1/V | 24 – 32 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS40V_subth.cir` |
+| PDMOS40V | `gm_over_id_ceiling` | 26.74 | 1/V | 24 – 32 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS40V_subth.cir` |
 | PDMOS40V | `rd_tempco` | 1.778e+04 | ppm/degC | 8000 – 2e+04 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS40V_ron_150.cir` |
 | PDMOS40V | `ron_times_w` | 1.624e+04 | Ohm.um | 5211 – 2.085e+04 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS40V_ron_27.cir` |
 | PDMOS40V | `rsp_specific_ron` | 1.137 | mOhm.cm^2 | 0.3648 – 1.824 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS40V_ron_27.cir` |
 | PDMOS40V | `sigma_vth_1sigma_at_wref` | 8.47 | mV | 5.1 – 13.6 | pass |  | `pdk_validation/characterization/decks/vdmos_mc/PDMOS40V_mc.cir` |
-| PDMOS40V | `subthreshold_swing` | 95.28 | mV/dec | 72 – 100 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS40V_subth.cir` |
+| PDMOS40V | `subthreshold_swing` | 88.61 | mV/dec | 72 – 100 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS40V_subth.cir` |
 | PDMOS40V | `theta` | 0.279 | 1/V | 0.05 – 0.45 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS40V_theta.cir` |
 | PDMOS40V | `va_class` | 247.9 | V | 130 – 2000 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS40V_va_1.cir` |
 | PDMOS40V | `vto_tempco` | -2.076 | mV/degC | -3 – -1 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS40V_vth_150.cir` |
@@ -482,13 +482,13 @@ batches have landed; the PDK is measured against the amended, literature-grounde
 | PDMOS60V | `cgdmin_per_cell` | 8.406 | fF | 1 – 8.6 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS60V_cap_63.cir` |
 | PDMOS60V | `cgs_per_cell` | 28.25 | fF | 3.5 – 31 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS60V_cap_0p1.cir` |
 | PDMOS60V | `cjo_per_cell` | 61.28 | fF | 17.5 – 157.2 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS60V_cap_0p1.cir` |
-| PDMOS60V | `gm_over_id_ceiling` | 25.66 | 1/V | 24 – 32 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS60V_subth.cir` |
+| PDMOS60V | `gm_over_id_ceiling` | 26.17 | 1/V | 24 – 32 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS60V_subth.cir` |
 | PDMOS60V | `idsat_density` | 0.1571 | mA/um | 0.05 – 0.25 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS60V_idsat.cir` |
 | PDMOS60V | `rd_tempco` | 1.114e+04 | ppm/degC | 8000 – 2e+04 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS60V_ron_150.cir` |
 | PDMOS60V | `ron_times_w` | 4.353e+04 | Ohm.um | 2.738e+04 – 4.988e+04 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS60V_ron_27.cir` |
 | PDMOS60V | `rsp_specific_ron` | 3.917 | mOhm.cm^2 | 1.688 – 8.438 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS60V_ron_27.cir` |
 | PDMOS60V | `sigma_vth_1sigma_at_wref` | 8.968 | mV | 5.4 – 14.4 | pass |  | `pdk_validation/characterization/decks/vdmos_mc/PDMOS60V_mc.cir` |
-| PDMOS60V | `subthreshold_swing` | 95.04 | mV/dec | 72 – 100 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS60V_subth.cir` |
+| PDMOS60V | `subthreshold_swing` | 90.14 | mV/dec | 72 – 100 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS60V_subth.cir` |
 | PDMOS60V | `va_class` | 491 | V | 130 – 2000 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS60V_va_1.cir` |
 | PDMOS60V | `vto_tempco` | -2.303 | mV/degC | -3 – -1 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS60V_vth_150.cir` |
 | PDMOS80V | `theta` | 0.728 | 1/V | 0.05 – 0.45 | **hard-fail** | 4.85× | `pdk_validation/characterization/decks/vdmos/PDMOS80V_theta.cir` |
@@ -504,13 +504,13 @@ batches have landed; the PDK is measured against the amended, literature-grounde
 | PDMOS80V | `cgdmin_per_cell` | 8.309 | fF | 1 – 8.6 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS80V_cap_81.cir` |
 | PDMOS80V | `cgs_per_cell` | 28.25 | fF | 3.5 – 31 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS80V_cap_0p1.cir` |
 | PDMOS80V | `cjo_per_cell` | 42.43 | fF | 18.8 – 169.5 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS80V_cap_0p1.cir` |
-| PDMOS80V | `gm_over_id_ceiling` | 25.18 | 1/V | 24 – 32 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS80V_subth.cir` |
+| PDMOS80V | `gm_over_id_ceiling` | 25.6 | 1/V | 24 – 32 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS80V_subth.cir` |
 | PDMOS80V | `idsat_density` | 0.1229 | mA/um | 0.05 – 0.25 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS80V_idsat.cir` |
 | PDMOS80V | `rd_tempco` | 9966 | ppm/degC | 8000 – 2e+04 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS80V_ron_150.cir` |
 | PDMOS80V | `ron_times_w` | 6.202e+04 | Ohm.um | 4.062e+04 – 7.401e+04 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS80V_ron_27.cir` |
 | PDMOS80V | `rsp_specific_ron` | 6.822 | mOhm.cm^2 | 3.061 – 15.3 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS80V_ron_27.cir` |
 | PDMOS80V | `sigma_vth_1sigma_at_wref` | 9.466 | mV | 5.7 – 15.2 | pass |  | `pdk_validation/characterization/decks/vdmos_mc/PDMOS80V_mc.cir` |
-| PDMOS80V | `subthreshold_swing` | 96.12 | mV/dec | 72 – 100 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS80V_subth.cir` |
+| PDMOS80V | `subthreshold_swing` | 91.95 | mV/dec | 72 – 100 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS80V_subth.cir` |
 | PDMOS80V | `va_class` | 747.8 | V | 130 – 2000 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS80V_va_1.cir` |
 | PDMOS80V | `vto_tempco` | -2.441 | mV/degC | -3 – -1 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS80V_vth_150.cir` |
 
