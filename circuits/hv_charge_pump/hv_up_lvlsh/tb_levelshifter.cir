@@ -7,10 +7,8 @@
 *  build a minimal working testbench, verify function at the 200 V rail, and
 *  measure output levels, switching, and bias currents.
 *
-*  Method: the high-side reference SW is ramped slowly to VHV=200 V (quasi-
-*  static, to stay inside the Rcond-fixed convergence envelope -- fast >120 V
-*  HV edges are a known micro-stepping limitation, docs/backlog), BOOT floats
-*  VBOOT above SW. Once SW is settled at 200 V, an ON pulse then an OFF pulse
+*  Method: the high-side reference SW is ramped to VHV=200 V in 10 us
+*  (20 V/us), BOOT floats VBOOT above SW. Once SW is settled at 200 V, an ON pulse then an OFF pulse
 *  toggle the high-side latch; we watch ON_HS / OFF_HS swing between SW and
 *  BOOT and record the BOOT bias current.
 *
@@ -58,30 +56,48 @@ Voff  OFF 0   PULSE(0 {VDDL} 30u 20n 20n 1u 100u)
 
 X1 BOOT SW VDD 0 ON OFF ON_HS OFF_HS LEVELSHIFTER
 
-* Convergence aids for the delay-cell behavioral-R (BVCR) branch stiffness
-* (simulator options only -- no change to the circuit):
+* Simulator options kept from the first qualification (they change no circuit element).
 .options rshunt=1e10 gmin=1e-11 reltol=2e-3 abstol=1e-10 method=gear
 
 .control
   set filetype=ascii
   tran 20n 40u uic
-* --- output high levels after ON (measure near 29u, latch set) and after OFF (39u) ---
-  meas tran onhs_set   FIND v(ON_HS)  AT=29u
-  meas tran offhs_set  FIND v(OFF_HS) AT=29u
-  meas tran onhs_rst   FIND v(ON_HS)  AT=39u
-  meas tran offhs_rst  FIND v(OFF_HS) AT=39u
-  meas tran sw_rail    FIND v(SW)     AT=29u
-  meas tran boot_rail  FIND v(BOOT)   AT=29u
-* --- high-side latch nodes ---
-  meas tran q_set      FIND v(X1.Q)   AT=29u
-  meas tran qb_set     FIND v(X1.QB)  AT=29u
-* --- switching: time from ON edge (20u) to ON_HS crossing mid (SW+VBOOT/2) ---
-  meas tran t_on_hs WHEN v(ON_HS)=206 RISE=1
-* --- bias current drawn from the bootstrap supply at the 200 V rail (settled, 29u) ---
-  meas tran iboot_set  FIND i(Vboot) AT=29u
-  meas tran iboot_idle FIND i(Vboot) AT=19u
-  echo "RESULT onhs_set=$&onhs_set offhs_set=$&offhs_set onhs_rst=$&onhs_rst offhs_rst=$&offhs_rst"
-  echo "RESULT sw_rail=$&sw_rail boot_rail=$&boot_rail q_set=$&q_set qb_set=$&qb_set"
-  echo "RESULT t_on_hs=$&t_on_hs iboot_set=$&iboot_set iboot_idle=$&iboot_idle"
+* Every measure below gets a sentinel first: if the run aborts before a measure's window,
+* the sentinel (-999) is reported instead of an ngspice error.
+  let tend = time[length(time)-1]
+* ngspice meas does not take v(a,b); differential vectors are defined here instead.
+  let onhs_d  = v(ON_HS)-v(SW)
+  let offhs_d = v(OFF_HS)-v(SW)
+  let q_d     = v(X1.Q)-v(SW)
+  let qb_d    = v(X1.QB)-v(SW)
+* --- level-shift leg nodes just before the ON edge (S5/S6/S9/S12 = HV-cascode sources,
+*     which are also the drains of 5 V NMOS) ---
+  let s5_pre=-999
+  let s6_pre=-999
+  let s9_pre=-999
+  let s12_pre=-999
+  meas tran s5_pre  FIND v(X1.S5)  AT=19.9u
+  meas tran s6_pre  FIND v(X1.S6)  AT=19.9u
+  meas tran s9_pre  FIND v(X1.S9)  AT=19.9u
+  meas tran s12_pre FIND v(X1.S12) AT=19.9u
+* --- set edge: ON rises at 20u; ON_HS - SW crossing half the bootstrap swing ---
+  let t_on_hs=-999
+  meas tran t_on_hs WHEN onhs_d=6 RISE=1 TD=19.9u
+* --- latch and outputs after set (29u) and after reset (39u), relative to SW ---
+  let q_set=-999
+  let qb_set=-999
+  let onhs_set=-999
+  let q_rst=-999
+  let qb_rst=-999
+  let offhs_rst=-999
+  meas tran q_set     FIND q_d   AT=29u
+  meas tran qb_set    FIND qb_d  AT=29u
+  meas tran onhs_set  FIND onhs_d  AT=29u
+  meas tran q_rst     FIND q_d   AT=39u
+  meas tran qb_rst    FIND qb_d  AT=39u
+  meas tran offhs_rst FIND offhs_d AT=39u
+  echo "RESULT state=tran tend=$&tend s5_pre=$&s5_pre s6_pre=$&s6_pre s9_pre=$&s9_pre s12_pre=$&s12_pre"
+  echo "RESULT state=tran t_on_hs=$&t_on_hs q_set=$&q_set qb_set=$&qb_set onhs_set=$&onhs_set"
+  echo "RESULT state=tran q_rst=$&q_rst qb_rst=$&qb_rst offhs_rst=$&offhs_rst"
 .endc
 .end

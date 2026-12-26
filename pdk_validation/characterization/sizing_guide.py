@@ -191,5 +191,5 @@ if __name__=="__main__":
         print("BSIM3 sizing:")
         r=run(BSIM, False, [1e-6,10e-6,100e-6])
     out=HERE/"results"/f"sizing_{which}.json"
-    out.write_text(json.dumps(r,indent=1))
+    out.write_text(json.dumps(r,indent=1), encoding="utf-8", newline="\n")
     print("->",out)

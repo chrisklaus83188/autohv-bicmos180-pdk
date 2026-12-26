@@ -11,7 +11,7 @@ separately under [`../handoffs/`](../handoffs/).
 | # | Item | Devices | Impact | Reproducer |
 |---|------|---------|--------|------------|
 | 1 | [HV DMOS are subthreshold at analog (µA) currents](HANDOFF_dmos200_subthreshold_analog.md) | `NDMOS200V`, `PDMOS200V` | `kp` is a power-FET value, so the devices sit in subthreshold below ~mA. A current mirror at a µA budget hits max gm/I, amplifying ~2 mV Vth mismatch into a ~400 mV (1σ) trip shift — unusable as a precision analog mirror. | Self-biased diode sweep in the doc (§Reproducer) |
-| 2 | [Fast HV transients micro-step into timeouts above ~100 V](HANDOFF_dynamic_transient_microstepping.md) | `NDMOS200V`, `PDMOS200V` | With ≥1 floating HV LDMOS front-end, a fast edge / slew drives the timestep toward zero above ~120 V and never completes. DC and quasi-static transients are fine (the `Rcond` fix handled those). | [`repro_slew_vin{100,200}.cir`](../../repro_slew_vin100.cir), [`repro_delay_vin{100,200}.cir`](../../repro_delay_vin100.cir) at repo root |
+| 2 | [Fast HV transients micro-step into timeouts above ~100 V](HANDOFF_dynamic_transient_microstepping.md) — **resolved 2026-12-26** | `NDMOS200V`, `PDMOS200V` | Root cause was the wrappers' 1e-6 Ω `Rdrift` floor, not the junction caps: see note 2 and D-2026-12-26-1. All four reproducers now complete. | [`repro_slew_vin{100,200}.cir`](../../repro_slew_vin100.cir), [`repro_delay_vin{100,200}.cir`](../../repro_delay_vin100.cir) at repo root |
 | 3 | [Monte Carlo: seeding traps, `M` does not reduce mismatch, eval-task notes](HANDOFF_monte_carlo.md) | all MOS wrappers | MC works on ngspice-45, but `set rndseed` does not pin draws and a fixed `.option seed` freezes an in-deck loop. `AUM2` omits `M`, so device arrays get no matching benefit. | [`circuits/mc_mismatch_check/`](../../circuits/mc_mismatch_check/) |
 | 4 | [MC realism program (v2.3-stats)](HANDOFF_mc_realism_brief.md) | all statistical wrappers | Structural MC overhaul: `M`/`NF`/`NS`, 1σ convention, independent z-knobs, external driver, process stat model derived from the corners. Brief amended by the [rulings](HANDOFF_mc_realism_rulings.md) after the [pre-start review](HANDOFF_mc_realism_review.md); in progress on branch `mc-realism`. | [Phase 0 results](HANDOFF_mc_realism_phase0.md) |
 
@@ -26,18 +26,16 @@ inversion at µA, confirm the family is power-only and add a separate HV analog
 device, or document the intended analog operating current. Needs a maintainer
 decision before any model-card change.
 
-### 2 — Fast-transient micro-stepping (open investigation)
+### 2 — Fast-transient micro-stepping (resolved 2026-12-26, D-2026-12-26-1)
 
-Likely the interaction of the VDMOS nonlinear junction caps (Cgd/Cds) with the
-floating high-impedance internal mirror/cascode nodes when the drain swings fast
-at high Vds — the same node structure `Rcond` conditioned for DC, now stressed
-dynamically. The reporting task exhausted the testbench/tolerance/option space
-(documented in the handoff) without a fix. Open question: can the model (cap
-formulation, internal conditioning, charge smoothing, or a transient-friendly
-macromodel) take a fast 150–200 V drain transient with several floating
-instances without the timestep collapsing — or is it inherent? The four
-`repro_*.cir` decks at the repo root are the standalone reproducers (the
-100 V / 200 V pairs are identical except VIN level).
+Not the junction caps. Below `L_REF` the 200 V wrappers' `Rdrift d dd` element sat at
+its 1e-6 Ω floor, a 1e6 S conductance in series with the drain. At a 200 V node,
+double-precision rounding of the node voltage (~5e-14 V) times 1e6 S is ~50 nA of
+current error that Newton cannot remove, so any floating, high-impedance node near the
+rail failed to converge. The 2026-06 `Rcond` shunts only stiffened those nodes enough to
+hide it. With the floor at 1e-4 of the drift R, all four `repro_*.cir` decks complete
+(260–500 s on a loaded machine, unchanged between `Rcond` = 1e9 and 1e12) where every
+earlier library timed out at 600 s. The removal test is in D-2026-12-26-1.
 
 ### 3 — Monte Carlo setup (open improvements)
 

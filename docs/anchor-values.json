@@ -4275,15 +4275,15 @@
  "_known_artifacts": {
   "note": "Deliberate model artifacts. Phase 2 must NOT file these as bugs. Each entry gives its magnitude and the measurements it corrupts.",
   "Rcond_gate_leakage": {
-   "where": "all 13 VDMOS subckts: Rcond g_int s 1e9 (1e6 until D-2026-12-22-14)",
-   "magnitude": "1.8 nA at Vgs=1.8 V; 5.0 nA at 5 V; 12.0 nA at 12 V (was 1.8/5.0/12.0 uA at 1e6)",
-   "physical_truth": "a real MOS gate draws tunnelling current only, below 1 pA/um^2 at tox above 20nm, so the artifact is ~3 orders too large (was ~6 at 1e6)",
+   "where": "all 13 VDMOS subckts: Rcond g_int s 1e12 (1e6 until D-2026-12-22-14, 1e9 until D-2026-12-26-1)",
+   "magnitude": "1.8 pA at Vgs=1.8 V; 5.0 pA at 5 V; 12.0 pA at 12 V (was nA at 1e9, uA at 1e6)",
+   "physical_truth": "a real MOS gate draws tunnelling current only, below 1 pA/um^2 at tox above 20nm; at 1e12 (the SPICE gmin convention) the artifact is at or below that level",
    "corrupts": [
     "VDMOS gate-drive static current at the nA level",
     "nA-level Iq or standby-current measurements on an HV gate node",
     "gate nodes driven through more than ~10 Mohm"
    ],
-   "why_present": "fixes the multi-instance floating-mirror singular matrix (inventory 3, commits 4b05308 / 454959e). At 1e6 it took ~1.3 uA per gate from a uA mirror reference (a 10 uA DMOS mirror with three gates mirrored 6.55 uA); 1e9 keeps the OP fix (4-front-end test converges) and multi_mirror_floating TRAN_OK (D-2026-12-22-14)",
+   "why_present": "historically the fix for the multi-instance floating-mirror singular matrix (inventory 3, commits 4b05308 / 454959e). D-2026-12-26-1 found the real cause, the 1e-6 ohm RDRIFT floor on the 200 V pair, and fixed it; every case converges with Rcond at 1e9, 1e12 or 1e15. Rcond stays at the gmin convention as a harmless DC anchor for floating gates.",
    "tag": "model"
   },
   "Rgmin_gate_shunt": {

@@ -216,7 +216,7 @@ does not.
 
 | artifact | magnitude | corrupts | why it is there |
 |---|---|---|---|
-| **`Rcond g_int s 1e9`** (13 VDMOS; 1e6 until D-2026-12-22-14) | **1.8 nA @1.8 V · 5.0 nA @5 V · 12.0 nA @12 V** — ~3 orders above a real gate (was µA at 1e6) | nA-level gate current and Iq on an HV gate node; gate nodes driven through more than ~10 MΩ | fixes the multi-instance floating-mirror singular matrix (`4b05308`, `454959e`); raised to 1e9 because 1e6 took ~1.3 µA per gate from µA mirror references |
+| **`Rcond g_int s 1e12`** (13 VDMOS; 1e6 until D-2026-12-22-14, 1e9 until D-2026-12-26-1) | **1.8 pA @1.8 V · 5.0 pA @5 V · 12.0 pA @12 V**, the SPICE gmin convention (was nA at 1e9, µA at 1e6) | pA-level gate current on an HV gate node | historically the floating-mirror singular-matrix fix (`4b05308`, `454959e`); the real cause was the 1e-6 Ω `RDRIFT` floor (D-2026-12-26-1), so it is now only a DC anchor for floating gates |
 | `Rgmin g g_int 1e9` (13 VDMOS) | 1.8 nA @1.8 V, 5.0 nA @5 V | nothing measurable | fixes the cascoded-LDMOS singular matrix at MM_ON=0 (`0ceabc3`) |
 | self-heating scope (SH_ON=1) | Vth feedback only | thermal runaway; Rdson vs T under self-heating; inter-device coupling (absent) | documented first-cut limitation |
 | `B_pdiss` includes `Rdrift` (200 V pair) | power uses `V(d,s)`, which spans the external drift resistor | junction temperature on the 200 V parts, overestimated | artifact of the `Rdrift` wrapper construction |

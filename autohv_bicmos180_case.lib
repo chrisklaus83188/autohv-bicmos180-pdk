@@ -224,7 +224,7 @@ RGATE g gi {RG}
 .param Cth=1e-06     ; J/K: thermal capacitance
 Vshift g g_int DC {DVTH_MM}
 Rgmin  g g_int 1e9   ; gmin shunt: breaks the singular matrix when MM_ON=0 (DVTH_MM=0V) for cascoded LDMOS
-Rcond  g_int s 1e9   ; DC path g_int->s (multi-instance floating-mirror singularity, HANDOFF_dmos200_vshift_multiinstance_REPLY); 1e9 not 1e6: 1e6 drew Vgs/1Meg ~1.3 uA of gate current per device
+Rcond  g_int s 1e12  ; gate DC leak at the SPICE gmin convention (1e-12 S): ~1 pA/V. Not a convergence aid since D-2026-12-26-1 (the 'floating-mirror singularity' was the 1e-6 ohm RDRIFT floor)
 .if (SH_ON==1)
 * Self-heating ON (item #3): Vth shift + Pdiss-to-TJ thermal network.
 B_thvth g_int g_th V={TC_VTO_NDMOS20V*V(TJ)}
@@ -247,7 +247,7 @@ M0 d g_int s NDMOS20V_INT m={mtot}
 .param Cth=1e-06     ; J/K: thermal capacitance
 Vshift g g_int DC {DVTH_MM}
 Rgmin  g g_int 1e9   ; gmin shunt: breaks the singular matrix when MM_ON=0 (DVTH_MM=0V) for cascoded LDMOS
-Rcond  g_int s 1e9   ; DC path g_int->s (multi-instance floating-mirror singularity, HANDOFF_dmos200_vshift_multiinstance_REPLY); 1e9 not 1e6: 1e6 drew Vgs/1Meg ~1.3 uA of gate current per device
+Rcond  g_int s 1e12  ; gate DC leak at the SPICE gmin convention (1e-12 S): ~1 pA/V. Not a convergence aid since D-2026-12-26-1 (the 'floating-mirror singularity' was the 1e-6 ohm RDRIFT floor)
 .if (SH_ON==1)
 * Self-heating ON (item #3): Vth shift + Pdiss-to-TJ thermal network.
 B_thvth g_int g_th V={TC_VTO_PDMOS20V*V(TJ)}
@@ -270,7 +270,7 @@ M0 d g_int s PDMOS20V_INT m={mtot}
 .param Cth=2e-06     ; J/K: thermal capacitance
 Vshift g g_int DC {DVTH_MM}
 Rgmin  g g_int 1e9   ; gmin shunt: breaks the singular matrix when MM_ON=0 (DVTH_MM=0V) for cascoded LDMOS
-Rcond  g_int s 1e9   ; DC path g_int->s (multi-instance floating-mirror singularity, HANDOFF_dmos200_vshift_multiinstance_REPLY); 1e9 not 1e6: 1e6 drew Vgs/1Meg ~1.3 uA of gate current per device
+Rcond  g_int s 1e12  ; gate DC leak at the SPICE gmin convention (1e-12 S): ~1 pA/V. Not a convergence aid since D-2026-12-26-1 (the 'floating-mirror singularity' was the 1e-6 ohm RDRIFT floor)
 .if (SH_ON==1)
 * Self-heating ON (item #3): Vth shift + Pdiss-to-TJ thermal network.
 B_thvth g_int g_th V={TC_VTO_NDMOS60V*V(TJ)}
@@ -293,7 +293,7 @@ M0 d g_int s NDMOS60V_INT m={mtot}
 .param Cth=2e-06     ; J/K: thermal capacitance
 Vshift g g_int DC {DVTH_MM}
 Rgmin  g g_int 1e9   ; gmin shunt: breaks the singular matrix when MM_ON=0 (DVTH_MM=0V) for cascoded LDMOS
-Rcond  g_int s 1e9   ; DC path g_int->s (multi-instance floating-mirror singularity, HANDOFF_dmos200_vshift_multiinstance_REPLY); 1e9 not 1e6: 1e6 drew Vgs/1Meg ~1.3 uA of gate current per device
+Rcond  g_int s 1e12  ; gate DC leak at the SPICE gmin convention (1e-12 S): ~1 pA/V. Not a convergence aid since D-2026-12-26-1 (the 'floating-mirror singularity' was the 1e-6 ohm RDRIFT floor)
 .if (SH_ON==1)
 * Self-heating ON (item #3): Vth shift + Pdiss-to-TJ thermal network.
 B_thvth g_int g_th V={TC_VTO_PDMOS60V*V(TJ)}
@@ -316,7 +316,7 @@ M0 d g_int s PDMOS60V_INT m={mtot}
 .param Cth=4e-06     ; J/K: thermal capacitance
 Vshift g g_int DC {DVTH_MM}
 Rgmin  g g_int 1e9   ; gmin shunt: breaks the singular matrix when MM_ON=0 (DVTH_MM=0V) for cascoded LDMOS
-Rcond  g_int s 1e9   ; DC path g_int->s (multi-instance floating-mirror singularity, HANDOFF_dmos200_vshift_multiinstance_REPLY); 1e9 not 1e6: 1e6 drew Vgs/1Meg ~1.3 uA of gate current per device
+Rcond  g_int s 1e12  ; gate DC leak at the SPICE gmin convention (1e-12 S): ~1 pA/V. Not a convergence aid since D-2026-12-26-1 (the 'floating-mirror singularity' was the 1e-6 ohm RDRIFT floor)
 .if (SH_ON==1)
 * Self-heating ON (item #3): Vth shift + Pdiss-to-TJ thermal network.
 B_thvth g_int g_th V={TC_VTO_NDMOS120V*V(TJ)}
@@ -339,7 +339,7 @@ M0 d g_int s NDMOS120V_INT m={mtot}
 .param Cth=4e-06     ; J/K: thermal capacitance
 Vshift g g_int DC {DVTH_MM}
 Rgmin  g g_int 1e9   ; gmin shunt: breaks the singular matrix when MM_ON=0 (DVTH_MM=0V) for cascoded LDMOS
-Rcond  g_int s 1e9   ; DC path g_int->s (multi-instance floating-mirror singularity, HANDOFF_dmos200_vshift_multiinstance_REPLY); 1e9 not 1e6: 1e6 drew Vgs/1Meg ~1.3 uA of gate current per device
+Rcond  g_int s 1e12  ; gate DC leak at the SPICE gmin convention (1e-12 S): ~1 pA/V. Not a convergence aid since D-2026-12-26-1 (the 'floating-mirror singularity' was the 1e-6 ohm RDRIFT floor)
 .if (SH_ON==1)
 * Self-heating ON (item #3): Vth shift + Pdiss-to-TJ thermal network.
 B_thvth g_int g_th V={TC_VTO_PDMOS120V*V(TJ)}
@@ -362,7 +362,7 @@ M0 d g_int s PDMOS120V_INT m={mtot}
 .param Cth=1.5e-06     ; J/K: thermal capacitance
 Vshift g g_int DC {DVTH_MM}
 Rgmin  g g_int 1e9   ; gmin shunt: breaks the singular matrix when MM_ON=0 (DVTH_MM=0V) for cascoded LDMOS
-Rcond  g_int s 1e9   ; DC path g_int->s (multi-instance floating-mirror singularity, HANDOFF_dmos200_vshift_multiinstance_REPLY); 1e9 not 1e6: 1e6 drew Vgs/1Meg ~1.3 uA of gate current per device
+Rcond  g_int s 1e12  ; gate DC leak at the SPICE gmin convention (1e-12 S): ~1 pA/V. Not a convergence aid since D-2026-12-26-1 (the 'floating-mirror singularity' was the 1e-6 ohm RDRIFT floor)
 .if (SH_ON==1)
 * Self-heating ON (item #3): Vth shift + Pdiss-to-TJ thermal network.
 B_thvth g_int g_th V={TC_VTO_NDMOS40V*V(TJ)}
@@ -385,7 +385,7 @@ M0 d g_int s NDMOS40V_INT m={mtot}
 .param Cth=1.5e-06     ; J/K: thermal capacitance
 Vshift g g_int DC {DVTH_MM}
 Rgmin  g g_int 1e9   ; gmin shunt: breaks the singular matrix when MM_ON=0 (DVTH_MM=0V) for cascoded LDMOS
-Rcond  g_int s 1e9   ; DC path g_int->s (multi-instance floating-mirror singularity, HANDOFF_dmos200_vshift_multiinstance_REPLY); 1e9 not 1e6: 1e6 drew Vgs/1Meg ~1.3 uA of gate current per device
+Rcond  g_int s 1e12  ; gate DC leak at the SPICE gmin convention (1e-12 S): ~1 pA/V. Not a convergence aid since D-2026-12-26-1 (the 'floating-mirror singularity' was the 1e-6 ohm RDRIFT floor)
 .if (SH_ON==1)
 * Self-heating ON (item #3): Vth shift + Pdiss-to-TJ thermal network.
 B_thvth g_int g_th V={TC_VTO_PDMOS40V*V(TJ)}
@@ -408,7 +408,7 @@ M0 d g_int s PDMOS40V_INT m={mtot}
 .param Cth=3e-06     ; J/K: thermal capacitance
 Vshift g g_int DC {DVTH_MM}
 Rgmin  g g_int 1e9   ; gmin shunt: breaks the singular matrix when MM_ON=0 (DVTH_MM=0V) for cascoded LDMOS
-Rcond  g_int s 1e9   ; DC path g_int->s (multi-instance floating-mirror singularity, HANDOFF_dmos200_vshift_multiinstance_REPLY); 1e9 not 1e6: 1e6 drew Vgs/1Meg ~1.3 uA of gate current per device
+Rcond  g_int s 1e12  ; gate DC leak at the SPICE gmin convention (1e-12 S): ~1 pA/V. Not a convergence aid since D-2026-12-26-1 (the 'floating-mirror singularity' was the 1e-6 ohm RDRIFT floor)
 .if (SH_ON==1)
 * Self-heating ON (item #3): Vth shift + Pdiss-to-TJ thermal network.
 B_thvth g_int g_th V={TC_VTO_NDMOS80V*V(TJ)}
@@ -431,7 +431,7 @@ M0 d g_int s NDMOS80V_INT m={mtot}
 .param Cth=3e-06     ; J/K: thermal capacitance
 Vshift g g_int DC {DVTH_MM}
 Rgmin  g g_int 1e9   ; gmin shunt: breaks the singular matrix when MM_ON=0 (DVTH_MM=0V) for cascoded LDMOS
-Rcond  g_int s 1e9   ; DC path g_int->s (multi-instance floating-mirror singularity, HANDOFF_dmos200_vshift_multiinstance_REPLY); 1e9 not 1e6: 1e6 drew Vgs/1Meg ~1.3 uA of gate current per device
+Rcond  g_int s 1e12  ; gate DC leak at the SPICE gmin convention (1e-12 S): ~1 pA/V. Not a convergence aid since D-2026-12-26-1 (the 'floating-mirror singularity' was the 1e-6 ohm RDRIFT floor)
 .if (SH_ON==1)
 * Self-heating ON (item #3): Vth shift + Pdiss-to-TJ thermal network.
 B_thvth g_int g_th V={TC_VTO_PDMOS80V*V(TJ)}
@@ -454,12 +454,12 @@ M0 d g_int s PDMOS80V_INT m={mtot}
 .param Leff={max(L,L_MIN)}
 .param mtot={(W/W_REF)*M}
 .param DVTH_MM={MM_ON*AGAUSS(0, 0.011, 1)/sqrt(max(mtot,1e-6)) + Z_VT*0.011/sqrt(max(mtot,1e-6))}
-.param RDRIFT={max(3018.5*(Leff/L_REF-1)/mtot, 1e-6)}
+.param RDRIFT={3018.5/mtot*max(Leff/L_REF-1, 1e-4)}   ; floor 1e-4 of the L_REF drift R, not 1e-6 ohm: a 1e6 S element at a 200 V node leaves ~50 nA of KCL rounding noise (D-2026-12-26-1)
 .param Rth=80        ; K/W: thermal R, default for 200V class (override per-instance)
 .param Cth=5e-06     ; J/K: thermal capacitance
 Vshift g g_int DC {DVTH_MM}
 Rgmin  g g_int 1e9   ; gmin shunt: breaks the singular matrix when MM_ON=0 (DVTH_MM=0V) for cascoded LDMOS
-Rcond  g_int s 1e9   ; DC path g_int->s (multi-instance floating-mirror singularity, HANDOFF_dmos200_vshift_multiinstance_REPLY); 1e9 not 1e6: 1e6 drew Vgs/1Meg ~1.3 uA of gate current per device
+Rcond  g_int s 1e12  ; gate DC leak at the SPICE gmin convention (1e-12 S): ~1 pA/V. Not a convergence aid since D-2026-12-26-1 (the 'floating-mirror singularity' was the 1e-6 ohm RDRIFT floor)
 Rdrift d dd {RDRIFT}
 .if (SH_ON==1)
 * Self-heating ON (item #3): Vth shift + Pdiss-to-TJ thermal network.
@@ -485,12 +485,12 @@ M0 dd g_int s NDMOS200V_INT m={mtot}
 .param Leff={max(L,L_MIN)}
 .param mtot={(W/W_REF)*M}
 .param DVTH_MM={MM_ON*AGAUSS(0, 0.011, 1)/sqrt(max(mtot,1e-6)) + Z_VT*0.011/sqrt(max(mtot,1e-6))}
-.param RDRIFT={max(9302.1*(Leff/L_REF-1)/mtot, 1e-6)}
+.param RDRIFT={9302.1/mtot*max(Leff/L_REF-1, 1e-4)}   ; floor 1e-4 of the L_REF drift R, not 1e-6 ohm: a 1e6 S element at a 200 V node leaves ~50 nA of KCL rounding noise (D-2026-12-26-1)
 .param Rth=80        ; K/W: thermal R, default for 200V class (override per-instance)
 .param Cth=5e-06     ; J/K: thermal capacitance
 Vshift g g_int DC {DVTH_MM}
 Rgmin  g g_int 1e9   ; gmin shunt: breaks the singular matrix when MM_ON=0 (DVTH_MM=0V) for cascoded LDMOS
-Rcond  g_int s 1e9   ; DC path g_int->s (multi-instance floating-mirror singularity, HANDOFF_dmos200_vshift_multiinstance_REPLY); 1e9 not 1e6: 1e6 drew Vgs/1Meg ~1.3 uA of gate current per device
+Rcond  g_int s 1e12  ; gate DC leak at the SPICE gmin convention (1e-12 S): ~1 pA/V. Not a convergence aid since D-2026-12-26-1 (the 'floating-mirror singularity' was the 1e-6 ohm RDRIFT floor)
 Rdrift d dd {RDRIFT}
 .if (SH_ON==1)
 * Self-heating ON (item #3): Vth shift + Pdiss-to-TJ thermal network.
@@ -514,7 +514,7 @@ M0 dd g_int s PDMOS200V_INT m={mtot}
 .param Cth=1e-06     ; J/K: thermal capacitance
 Vshift g g_int DC {DVTH_MM}
 Rgmin  g g_int 1e9   ; gmin shunt: breaks the singular matrix when MM_ON=0 (DVTH_MM=0V) for cascoded LDMOS
-Rcond  g_int s 1e9   ; DC path g_int->s (multi-instance floating-mirror singularity, HANDOFF_dmos200_vshift_multiinstance_REPLY); 1e9 not 1e6: 1e6 drew Vgs/1Meg ~1.3 uA of gate current per device
+Rcond  g_int s 1e12  ; gate DC leak at the SPICE gmin convention (1e-12 S): ~1 pA/V. Not a convergence aid since D-2026-12-26-1 (the 'floating-mirror singularity' was the 1e-6 ohm RDRIFT floor)
 .if (SH_ON==1)
 * Self-heating ON (item #3): Vth shift + Pdiss-to-TJ thermal network.
 B_thvth g_int g_th V={TC_VTO_DNMOS20V*V(TJ)}

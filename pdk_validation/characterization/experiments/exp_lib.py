@@ -32,10 +32,12 @@ decks instantiate that card DIRECTLY as a raw VDMOS device, bypassing the subckt
 wrapper. At the reference cell this is exactly equivalent to the wrapper, and
 `wrapper_equivalence_check()` proves it per experiment rather than asserting it:
 with W = W_REF and L = L_REF the wrapper contributes only `mtot = 1`,
-`RDRIFT = max(1.2*(L/L_REF-1)/mtot, 1e-6) = 1e-6 ohm` in series with the drain,
+`RDRIFT` at its floor in series with the drain (1e-4 of the L_REF drift R on the
+200 V pair since D-2026-12-26-1, 0.30 / 0.93 ohm at m = 1; none on the other classes),
 `DVTH_MM = 0` at MM_ON=0 (so `Vshift` is a 0 V short), and `Rgmin` 1e9 / `Rcond`
-1e6 which sit gate-to-source and carry no drain current. The check runs the
-stock card both ways and reports the Id ratio, which must be 1 to within 1e-6.
+1e12 which sit gate-to-source and carry no drain current. The check runs the
+stock card both ways and reports the Id ratio, which must be 1 to within 1e-4: the
+RDRIFT floor's stated bound on on-resistance (3.4e-5 measured on NDMOS200V).
 
 Sign handling
 -------------
@@ -439,10 +441,10 @@ def wrapper_equivalence_check(dev: str, subdir: str) -> dict:
         "device": dev, "bias": {"vov_V": 4.0, "vds_V": p * vds},
         "id_via_wrapper_A": i_w, "id_via_raw_instance_A": i_r,
         "ratio_raw_over_wrapper": ratio,
-        "agrees": bool(abs(ratio - 1.0) < 1e-6),
+        "agrees": bool(abs(ratio - 1.0) < 1e-4),
         "decks": {"wrapper": dw, "raw": dr},
         "note": ("At W = W_REF and L = L_REF the wrapper adds only mtot=1, a "
-                 "1e-6 ohm RDRIFT, a 0 V Vshift (MM_ON=0) and the gate-side "
+                 "RDRIFT floor (<= 1e-4 of Ron), a 0 V Vshift (MM_ON=0) and the gate-side "
                  "Rgmin/Rcond shunts, which carry no drain current. A ratio of "
                  "1 confirms the raw-instance bypass changes nothing, so any "
                  "difference seen later is the forced parameter and not the "

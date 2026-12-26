@@ -9,7 +9,159 @@ Each entry: the decision, the evidence, and what it replaces. Newest first.
 
 ---
 
+## D-2026-12-26-2 — 200 V level shifter: v2 results were artifacts; two design gaps; regenerated as designed
+
+**Finding.** With the PDK fix (D-2026-12-26-1) the level shifter simulates, and the results
+show the v2 numbers were simulation artifacts. Both v2 results came from the 1 MΩ `Rcond`:
+
+- **v2 set/reset:** the low latch side sat at SW − 0.04 V only because `Rcond` (1 MΩ)
+  tied Q/QB to SW. Nothing in the circuit holds Q/QB at or above SW.
+  - The PDMOS200V drain-source leakage pulls the low side toward the grounded leg:
+    SW − 1.2 V at `Rcond` = 3e7, −33 V at 1e9, −196 V at 1e12.
+  - At −196 V the 5 V PMOS gates on Q/QB see about 200 V.
+- **v2 idle (Q ≈ QB ≈ 210.65 V, 691 µA):** this was the unstable balanced solution with
+  current through both sides, not a held state. Idle has two latched solutions besides it.
+  The OP deck now seeds the reset state with `.nodeset`, documented in the deck.
+- **Transient:** it now runs through the 0 → 200 V ramp and the set edge. ON_HS rises
+  43 ns after ON (v2 died at 0.50 µs). It then aborts at 20.77 µs, while nothing is
+  switching.
+  - **Cause:** just before the edge (committed run, as designed), the HV-cascode
+    sources, which are also 5 V NMOS drains, sit at S5 = 31.3 V, S6 = 23.5 V and
+    S9 = S12 = 62.0 V. With ON = OFF = 0 both legs are
+    off, so the ramp couples charge onto them through the DMOS capacitances (and `rds`
+    leakage), and nothing discharges them.
+  - **Model gap:** the BSIM3 5 V cards model no junction breakdown, so nothing limits
+    those nodes.
+  - **Not a DMOS term:** removing each 200 V DMOS term in turn (`rq`, `mtriode`,
+    `ksubthres`, `bv`, `rds`, `theta`, flat Cgd, `tt`, `cjo`, `rg`) leaves the abort at
+    20.7–20.9 µs; only the reported node wanders. With `rds` removed the legs still float
+    to 23–45 V.
+
+**Scratch clamp test.** A Zener from SW (anode) to Q and to QB. DZ_24V conducts only
+forward within the 12 V bootstrap supply. It holds the low side at SW − 0.44 V (idle)
+and −0.50 V (set/reset), with 12–22 nA standing bootstrap current, in all three states, at
+every `Rcond` from 1e9 to 1e15. DZ_12V is wrong for this: its 12 V breakdown conducts
+48.5 µA against the high side.
+
+**Decision.**
+- Regenerate as designed: no clamp, no circuit change. The harness now computes its
+  verdicts from the runs:
+  - OP **FAIL**: the low latch level is not at SW.
+  - Transient: records the abort, the leg voltages, and the set delay.
+- The redesign items (Q/QB clamp to SW; a DC path or clamp for the level-shift legs) are
+  listed in the report. Changing the circuit is left to Chris.
+- Harness fixes:
+  - `t_on_hs` triggered on an absolute 206 V, which ON_HS can cross during the ramp.
+    It now uses V(ON_HS,SW) after 19.9 µs.
+  - The transient result lines carried no `state`, so the harness could never mark the
+    transient converged.
+  - Every transient measure now has a sentinel, so an abort reports what was reached
+    instead of an ngspice error.
+
+**Open model question (Chris).** `rds` is an initial-commit ladder with no anchor or
+documented source: 1e9 Ω per 10 µm cell at 20 V up to 2e10 at 200 V, i.e. 1–2 nA/µm
+at rated voltage. An integrated LDMOS at room temperature leaks on the order of
+pA/µm, through a junction whose current is nearly flat with voltage, not linear. Changing
+it alters what the PDK models, so it is not done here.
+
+## D-2026-12-26-1 — 200 V DMOS: the 1e-6 Ω `Rdrift` floor was the convergence failure; `Rcond` → 1e12
+
+**Finding.** The 200 V wrappers put `Rdrift d dd {RDRIFT}` in series with the drain, with
+`RDRIFT = max(K·(Leff/L_REF − 1)/mtot, 1e-6)`. At or below `L_REF` = 8 µm, which includes
+the default L = 5.4 µm and every 200 V device in the circuits, the element sat at 1e-6 Ω,
+or 1e6 S. Double-precision rounding of a 200 V node voltage is about 5e-14 V. Times 1e6 S,
+that leaves about 50 nA of current error that Newton cannot remove, so any floating,
+high-impedance node near the rail failed to converge. Every 200 V failure on record traces
+to it:
+
+- the June "`vshift#branch` singular matrix" in multi-instance floating mirrors. That
+  handoff's own boundary fits: 10 MΩ pull-down failed, 100 kΩ converged.
+- the fast-transient micro-stepping (backlog item 2), and the four `repro_*.cir` decks.
+- the floating-mirror soft-start transient, written off in July as a numerical limit.
+- the 200 V level shifter's OP (D-2026-12-23-5).
+
+`Rcond` (2026-06, 1e7 → 1e6 → 1e9) only stiffened those nodes enough to hide it, at the
+cost of the gate leak D-2026-12-22-14 found.
+
+**Removal test** (`Rcond` = 1e9, scratch copies of the case lib, 150 s per case). The level
+shifter ran three states, with and without an output clamp, plus a 1 µA PDMOS200V mirror:
+
+| variant | converged |
+|---|---|
+| as shipped | 1 of 7 |
+| `Rdrift` replaced by a short | **7 of 7, each < 1 s** |
+| `rds` removed | 5 of 7 |
+| `rq` removed | 5 of 7 |
+| `mtriode`, `ksubthres`, `bv`, `theta` removed | 1 of 7 or worse |
+
+Solver options at the shipped library did not fix it: `gmin` 1e-10 and 1e-9, `gminsteps`,
+source stepping, `itl1`, `optran`, `rshunt`, and `.nodeset`. Sweeping `Rcond` from 1e6 to
+1e12 converged at no single value for all three states. A plain 3-device PDMOS200V mirror
+at 1 µA failed at 1e9 and converged at 3e8 and 1e12.
+
+**Decision.**
+- **Floor:** `RDRIFT = K/mtot·max(Leff/L_REF − 1, 1e-4)`, i.e. 1e-4 of the L_REF drift R
+  (0.30 Ω/m NDMOS200V, 0.93 Ω/m PDMOS200V). On-resistance moves by 1e-4. The floor scales
+  with 1/m, the same as the device current, so the ratio of rounding error to signal
+  current is size-independent.
+- **`Rcond`:** 1e9 → 1e12 in all 13 DMOS wrappers, the SPICE `gmin` convention (1e-12 S).
+  It is no longer a convergence aid. Gate leak becomes ~1 pA/V (5.0 pA at 5 V, was 5.0 nA).
+  With the floor fixed, every case above converges at 1e9, 1e12 and 1e15 alike.
+- Mirror cost of each `Rcond` value, 10 µm NDMOS200V, outputs at V_ds = 10 V, relative
+  to 1e12, at 10 µA / 1 µA (swept on the pre-fix floor):
+  - 1e6: −39 % / collapses to 2 nA
+  - 3e7: −1.3 % / −12 %
+  - 1e8: −0.4 % / −3.6 %
+  - 3e8: −0.14 % / −1.25 %
+  - 1e9: −0.05 % / −0.5 %
+
+**Evidence** (all on the new library unless stated).
+- Level shifter OP: all three states converge in ≤ 1 s at every `Rcond` from 1e9 to 1e15.
+- `repro_{slew,delay}_vin{100,200}.cir`: all four complete (260–500 s on a loaded machine).
+  The old library times out at 600 s at both 1e9 and 1e12. New-library results at 1e9
+  and 1e12 agree to 4–5 digits.
+- `multi_mirror_floating.cir`: the soft-start transient fails on the old library at the
+  initial timepoint ("trouble with node `v.x_mcascc.vshift#branch`"). It completes in
+  0.3 s on the new one, V(voutA) = 2.633 V, as in D-14. The deck now runs that transient
+  and prints `TRAN_OK` only if all four outputs are defined and on-scale. It used to run
+  only `op` and echo `TRAN_OK` unconditionally.
+- Characterization, 561 measurements, verdicts unchanged except the `Rcond` artifact
+  values:
+  - `rcond_gate_current` 5.0 nA → 5.0 pA in all 13 classes.
+  - 200 V subthreshold moved inside its bands: NDMOS200V swing 97.81 → 96.97 mV/dec and
+    gm/Id ceiling 26.04 → 24.40; PDMOS200V 99.67 → 98.04 and 25.27 → 24.28.
+  - Attributed by removal: the floor alone gives the whole shift, `Rcond` alone gives 0.
+    On the old library, 165 of 351 NDMOS200V Id-Vg points read exactly 0 A, and PDMOS200V
+    carried a 10–20 pA offset. The new low-current floor is 5.2 pA, which is `rds` at
+    0.1 V. The new values are the model's own; the old ones were extracted from
+    rounding noise.
+  - The VDMOS family ran in 120 s, against 982 s in the committed run.
+- Regression: transients 13/13 (BSIM3 inverter over its time budget under machine load;
+  A/B on the old library is just as slow), smoke 800/800, corners 76/76, passives 9/9.
+  Preflight, liveness, naming and plausibility all pass.
+
+**Replaces.** The `Rcond` value from D-2026-12-22-14, and the "numerical limit" verdicts
+in CHANGELOG 2026-07-24 and backlog item 2.
+
 ## D-2026-12-23-5 — resistor contact heads lead the chain; the 200 V level shifter is still open
+
+**Correction (2026-12-26).** Two statements below are wrong.
+
+- *"Nothing is modelled differently."* The VCR control moved from the terminal voltage
+  V(p,n) (547ede0 onward) to the body voltage V(ph,n). That is the intended law, per the
+  generator comment, but it changes terminal behaviour: the terminal voltage coefficient
+  is now the card value times the body fraction. Measured `vcr1`, before → after:
+  - RNPLUS 1470 → 1430 ppm/V (card 1500)
+  - RPOLY_LO 50.7 → 49.5 (card 50)
+  - RPPLUS 1777 → 1753 (card 1800)
+  - RNWELL 7994 → 7987 (card 8000)
+  - RPOLY_HI 199.8 → 199.5 (card 200)
+
+  The passive goldens still agree to ≤ 3.8e-5 (`golden_crosscheck`), and no scorecard
+  verdict changed.
+- *The bisect's culprit.* 547ede0 tipped the level shifter over, but the underlying
+  cause was the `Rdrift` floor (D-2026-12-26-1), which leaves the 200 V nodes on a
+  numerical knife-edge that a small change elsewhere could tip either way.
 
 **Finding.** The level shifter's DC operating point at 200 V (`tb_levelshifter_op.cir`)
 converged on v2.2 in 7 s: dynamic gmin stepping failed, then true gmin stepping succeeded.

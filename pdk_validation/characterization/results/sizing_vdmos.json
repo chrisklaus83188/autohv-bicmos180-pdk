@@ -87,7 +87,7 @@
    "1e-05": {
     "W_um": 1.1,
     "Vgs": 1.495,
-    "gm_id": 6.42,
+    "gm_id": 6.43,
     "sigma_dI_pct": 20.19,
     "sigma_at_W_um": 3.0
    },
@@ -114,7 +114,7 @@
    "1e-05": {
     "W_um": 1.1,
     "Vgs": 1.573,
-    "gm_id": 6.45,
+    "gm_id": 6.46,
     "sigma_dI_pct": 19.47,
     "sigma_at_W_um": 3.0
    },
@@ -169,7 +169,7 @@
     "W_um": 2.8,
     "Vgs": 1.384,
     "gm_id": 5.71,
-    "sigma_dI_pct": 12.2,
+    "sigma_dI_pct": 12.19,
     "sigma_at_W_um": 3.0
    },
    "0.0001": {

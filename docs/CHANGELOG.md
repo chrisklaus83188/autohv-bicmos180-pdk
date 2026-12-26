@@ -1,5 +1,46 @@
 ## [unreleased] -- corners set shared variables; process MC through the driver; every declared term reaches its card
 
+### 2026-12-26 -- 200 V DMOS convergence: root cause found and fixed
+
+- **PDK fix: 200 V `Rdrift` floor (D-2026-12-26-1).** At or below `L_REF`, which covers
+  every 200 V device in use, the drain-drift element sat at its 1e-6 Ω floor (1e6 S).
+  At a 200 V node, double-precision rounding times that conductance is ~50 nA of current
+  error that Newton cannot remove. The floor is now 1e-4 of the L_REF drift R
+  (on-resistance moves 1e-4). This one element was behind every 200 V convergence
+  failure on record:
+  - the June `vshift#branch` singularity;
+  - the fast-transient micro-stepping, backlog item 2, now **closed**: all four
+    `repro_*.cir` complete, where every earlier library timed out;
+  - the floating-mirror soft-start transient. `multi_mirror_floating.cir` runs it again,
+    with a value check in place of its unconditional `TRAN_OK`;
+  - the level shifter's operating point: all three states converge in ≤ 1 s.
+- **`Rcond` 1e9 → 1e12, all 13 DMOS wrappers (D-2026-12-26-1).** No longer needed for
+  convergence. 1e12 is the SPICE `gmin` convention: the gate leak drops to ~1 pA/V
+  (`rcond_gate_current` 5.0 nA → 5.0 pA). The sizing guide moves in the last digit.
+- **Characterization:** 561 measurements; scorecard verdicts unchanged
+  (hard-fail 24, warn 63, pass 306, the same 6 errors).
+  - 200 V subthreshold values moved inside their bands, e.g. NDMOS200V swing
+    97.81 → 96.97 mV/dec. Attributed to the floor alone: the old library read exactly 0 A
+    on 165 of 351 Id-Vg points.
+  - The VDMOS family runs in 120 s, against 982 s.
+- **Acceptance regenerated:** B1–B11, 133 gated rows, 0 FAIL. B3/B4 labels now state the
+  grounded `K3`/`W0`.
+- **200 V level shifter regenerated as designed (D-2026-12-26-2).** Its v2 results were
+  artifacts of the 1 MΩ `Rcond`:
+  - The low latch side was held at SW only by `Rcond`. Without it, Q falls to
+    SW − 196 V. The OP now reports **FAIL**.
+  - The v2 "idle" row was the unstable balanced point. The deck now seeds a latched state.
+  - The transient runs through the 200 V ramp and the set edge (43 ns), then aborts at
+    20.77 µs. The level-shift legs, which are 5 V NMOS drains, float to 23–62 V with
+    nothing to discharge them.
+  - Report verdicts and numbers are now computed from the runs. Redesign items (Q/QB
+    clamp, leg DC path) are listed in the report, and the circuit is unchanged.
+  - Harness fixes: the set-delay measure, transient result parsing, and abort sentinels.
+- **Correction to D-2026-12-23-5.** The resistor head reorder did change terminal
+  behaviour. The VCR law now acts on the body voltage, as intended, so terminal `vcr1` sits
+  below the card by the body fraction: RNPLUS 1470 → 1430 ppm/V, RPOLY_LO 50.7 → 49.5,
+  RPPLUS 1777 → 1753. Verdicts are unchanged; goldens agree to ≤ 3.8e-5.
+
 ### 2026-12-23 -- Phase 7 (part 3): every remaining circuit library re-simulated on v3.0-stats
 
 - **PDK fix: resistor contact heads lead the chain (D-2026-12-23-5).** Since Phase 3d the

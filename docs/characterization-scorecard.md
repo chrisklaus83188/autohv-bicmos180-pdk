@@ -5,8 +5,8 @@ batches have landed; the PDK is measured against the amended, literature-grounde
 (`anchor-values.json` v4.0-phase4-grounded). Diff against the phase-2 baseline in git history.
 
 - ngspice: `ngspice-45 : Circuit level simulation program`
-- generated: 2026-12-23T06:58:56+00:00
-- wall time: 2417.7 s
+- generated: 2026-12-26T14:17:17+00:00
+- wall time: 139.6 s
 - results: `pdk_validation/characterization/results/characterization-results.json`
 - anchors: `docs/anchor-values.json`
 - harness: `python pdk_validation/characterization/run_all.py`
@@ -226,7 +226,7 @@ batches have landed; the PDK is measured against the amended, literature-grounde
 |---|---|---|---|---|---|---|---|
 | DNMOS20V | `cgdmin_per_cell` | 9.102 | fF | 1 – 8.6 | **hard-fail** | 3.14× | `pdk_validation/characterization/decks/vdmos/DNMOS20V_cap_21p6.cir` |
 | DNMOS20V | `body_diode_tt` | 2.000e-08 | s | -- | artifact <br>_anchor _known_artifacts_ |  | `pdk_validation/characterization/decks/vdmos/DNMOS20V_card.cir` |
-| DNMOS20V | `rcond_gate_current` | 5.000e-09 | A | -- | artifact <br>_anchor _known_artifacts_ |  | `pdk_validation/characterization/decks/vdmos/DNMOS20V_rcond.cir` |
+| DNMOS20V | `rcond_gate_current` | 5.000e-12 | A | -- | artifact <br>_anchor _known_artifacts_ |  | `pdk_validation/characterization/decks/vdmos/DNMOS20V_rcond.cir` |
 | DNMOS20V | `bv_corner_FF` | 23.84 | V | -- | no-anchor |  | `pdk_validation/characterization/decks/vdmos/DNMOS20V_bv_FF.cir` |
 | DNMOS20V | `bv_corner_FS` | 23.84 | V | -- | no-anchor |  | `pdk_validation/characterization/decks/vdmos/DNMOS20V_bv_FS.cir` |
 | DNMOS20V | `bv_corner_SF` | 23.84 | V | -- | no-anchor |  | `pdk_validation/characterization/decks/vdmos/DNMOS20V_bv_SF.cir` |
@@ -248,7 +248,7 @@ batches have landed; the PDK is measured against the amended, literature-grounde
 | DNMOS20V | `vto_tempco` | -1.984 | mV/degC | -3 – -1 | pass |  | `pdk_validation/characterization/decks/vdmos/DNMOS20V_vth_150.cir` |
 | NDMOS120V | `theta` | 1.139 | 1/V | 0.05 – 0.3 | **hard-fail** | 7.6× | `pdk_validation/characterization/decks/vdmos/NDMOS120V_theta.cir` |
 | NDMOS120V | `body_diode_tt` | 8.000e-08 | s | -- | artifact <br>_anchor _known_artifacts_ |  | `pdk_validation/characterization/decks/vdmos/NDMOS120V_card.cir` |
-| NDMOS120V | `rcond_gate_current` | 5.000e-09 | A | -- | artifact <br>_anchor _known_artifacts_ |  | `pdk_validation/characterization/decks/vdmos/NDMOS120V_rcond.cir` |
+| NDMOS120V | `rcond_gate_current` | 5.000e-12 | A | -- | artifact <br>_anchor _known_artifacts_ |  | `pdk_validation/characterization/decks/vdmos/NDMOS120V_rcond.cir` |
 | NDMOS120V | `bv_corner_FF` | 134.9 | V | -- | no-anchor |  | `pdk_validation/characterization/decks/vdmos/NDMOS120V_bv_FF.cir` |
 | NDMOS120V | `bv_corner_FS` | 134.9 | V | -- | no-anchor |  | `pdk_validation/characterization/decks/vdmos/NDMOS120V_bv_FS.cir` |
 | NDMOS120V | `bv_corner_SF` | 134.9 | V | -- | no-anchor |  | `pdk_validation/characterization/decks/vdmos/NDMOS120V_bv_SF.cir` |
@@ -271,7 +271,7 @@ batches have landed; the PDK is measured against the amended, literature-grounde
 | NDMOS200V | `theta` | 1.532 | 1/V | 0.05 – 0.3 | **hard-fail** | 10.2× | `pdk_validation/characterization/decks/vdmos/NDMOS200V_theta.cir` |
 | NDMOS200V | `body_diode_tt` | 1.300e-07 | s | -- | artifact <br>_anchor _known_artifacts_ |  | `pdk_validation/characterization/decks/vdmos/NDMOS200V_card.cir` |
 | NDMOS200V | `l_drift_for_bv` | 11.25 | um | -- | artifact <br>_anchor _known_artifacts_ |  | `pdk_validation/characterization/decks/vdmos/NDMOS200V_bv_L8u.cir` |
-| NDMOS200V | `rcond_gate_current` | 5.000e-09 | A | -- | artifact <br>_anchor _known_artifacts_ |  | `pdk_validation/characterization/decks/vdmos/NDMOS200V_rcond.cir` |
+| NDMOS200V | `rcond_gate_current` | 5.000e-12 | A | -- | artifact <br>_anchor _known_artifacts_ |  | `pdk_validation/characterization/decks/vdmos/NDMOS200V_rcond.cir` |
 | NDMOS200V | `bv_corner_FF` | 224.9 | V | -- | no-anchor |  | `pdk_validation/characterization/decks/vdmos/NDMOS200V_bv_FF.cir` |
 | NDMOS200V | `bv_corner_FS` | 224.9 | V | -- | no-anchor |  | `pdk_validation/characterization/decks/vdmos/NDMOS200V_bv_FS.cir` |
 | NDMOS200V | `bv_corner_SF` | 224.9 | V | -- | no-anchor |  | `pdk_validation/characterization/decks/vdmos/NDMOS200V_bv_SF.cir` |
@@ -283,19 +283,19 @@ batches have landed; the PDK is measured against the amended, literature-grounde
 | NDMOS200V | `cgdmin_per_cell` | 8.054 | fF | 1 – 8.6 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS200V_cap_202p5.cir` |
 | NDMOS200V | `cgs_per_cell` | 28.25 | fF | 3.5 – 31 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS200V_cap_0p1.cir` |
 | NDMOS200V | `cjo_per_cell` | 20.74 | fF | 20.4 – 249.9 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS200V_cap_0p1.cir` |
-| NDMOS200V | `gm_over_id_ceiling` | 26.04 | 1/V | 24 – 32 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS200V_subth.cir` |
+| NDMOS200V | `gm_over_id_ceiling` | 24.4 | 1/V | 24 – 32 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS200V_subth.cir` |
 | NDMOS200V | `idsat_density` | 0.1821 | mA/um | 0.1 – 0.4 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS200V_idsat.cir` |
-| NDMOS200V | `rd_tempco` | 9967 | ppm/degC | 8000 – 2e+04 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS200V_ron_150.cir` |
+| NDMOS200V | `rd_tempco` | 9966 | ppm/degC | 8000 – 2e+04 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS200V_ron_150.cir` |
 | NDMOS200V | `ron_times_w` | 4.731e+04 | Ohm.um | 3.3e+04 – 6e+04 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS200V_ron_27.cir` |
 | NDMOS200V | `rsp_specific_ron` | 10.41 | mOhm.cm^2 | 4.95 – 24.75 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS200V_ron_27.cir` |
 | NDMOS200V | `sigma_vth_1sigma_at_wref` | 10.96 | mV | 6.6 – 17.6 | pass |  | `pdk_validation/characterization/decks/vdmos_mc/NDMOS200V_mc.cir` |
-| NDMOS200V | `subthreshold_swing` | 97.81 | mV/dec | 72 – 100 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS200V_subth.cir` |
+| NDMOS200V | `subthreshold_swing` | 96.97 | mV/dec | 72 – 100 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS200V_subth.cir` |
 | NDMOS200V | `va_class` | 948.2 | V | 300 – 1000 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS200V_va_1.cir` |
 | NDMOS200V | `vto_tempco` | -2.684 | mV/degC | -3 – -1 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS200V_vth_150.cir` |
 | NDMOS20V | `cgdmin_per_cell` | 9.164 | fF | 1 – 8.6 | **hard-fail** | 3.16× | `pdk_validation/characterization/decks/vdmos/NDMOS20V_cap_21p6.cir` |
 | NDMOS20V | `idsat_density` | 0.6326 | mA/um | 0.2 – 0.4 | warn | 2.11× | `pdk_validation/characterization/decks/vdmos/NDMOS20V_idsat.cir` |
 | NDMOS20V | `body_diode_tt` | 1.800e-08 | s | -- | artifact <br>_anchor _known_artifacts_ |  | `pdk_validation/characterization/decks/vdmos/NDMOS20V_card.cir` |
-| NDMOS20V | `rcond_gate_current` | 5.000e-09 | A | -- | artifact <br>_anchor _known_artifacts_ |  | `pdk_validation/characterization/decks/vdmos/NDMOS20V_rcond.cir` |
+| NDMOS20V | `rcond_gate_current` | 5.000e-12 | A | -- | artifact <br>_anchor _known_artifacts_ |  | `pdk_validation/characterization/decks/vdmos/NDMOS20V_rcond.cir` |
 | NDMOS20V | `bv_corner_FF` | 23.84 | V | -- | no-anchor |  | `pdk_validation/characterization/decks/vdmos/NDMOS20V_bv_FF.cir` |
 | NDMOS20V | `bv_corner_FS` | 23.84 | V | -- | no-anchor |  | `pdk_validation/characterization/decks/vdmos/NDMOS20V_bv_FS.cir` |
 | NDMOS20V | `bv_corner_SF` | 23.84 | V | -- | no-anchor |  | `pdk_validation/characterization/decks/vdmos/NDMOS20V_bv_SF.cir` |
@@ -317,7 +317,7 @@ batches have landed; the PDK is measured against the amended, literature-grounde
 | NDMOS40V | `theta` | 0.5605 | 1/V | 0.05 – 0.45 | **hard-fail** | 3.74× | `pdk_validation/characterization/decks/vdmos/NDMOS40V_theta.cir` |
 | NDMOS40V | `idsat_density` | 0.5017 | mA/um | 0.2 – 0.4 | warn | 1.67× | `pdk_validation/characterization/decks/vdmos/NDMOS40V_idsat.cir` |
 | NDMOS40V | `body_diode_tt` | 2.800e-08 | s | -- | artifact <br>_anchor _known_artifacts_ |  | `pdk_validation/characterization/decks/vdmos/NDMOS40V_card.cir` |
-| NDMOS40V | `rcond_gate_current` | 5.000e-09 | A | -- | artifact <br>_anchor _known_artifacts_ |  | `pdk_validation/characterization/decks/vdmos/NDMOS40V_rcond.cir` |
+| NDMOS40V | `rcond_gate_current` | 5.000e-12 | A | -- | artifact <br>_anchor _known_artifacts_ |  | `pdk_validation/characterization/decks/vdmos/NDMOS40V_rcond.cir` |
 | NDMOS40V | `bv_corner_FF` | 47.85 | V | -- | no-anchor |  | `pdk_validation/characterization/decks/vdmos/NDMOS40V_bv_FF.cir` |
 | NDMOS40V | `bv_corner_FS` | 47.85 | V | -- | no-anchor |  | `pdk_validation/characterization/decks/vdmos/NDMOS40V_bv_FS.cir` |
 | NDMOS40V | `bv_corner_SF` | 47.85 | V | -- | no-anchor |  | `pdk_validation/characterization/decks/vdmos/NDMOS40V_bv_SF.cir` |
@@ -339,7 +339,7 @@ batches have landed; the PDK is measured against the amended, literature-grounde
 | NDMOS60V | `theta` | 0.6791 | 1/V | 0.05 – 0.45 | **hard-fail** | 4.53× | `pdk_validation/characterization/decks/vdmos/NDMOS60V_theta.cir` |
 | NDMOS60V | `idsat_density` | 0.4132 | mA/um | 0.2 – 0.4 | warn | 1.38× | `pdk_validation/characterization/decks/vdmos/NDMOS60V_idsat.cir` |
 | NDMOS60V | `body_diode_tt` | 4.000e-08 | s | -- | artifact <br>_anchor _known_artifacts_ |  | `pdk_validation/characterization/decks/vdmos/NDMOS60V_card.cir` |
-| NDMOS60V | `rcond_gate_current` | 5.000e-09 | A | -- | artifact <br>_anchor _known_artifacts_ |  | `pdk_validation/characterization/decks/vdmos/NDMOS60V_rcond.cir` |
+| NDMOS60V | `rcond_gate_current` | 5.000e-12 | A | -- | artifact <br>_anchor _known_artifacts_ |  | `pdk_validation/characterization/decks/vdmos/NDMOS60V_rcond.cir` |
 | NDMOS60V | `bv_corner_FF` | 74.86 | V | -- | no-anchor |  | `pdk_validation/characterization/decks/vdmos/NDMOS60V_bv_FF.cir` |
 | NDMOS60V | `bv_corner_FS` | 74.86 | V | -- | no-anchor |  | `pdk_validation/characterization/decks/vdmos/NDMOS60V_bv_FS.cir` |
 | NDMOS60V | `bv_corner_SF` | 74.86 | V | -- | no-anchor |  | `pdk_validation/characterization/decks/vdmos/NDMOS60V_bv_SF.cir` |
@@ -360,7 +360,7 @@ batches have landed; the PDK is measured against the amended, literature-grounde
 | NDMOS60V | `vto_tempco` | -2.194 | mV/degC | -3 – -1 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS60V_vth_150.cir` |
 | NDMOS80V | `theta` | 0.8381 | 1/V | 0.05 – 0.45 | **hard-fail** | 5.59× | `pdk_validation/characterization/decks/vdmos/NDMOS80V_theta.cir` |
 | NDMOS80V | `body_diode_tt` | 5.500e-08 | s | -- | artifact <br>_anchor _known_artifacts_ |  | `pdk_validation/characterization/decks/vdmos/NDMOS80V_card.cir` |
-| NDMOS80V | `rcond_gate_current` | 5.000e-09 | A | -- | artifact <br>_anchor _known_artifacts_ |  | `pdk_validation/characterization/decks/vdmos/NDMOS80V_rcond.cir` |
+| NDMOS80V | `rcond_gate_current` | 5.000e-12 | A | -- | artifact <br>_anchor _known_artifacts_ |  | `pdk_validation/characterization/decks/vdmos/NDMOS80V_rcond.cir` |
 | NDMOS80V | `bv_corner_FF` | 94.86 | V | -- | no-anchor |  | `pdk_validation/characterization/decks/vdmos/NDMOS80V_bv_FF.cir` |
 | NDMOS80V | `bv_corner_FS` | 94.86 | V | -- | no-anchor |  | `pdk_validation/characterization/decks/vdmos/NDMOS80V_bv_FS.cir` |
 | NDMOS80V | `bv_corner_SF` | 94.86 | V | -- | no-anchor |  | `pdk_validation/characterization/decks/vdmos/NDMOS80V_bv_SF.cir` |
@@ -382,7 +382,7 @@ batches have landed; the PDK is measured against the amended, literature-grounde
 | NDMOS80V | `vto_tempco` | -2.28 | mV/degC | -3 – -1 | pass |  | `pdk_validation/characterization/decks/vdmos/NDMOS80V_vth_150.cir` |
 | PDMOS120V | `theta` | 1.056 | 1/V | 0.05 – 0.3 | **hard-fail** | 7.04× | `pdk_validation/characterization/decks/vdmos/PDMOS120V_theta.cir` |
 | PDMOS120V | `body_diode_tt` | 9.500e-08 | s | -- | artifact <br>_anchor _known_artifacts_ |  | `pdk_validation/characterization/decks/vdmos/PDMOS120V_card.cir` |
-| PDMOS120V | `rcond_gate_current` | 5.000e-09 | A | -- | artifact <br>_anchor _known_artifacts_ |  | `pdk_validation/characterization/decks/vdmos/PDMOS120V_rcond.cir` |
+| PDMOS120V | `rcond_gate_current` | 5.000e-12 | A | -- | artifact <br>_anchor _known_artifacts_ |  | `pdk_validation/characterization/decks/vdmos/PDMOS120V_rcond.cir` |
 | PDMOS120V | `bv_corner_FF` | 127.9 | V | -- | no-anchor |  | `pdk_validation/characterization/decks/vdmos/PDMOS120V_bv_FF.cir` |
 | PDMOS120V | `bv_corner_FS` | 127.9 | V | -- | no-anchor |  | `pdk_validation/characterization/decks/vdmos/PDMOS120V_bv_FS.cir` |
 | PDMOS120V | `bv_corner_SF` | 127.9 | V | -- | no-anchor |  | `pdk_validation/characterization/decks/vdmos/PDMOS120V_bv_SF.cir` |
@@ -406,7 +406,7 @@ batches have landed; the PDK is measured against the amended, literature-grounde
 | PDMOS200V | `theta` | 1.555 | 1/V | 0.05 – 0.3 | **hard-fail** | 10.4× | `pdk_validation/characterization/decks/vdmos/PDMOS200V_theta.cir` |
 | PDMOS200V | `body_diode_tt` | 1.550e-07 | s | -- | artifact <br>_anchor _known_artifacts_ |  | `pdk_validation/characterization/decks/vdmos/PDMOS200V_card.cir` |
 | PDMOS200V | `l_drift_for_bv` | 11.5 | um | -- | artifact <br>_anchor _known_artifacts_ |  | `pdk_validation/characterization/decks/vdmos/PDMOS200V_bv_L8u.cir` |
-| PDMOS200V | `rcond_gate_current` | 5.000e-09 | A | -- | artifact <br>_anchor _known_artifacts_ |  | `pdk_validation/characterization/decks/vdmos/PDMOS200V_rcond.cir` |
+| PDMOS200V | `rcond_gate_current` | 5.000e-12 | A | -- | artifact <br>_anchor _known_artifacts_ |  | `pdk_validation/characterization/decks/vdmos/PDMOS200V_rcond.cir` |
 | PDMOS200V | `bv_corner_FF` | 229.9 | V | -- | no-anchor |  | `pdk_validation/characterization/decks/vdmos/PDMOS200V_bv_FF.cir` |
 | PDMOS200V | `bv_corner_FS` | 229.9 | V | -- | no-anchor |  | `pdk_validation/characterization/decks/vdmos/PDMOS200V_bv_FS.cir` |
 | PDMOS200V | `bv_corner_SF` | 229.9 | V | -- | no-anchor |  | `pdk_validation/characterization/decks/vdmos/PDMOS200V_bv_SF.cir` |
@@ -416,19 +416,19 @@ batches have landed; the PDK is measured against the amended, literature-grounde
 | PDMOS200V | `cgdmax_per_cell` | 22.04 | fF | 3.8 – 34.5 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS200V_cap_0p1.cir` |
 | PDMOS200V | `cgdmin_per_cell` | 8.059 | fF | 1 – 8.6 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS200V_cap_207.cir` |
 | PDMOS200V | `cgs_per_cell` | 28.25 | fF | 3.5 – 31 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS200V_cap_0p1.cir` |
-| PDMOS200V | `gm_over_id_ceiling` | 25.27 | 1/V | 24 – 32 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS200V_subth.cir` |
-| PDMOS200V | `idsat_density` | 0.06168 | mA/um | 0.05 – 0.25 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS200V_idsat.cir` |
+| PDMOS200V | `gm_over_id_ceiling` | 24.28 | 1/V | 24 – 32 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS200V_subth.cir` |
+| PDMOS200V | `idsat_density` | 0.06167 | mA/um | 0.05 – 0.25 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS200V_idsat.cir` |
 | PDMOS200V | `rd_tempco` | 1.052e+04 | ppm/degC | 8000 – 2e+04 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS200V_ron_150.cir` |
 | PDMOS200V | `ron_times_w` | 1.427e+05 | Ohm.um | 9.855e+04 – 1.796e+05 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS200V_ron_27.cir` |
 | PDMOS200V | `rsp_specific_ron` | 31.39 | mOhm.cm^2 | 14.85 – 74.25 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS200V_ron_27.cir` |
 | PDMOS200V | `sigma_vth_1sigma_at_wref` | 10.96 | mV | 6.6 – 17.6 | pass |  | `pdk_validation/characterization/decks/vdmos_mc/PDMOS200V_mc.cir` |
-| PDMOS200V | `subthreshold_swing` | 99.67 | mV/dec | 72 – 100 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS200V_subth.cir` |
+| PDMOS200V | `subthreshold_swing` | 98.04 | mV/dec | 72 – 100 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS200V_subth.cir` |
 | PDMOS200V | `va_class` | 949.7 | V | 300 – 1000 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS200V_va_1.cir` |
 | PDMOS200V | `vto_tempco` | -2.83 | mV/degC | -3 – -1 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS200V_vth_150.cir` |
 | PDMOS20V | `cgdmin_per_cell` | 9.376 | fF | 1 – 8.6 | **hard-fail** | 3.23× | `pdk_validation/characterization/decks/vdmos/PDMOS20V_cap_19p8.cir` |
 | PDMOS20V | `idsat_density` | 0.2878 | mA/um | 0.05 – 0.25 | warn | 2.4× | `pdk_validation/characterization/decks/vdmos/PDMOS20V_idsat.cir` |
 | PDMOS20V | `body_diode_tt` | 2.200e-08 | s | -- | artifact <br>_anchor _known_artifacts_ |  | `pdk_validation/characterization/decks/vdmos/PDMOS20V_card.cir` |
-| PDMOS20V | `rcond_gate_current` | 5.000e-09 | A | -- | artifact <br>_anchor _known_artifacts_ |  | `pdk_validation/characterization/decks/vdmos/PDMOS20V_rcond.cir` |
+| PDMOS20V | `rcond_gate_current` | 5.000e-12 | A | -- | artifact <br>_anchor _known_artifacts_ |  | `pdk_validation/characterization/decks/vdmos/PDMOS20V_rcond.cir` |
 | PDMOS20V | `bv_corner_FF` | 21.82 | V | -- | no-anchor |  | `pdk_validation/characterization/decks/vdmos/PDMOS20V_bv_FF.cir` |
 | PDMOS20V | `bv_corner_FS` | 21.82 | V | -- | no-anchor |  | `pdk_validation/characterization/decks/vdmos/PDMOS20V_bv_FS.cir` |
 | PDMOS20V | `bv_corner_SF` | 21.82 | V | -- | no-anchor |  | `pdk_validation/characterization/decks/vdmos/PDMOS20V_bv_SF.cir` |
@@ -450,7 +450,7 @@ batches have landed; the PDK is measured against the amended, literature-grounde
 | PDMOS40V | `cgdmin_per_cell` | 8.639 | fF | 1 – 8.6 | **hard-fail** | 2.98× | `pdk_validation/characterization/decks/vdmos/PDMOS40V_cap_40p5.cir` |
 | PDMOS40V | `idsat_density` | 0.2661 | mA/um | 0.05 – 0.25 | warn | 2.22× | `pdk_validation/characterization/decks/vdmos/PDMOS40V_idsat.cir` |
 | PDMOS40V | `body_diode_tt` | 3.500e-08 | s | -- | artifact <br>_anchor _known_artifacts_ |  | `pdk_validation/characterization/decks/vdmos/PDMOS40V_card.cir` |
-| PDMOS40V | `rcond_gate_current` | 5.000e-09 | A | -- | artifact <br>_anchor _known_artifacts_ |  | `pdk_validation/characterization/decks/vdmos/PDMOS40V_rcond.cir` |
+| PDMOS40V | `rcond_gate_current` | 5.000e-12 | A | -- | artifact <br>_anchor _known_artifacts_ |  | `pdk_validation/characterization/decks/vdmos/PDMOS40V_rcond.cir` |
 | PDMOS40V | `bv_corner_FF` | 44.83 | V | -- | no-anchor |  | `pdk_validation/characterization/decks/vdmos/PDMOS40V_bv_FF.cir` |
 | PDMOS40V | `bv_corner_FS` | 44.83 | V | -- | no-anchor |  | `pdk_validation/characterization/decks/vdmos/PDMOS40V_bv_FS.cir` |
 | PDMOS40V | `bv_corner_SF` | 44.83 | V | -- | no-anchor |  | `pdk_validation/characterization/decks/vdmos/PDMOS40V_bv_SF.cir` |
@@ -471,7 +471,7 @@ batches have landed; the PDK is measured against the amended, literature-grounde
 | PDMOS40V | `vto_tempco` | -2.076 | mV/degC | -3 – -1 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS40V_vth_150.cir` |
 | PDMOS60V | `theta` | 0.5661 | 1/V | 0.05 – 0.45 | **hard-fail** | 3.77× | `pdk_validation/characterization/decks/vdmos/PDMOS60V_theta.cir` |
 | PDMOS60V | `body_diode_tt` | 5.000e-08 | s | -- | artifact <br>_anchor _known_artifacts_ |  | `pdk_validation/characterization/decks/vdmos/PDMOS60V_card.cir` |
-| PDMOS60V | `rcond_gate_current` | 5.000e-09 | A | -- | artifact <br>_anchor _known_artifacts_ |  | `pdk_validation/characterization/decks/vdmos/PDMOS60V_rcond.cir` |
+| PDMOS60V | `rcond_gate_current` | 5.000e-12 | A | -- | artifact <br>_anchor _known_artifacts_ |  | `pdk_validation/characterization/decks/vdmos/PDMOS60V_rcond.cir` |
 | PDMOS60V | `bv_corner_FF` | 69.85 | V | -- | no-anchor |  | `pdk_validation/characterization/decks/vdmos/PDMOS60V_bv_FF.cir` |
 | PDMOS60V | `bv_corner_FS` | 69.85 | V | -- | no-anchor |  | `pdk_validation/characterization/decks/vdmos/PDMOS60V_bv_FS.cir` |
 | PDMOS60V | `bv_corner_SF` | 69.85 | V | -- | no-anchor |  | `pdk_validation/characterization/decks/vdmos/PDMOS60V_bv_SF.cir` |
@@ -493,7 +493,7 @@ batches have landed; the PDK is measured against the amended, literature-grounde
 | PDMOS60V | `vto_tempco` | -2.303 | mV/degC | -3 – -1 | pass |  | `pdk_validation/characterization/decks/vdmos/PDMOS60V_vth_150.cir` |
 | PDMOS80V | `theta` | 0.728 | 1/V | 0.05 – 0.45 | **hard-fail** | 4.85× | `pdk_validation/characterization/decks/vdmos/PDMOS80V_theta.cir` |
 | PDMOS80V | `body_diode_tt` | 6.500e-08 | s | -- | artifact <br>_anchor _known_artifacts_ |  | `pdk_validation/characterization/decks/vdmos/PDMOS80V_card.cir` |
-| PDMOS80V | `rcond_gate_current` | 5.000e-09 | A | -- | artifact <br>_anchor _known_artifacts_ |  | `pdk_validation/characterization/decks/vdmos/PDMOS80V_rcond.cir` |
+| PDMOS80V | `rcond_gate_current` | 5.000e-12 | A | -- | artifact <br>_anchor _known_artifacts_ |  | `pdk_validation/characterization/decks/vdmos/PDMOS80V_rcond.cir` |
 | PDMOS80V | `bv_corner_FF` | 89.86 | V | -- | no-anchor |  | `pdk_validation/characterization/decks/vdmos/PDMOS80V_bv_FF.cir` |
 | PDMOS80V | `bv_corner_FS` | 89.86 | V | -- | no-anchor |  | `pdk_validation/characterization/decks/vdmos/PDMOS80V_bv_FS.cir` |
 | PDMOS80V | `bv_corner_SF` | 89.86 | V | -- | no-anchor |  | `pdk_validation/characterization/decks/vdmos/PDMOS80V_bv_SF.cir` |
@@ -633,35 +633,35 @@ batches have landed; the PDK is measured against the amended, literature-grounde
 | CMOM | `tcc_tc1` | 21.68 | ppm/degC | 8 – 50 | pass |  | `pdk_validation/characterization/decks/passives/CMOM_temp_150.cir` |
 | CMOM | `vcc1` | 4.998 | ppm/V | 2 – 10 | pass |  | `pdk_validation/characterization/decks/passives/CMOM_cv.cir` |
 | RNPLUS | `tc1` | 960.8 | ppm/degC | 1000 – 2000 | warn | 0.641× | `pdk_validation/characterization/decks/passives/RNPLUS_temp_150.cir` |
-| RNPLUS | `golden_crosscheck` | -2.040e-07 | percent | -- | no-anchor |  | `pdk_validation/characterization/decks/passives/RNPLUS_rv.cir` |
+| RNPLUS | `golden_crosscheck` | -0.003809 | percent | -- | no-anchor |  | `pdk_validation/characterization/decks/passives/RNPLUS_rv.cir` |
 | RNPLUS | `matching_A_R_pair_1sigma` | 2.528 | %.um | 1.5 – 4.5 | pass |  | `pdk_validation/characterization/decks/passives_mc/passives_mc.cir` |
 | RNPLUS | `rsh` | 61.46 | Ohm/sq | 50 – 90 | pass |  | `pdk_validation/characterization/decks/passives/RNPLUS_rsh.cir` |
 | RNPLUS | `rsh_corner_spread` | 12.19 | percent | 10 – 25 | pass |  | `pdk_validation/characterization/decks/passives/RNPLUS_corner_TT.cir` |
-| RNPLUS | `vcr1` | 1470 | ppm/V | 750 – 3000 | pass |  | `pdk_validation/characterization/decks/passives/RNPLUS_rv.cir` |
+| RNPLUS | `vcr1` | 1430 | ppm/V | 750 – 3000 | pass |  | `pdk_validation/characterization/decks/passives/RNPLUS_rv.cir` |
 | RNWELL | `rsh` | 1803 | Ohm/sq | 1000 – 1600 | warn | 1.5× | `pdk_validation/characterization/decks/passives/RNWELL_rsh.cir` |
 | RNWELL | `rsh_corner_spread` | 31 | percent | 10 – 25 | warn | 2.07× | `pdk_validation/characterization/decks/passives/RNWELL_corner_TT.cir` |
-| RNWELL | `golden_crosscheck` | -1.824e-08 | percent | -- | no-anchor |  | `pdk_validation/characterization/decks/passives/RNWELL_rv.cir` |
+| RNWELL | `golden_crosscheck` | -6.962e-04 | percent | -- | no-anchor |  | `pdk_validation/characterization/decks/passives/RNWELL_rv.cir` |
 | RNWELL | `matching_A_R_pair_1sigma` | 3.887 | %.um | 2.4 – 7.2 | pass |  | `pdk_validation/characterization/decks/passives_mc/passives_mc.cir` |
 | RNWELL | `tc1` | 4277 | ppm/degC | 3000 – 6000 | pass |  | `pdk_validation/characterization/decks/passives/RNWELL_temp_150.cir` |
-| RNWELL | `vcr1` | 7994 | ppm/V | 4000 – 1.6e+04 | pass |  | `pdk_validation/characterization/decks/passives/RNWELL_rv.cir` |
-| RPOLY_HI | `golden_crosscheck` | 4.366e-08 | percent | -- | no-anchor |  | `pdk_validation/characterization/decks/passives/RPOLY_HI_rv.cir` |
+| RNWELL | `vcr1` | 7987 | ppm/V | 4000 – 1.6e+04 | pass |  | `pdk_validation/characterization/decks/passives/RNWELL_rv.cir` |
+| RPOLY_HI | `golden_crosscheck` | -2.677e-05 | percent | -- | no-anchor |  | `pdk_validation/characterization/decks/passives/RPOLY_HI_rv.cir` |
 | RPOLY_HI | `matching_A_R_pair_1sigma` | 1.494 | %.um | 0.9 – 2.7 | pass |  | `pdk_validation/characterization/decks/passives_mc/passives_mc.cir` |
 | RPOLY_HI | `rsh` | 1201 | Ohm/sq | 1000 – 2000 | pass |  | `pdk_validation/characterization/decks/passives/RPOLY_HI_rsh.cir` |
 | RPOLY_HI | `rsh_corner_spread` | 22.29 | percent | 10 – 25 | pass |  | `pdk_validation/characterization/decks/passives/RPOLY_HI_corner_TT.cir` |
 | RPOLY_HI | `tc1` | -1342 | ppm/degC | -2000 – -1000 | pass |  | `pdk_validation/characterization/decks/passives/RPOLY_HI_temp_150.cir` |
-| RPOLY_HI | `vcr1` | 199.8 | ppm/V | 100 – 400 | pass |  | `pdk_validation/characterization/decks/passives/RPOLY_HI_rv.cir` |
-| RPOLY_LO | `golden_crosscheck` | 8.864e-08 | percent | -- | no-anchor |  | `pdk_validation/characterization/decks/passives/RPOLY_LO_rv.cir` |
+| RPOLY_HI | `vcr1` | 199.5 | ppm/V | 100 – 400 | pass |  | `pdk_validation/characterization/decks/passives/RPOLY_HI_rv.cir` |
+| RPOLY_LO | `golden_crosscheck` | 3.162e-04 | percent | -- | no-anchor |  | `pdk_validation/characterization/decks/passives/RPOLY_LO_rv.cir` |
 | RPOLY_LO | `matching_A_R_pair_1sigma` | 1.496 | %.um | 0.9 – 2.7 | pass |  | `pdk_validation/characterization/decks/passives_mc/passives_mc.cir` |
 | RPOLY_LO | `rsh` | 301.5 | Ohm/sq | 200 – 400 | pass |  | `pdk_validation/characterization/decks/passives/RPOLY_LO_rsh.cir` |
 | RPOLY_LO | `rsh_corner_spread` | 16.39 | percent | 10 – 25 | pass |  | `pdk_validation/characterization/decks/passives/RPOLY_LO_corner_TT.cir` |
 | RPOLY_LO | `tc1` | 11.94 | ppm/degC | -100 – 600 | pass |  | `pdk_validation/characterization/decks/passives/RPOLY_LO_temp_150.cir` |
-| RPOLY_LO | `vcr1` | 50.74 | ppm/V | 25 – 100 | pass |  | `pdk_validation/characterization/decks/passives/RPOLY_LO_rv.cir` |
-| RPPLUS | `golden_crosscheck` | 2.264e-08 | percent | -- | no-anchor |  | `pdk_validation/characterization/decks/passives/RPPLUS_rv.cir` |
+| RPOLY_LO | `vcr1` | 49.52 | ppm/V | 25 – 100 | pass |  | `pdk_validation/characterization/decks/passives/RPOLY_LO_rv.cir` |
+| RPPLUS | `golden_crosscheck` | -0.002532 | percent | -- | no-anchor |  | `pdk_validation/characterization/decks/passives/RPPLUS_rv.cir` |
 | RPPLUS | `matching_A_R_pair_1sigma` | 2.493 | %.um | 1.5 – 4.5 | pass |  | `pdk_validation/characterization/decks/passives_mc/passives_mc.cir` |
 | RPPLUS | `rsh` | 111.5 | Ohm/sq | 80 – 140 | pass |  | `pdk_validation/characterization/decks/passives/RPPLUS_rsh.cir` |
 | RPPLUS | `rsh_corner_spread` | 16.43 | percent | 10 – 25 | pass |  | `pdk_validation/characterization/decks/passives/RPPLUS_corner_TT.cir` |
 | RPPLUS | `tc1` | 1174 | ppm/degC | 1000 – 2500 | pass |  | `pdk_validation/characterization/decks/passives/RPPLUS_temp_150.cir` |
-| RPPLUS | `vcr1` | 1777 | ppm/V | 900 – 3600 | pass |  | `pdk_validation/characterization/decks/passives/RPPLUS_rv.cir` |
+| RPPLUS | `vcr1` | 1753 | ppm/V | 900 – 3600 | pass |  | `pdk_validation/characterization/decks/passives/RPPLUS_rv.cir` |
 
 ## Discrimination experiments (§D)
 
@@ -672,7 +672,7 @@ Full payloads in the results JSON under `_experiments`; verdicts in
 |---|---|
 | `d1_kp_convention` | {'convention': 'kp/2', 'one_word': 'kp/2', 'measured_ratio_A_over_kp': 0.49999999697028114, 'statement': 'ngspice-45 VDMOS saturation current is Id = (kp/2)*Vov^2. The fitted prefactor is 0.0010464 A/V^2 against a card kp of 0.00209281, a ratio of 0.5000 -- indistinguishable from 1/2, so the model carries the standard SPICE factor-of-two internally and kp is a TRANSCONDUCTANCE PARAMETER, not the saturation prefactor.', 'corrected_and_uncorrected_agree': True, 'robustness': 'The uncorrected fit gives A/kp = 0.3759 and the theta/lambda-corrected fit 0.5000. Both land on the same side of the fork, so the verdict does not depend on the correction -- the two candidates are a factor of two apart and the corrections are single-digit percent.'} |
 | `d2_ksubthres` | {'error': 'too few cards measured to regress'} |
-| `d3_rdrs_isolation` | {'series_share_of_measured_ron': {'NDMOS20V': 0.5424916327014846, 'NDMOS200V': 0.9113805673702372}, 'channel_only_ron_times_w_ohm_um': {'NDMOS20V': 3633.611340937029, 'NDMOS200V': 4192.4941776737105}, 'disagreement_swing_across_family_before_x': 30.375, 'disagreement_swing_across_family_after_x': 52.265433049308406, 'one_line': 'SERIES-RESISTANCE INTERACTION -- the disagreement is substantially an artifact', 'statement': "The decomposition is clean: subtracting the rd=rs=0 on-resistance from the stock one recovers the card's own rd+rs to 0.15% (NDMOS20V) and 0.00% (NDMOS200V), so Ron really does separate into a channel term and a series term and the split below can be trusted.\nSeries resistance is only 54.2% of NDMOS20V's Ron and 91.1% of NDMOS200V's -- the CHANNEL dominates both, which audit 2.2 did not allow for.\nTwo consequences, pulling in opposite directions.\n  (1) The kp route is CLEAN. Removing rd/rs lifts Idsat density by 1.446x on NDMOS20V and 6.127x on NDMOS200V, against implied-width gaps of 3649x and 287x. Series resistance explains under 0.2% of the kp finding. F1's kp half cannot be blamed on rd/rs.\n  (2) The Ron route was MISATTRIBUTED. Audit 2.2 took the card's whole on-resistance to be rd+rs, but rd+rs are only 54%/91% of it, so its implied widths are overstated by 1.84x and 1.10x. Re-cast on the total measured Ron they become 516x and 2121x.\nThe disagreement therefore does not collapse -- it MOVES. It goes from 2.43x/0.08x to 7.07x/0.14x, and the swing across the family widens from 30x to 52x. The correction is large enough that audit 2.5's numbers should not be quoted as they stand.", 'channel_only_number_for_the_rd_rs_rederivation': 'NDMOS20V 3634 Ohm.um, NDMOS200V 4192 Ohm.um, at Vov = 4 V and Vds = 0.1 V. This is a FLOOR. Whatever rd/rs are re-derived to, total Ron*W can never fall below these, because this is the channel resistance the same kp that sets Idsat also sets. Two things follow. First, any rd/rs proposal must be checked against it -- a divisor that would drive total Ron*W near or below the channel-only value is arithmetically impossible, not merely optimistic. Second, and more awkwardly, the channel-only floor is itself set by the same defective kp: fixing kp downward RAISES this floor, so fix #2 and fix #3 are coupled through it even though the defects are independent. Re-derive rd/rs AFTER kp, not before.', 'consequence': "For the fix worklist:\n  * Fix #2 (kp) is untouched by rd/rs and can be scoped on its own evidence. D3 closes off 'maybe it is just series resistance'.\n  * Fix #3 (rd/rs) needs audit 2.2's implied-width table RECOMPUTED, because that table divided by rd+rs where it should have divided by the full on-resistance. The correction is 1.84x at 20 V and 1.10x at 200 V -- not uniform, so it also slightly steepens what audit 2.2 called a flat ratio. That does not overturn the 'one divisor' verdict for rd/rs (a 1.3x tilt inside a ~10^3 slip is noise), but the table should be reissued with the measured split.\n  * Ordering: re-derive kp first, then rd/rs against the resulting channel-only floor."} |
+| `d3_rdrs_isolation` | {'series_share_of_measured_ron': {'NDMOS20V': 0.5424916327014846, 'NDMOS200V': 0.9113862272373771}, 'channel_only_ron_times_w_ohm_um': {'NDMOS20V': 3633.611340937029, 'NDMOS200V': 4192.4941776737105}, 'disagreement_swing_across_family_before_x': 30.375, 'disagreement_swing_across_family_after_x': 52.265757628762536, 'one_line': 'SERIES-RESISTANCE INTERACTION -- the disagreement is substantially an artifact', 'statement': "The decomposition is clean: subtracting the rd=rs=0 on-resistance from the stock one recovers the card's own rd+rs to 0.15% (NDMOS20V) and 0.00% (NDMOS200V), so Ron really does separate into a channel term and a series term and the split below can be trusted.\nSeries resistance is only 54.2% of NDMOS20V's Ron and 91.1% of NDMOS200V's -- the CHANNEL dominates both, which audit 2.2 did not allow for.\nTwo consequences, pulling in opposite directions.\n  (1) The kp route is CLEAN. Removing rd/rs lifts Idsat density by 1.446x on NDMOS20V and 6.127x on NDMOS200V, against implied-width gaps of 3649x and 287x. Series resistance explains under 0.2% of the kp finding. F1's kp half cannot be blamed on rd/rs.\n  (2) The Ron route was MISATTRIBUTED. Audit 2.2 took the card's whole on-resistance to be rd+rs, but rd+rs are only 54%/91% of it, so its implied widths are overstated by 1.84x and 1.10x. Re-cast on the total measured Ron they become 516x and 2121x.\nThe disagreement therefore does not collapse -- it MOVES. It goes from 2.43x/0.08x to 7.07x/0.14x, and the swing across the family widens from 30x to 52x. The correction is large enough that audit 2.5's numbers should not be quoted as they stand.", 'channel_only_number_for_the_rd_rs_rederivation': 'NDMOS20V 3634 Ohm.um, NDMOS200V 4192 Ohm.um, at Vov = 4 V and Vds = 0.1 V. This is a FLOOR. Whatever rd/rs are re-derived to, total Ron*W can never fall below these, because this is the channel resistance the same kp that sets Idsat also sets. Two things follow. First, any rd/rs proposal must be checked against it -- a divisor that would drive total Ron*W near or below the channel-only value is arithmetically impossible, not merely optimistic. Second, and more awkwardly, the channel-only floor is itself set by the same defective kp: fixing kp downward RAISES this floor, so fix #2 and fix #3 are coupled through it even though the defects are independent. Re-derive rd/rs AFTER kp, not before.', 'consequence': "For the fix worklist:\n  * Fix #2 (kp) is untouched by rd/rs and can be scoped on its own evidence. D3 closes off 'maybe it is just series resistance'.\n  * Fix #3 (rd/rs) needs audit 2.2's implied-width table RECOMPUTED, because that table divided by rd+rs where it should have divided by the full on-resistance. The correction is 1.84x at 20 V and 1.10x at 200 V -- not uniform, so it also slightly steepens what audit 2.2 called a flat ratio. That does not overturn the 'one divisor' verdict for rd/rs (a 1.3x tilt inside a ~10^3 slip is noise), but the table should be reissued with the measured split.\n  * Ordering: re-derive kp first, then rd/rs against the resulting channel-only floor."} |
 | `d4_kp_ladder_shape` | {'error': 'too few cards extracted'} |
 
 ## Measurement errors (6)

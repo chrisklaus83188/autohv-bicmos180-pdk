@@ -1,6 +1,6 @@
 {
   "_provenance": {
-    "model_tag": "v2-grounded",
+    "model_tag": "v3.0-stats",
     "ngspice_version": "ngspice-45",
     "vhv": 200,
     "vboot": 12,
@@ -9,38 +9,52 @@
   "op": {
     "idle": {
       "state": "idle",
-      "q": 210.653,
-      "qb": 210.654,
+      "q": 212.0,
+      "qb": 101.786,
       "onhs": 200.0,
-      "offhs": 200.0,
+      "offhs": 212.0,
       "sw": 200.0,
       "boot": 212.0,
-      "iboot": 0.000690822,
-      "ivdd": 1.65785e-07
+      "iboot": 1.18508e-08,
+      "ivdd": 6.11788e-10
     },
     "set": {
       "state": "set",
-      "q": 199.96,
-      "qb": 211.988,
+      "q": 3.75738,
+      "qb": 212.0,
       "onhs": 212.0,
       "offhs": 200.0,
-      "iboot": 1.20216e-05,
-      "ivdd": 4.87017e-06
+      "iboot": 2.24763e-08,
+      "ivdd": 4.57384e-10
     },
     "reset": {
       "state": "reset",
-      "q": 211.988,
-      "qb": 199.96,
+      "q": 212.0,
+      "qb": 3.75738,
       "onhs": 200.0,
       "offhs": 212.0,
-      "iboot": 1.20217e-05,
-      "ivdd": 4.87017e-06
+      "iboot": 2.24765e-08,
+      "ivdd": 4.57384e-10
     }
   },
   "transient": {
     "converged": false,
-    "abort_time_s": 5.01327e-07,
-    "trouble_node": "von#branch",
-    "measured": {}
+    "timed_out_s": null,
+    "abort_time_s": 2.07708e-05,
+    "trouble_node": "v.x1.xn5.vshift#branch",
+    "measured": {
+      "tend": 2.07708e-05,
+      "s5_pre": 31.3143,
+      "s6_pre": 23.4635,
+      "s9_pre": 62.0284,
+      "s12_pre": 62.0284,
+      "t_on_hs": 2.0043e-05,
+      "q_set": -999.0,
+      "qb_set": -999.0,
+      "onhs_set": -999.0,
+      "q_rst": -999.0,
+      "qb_rst": -999.0,
+      "offhs_rst": -999.0
+    }
   }
 }

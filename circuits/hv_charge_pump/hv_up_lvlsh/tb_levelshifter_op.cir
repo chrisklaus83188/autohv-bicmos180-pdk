@@ -5,7 +5,7 @@
 *  Companion to tb_levelshifter.cir (transient). The full transient does not
 *  converge (timestep collapses ~0.5 us on the delay-cell behavioral-R / HV
 *  cascode nodes -- see REPORT). This deck verifies the *static* function at
-*  the 200 V rail, which the Rcond fix does support: hold SW = 200 V (BOOT =
+*  the 200 V rail: hold SW = 200 V (BOOT =
 *  212 V) and solve the operating point in three input states --
 *     idle  (ON=0, OFF=0), set (ON=VDDL, OFF=0), reset (ON=0, OFF=VDDL) --
 *  reporting the high-side latch (Q/QB), the buffered outputs (ON_HS/OFF_HS),
@@ -33,6 +33,12 @@ Von   ON  0   0
 Voff  OFF 0   0
 
 X1 BOOT SW VDD 0 ON OFF ON_HS OFF_HS LEVELSHIFTER
+
+* Idle (ON = OFF = 0) has two latched DC solutions and an unstable balanced one
+* (Q = QB). Without a seed the OP solver returns the balanced point, which is not a
+* state the circuit can hold. Seed the reset state (Q high); the driven set/reset OPs
+* converge to the same answer with or without it (D-2026-12-26-2).
+.nodeset v(X1.Q)=212 v(X1.QB)=200
 
 .control
   * ---- idle ----

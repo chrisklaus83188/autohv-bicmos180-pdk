@@ -12,13 +12,17 @@
 * VIN > ~12V because the gate-drive node `g` is itself floating in this
 * topology -- Rgmin's anchor is to nothing useful.
 *
-* The PDK fix (added 2026-06-05): a 10 MOhm `Rcond g_int s 1e7` line in
-* each VDMOS subckt gives `g_int` a DC path to `s` (which IS determined),
-* anchoring the matrix row and resolving the singularity. Leakage is
-* ~0.1 uA per V of DVTH_MM -- common-mode and electrically transparent.
+* Root cause (D-2026-12-26-1): not the Vshift branch itself but the
+* 200 V wrappers' `Rdrift d dd` floor of 1e-6 ohm (1e6 S). At a 200 V
+* node, double-precision rounding (~5e-14 V) times 1e6 S leaves ~50 nA
+* of KCL error that Newton cannot remove, so any high-impedance floating
+* node (here R_pull = 10 MOhm) fails. The 2026-06 `Rcond g_int s` shunt
+* only masked it; the floor is now 1e-4 of the drift R and Rcond is 1e12.
 *
-* This deck regression-tests the fix. A failure here on ngspice 45.2
-* would mean the Rcond shunt has been weakened or removed.
+* This deck regression-tests that fix: the soft-start transient on four
+* floating front-ends must complete AND leave every output defined. On
+* the pre-fix library it fails at the initial timepoint ("trouble with
+* node v.x_mcascc.vshift#branch").
 .include "../../../autohv_bicmos180_case.lib"
 .param case=0
 .param MM_ON=0
@@ -66,22 +70,16 @@ X_McascD mirdD vcasc voutD NDMOS200V W=60u L=5u
 X_RoutD voutD 0 RPOLY_HI W=1u L=43u
 
 .control
-* Verify the 4 floating HV mirrors converge at full 200 V rail (the
-* Rcond g_int s 1e6 singular-matrix fix -- the deck's original purpose).
-* Solve the operating point at VIN=200 V and confirm the mirror outputs
-* are defined (not NaN / not collapsed).
-* NOTE (phase-3): the fast 0->200 V soft-start *transient* on this
-* 4-floating-mirror topology micro-steps with the phase-3-corrected VDMOS
-* drift resistance (rd ~10^3x larger, physically right for F1). The OP --
-* the actual DC floating-mirror use case -- converges cleanly; the fast
-* full-HV transient is a documented numerical limitation of this topology
-* (see docs/sizing-open-findings.md v2 and the phase-2 'soft-start / don't
-* jump the rail' note). Rcond cannot be lowered further without
-* reintroducing uA-scale gate leakage that the F1 fix exists to remove.
-op
-* OP convergence at 200 V = the Rcond singular-matrix fix works.
-* (a singular matrix would abort before this echo.)
-echo TRAN_OK
+tran 1u 1m
+meas tran va find v(voutA) at=1m
+meas tran vb find v(voutB) at=1m
+meas tran vc find v(voutC) at=1m
+meas tran vd find v(voutD) at=1m
+* outputs must be defined and on-scale (2.5-2.7 V at the 2026-12-26 lib);
+* a failed or truncated tran leaves the meas vectors undefined.
+if (va > 1) & (vb > 1) & (vc > 1) & (vd > 1)
+  echo TRAN_OK
+end
 quit
 .endc
 .end

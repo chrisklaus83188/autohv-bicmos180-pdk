@@ -284,7 +284,7 @@ def _deck_caps(dev: str, pol: float, vgs_off: float, vds_mag: float,
              |imag(i(Vg))| -> Ciss = Cgs + Cgd
 
     So Cgs = Ciss - Crss and Cds = Coss - Crss. Taking imag() rather than abs()
-    matters: the wrapper's Rgmin and Rcond (both 1e9) put a real conductance across
+    matters: the wrapper's Rgmin (1e9) and Rcond (1e12) put a real conductance across
     the gate probe, which abs() would fold into the capacitance.
     """
     inst = (f"XH1 d g 0 {dev} W={W_UM:g}u L={l_um:g}u\n" if dev in HAS_L

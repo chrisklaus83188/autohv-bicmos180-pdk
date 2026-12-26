@@ -4981,7 +4981,7 @@
       "rcond_gate_current": {
         "device": "NDMOS20V",
         "fom": "rcond_gate_current",
-        "value": 5e-09,
+        "value": 4.999556e-12,
         "units": "A",
         "tag": "measured",
         "conditions": {
@@ -4991,30 +4991,30 @@
           "temp_C": 27,
           "corner": "TT",
           "source": "grounded",
-          "mechanism": "Rcond g_int s 1e+09 in the subckt wrapper",
+          "mechanism": "Rcond g_int s 1e+12 in the subckt wrapper",
           "expected_A": {
-            "1.8": 1.8e-09,
-            "5": 5e-09,
-            "12": 1.2e-08
+            "1.8": 1.8e-12,
+            "5": 5e-12,
+            "12": 1.2e-11
           },
           "igate_A": {
             "1.8": {
               "vgs_V": 1.8,
-              "igate_A": 1.8e-09
+              "igate_A": 1.799894e-12
             },
             "5": {
               "vgs_V": 5.0,
-              "igate_A": 5e-09
+              "igate_A": 4.999556e-12
             },
             "12": {
               "vgs_V": 12.0,
-              "igate_A": 1.2e-08
+              "igate_A": 1.199929e-11
             }
           },
           "value_at_vgs_V": 5.0
         },
         "deck": "pdk_validation/characterization/decks/vdmos/NDMOS20V_rcond.cir",
-        "note": "known artifact: Rcond g_int s 1e+09 (anchor _known_artifacts). A real insulated gate draws no DC current; this gate-to-source shunt exists to break a floating-node singularity (HANDOFF_dmos200_vshift_multiinstance_REPLY). Logged, not asserted. All three bias points are in conditions.igate_A.",
+        "note": "known artifact: Rcond g_int s 1e+12 (anchor _known_artifacts). A real insulated gate draws no DC current; this gate-to-source shunt exists to break a floating-node singularity (HANDOFF_dmos200_vshift_multiinstance_REPLY). Logged, not asserted. All three bias points are in conditions.igate_A.",
         "error": null,
         "sigma_convention": "n/a"
       },
@@ -6168,7 +6168,7 @@
       "rcond_gate_current": {
         "device": "PDMOS20V",
         "fom": "rcond_gate_current",
-        "value": 5e-09,
+        "value": 5e-12,
         "units": "A",
         "tag": "measured",
         "conditions": {
@@ -6178,30 +6178,30 @@
           "temp_C": 27,
           "corner": "TT",
           "source": "grounded",
-          "mechanism": "Rcond g_int s 1e+09 in the subckt wrapper",
+          "mechanism": "Rcond g_int s 1e+12 in the subckt wrapper",
           "expected_A": {
-            "1.8": 1.8e-09,
-            "5": 5e-09,
-            "12": 1.2e-08
+            "1.8": 1.8e-12,
+            "5": 5e-12,
+            "12": 1.2e-11
           },
           "igate_A": {
             "1.8": {
               "vgs_V": -1.8,
-              "igate_A": 1.8e-09
+              "igate_A": 1.799894e-12
             },
             "5": {
               "vgs_V": -5.0,
-              "igate_A": 5e-09
+              "igate_A": 5e-12
             },
             "12": {
               "vgs_V": -12.0,
-              "igate_A": 1.2e-08
+              "igate_A": 1.200018e-11
             }
           },
           "value_at_vgs_V": -5.0
         },
         "deck": "pdk_validation/characterization/decks/vdmos/PDMOS20V_rcond.cir",
-        "note": "known artifact: Rcond g_int s 1e+09 (anchor _known_artifacts). A real insulated gate draws no DC current; this gate-to-source shunt exists to break a floating-node singularity (HANDOFF_dmos200_vshift_multiinstance_REPLY). Logged, not asserted. All three bias points are in conditions.igate_A.",
+        "note": "known artifact: Rcond g_int s 1e+12 (anchor _known_artifacts). A real insulated gate draws no DC current; this gate-to-source shunt exists to break a floating-node singularity (HANDOFF_dmos200_vshift_multiinstance_REPLY). Logged, not asserted. All three bias points are in conditions.igate_A.",
         "error": null,
         "sigma_convention": "n/a"
       },
@@ -7311,7 +7311,7 @@
       "rcond_gate_current": {
         "device": "DNMOS20V",
         "fom": "rcond_gate_current",
-        "value": 5e-09,
+        "value": 4.999556e-12,
         "units": "A",
         "tag": "measured",
         "conditions": {
@@ -7321,30 +7321,30 @@
           "temp_C": 27,
           "corner": "TT",
           "source": "grounded",
-          "mechanism": "Rcond g_int s 1e+09 in the subckt wrapper",
+          "mechanism": "Rcond g_int s 1e+12 in the subckt wrapper",
           "expected_A": {
-            "1.8": 1.8e-09,
-            "5": 5e-09,
-            "12": 1.2e-08
+            "1.8": 1.8e-12,
+            "5": 5e-12,
+            "12": 1.2e-11
           },
           "igate_A": {
             "1.8": {
               "vgs_V": 1.8,
-              "igate_A": 1.8e-09
+              "igate_A": 1.799894e-12
             },
             "5": {
               "vgs_V": 5.0,
-              "igate_A": 5e-09
+              "igate_A": 4.999556e-12
             },
             "12": {
               "vgs_V": 12.0,
-              "igate_A": 1.2e-08
+              "igate_A": 1.199929e-11
             }
           },
           "value_at_vgs_V": 5.0
         },
         "deck": "pdk_validation/characterization/decks/vdmos/DNMOS20V_rcond.cir",
-        "note": "known artifact: Rcond g_int s 1e+09 (anchor _known_artifacts). A real insulated gate draws no DC current; this gate-to-source shunt exists to break a floating-node singularity (HANDOFF_dmos200_vshift_multiinstance_REPLY). Logged, not asserted. All three bias points are in conditions.igate_A.",
+        "note": "known artifact: Rcond g_int s 1e+12 (anchor _known_artifacts). A real insulated gate draws no DC current; this gate-to-source shunt exists to break a floating-node singularity (HANDOFF_dmos200_vshift_multiinstance_REPLY). Logged, not asserted. All three bias points are in conditions.igate_A.",
         "error": null,
         "sigma_convention": "n/a"
       },
@@ -8498,7 +8498,7 @@
       "rcond_gate_current": {
         "device": "NDMOS40V",
         "fom": "rcond_gate_current",
-        "value": 5e-09,
+        "value": 5e-12,
         "units": "A",
         "tag": "measured",
         "conditions": {
@@ -8508,30 +8508,30 @@
           "temp_C": 27,
           "corner": "TT",
           "source": "grounded",
-          "mechanism": "Rcond g_int s 1e+09 in the subckt wrapper",
+          "mechanism": "Rcond g_int s 1e+12 in the subckt wrapper",
           "expected_A": {
-            "1.8": 1.8e-09,
-            "5": 5e-09,
-            "12": 1.2e-08
+            "1.8": 1.8e-12,
+            "5": 5e-12,
+            "12": 1.2e-11
           },
           "igate_A": {
             "1.8": {
               "vgs_V": 1.8,
-              "igate_A": 1.8e-09
+              "igate_A": 1.799894e-12
             },
             "5": {
               "vgs_V": 5.0,
-              "igate_A": 5e-09
+              "igate_A": 5e-12
             },
             "12": {
               "vgs_V": 12.0,
-              "igate_A": 1.2e-08
+              "igate_A": 1.200018e-11
             }
           },
           "value_at_vgs_V": 5.0
         },
         "deck": "pdk_validation/characterization/decks/vdmos/NDMOS40V_rcond.cir",
-        "note": "known artifact: Rcond g_int s 1e+09 (anchor _known_artifacts). A real insulated gate draws no DC current; this gate-to-source shunt exists to break a floating-node singularity (HANDOFF_dmos200_vshift_multiinstance_REPLY). Logged, not asserted. All three bias points are in conditions.igate_A.",
+        "note": "known artifact: Rcond g_int s 1e+12 (anchor _known_artifacts). A real insulated gate draws no DC current; this gate-to-source shunt exists to break a floating-node singularity (HANDOFF_dmos200_vshift_multiinstance_REPLY). Logged, not asserted. All three bias points are in conditions.igate_A.",
         "error": null,
         "sigma_convention": "n/a"
       },
@@ -9685,7 +9685,7 @@
       "rcond_gate_current": {
         "device": "PDMOS40V",
         "fom": "rcond_gate_current",
-        "value": 5e-09,
+        "value": 5e-12,
         "units": "A",
         "tag": "measured",
         "conditions": {
@@ -9695,30 +9695,30 @@
           "temp_C": 27,
           "corner": "TT",
           "source": "grounded",
-          "mechanism": "Rcond g_int s 1e+09 in the subckt wrapper",
+          "mechanism": "Rcond g_int s 1e+12 in the subckt wrapper",
           "expected_A": {
-            "1.8": 1.8e-09,
-            "5": 5e-09,
-            "12": 1.2e-08
+            "1.8": 1.8e-12,
+            "5": 5e-12,
+            "12": 1.2e-11
           },
           "igate_A": {
             "1.8": {
               "vgs_V": -1.8,
-              "igate_A": 1.8e-09
+              "igate_A": 1.799894e-12
             },
             "5": {
               "vgs_V": -5.0,
-              "igate_A": 5e-09
+              "igate_A": 5e-12
             },
             "12": {
               "vgs_V": -12.0,
-              "igate_A": 1.2e-08
+              "igate_A": 1.200018e-11
             }
           },
           "value_at_vgs_V": -5.0
         },
         "deck": "pdk_validation/characterization/decks/vdmos/PDMOS40V_rcond.cir",
-        "note": "known artifact: Rcond g_int s 1e+09 (anchor _known_artifacts). A real insulated gate draws no DC current; this gate-to-source shunt exists to break a floating-node singularity (HANDOFF_dmos200_vshift_multiinstance_REPLY). Logged, not asserted. All three bias points are in conditions.igate_A.",
+        "note": "known artifact: Rcond g_int s 1e+12 (anchor _known_artifacts). A real insulated gate draws no DC current; this gate-to-source shunt exists to break a floating-node singularity (HANDOFF_dmos200_vshift_multiinstance_REPLY). Logged, not asserted. All three bias points are in conditions.igate_A.",
         "error": null,
         "sigma_convention": "n/a"
       },
@@ -10872,7 +10872,7 @@
       "rcond_gate_current": {
         "device": "NDMOS60V",
         "fom": "rcond_gate_current",
-        "value": 5e-09,
+        "value": 5e-12,
         "units": "A",
         "tag": "measured",
         "conditions": {
@@ -10882,30 +10882,30 @@
           "temp_C": 27,
           "corner": "TT",
           "source": "grounded",
-          "mechanism": "Rcond g_int s 1e+09 in the subckt wrapper",
+          "mechanism": "Rcond g_int s 1e+12 in the subckt wrapper",
           "expected_A": {
-            "1.8": 1.8e-09,
-            "5": 5e-09,
-            "12": 1.2e-08
+            "1.8": 1.8e-12,
+            "5": 5e-12,
+            "12": 1.2e-11
           },
           "igate_A": {
             "1.8": {
               "vgs_V": 1.8,
-              "igate_A": 1.8e-09
+              "igate_A": 1.799894e-12
             },
             "5": {
               "vgs_V": 5.0,
-              "igate_A": 5e-09
+              "igate_A": 5e-12
             },
             "12": {
               "vgs_V": 12.0,
-              "igate_A": 1.2e-08
+              "igate_A": 1.200018e-11
             }
           },
           "value_at_vgs_V": 5.0
         },
         "deck": "pdk_validation/characterization/decks/vdmos/NDMOS60V_rcond.cir",
-        "note": "known artifact: Rcond g_int s 1e+09 (anchor _known_artifacts). A real insulated gate draws no DC current; this gate-to-source shunt exists to break a floating-node singularity (HANDOFF_dmos200_vshift_multiinstance_REPLY). Logged, not asserted. All three bias points are in conditions.igate_A.",
+        "note": "known artifact: Rcond g_int s 1e+12 (anchor _known_artifacts). A real insulated gate draws no DC current; this gate-to-source shunt exists to break a floating-node singularity (HANDOFF_dmos200_vshift_multiinstance_REPLY). Logged, not asserted. All three bias points are in conditions.igate_A.",
         "error": null,
         "sigma_convention": "n/a"
       },
@@ -12059,7 +12059,7 @@
       "rcond_gate_current": {
         "device": "PDMOS60V",
         "fom": "rcond_gate_current",
-        "value": 5e-09,
+        "value": 5e-12,
         "units": "A",
         "tag": "measured",
         "conditions": {
@@ -12069,30 +12069,30 @@
           "temp_C": 27,
           "corner": "TT",
           "source": "grounded",
-          "mechanism": "Rcond g_int s 1e+09 in the subckt wrapper",
+          "mechanism": "Rcond g_int s 1e+12 in the subckt wrapper",
           "expected_A": {
-            "1.8": 1.8e-09,
-            "5": 5e-09,
-            "12": 1.2e-08
+            "1.8": 1.8e-12,
+            "5": 5e-12,
+            "12": 1.2e-11
           },
           "igate_A": {
             "1.8": {
               "vgs_V": -1.8,
-              "igate_A": 1.8e-09
+              "igate_A": 1.800005e-12
             },
             "5": {
               "vgs_V": -5.0,
-              "igate_A": 5e-09
+              "igate_A": 5e-12
             },
             "12": {
               "vgs_V": -12.0,
-              "igate_A": 1.2e-08
+              "igate_A": 1.200018e-11
             }
           },
           "value_at_vgs_V": -5.0
         },
         "deck": "pdk_validation/characterization/decks/vdmos/PDMOS60V_rcond.cir",
-        "note": "known artifact: Rcond g_int s 1e+09 (anchor _known_artifacts). A real insulated gate draws no DC current; this gate-to-source shunt exists to break a floating-node singularity (HANDOFF_dmos200_vshift_multiinstance_REPLY). Logged, not asserted. All three bias points are in conditions.igate_A.",
+        "note": "known artifact: Rcond g_int s 1e+12 (anchor _known_artifacts). A real insulated gate draws no DC current; this gate-to-source shunt exists to break a floating-node singularity (HANDOFF_dmos200_vshift_multiinstance_REPLY). Logged, not asserted. All three bias points are in conditions.igate_A.",
         "error": null,
         "sigma_convention": "n/a"
       },
@@ -13246,7 +13246,7 @@
       "rcond_gate_current": {
         "device": "NDMOS80V",
         "fom": "rcond_gate_current",
-        "value": 5e-09,
+        "value": 5e-12,
         "units": "A",
         "tag": "measured",
         "conditions": {
@@ -13256,30 +13256,30 @@
           "temp_C": 27,
           "corner": "TT",
           "source": "grounded",
-          "mechanism": "Rcond g_int s 1e+09 in the subckt wrapper",
+          "mechanism": "Rcond g_int s 1e+12 in the subckt wrapper",
           "expected_A": {
-            "1.8": 1.8e-09,
-            "5": 5e-09,
-            "12": 1.2e-08
+            "1.8": 1.8e-12,
+            "5": 5e-12,
+            "12": 1.2e-11
           },
           "igate_A": {
             "1.8": {
               "vgs_V": 1.8,
-              "igate_A": 1.8e-09
+              "igate_A": 1.800005e-12
             },
             "5": {
               "vgs_V": 5.0,
-              "igate_A": 5e-09
+              "igate_A": 5e-12
             },
             "12": {
               "vgs_V": 12.0,
-              "igate_A": 1.2e-08
+              "igate_A": 1.200018e-11
             }
           },
           "value_at_vgs_V": 5.0
         },
         "deck": "pdk_validation/characterization/decks/vdmos/NDMOS80V_rcond.cir",
-        "note": "known artifact: Rcond g_int s 1e+09 (anchor _known_artifacts). A real insulated gate draws no DC current; this gate-to-source shunt exists to break a floating-node singularity (HANDOFF_dmos200_vshift_multiinstance_REPLY). Logged, not asserted. All three bias points are in conditions.igate_A.",
+        "note": "known artifact: Rcond g_int s 1e+12 (anchor _known_artifacts). A real insulated gate draws no DC current; this gate-to-source shunt exists to break a floating-node singularity (HANDOFF_dmos200_vshift_multiinstance_REPLY). Logged, not asserted. All three bias points are in conditions.igate_A.",
         "error": null,
         "sigma_convention": "n/a"
       },
@@ -14433,7 +14433,7 @@
       "rcond_gate_current": {
         "device": "PDMOS80V",
         "fom": "rcond_gate_current",
-        "value": 5e-09,
+        "value": 5.000111e-12,
         "units": "A",
         "tag": "measured",
         "conditions": {
@@ -14443,30 +14443,30 @@
           "temp_C": 27,
           "corner": "TT",
           "source": "grounded",
-          "mechanism": "Rcond g_int s 1e+09 in the subckt wrapper",
+          "mechanism": "Rcond g_int s 1e+12 in the subckt wrapper",
           "expected_A": {
-            "1.8": 1.8e-09,
-            "5": 5e-09,
-            "12": 1.2e-08
+            "1.8": 1.8e-12,
+            "5": 5e-12,
+            "12": 1.2e-11
           },
           "igate_A": {
             "1.8": {
               "vgs_V": -1.8,
-              "igate_A": 1.8e-09
+              "igate_A": 1.799949e-12
             },
             "5": {
               "vgs_V": -5.0,
-              "igate_A": 5e-09
+              "igate_A": 5.000111e-12
             },
             "12": {
               "vgs_V": -12.0,
-              "igate_A": 1.2e-08
+              "igate_A": 1.199973e-11
             }
           },
           "value_at_vgs_V": -5.0
         },
         "deck": "pdk_validation/characterization/decks/vdmos/PDMOS80V_rcond.cir",
-        "note": "known artifact: Rcond g_int s 1e+09 (anchor _known_artifacts). A real insulated gate draws no DC current; this gate-to-source shunt exists to break a floating-node singularity (HANDOFF_dmos200_vshift_multiinstance_REPLY). Logged, not asserted. All three bias points are in conditions.igate_A.",
+        "note": "known artifact: Rcond g_int s 1e+12 (anchor _known_artifacts). A real insulated gate draws no DC current; this gate-to-source shunt exists to break a floating-node singularity (HANDOFF_dmos200_vshift_multiinstance_REPLY). Logged, not asserted. All three bias points are in conditions.igate_A.",
         "error": null,
         "sigma_convention": "n/a"
       },
@@ -15620,7 +15620,7 @@
       "rcond_gate_current": {
         "device": "NDMOS120V",
         "fom": "rcond_gate_current",
-        "value": 5e-09,
+        "value": 5.000111e-12,
         "units": "A",
         "tag": "measured",
         "conditions": {
@@ -15630,30 +15630,30 @@
           "temp_C": 27,
           "corner": "TT",
           "source": "grounded",
-          "mechanism": "Rcond g_int s 1e+09 in the subckt wrapper",
+          "mechanism": "Rcond g_int s 1e+12 in the subckt wrapper",
           "expected_A": {
-            "1.8": 1.8e-09,
-            "5": 5e-09,
-            "12": 1.2e-08
+            "1.8": 1.8e-12,
+            "5": 5e-12,
+            "12": 1.2e-11
           },
           "igate_A": {
             "1.8": {
               "vgs_V": 1.8,
-              "igate_A": 1.8e-09
+              "igate_A": 1.799949e-12
             },
             "5": {
               "vgs_V": 5.0,
-              "igate_A": 5e-09
+              "igate_A": 5.000111e-12
             },
             "12": {
               "vgs_V": 12.0,
-              "igate_A": 1.2e-08
+              "igate_A": 1.199973e-11
             }
           },
           "value_at_vgs_V": 5.0
         },
         "deck": "pdk_validation/characterization/decks/vdmos/NDMOS120V_rcond.cir",
-        "note": "known artifact: Rcond g_int s 1e+09 (anchor _known_artifacts). A real insulated gate draws no DC current; this gate-to-source shunt exists to break a floating-node singularity (HANDOFF_dmos200_vshift_multiinstance_REPLY). Logged, not asserted. All three bias points are in conditions.igate_A.",
+        "note": "known artifact: Rcond g_int s 1e+12 (anchor _known_artifacts). A real insulated gate draws no DC current; this gate-to-source shunt exists to break a floating-node singularity (HANDOFF_dmos200_vshift_multiinstance_REPLY). Logged, not asserted. All three bias points are in conditions.igate_A.",
         "error": null,
         "sigma_convention": "n/a"
       },
@@ -16807,7 +16807,7 @@
       "rcond_gate_current": {
         "device": "PDMOS120V",
         "fom": "rcond_gate_current",
-        "value": 5e-09,
+        "value": 5e-12,
         "units": "A",
         "tag": "measured",
         "conditions": {
@@ -16817,30 +16817,30 @@
           "temp_C": 27,
           "corner": "TT",
           "source": "grounded",
-          "mechanism": "Rcond g_int s 1e+09 in the subckt wrapper",
+          "mechanism": "Rcond g_int s 1e+12 in the subckt wrapper",
           "expected_A": {
-            "1.8": 1.8e-09,
-            "5": 5e-09,
-            "12": 1.2e-08
+            "1.8": 1.8e-12,
+            "5": 5e-12,
+            "12": 1.2e-11
           },
           "igate_A": {
             "1.8": {
               "vgs_V": -1.8,
-              "igate_A": 1.8e-09
+              "igate_A": 1.800005e-12
             },
             "5": {
               "vgs_V": -5.0,
-              "igate_A": 5e-09
+              "igate_A": 5e-12
             },
             "12": {
               "vgs_V": -12.0,
-              "igate_A": 1.2e-08
+              "igate_A": 1.200018e-11
             }
           },
           "value_at_vgs_V": -5.0
         },
         "deck": "pdk_validation/characterization/decks/vdmos/PDMOS120V_rcond.cir",
-        "note": "known artifact: Rcond g_int s 1e+09 (anchor _known_artifacts). A real insulated gate draws no DC current; this gate-to-source shunt exists to break a floating-node singularity (HANDOFF_dmos200_vshift_multiinstance_REPLY). Logged, not asserted. All three bias points are in conditions.igate_A.",
+        "note": "known artifact: Rcond g_int s 1e+12 (anchor _known_artifacts). A real insulated gate draws no DC current; this gate-to-source shunt exists to break a floating-node singularity (HANDOFF_dmos200_vshift_multiinstance_REPLY). Logged, not asserted. All three bias points are in conditions.igate_A.",
         "error": null,
         "sigma_convention": "n/a"
       },
@@ -16901,7 +16901,7 @@
       "vth_lin": {
         "device": "NDMOS200V",
         "fom": "vth_lin",
-        "value": 1.1735285424821613,
+        "value": 1.1735270042295942,
         "units": "V",
         "tag": "measured",
         "conditions": {
@@ -16921,8 +16921,8 @@
           "u_definition": "u = pol*Vgs",
           "L_um": 8.0,
           "method": "max-gm linear extrapolation",
-          "vth_in_u_coord_V": 1.1735285424821613,
-          "gm_max_S_per_V": 3.728564999999996e-05,
+          "vth_in_u_coord_V": 1.1735270042295942,
+          "gm_max_S_per_V": 3.728489999999997e-05,
           "model_card_vto_V": 1.25
         },
         "deck": "pdk_validation/characterization/decks/vdmos/NDMOS200V_idvg.cir",
@@ -16933,7 +16933,7 @@
       "subthreshold_swing": {
         "device": "NDMOS200V",
         "fom": "subthreshold_swing",
-        "value": 97.81016710028122,
+        "value": 96.96907397269501,
         "units": "mV/dec",
         "tag": "measured",
         "conditions": {
@@ -16953,14 +16953,14 @@
           "u_definition": "u = pol*Vgs",
           "L_um": 8.0,
           "method": "least-squares log10(|Id|) vs u over the widest clean window",
-          "leakage_floor_A": 1.455192e-11,
+          "leakage_floor_A": 5.197676e-12,
           "floor_cut_multiple": 50.0,
-          "points_after_floor_cut": 143,
-          "fit_u_lo_V": 0.886,
-          "fit_u_hi_V": 1.182,
-          "fit_decades": 2.9994857735671427,
-          "fit_vgs_lo_V": 0.886,
-          "fit_vgs_hi_V": 1.182,
+          "points_after_floor_cut": 154,
+          "fit_u_lo_V": 0.842,
+          "fit_u_hi_V": 1.17,
+          "fit_decades": 3.3545183259125224,
+          "fit_vgs_lo_V": 0.842,
+          "fit_vgs_hi_V": 1.17,
           "model_ksubthres_note": "the card's ksubthres IS S in V/dec by construction; audit 2.8 shows the ladder slopes the wrong way"
         },
         "deck": "pdk_validation/characterization/decks/vdmos/NDMOS200V_subth.cir",
@@ -16971,7 +16971,7 @@
       "gm_over_id_ceiling": {
         "device": "NDMOS200V",
         "fom": "gm_over_id_ceiling",
-        "value": 26.041636840507834,
+        "value": 24.40385758173743,
         "units": "1/V",
         "tag": "measured",
         "conditions": {
@@ -16992,9 +16992,9 @@
           "L_um": 8.0,
           "method": "max of central-difference dId/du / Id",
           "basis_deck": "pdk_validation/characterization/decks/vdmos/NDMOS200V_subth.cir",
-          "u_at_max_V": 0.894,
-          "vgs_at_max_V": 0.894,
-          "id_at_max_A": 1.047738e-09,
+          "u_at_max_V": 0.906,
+          "vgs_at_max_V": 0.906,
+          "id_at_max_A": 1.427008e-09,
           "model_ksubthres": 0.0811966,
           "natural_log_reading_1_over_k": 12.315786621607309,
           "per_decade_reading_ln10_over_k": 28.358146683408492,
@@ -17008,7 +17008,7 @@
       "idsat_density": {
         "device": "NDMOS200V",
         "fom": "idsat_density",
-        "value": 0.1820812,
+        "value": 0.1820751,
         "units": "mA/um",
         "tag": "measured",
         "conditions": {
@@ -17024,7 +17024,7 @@
           "bv_rated_V": 225.0,
           "model_vto_V": 1.25,
           "L_um": 8.0,
-          "id_total_A": 0.001820812
+          "id_total_A": 0.001820751
         },
         "deck": "pdk_validation/characterization/decks/vdmos/NDMOS200V_idsat.cir",
         "note": "F1 EXPECTED FAIL: kp implies a cell 287x-5213x wider than W_REF (audit 2.1), so this should land ~10^2-10^3x above the anchor band. That is the finding, not a harness error.",
@@ -17034,7 +17034,7 @@
       "ron_times_w": {
         "device": "NDMOS200V",
         "fom": "ron_times_w",
-        "value": 47308.97110557281,
+        "value": 47311.99278586734,
         "units": "Ohm.um",
         "tag": "measured",
         "conditions": {
@@ -17048,7 +17048,7 @@
           "method": "Ron = |Vds| / |Id| at |Vds| = 0.1 V",
           "model_vto_V": 1.25,
           "L_um": 8.0,
-          "ron_ohm": 4730.897110557281
+          "ron_ohm": 4731.199278586734
         },
         "deck": "pdk_validation/characterization/decks/vdmos/NDMOS200V_ron_27.cir",
         "note": "F1 EXPECTED FAIL: rd+rs imply a specific Ron 370x-2660x below the 1-D unipolar silicon limit (audit 2.2), so this lands ~10^3x BELOW the anchor band. That is the finding.",
@@ -17058,7 +17058,7 @@
       "rsp_specific_ron": {
         "device": "NDMOS200V",
         "fom": "rsp_specific_ron",
-        "value": 10.407973643226018,
+        "value": 10.408638412890816,
         "units": "mOhm.cm^2",
         "tag": "derived",
         "conditions": {
@@ -17074,7 +17074,7 @@
           "L_um": 8.0,
           "pitch_um": 22.0,
           "cell_area_cm2": 2.2e-06,
-          "ron_ohm": 4730.897110557281,
+          "ron_ohm": 4731.199278586734,
           "pitch_source": "audit 2.2 ladder: 20V:5 40V:7 60V:9 80V:11 120V:15 200V:22 um",
           "unipolar_limit_mOhm_cm2": 4.4803125
         },
@@ -17086,7 +17086,7 @@
       "rd_tempco": {
         "device": "NDMOS200V",
         "fom": "rd_tempco",
-        "value": 9966.678820971638,
+        "value": 9966.045366439757,
         "units": "ppm/degC",
         "tag": "derived",
         "conditions": {
@@ -17111,9 +17111,9 @@
             "150": "pdk_validation/characterization/decks/vdmos/NDMOS200V_ron_150.cir"
           },
           "metric": "tempco_ppm(Ron(-40), Ron(27), Ron(150))",
-          "ron_m40_ohm": 2183.68312661497,
-          "ron_27_ohm": 4730.897110557281,
-          "ron_150_ohm": 11142.43621345253
+          "ron_m40_ohm": 2183.9845356423,
+          "ron_27_ohm": 4731.199278586734,
+          "ron_150_ohm": 11142.740398774165
         },
         "deck": "pdk_validation/characterization/decks/vdmos/NDMOS200V_ron_150.cir",
         "note": "full -40..150 degC span, normalised to the 27 degC value, matching how tc1 is specified. Note the gate bias is held at a FIXED voltage across temperature, so a little of this tempco is the vto drift feeding through the channel rather than pure drift-region mobility.",
@@ -17123,7 +17123,7 @@
       "vto_tempco": {
         "device": "NDMOS200V",
         "fom": "vto_tempco",
-        "value": -2.683772037898977,
+        "value": -2.683707127501832,
         "units": "mV/degC",
         "tag": "derived",
         "conditions": {
@@ -17144,9 +17144,9 @@
           "method": "max-gm extrapolation at each temperature",
           "metric": "(Vth(150) - Vth(-40)) / 190 degC",
           "L_um": 8.0,
-          "vth_m40_V": 1.362954936333829,
-          "vth_27_V": 1.1735285424821613,
-          "vth_150_V": 0.8530382491330233
+          "vth_m40_V": 1.362950087905269,
+          "vth_27_V": 1.1735270042295942,
+          "vth_150_V": 0.8530457336799209
         },
         "deck": "pdk_validation/characterization/decks/vdmos/NDMOS200V_vth_150.cir",
         "note": "SIGNED, in the device's own polarity: a p-channel Vth that becomes less negative with temperature gives a POSITIVE number here while |Vth| falls. The anchor band (-3..-1 mV/degC) is written for the n-channel sense, so compare -|value| for p-channel.",
@@ -17156,7 +17156,7 @@
       "theta": {
         "device": "NDMOS200V",
         "fom": "theta",
-        "value": 1.5315142841628557,
+        "value": 1.5316294808680337,
         "units": "1/V",
         "tag": "derived",
         "conditions": {
@@ -17178,103 +17178,103 @@
           "fit_points": [
             [
               0.5,
-              0.0001226533
+              0.000122654
             ],
             [
               0.55,
-              0.0001411922
+              0.0001411911
             ],
             [
               0.6,
-              0.00016037
+              0.0001603695
             ],
             [
               0.65,
-              0.0001801234
+              0.0001801221
             ],
             [
               0.7,
-              0.0002003927
+              0.0002003922
             ],
             [
               0.75,
-              0.0002211332
+              0.0002211322
             ],
             [
               0.8,
-              0.0002423022
+              0.0002423013
             ],
             [
               0.85,
-              0.000263866
+              0.0002638647
             ],
             [
               0.9,
-              0.0002857931
+              0.0002857918
             ],
             [
               0.95,
-              0.0003080554
+              0.0003080561
             ],
             [
               1.0,
-              0.0003306344
+              0.0003306338
             ],
             [
               1.05,
-              0.000353504
+              0.0003535042
             ],
             [
               1.1,
-              0.0003766492
+              0.0003766484
             ],
             [
               1.15,
-              0.0004000496
+              0.0004000498
             ],
             [
               1.2,
-              0.0004236922
+              0.0004236931
             ],
             [
               1.25,
-              0.0004475657
+              0.0004475647
             ],
             [
               1.3,
-              0.0004716534
+              0.000471652
             ],
             [
               1.35,
-              0.0004959442
+              0.0004959436
             ],
             [
               1.4,
-              0.0005204305
+              0.000520429
             ],
             [
               1.45,
-              0.0005450994
+              0.0005450987
             ],
             [
               1.5,
-              0.0005699433
+              0.0005699438
             ],
             [
               1.55,
-              0.0005949568
+              0.000594956
             ],
             [
               1.6,
-              0.0006201286
+              0.0006201278
             ],
             [
               1.65,
-              0.0006454531
+              0.0006454521
             ],
             [
               1.7,
-              0.0006709229
+              0.0006709223
             ],
             [
               1.75,
@@ -17282,59 +17282,59 @@
             ],
             [
               1.8,
-              0.0007222779
+              0.0007222766
             ],
             [
               1.85,
-              0.0007481501
+              0.0007481495
             ],
             [
               1.9,
-              0.000774147
+              0.0007741461
             ],
             [
               1.95,
-              0.0008002631
+              0.0008002617
             ],
             [
               2.0,
-              0.0008264929
+              0.0008264918
             ],
             [
               2.05,
-              0.0008528326
+              0.0008528323
             ],
             [
               2.1,
-              0.0008792803
+              0.0008792792
             ],
             [
               2.15,
-              0.0009058304
+              0.0009058288
             ],
             [
               2.2,
-              0.0009324793
+              0.0009324775
             ],
             [
               2.25,
-              0.0009592231
+              0.000959222
             ],
             [
               2.3,
-              0.0009860601
+              0.0009860592
             ],
             [
               2.35,
-              0.001012987
+              0.001012986
             ],
             [
               2.4,
-              0.00104
+              0.001039999
             ],
             [
               2.45,
-              0.001067098
+              0.001067097
             ],
             [
               2.5,
@@ -17346,23 +17346,23 @@
             ],
             [
               2.6,
-              0.00114887
+              0.001148868
             ],
             [
               2.65,
-              0.001176279
+              0.001176277
             ],
             [
               2.7,
-              0.001203759
+              0.001203758
             ],
             [
               2.75,
-              0.001231311
+              0.00123131
             ],
             [
               2.8,
-              0.00125893
+              0.001258929
             ],
             [
               2.85,
@@ -17370,11 +17370,11 @@
             ],
             [
               2.9,
-              0.001314366
+              0.001314365
             ],
             [
               2.95,
-              0.001342179
+              0.001342178
             ],
             [
               3.0,
@@ -17382,91 +17382,91 @@
             ],
             [
               3.05,
-              0.001397988
+              0.001397986
             ],
             [
               3.1,
-              0.001425978
+              0.001425977
             ],
             [
               3.15,
-              0.001454026
+              0.001454025
             ],
             [
               3.2,
-              0.001482129
+              0.001482128
             ],
             [
               3.25,
-              0.001510287
+              0.001510285
             ],
             [
               3.3,
-              0.001538496
+              0.001538494
             ],
             [
               3.35,
-              0.001566757
+              0.001566754
             ],
             [
               3.4,
-              0.001595059
+              0.001595057
             ],
             [
               3.45,
-              0.001622174
+              0.001622165
             ],
             [
               3.5,
-              0.001647303
+              0.001647288
             ],
             [
               3.55,
-              0.001670619
+              0.001670598
             ],
             [
               3.6,
-              0.00169228
+              0.001692253
             ],
             [
               3.65,
-              0.001712428
+              0.001712398
             ],
             [
               3.7,
-              0.001731202
+              0.001731164
             ],
             [
               3.75,
-              0.001748711
+              0.001748671
             ],
             [
               3.8,
-              0.001765072
+              0.001765025
             ],
             [
               3.85,
-              0.001780376
+              0.001780326
             ],
             [
               3.9,
-              0.001794716
+              0.001794662
             ],
             [
               3.95,
-              0.001808172
+              0.001808113
             ],
             [
               4.0,
-              0.001820812
+              0.001820752
             ]
           ],
-          "fit_r2": 0.9983069264069518,
-          "fit_slope": 1816.7371182162244,
-          "fit_intercept": 1186.235830121085,
-          "kp_eff_implied": 0.0016860053871377751,
+          "fit_r2": 0.998305018489246,
+          "fit_slope": 1816.7796284307983,
+          "fit_intercept": 1186.1743660099562,
+          "kp_eff_implied": 0.0016860927510409655,
           "rd_plus_rs_ohm": 4311.7699999999995,
-          "ir_drop_at_top_of_range_V": 7.850922557239999
+          "ir_drop_at_top_of_range_V": 7.850663851039998
         },
         "deck": "pdk_validation/characterization/decks/vdmos/NDMOS200V_theta.cir",
         "note": "D4 input: raw fit points are in conditions.fit_points as [Vov_V, Id_A]. POORLY CONDITIONED: the (rd+rs)=4312 Ohm series drop is 7.851 V at the top of the fit range, i.e. 196% of Vov, and the linear fit gives R^2=0.99831. Series resistance, not mobility degradation, dominates this extraction, so the number is an UPPER BOUND on theta and should not be compared to the card value directly. D4 must redo it with rd=rs=0.",
@@ -17804,7 +17804,7 @@
       "bv": {
         "device": "NDMOS200V",
         "fom": "bv",
-        "value": 224.92227322748508,
+        "value": 224.92025544448862,
         "units": "V",
         "tag": "measured",
         "conditions": {
@@ -17816,11 +17816,11 @@
           "compliance_A": 1e-06,
           "method": "gate-off drain ramp over 0.80x..1.10x the card rating, step rating/2000, crossing of |Id| = 1 uA interpolated in log(Id)",
           "bv_all_corners_V": {
-            "TT": 224.92227322748508,
-            "FF": 224.9202542237769,
-            "SS": 224.91810375613093,
-            "FS": 224.9202542237769,
-            "SF": 224.91810375613093
+            "TT": 224.92025544448862,
+            "FF": 224.92025544448862,
+            "SS": 224.92025544448862,
+            "FS": 224.92025544448862,
+            "SF": 224.92025544448862
           },
           "decks": {
             "TT": "pdk_validation/characterization/decks/vdmos/NDMOS200V_bv_TT.cir",
@@ -17839,7 +17839,7 @@
               "FS": 211.5,
               "SF": 238.5
             },
-            "max_abs_deviation_pct": 6.345273864669933,
+            "max_abs_deviation_pct": 6.3452744418385905,
             "verdict": "DISAGREES with the audit 3a81be0 table by up to 6.35%"
           }
         },
@@ -17851,7 +17851,7 @@
       "bv_corner_FF": {
         "device": "NDMOS200V",
         "fom": "bv_corner_FF",
-        "value": 224.9202542237769,
+        "value": 224.92025544448862,
         "units": "V",
         "tag": "measured",
         "conditions": {
@@ -17863,11 +17863,11 @@
           "compliance_A": 1e-06,
           "method": "gate-off drain ramp over 0.80x..1.10x the card rating, step rating/2000, crossing of |Id| = 1 uA interpolated in log(Id)",
           "bv_all_corners_V": {
-            "TT": 224.92227322748508,
-            "FF": 224.9202542237769,
-            "SS": 224.91810375613093,
-            "FS": 224.9202542237769,
-            "SF": 224.91810375613093
+            "TT": 224.92025544448862,
+            "FF": 224.92025544448862,
+            "SS": 224.92025544448862,
+            "FS": 224.92025544448862,
+            "SF": 224.92025544448862
           },
           "decks": {
             "TT": "pdk_validation/characterization/decks/vdmos/NDMOS200V_bv_TT.cir",
@@ -17886,7 +17886,7 @@
               "FS": 211.5,
               "SF": 238.5
             },
-            "max_abs_deviation_pct": 6.345273864669933,
+            "max_abs_deviation_pct": 6.3452744418385905,
             "verdict": "DISAGREES with the audit 3a81be0 table by up to 6.35%"
           },
           "corner": "FF"
@@ -17899,7 +17899,7 @@
       "bv_corner_SS": {
         "device": "NDMOS200V",
         "fom": "bv_corner_SS",
-        "value": 224.91810375613093,
+        "value": 224.92025544448862,
         "units": "V",
         "tag": "measured",
         "conditions": {
@@ -17911,11 +17911,11 @@
           "compliance_A": 1e-06,
           "method": "gate-off drain ramp over 0.80x..1.10x the card rating, step rating/2000, crossing of |Id| = 1 uA interpolated in log(Id)",
           "bv_all_corners_V": {
-            "TT": 224.92227322748508,
-            "FF": 224.9202542237769,
-            "SS": 224.91810375613093,
-            "FS": 224.9202542237769,
-            "SF": 224.91810375613093
+            "TT": 224.92025544448862,
+            "FF": 224.92025544448862,
+            "SS": 224.92025544448862,
+            "FS": 224.92025544448862,
+            "SF": 224.92025544448862
           },
           "decks": {
             "TT": "pdk_validation/characterization/decks/vdmos/NDMOS200V_bv_TT.cir",
@@ -17934,7 +17934,7 @@
               "FS": 211.5,
               "SF": 238.5
             },
-            "max_abs_deviation_pct": 6.345273864669933,
+            "max_abs_deviation_pct": 6.3452744418385905,
             "verdict": "DISAGREES with the audit 3a81be0 table by up to 6.35%"
           },
           "corner": "SS"
@@ -17947,7 +17947,7 @@
       "bv_corner_FS": {
         "device": "NDMOS200V",
         "fom": "bv_corner_FS",
-        "value": 224.9202542237769,
+        "value": 224.92025544448862,
         "units": "V",
         "tag": "measured",
         "conditions": {
@@ -17959,11 +17959,11 @@
           "compliance_A": 1e-06,
           "method": "gate-off drain ramp over 0.80x..1.10x the card rating, step rating/2000, crossing of |Id| = 1 uA interpolated in log(Id)",
           "bv_all_corners_V": {
-            "TT": 224.92227322748508,
-            "FF": 224.9202542237769,
-            "SS": 224.91810375613093,
-            "FS": 224.9202542237769,
-            "SF": 224.91810375613093
+            "TT": 224.92025544448862,
+            "FF": 224.92025544448862,
+            "SS": 224.92025544448862,
+            "FS": 224.92025544448862,
+            "SF": 224.92025544448862
           },
           "decks": {
             "TT": "pdk_validation/characterization/decks/vdmos/NDMOS200V_bv_TT.cir",
@@ -17982,7 +17982,7 @@
               "FS": 211.5,
               "SF": 238.5
             },
-            "max_abs_deviation_pct": 6.345273864669933,
+            "max_abs_deviation_pct": 6.3452744418385905,
             "verdict": "DISAGREES with the audit 3a81be0 table by up to 6.35%"
           },
           "corner": "FS"
@@ -17995,7 +17995,7 @@
       "bv_corner_SF": {
         "device": "NDMOS200V",
         "fom": "bv_corner_SF",
-        "value": 224.91810375613093,
+        "value": 224.92025544448862,
         "units": "V",
         "tag": "measured",
         "conditions": {
@@ -18007,11 +18007,11 @@
           "compliance_A": 1e-06,
           "method": "gate-off drain ramp over 0.80x..1.10x the card rating, step rating/2000, crossing of |Id| = 1 uA interpolated in log(Id)",
           "bv_all_corners_V": {
-            "TT": 224.92227322748508,
-            "FF": 224.9202542237769,
-            "SS": 224.91810375613093,
-            "FS": 224.9202542237769,
-            "SF": 224.91810375613093
+            "TT": 224.92025544448862,
+            "FF": 224.92025544448862,
+            "SS": 224.92025544448862,
+            "FS": 224.92025544448862,
+            "SF": 224.92025544448862
           },
           "decks": {
             "TT": "pdk_validation/characterization/decks/vdmos/NDMOS200V_bv_TT.cir",
@@ -18030,7 +18030,7 @@
               "FS": 211.5,
               "SF": 238.5
             },
-            "max_abs_deviation_pct": 6.345273864669933,
+            "max_abs_deviation_pct": 6.3452744418385905,
             "verdict": "DISAGREES with the audit 3a81be0 table by up to 6.35%"
           },
           "corner": "SF"
@@ -18043,7 +18043,7 @@
       "va_class": {
         "device": "NDMOS200V",
         "fom": "va_class",
-        "value": 948.1570661788957,
+        "value": 948.1569162493626,
         "units": "V",
         "tag": "measured",
         "conditions": {
@@ -18056,8 +18056,8 @@
           "corner": "TT",
           "method": "VA = Id / (dId/dVds), 2-point gds",
           "gds_S": 6.669800000000002e-07,
-          "id1_A": 0.0006123924,
-          "id2_A": 0.0006524112
+          "id1_A": 0.0006123923,
+          "id2_A": 0.0006524111
         },
         "deck": "pdk_validation/characterization/decks/vdmos/NDMOS200V_va_1.cir",
         "note": "output-conductance Early voltage at moderate drive",
@@ -18088,11 +18088,11 @@
           "bv_vs_L_table": [
             {
               "L_um": 5.0,
-              "bv_V": 224.92227322748508
+              "bv_V": 224.92025544448862
             },
             {
               "L_um": 8.0,
-              "bv_V": 224.92227322748508
+              "bv_V": 224.92025544448862
             },
             {
               "L_um": 12.0,
@@ -18109,20 +18109,20 @@
             "12u": "pdk_validation/characterization/decks/vdmos/NDMOS200V_bv_L12u.cir",
             "16u": "pdk_validation/characterization/decks/vdmos/NDMOS200V_bv_L16u.cir"
           },
-          "bv_spread_across_L_pct": 0.0010939193313111541,
+          "bv_spread_across_L_pct": 0.0019910278794429497,
           "bv_rated_V": 225.0,
           "assumed_E_sust_V_per_um": 20.0,
           "definition": "L at which BV would reach the card rating if BV scaled at 20 V/um, i.e. bv_rated / 20"
         },
         "deck": "pdk_validation/characterization/decks/vdmos/NDMOS200V_bv_L8u.cir",
-        "note": "known artifact: BV is constant vs L; logged not asserted. The reported value is NOT a measurement -- it is the drift length the rating WOULD imply at 20 V/um (audit 2.9). The actual measured BV-vs-L table is in conditions.bv_vs_L_table and is flat to 0.001% over L = 5..16 um, which is the finding: above L_REF the L knob only adds RDRIFT, below it Leff clamps at L_MIN, and breakdown never moves.",
+        "note": "known artifact: BV is constant vs L; logged not asserted. The reported value is NOT a measurement -- it is the drift length the rating WOULD imply at 20 V/um (audit 2.9). The actual measured BV-vs-L table is in conditions.bv_vs_L_table and is flat to 0.002% over L = 5..16 um, which is the finding: above L_REF the L knob only adds RDRIFT, below it Leff clamps at L_MIN, and breakdown never moves.",
         "error": null,
         "sigma_convention": "n/a"
       },
       "rcond_gate_current": {
         "device": "NDMOS200V",
         "fom": "rcond_gate_current",
-        "value": 5e-09,
+        "value": 5e-12,
         "units": "A",
         "tag": "measured",
         "conditions": {
@@ -18132,31 +18132,31 @@
           "temp_C": 27,
           "corner": "TT",
           "source": "grounded",
-          "mechanism": "Rcond g_int s 1e+09 in the subckt wrapper",
+          "mechanism": "Rcond g_int s 1e+12 in the subckt wrapper",
           "expected_A": {
-            "1.8": 1.8e-09,
-            "5": 5e-09,
-            "12": 1.2e-08
+            "1.8": 1.8e-12,
+            "5": 5e-12,
+            "12": 1.2e-11
           },
           "L_um": 8.0,
           "igate_A": {
             "1.8": {
               "vgs_V": 1.8,
-              "igate_A": 1.8e-09
+              "igate_A": 1.800005e-12
             },
             "5": {
               "vgs_V": 5.0,
-              "igate_A": 5e-09
+              "igate_A": 5e-12
             },
             "12": {
               "vgs_V": 12.0,
-              "igate_A": 1.2e-08
+              "igate_A": 1.200018e-11
             }
           },
           "value_at_vgs_V": 5.0
         },
         "deck": "pdk_validation/characterization/decks/vdmos/NDMOS200V_rcond.cir",
-        "note": "known artifact: Rcond g_int s 1e+09 (anchor _known_artifacts). A real insulated gate draws no DC current; this gate-to-source shunt exists to break a floating-node singularity (HANDOFF_dmos200_vshift_multiinstance_REPLY). Logged, not asserted. All three bias points are in conditions.igate_A.",
+        "note": "known artifact: Rcond g_int s 1e+12 (anchor _known_artifacts). A real insulated gate draws no DC current; this gate-to-source shunt exists to break a floating-node singularity (HANDOFF_dmos200_vshift_multiinstance_REPLY). Logged, not asserted. All three bias points are in conditions.igate_A.",
         "error": null,
         "sigma_convention": "n/a"
       },
@@ -18204,8 +18204,8 @@
           "pair_mean_mV": 0.02245308399999816,
           "single_instance_sigma_a_mV": 10.852052710648517,
           "single_instance_sigma_b_mV": 10.977856191747227,
-          "id_sigma_a_A": 2.346268791094214e-06,
-          "id_sigma_b_A": 2.3719804469641902e-06,
+          "id_sigma_a_A": 2.346083335762858e-06,
+          "id_sigma_b_A": 2.371792977276522e-06,
           "ratio_to_wrapper_prediction": 0.9964524263278007
         },
         "deck": "pdk_validation/characterization/decks/vdmos_mc/NDMOS200V_mc.cir",
@@ -18253,15 +18253,15 @@
           "repro1_verbatim_emitted_any_capacitance": false,
           "repro1_fixed_measured_F": {
             "0.1": 1.050001e-13,
-            "12": 3.316419e-14,
-            "100": 1.610374e-14,
-            "200": 1.36107e-14
+            "12": 3.316416e-14,
+            "100": 1.610373e-14,
+            "200": 1.361069e-14
           },
           "changelog_variant_measured_F": {
             "0.1": 1.050001e-13,
-            "12": 3.316419e-14,
-            "100": 1.610374e-14,
-            "200": 1.36107e-14
+            "12": 3.316416e-14,
+            "100": 1.610373e-14,
+            "200": 1.361069e-14
           },
           "method_a_over_method_b_ratio": {
             "0.1": 1.0,
@@ -18286,7 +18286,7 @@
       "vth_lin": {
         "device": "PDMOS200V",
         "fom": "vth_lin",
-        "value": -1.233063856160789,
+        "value": -1.2330666874665348,
         "units": "V",
         "tag": "measured",
         "conditions": {
@@ -18306,8 +18306,8 @@
           "u_definition": "u = pol*Vgs",
           "L_um": 8.0,
           "method": "max-gm linear extrapolation",
-          "vth_in_u_coord_V": 1.233063856160789,
-          "gm_max_S_per_V": 1.1859075000000052e-05,
+          "vth_in_u_coord_V": 1.2330666874665348,
+          "gm_max_S_per_V": 1.1859050000000052e-05,
           "model_card_vto_V": -1.31
         },
         "deck": "pdk_validation/characterization/decks/vdmos/PDMOS200V_idvg.cir",
@@ -18318,7 +18318,7 @@
       "subthreshold_swing": {
         "device": "PDMOS200V",
         "fom": "subthreshold_swing",
-        "value": 99.67075698592409,
+        "value": 98.04014021436797,
         "units": "mV/dec",
         "tag": "measured",
         "conditions": {
@@ -18338,14 +18338,14 @@
           "u_definition": "u = pol*Vgs",
           "L_um": 8.0,
           "method": "least-squares log10(|Id|) vs u over the widest clean window",
-          "leakage_floor_A": 1.455192e-11,
+          "leakage_floor_A": 5.197648e-12,
           "floor_cut_multiple": 50.0,
-          "points_after_floor_cut": 132,
-          "fit_u_lo_V": 0.99,
-          "fit_u_hi_V": 1.258,
-          "fit_decades": 2.6655648323060053,
-          "fit_vgs_lo_V": -0.99,
-          "fit_vgs_hi_V": -1.258,
+          "points_after_floor_cut": 143,
+          "fit_u_lo_V": 0.946,
+          "fit_u_hi_V": 1.242,
+          "fit_decades": 2.9933134140212,
+          "fit_vgs_lo_V": -0.946,
+          "fit_vgs_hi_V": -1.242,
           "model_ksubthres_note": "the card's ksubthres IS S in V/dec by construction; audit 2.8 shows the ladder slopes the wrong way"
         },
         "deck": "pdk_validation/characterization/decks/vdmos/PDMOS200V_subth.cir",
@@ -18356,7 +18356,7 @@
       "gm_over_id_ceiling": {
         "device": "PDMOS200V",
         "fom": "gm_over_id_ceiling",
-        "value": 25.265922449337648,
+        "value": 24.282814154162782,
         "units": "1/V",
         "tag": "measured",
         "conditions": {
@@ -18377,9 +18377,9 @@
           "L_um": 8.0,
           "method": "max of central-difference dId/du / Id",
           "basis_deck": "pdk_validation/characterization/decks/vdmos/PDMOS200V_subth.cir",
-          "u_at_max_V": 1.01,
-          "vgs_at_max_V": -1.01,
-          "id_at_max_A": 1.36788e-09,
+          "u_at_max_V": 0.998,
+          "vgs_at_max_V": -0.998,
+          "id_at_max_A": 1.014486e-09,
           "model_ksubthres": 0.0811966,
           "natural_log_reading_1_over_k": 12.315786621607309,
           "per_decade_reading_ln10_over_k": 28.358146683408492,
@@ -18393,7 +18393,7 @@
       "idsat_density": {
         "device": "PDMOS200V",
         "fom": "idsat_density",
-        "value": 0.06167707000000001,
+        "value": 0.06167468,
         "units": "mA/um",
         "tag": "measured",
         "conditions": {
@@ -18409,7 +18409,7 @@
           "bv_rated_V": 230.0,
           "model_vto_V": -1.31,
           "L_um": 8.0,
-          "id_total_A": 0.0006167707
+          "id_total_A": 0.0006167468
         },
         "deck": "pdk_validation/characterization/decks/vdmos/PDMOS200V_idsat.cir",
         "note": "F1 EXPECTED FAIL: kp implies a cell 287x-5213x wider than W_REF (audit 2.1), so this should land ~10^2-10^3x above the anchor band. That is the finding, not a harness error.",
@@ -18419,7 +18419,7 @@
       "ron_times_w": {
         "device": "PDMOS200V",
         "fom": "ron_times_w",
-        "value": 142684.20959511359,
+        "value": 142693.51416596997,
         "units": "Ohm.um",
         "tag": "measured",
         "conditions": {
@@ -18433,7 +18433,7 @@
           "method": "Ron = |Vds| / |Id| at |Vds| = 0.1 V",
           "model_vto_V": -1.31,
           "L_um": 8.0,
-          "ron_ohm": 14268.420959511359
+          "ron_ohm": 14269.351416596997
         },
         "deck": "pdk_validation/characterization/decks/vdmos/PDMOS200V_ron_27.cir",
         "note": "F1 EXPECTED FAIL: rd+rs imply a specific Ron 370x-2660x below the 1-D unipolar silicon limit (audit 2.2), so this lands ~10^3x BELOW the anchor band. That is the finding.",
@@ -18443,7 +18443,7 @@
       "rsp_specific_ron": {
         "device": "PDMOS200V",
         "fom": "rsp_specific_ron",
-        "value": 31.390526110924995,
+        "value": 31.392573116513397,
         "units": "mOhm.cm^2",
         "tag": "derived",
         "conditions": {
@@ -18459,7 +18459,7 @@
           "L_um": 8.0,
           "pitch_um": 22.0,
           "cell_area_cm2": 2.2e-06,
-          "ron_ohm": 14268.420959511359,
+          "ron_ohm": 14269.351416596997,
           "pitch_source": "audit 2.2 ladder: 20V:5 40V:7 60V:9 80V:11 120V:15 200V:22 um",
           "unipolar_limit_mOhm_cm2": 4.733382509685859
         },
@@ -18471,7 +18471,7 @@
       "rd_tempco": {
         "device": "PDMOS200V",
         "fom": "rd_tempco",
-        "value": 10516.52307242241,
+        "value": 10515.847308854552,
         "units": "ppm/degC",
         "tag": "derived",
         "conditions": {
@@ -18496,9 +18496,9 @@
             "150": "pdk_validation/characterization/decks/vdmos/PDMOS200V_ron_150.cir"
           },
           "metric": "tempco_ppm(Ron(-40), Ron(27), Ron(150))",
-          "ron_m40_ohm": 6497.35005577975,
-          "ron_27_ohm": 14268.420959511359,
-          "ron_150_ohm": 35007.643919049726
+          "ron_m40_ohm": 6498.278930825171,
+          "ron_27_ohm": 14269.351416596997,
+          "ron_150_ohm": 35008.59986255624
         },
         "deck": "pdk_validation/characterization/decks/vdmos/PDMOS200V_ron_150.cir",
         "note": "full -40..150 degC span, normalised to the 27 degC value, matching how tc1 is specified. Note the gate bias is held at a FIXED voltage across temperature, so a little of this tempco is the vto drift feeding through the channel rather than pure drift-region mobility.",
@@ -18508,7 +18508,7 @@
       "vto_tempco": {
         "device": "PDMOS200V",
         "fom": "vto_tempco",
-        "value": -2.8298010638543043,
+        "value": -2.829895896286413,
         "units": "mV/degC",
         "tag": "derived",
         "conditions": {
@@ -18529,9 +18529,9 @@
           "method": "max-gm extrapolation at each temperature",
           "metric": "(Vth(150) - Vth(-40)) / 190 degC",
           "L_um": 8.0,
-          "vth_m40_V": -1.0476147895066354,
-          "vth_27_V": -1.233063856160789,
-          "vth_150_V": -1.5852769916389533
+          "vth_m40_V": -1.0476081826448544,
+          "vth_27_V": -1.2330666874665348,
+          "vth_150_V": -1.5852884029392729
         },
         "deck": "pdk_validation/characterization/decks/vdmos/PDMOS200V_vth_150.cir",
         "note": "SIGNED, in the device's own polarity: a p-channel Vth that becomes less negative with temperature gives a POSITIVE number here while |Vth| falls. The anchor band (-3..-1 mV/degC) is written for the n-channel sense, so compare -|value| for p-channel.",
@@ -18541,7 +18541,7 @@
       "theta": {
         "device": "PDMOS200V",
         "fom": "theta",
-        "value": 1.5551884780432823,
+        "value": 1.5552990429923494,
         "units": "1/V",
         "tag": "derived",
         "conditions": {
@@ -18563,298 +18563,298 @@
           "fit_points": [
             [
               0.5,
-              4.157983e-05
+              4.15775e-05
             ],
             [
               0.55,
-              4.794821e-05
+              4.794581e-05
             ],
             [
               0.6,
-              5.45457e-05
+              5.454439e-05
             ],
             [
               0.65,
-              6.134994e-05
+              6.134967e-05
             ],
             [
               0.7,
-              6.834418e-05
+              6.834168e-05
             ],
             [
               0.75,
-              7.550418e-05
+              7.55036e-05
             ],
             [
               0.8,
-              8.282252e-05
+              8.282105e-05
             ],
             [
               0.85,
-              9.028241e-05
+              9.028157e-05
             ],
             [
               0.9,
-              9.787641e-05
+              9.787433e-05
             ],
             [
               0.95,
-              0.0001055896
+              0.0001055898
             ],
             [
               1.0,
-              0.0001134202
+              0.0001134195
             ],
             [
               1.05,
-              0.0001213569
+              0.0001213561
             ],
             [
               1.1,
-              0.0001293942
+              0.0001293926
             ],
             [
               1.15,
-              0.0001375247
+              0.0001375232
             ],
             [
               1.2,
-              0.0001457427
+              0.0001457424
             ],
             [
               1.25,
-              0.0001540463
+              0.0001540451
             ],
             [
               1.3,
-              0.0001624282
+              0.0001624269
             ],
             [
               1.35,
-              0.0001708847
+              0.0001708836
             ],
             [
               1.4,
-              0.0001794118
+              0.0001794115
             ],
             [
               1.45,
-              0.000188008
+              0.0001880071
             ],
             [
               1.5,
-              0.0001966674
+              0.0001966671
             ],
             [
               1.55,
-              0.0002053902
+              0.0002053885
             ],
             [
               1.6,
-              0.0002141707
+              0.0002141687
             ],
             [
               1.65,
-              0.0002230052
+              0.0002230049
             ],
             [
               1.7,
-              0.0002318956
+              0.0002318949
             ],
             [
               1.75,
-              0.0002408363
+              0.0002408364
             ],
             [
               1.8,
-              0.0002498291
+              0.0002498273
             ],
             [
               1.85,
-              0.0002588667
+              0.0002588657
             ],
             [
               1.9,
-              0.0002679508
+              0.0002679497
             ],
             [
               1.95,
-              0.0002770778
+              0.0002770775
             ],
             [
               2.0,
-              0.0002862494
+              0.0002862476
             ],
             [
               2.05,
-              0.0002954602
+              0.0002954585
             ],
             [
               2.1,
-              0.0003047083
+              0.0003047086
             ],
             [
               2.15,
-              0.0003139973
+              0.0003139966
             ],
             [
               2.2,
-              0.0003233217
+              0.0003233213
             ],
             [
               2.25,
-              0.0003326833
+              0.0003326813
             ],
             [
               2.3,
-              0.0003420766
+              0.0003420756
             ],
             [
               2.35,
-              0.0003515035
+              0.000351503
             ],
             [
               2.4,
-              0.000360962
+              0.0003609625
             ],
             [
               2.45,
-              0.000370454
+              0.000370453
             ],
             [
               2.5,
-              0.0003799759
+              0.0003799737
             ],
             [
               2.55,
-              0.0003895257
+              0.0003895235
             ],
             [
               2.6,
-              0.0003991034
+              0.0003991018
             ],
             [
               2.65,
-              0.000408709
+              0.0004087075
             ],
             [
               2.7,
-              0.0004183408
+              0.00041834
             ],
             [
               2.75,
-              0.0004279986
+              0.0004279985
             ],
             [
               2.8,
-              0.0004376844
+              0.0004376822
             ],
             [
               2.85,
-              0.0004473906
+              0.0004473904
             ],
             [
               2.9,
-              0.0004571248
+              0.0004571226
             ],
             [
               2.95,
-              0.0004668795
+              0.0004668779
             ],
             [
               3.0,
-              0.0004766565
+              0.000476656
             ],
             [
               3.05,
-              0.0004864577
+              0.0004864561
             ],
             [
               3.1,
-              0.0004962794
+              0.0004962776
             ],
             [
               3.15,
-              0.0005061217
+              0.0005061201
             ],
             [
               3.2,
-              0.0005159844
+              0.000515983
             ],
             [
               3.25,
-              0.0005258657
+              0.0005258634
             ],
             [
               3.3,
-              0.0005353317
+              0.000535328
             ],
             [
               3.35,
-              0.0005441085
+              0.0005441032
             ],
             [
               3.4,
-              0.0005522575
+              0.0005522498
             ],
             [
               3.45,
-              0.0005598329
+              0.0005598225
             ],
             [
               3.5,
-              0.000566883
+              0.0005668716
             ],
             [
               3.55,
-              0.0005734563
+              0.0005734428
             ],
             [
               3.6,
-              0.0005795918
+              0.0005795773
             ],
             [
               3.65,
-              0.0005853288
+              0.0005853125
             ],
             [
               3.7,
-              0.0005907007
+              0.0005906822
             ],
             [
               3.75,
-              0.0005957372
+              0.000595717
             ],
             [
               3.8,
-              0.0006004646
+              0.0006004445
             ],
             [
               3.85,
-              0.0006049108
+              0.0006048898
             ],
             [
               3.9,
-              0.000609098
+              0.0006090753
             ],
             [
               3.95,
-              0.0006130449
+              0.0006130216
             ],
             [
               4.0,
-              0.0006167721
+              0.0006167473
             ]
           ],
-          "fit_r2": 0.9959472369853523,
-          "fit_slope": 5285.98761220774,
-          "fit_intercept": 3398.9369692723676,
-          "kp_eff_implied": 0.0005884192669886882,
+          "fit_r2": 0.9959434253042972,
+          "fit_slope": 5286.136026965778,
+          "fit_intercept": 3398.790766819613,
+          "kp_eff_implied": 0.000588444578443845,
           "rd_plus_rs_ohm": 12920.990000000002,
-          "ir_drop_at_top_of_range_V": 7.969306136379
+          "ir_drop_at_top_of_range_V": 7.9689856958270004
         },
         "deck": "pdk_validation/characterization/decks/vdmos/PDMOS200V_theta.cir",
-        "note": "D4 input: raw fit points are in conditions.fit_points as [Vov_V, Id_A]. POORLY CONDITIONED: the (rd+rs)=1.292e+04 Ohm series drop is 7.969 V at the top of the fit range, i.e. 199% of Vov, and the linear fit gives R^2=0.99595. Series resistance, not mobility degradation, dominates this extraction, so the number is an UPPER BOUND on theta and should not be compared to the card value directly. D4 must redo it with rd=rs=0.",
+        "note": "D4 input: raw fit points are in conditions.fit_points as [Vov_V, Id_A]. POORLY CONDITIONED: the (rd+rs)=1.292e+04 Ohm series drop is 7.969 V at the top of the fit range, i.e. 199% of Vov, and the linear fit gives R^2=0.99594. Series resistance, not mobility degradation, dominates this extraction, so the number is an UPPER BOUND on theta and should not be compared to the card value directly. D4 must redo it with rd=rs=0.",
         "error": null,
         "sigma_convention": "n/a"
       },
@@ -19189,7 +19189,7 @@
       "bv": {
         "device": "PDMOS200V",
         "fom": "bv",
-        "value": 229.9184820954164,
+        "value": 229.91770845054677,
         "units": "V",
         "tag": "measured",
         "conditions": {
@@ -19201,11 +19201,11 @@
           "compliance_A": 1e-06,
           "method": "gate-off drain ramp over 0.80x..1.10x the card rating, step rating/2000, crossing of |Id| = 1 uA interpolated in log(Id)",
           "bv_all_corners_V": {
-            "TT": 229.9184820954164,
-            "FF": 229.9184820954164,
-            "SS": 229.9186109814625,
-            "FS": 229.9186109814625,
-            "SF": 229.9184820954164
+            "TT": 229.91770845054677,
+            "FF": 229.91770845054677,
+            "SS": 229.91770845054677,
+            "FS": 229.91770845054677,
+            "SF": 229.91770845054677
           },
           "decks": {
             "TT": "pdk_validation/characterization/decks/vdmos/PDMOS200V_bv_TT.cir",
@@ -19224,19 +19224,19 @@
               "FS": 243.8,
               "SF": 216.2
             },
-            "max_abs_deviation_pct": 6.345273864669945,
-            "verdict": "DISAGREES with the audit 3a81be0 table by up to 6.35%"
+            "max_abs_deviation_pct": 6.344916027079918,
+            "verdict": "DISAGREES with the audit 3a81be0 table by up to 6.34%"
           }
         },
         "deck": "pdk_validation/characterization/decks/vdmos/PDMOS200V_bv_TT.cir",
-        "note": "all five corners are in conditions.bv_all_corners_V; the value field is TT. The four non-TT corners are also emitted separately as bv_corner_<NAME>. Audit cross-check: DISAGREES with the audit 3a81be0 table by up to 6.35%.",
+        "note": "all five corners are in conditions.bv_all_corners_V; the value field is TT. The four non-TT corners are also emitted separately as bv_corner_<NAME>. Audit cross-check: DISAGREES with the audit 3a81be0 table by up to 6.34%.",
         "error": null,
         "sigma_convention": "n/a"
       },
       "bv_corner_FF": {
         "device": "PDMOS200V",
         "fom": "bv_corner_FF",
-        "value": 229.9184820954164,
+        "value": 229.91770845054677,
         "units": "V",
         "tag": "measured",
         "conditions": {
@@ -19248,11 +19248,11 @@
           "compliance_A": 1e-06,
           "method": "gate-off drain ramp over 0.80x..1.10x the card rating, step rating/2000, crossing of |Id| = 1 uA interpolated in log(Id)",
           "bv_all_corners_V": {
-            "TT": 229.9184820954164,
-            "FF": 229.9184820954164,
-            "SS": 229.9186109814625,
-            "FS": 229.9186109814625,
-            "SF": 229.9184820954164
+            "TT": 229.91770845054677,
+            "FF": 229.91770845054677,
+            "SS": 229.91770845054677,
+            "FS": 229.91770845054677,
+            "SF": 229.91770845054677
           },
           "decks": {
             "TT": "pdk_validation/characterization/decks/vdmos/PDMOS200V_bv_TT.cir",
@@ -19271,8 +19271,8 @@
               "FS": 243.8,
               "SF": 216.2
             },
-            "max_abs_deviation_pct": 6.345273864669945,
-            "verdict": "DISAGREES with the audit 3a81be0 table by up to 6.35%"
+            "max_abs_deviation_pct": 6.344916027079918,
+            "verdict": "DISAGREES with the audit 3a81be0 table by up to 6.34%"
           },
           "corner": "FF"
         },
@@ -19284,7 +19284,7 @@
       "bv_corner_SS": {
         "device": "PDMOS200V",
         "fom": "bv_corner_SS",
-        "value": 229.9186109814625,
+        "value": 229.91770845054677,
         "units": "V",
         "tag": "measured",
         "conditions": {
@@ -19296,11 +19296,11 @@
           "compliance_A": 1e-06,
           "method": "gate-off drain ramp over 0.80x..1.10x the card rating, step rating/2000, crossing of |Id| = 1 uA interpolated in log(Id)",
           "bv_all_corners_V": {
-            "TT": 229.9184820954164,
-            "FF": 229.9184820954164,
-            "SS": 229.9186109814625,
-            "FS": 229.9186109814625,
-            "SF": 229.9184820954164
+            "TT": 229.91770845054677,
+            "FF": 229.91770845054677,
+            "SS": 229.91770845054677,
+            "FS": 229.91770845054677,
+            "SF": 229.91770845054677
           },
           "decks": {
             "TT": "pdk_validation/characterization/decks/vdmos/PDMOS200V_bv_TT.cir",
@@ -19319,8 +19319,8 @@
               "FS": 243.8,
               "SF": 216.2
             },
-            "max_abs_deviation_pct": 6.345273864669945,
-            "verdict": "DISAGREES with the audit 3a81be0 table by up to 6.35%"
+            "max_abs_deviation_pct": 6.344916027079918,
+            "verdict": "DISAGREES with the audit 3a81be0 table by up to 6.34%"
           },
           "corner": "SS"
         },
@@ -19332,7 +19332,7 @@
       "bv_corner_FS": {
         "device": "PDMOS200V",
         "fom": "bv_corner_FS",
-        "value": 229.9186109814625,
+        "value": 229.91770845054677,
         "units": "V",
         "tag": "measured",
         "conditions": {
@@ -19344,11 +19344,11 @@
           "compliance_A": 1e-06,
           "method": "gate-off drain ramp over 0.80x..1.10x the card rating, step rating/2000, crossing of |Id| = 1 uA interpolated in log(Id)",
           "bv_all_corners_V": {
-            "TT": 229.9184820954164,
-            "FF": 229.9184820954164,
-            "SS": 229.9186109814625,
-            "FS": 229.9186109814625,
-            "SF": 229.9184820954164
+            "TT": 229.91770845054677,
+            "FF": 229.91770845054677,
+            "SS": 229.91770845054677,
+            "FS": 229.91770845054677,
+            "SF": 229.91770845054677
           },
           "decks": {
             "TT": "pdk_validation/characterization/decks/vdmos/PDMOS200V_bv_TT.cir",
@@ -19367,8 +19367,8 @@
               "FS": 243.8,
               "SF": 216.2
             },
-            "max_abs_deviation_pct": 6.345273864669945,
-            "verdict": "DISAGREES with the audit 3a81be0 table by up to 6.35%"
+            "max_abs_deviation_pct": 6.344916027079918,
+            "verdict": "DISAGREES with the audit 3a81be0 table by up to 6.34%"
           },
           "corner": "FS"
         },
@@ -19380,7 +19380,7 @@
       "bv_corner_SF": {
         "device": "PDMOS200V",
         "fom": "bv_corner_SF",
-        "value": 229.9184820954164,
+        "value": 229.91770845054677,
         "units": "V",
         "tag": "measured",
         "conditions": {
@@ -19392,11 +19392,11 @@
           "compliance_A": 1e-06,
           "method": "gate-off drain ramp over 0.80x..1.10x the card rating, step rating/2000, crossing of |Id| = 1 uA interpolated in log(Id)",
           "bv_all_corners_V": {
-            "TT": 229.9184820954164,
-            "FF": 229.9184820954164,
-            "SS": 229.9186109814625,
-            "FS": 229.9186109814625,
-            "SF": 229.9184820954164
+            "TT": 229.91770845054677,
+            "FF": 229.91770845054677,
+            "SS": 229.91770845054677,
+            "FS": 229.91770845054677,
+            "SF": 229.91770845054677
           },
           "decks": {
             "TT": "pdk_validation/characterization/decks/vdmos/PDMOS200V_bv_TT.cir",
@@ -19415,8 +19415,8 @@
               "FS": 243.8,
               "SF": 216.2
             },
-            "max_abs_deviation_pct": 6.345273864669945,
-            "verdict": "DISAGREES with the audit 3a81be0 table by up to 6.35%"
+            "max_abs_deviation_pct": 6.344916027079918,
+            "verdict": "DISAGREES with the audit 3a81be0 table by up to 6.34%"
           },
           "corner": "SF"
         },
@@ -19473,11 +19473,11 @@
           "bv_vs_L_table": [
             {
               "L_um": 5.0,
-              "bv_V": 229.9184820954164
+              "bv_V": 229.91770845054677
             },
             {
               "L_um": 8.0,
-              "bv_V": 229.9184820954164
+              "bv_V": 229.91770845054677
             },
             {
               "L_um": 12.0,
@@ -19494,20 +19494,20 @@
             "12u": "pdk_validation/characterization/decks/vdmos/PDMOS200V_bv_L12u.cir",
             "16u": "pdk_validation/characterization/decks/vdmos/PDMOS200V_bv_L16u.cir"
           },
-          "bv_spread_across_L_pct": 0.005190888202044484,
+          "bv_spread_across_L_pct": 0.0055273775589922145,
           "bv_rated_V": 230.0,
           "assumed_E_sust_V_per_um": 20.0,
           "definition": "L at which BV would reach the card rating if BV scaled at 20 V/um, i.e. bv_rated / 20"
         },
         "deck": "pdk_validation/characterization/decks/vdmos/PDMOS200V_bv_L8u.cir",
-        "note": "known artifact: BV is constant vs L; logged not asserted. The reported value is NOT a measurement -- it is the drift length the rating WOULD imply at 20 V/um (audit 2.9). The actual measured BV-vs-L table is in conditions.bv_vs_L_table and is flat to 0.005% over L = 5..16 um, which is the finding: above L_REF the L knob only adds RDRIFT, below it Leff clamps at L_MIN, and breakdown never moves.",
+        "note": "known artifact: BV is constant vs L; logged not asserted. The reported value is NOT a measurement -- it is the drift length the rating WOULD imply at 20 V/um (audit 2.9). The actual measured BV-vs-L table is in conditions.bv_vs_L_table and is flat to 0.006% over L = 5..16 um, which is the finding: above L_REF the L knob only adds RDRIFT, below it Leff clamps at L_MIN, and breakdown never moves.",
         "error": null,
         "sigma_convention": "n/a"
       },
       "rcond_gate_current": {
         "device": "PDMOS200V",
         "fom": "rcond_gate_current",
-        "value": 5e-09,
+        "value": 5e-12,
         "units": "A",
         "tag": "measured",
         "conditions": {
@@ -19517,31 +19517,31 @@
           "temp_C": 27,
           "corner": "TT",
           "source": "grounded",
-          "mechanism": "Rcond g_int s 1e+09 in the subckt wrapper",
+          "mechanism": "Rcond g_int s 1e+12 in the subckt wrapper",
           "expected_A": {
-            "1.8": 1.8e-09,
-            "5": 5e-09,
-            "12": 1.2e-08
+            "1.8": 1.8e-12,
+            "5": 5e-12,
+            "12": 1.2e-11
           },
           "L_um": 8.0,
           "igate_A": {
             "1.8": {
               "vgs_V": -1.8,
-              "igate_A": 1.8e-09
+              "igate_A": 1.799977e-12
             },
             "5": {
               "vgs_V": -5.0,
-              "igate_A": 5e-09
+              "igate_A": 5e-12
             },
             "12": {
               "vgs_V": -12.0,
-              "igate_A": 1.2e-08
+              "igate_A": 1.199996e-11
             }
           },
           "value_at_vgs_V": -5.0
         },
         "deck": "pdk_validation/characterization/decks/vdmos/PDMOS200V_rcond.cir",
-        "note": "known artifact: Rcond g_int s 1e+09 (anchor _known_artifacts). A real insulated gate draws no DC current; this gate-to-source shunt exists to break a floating-node singularity (HANDOFF_dmos200_vshift_multiinstance_REPLY). Logged, not asserted. All three bias points are in conditions.igate_A.",
+        "note": "known artifact: Rcond g_int s 1e+12 (anchor _known_artifacts). A real insulated gate draws no DC current; this gate-to-source shunt exists to break a floating-node singularity (HANDOFF_dmos200_vshift_multiinstance_REPLY). Logged, not asserted. All three bias points are in conditions.igate_A.",
         "error": null,
         "sigma_convention": "n/a"
       },
@@ -19589,8 +19589,8 @@
           "pair_mean_mV": 0.022453069999989247,
           "single_instance_sigma_a_mV": 10.852052723863867,
           "single_instance_sigma_b_mV": 10.977856165023063,
-          "id_sigma_a_A": 7.456745595688649e-07,
-          "id_sigma_b_A": 7.549133141026302e-07,
+          "id_sigma_a_A": 7.456148965291965e-07,
+          "id_sigma_b_A": 7.548529530430589e-07,
           "ratio_to_wrapper_prediction": 0.9964524249277388
         },
         "deck": "pdk_validation/characterization/decks/vdmos_mc/PDMOS200V_mc.cir",
@@ -22385,7 +22385,7 @@
       "rsh": {
         "device": "RPOLY_HI",
         "fom": "rsh",
-        "value": 1201.4910550677653,
+        "value": 1201.4910254745023,
         "units": "Ohm/sq",
         "tag": "measured",
         "conditions": {
@@ -22402,8 +22402,8 @@
           "W_eff_um": 9.76,
           "edge_debias_correction": "R_geo = rsh*(L-2*short)/(W-2*narrow)",
           "card_rsh_ohm_per_sq": 1200.0,
-          "R_measured_ohm": 12285.73845243473,
-          "rsh_uncorrected_ohm_per_sq": 1228.573845243473,
+          "R_measured_ohm": 12285.73814983149,
+          "rsh_uncorrected_ohm_per_sq": 1228.573814983149,
           "vcr_influence_at_bias": 2.01e-05
         },
         "deck": "pdk_validation/characterization/decks/passives/RPOLY_HI_rsh.cir",
@@ -22414,7 +22414,7 @@
       "tc1": {
         "device": "RPOLY_HI",
         "fom": "tc1",
-        "value": -1342.3590729943699,
+        "value": -1342.3591060098013,
         "units": "ppm/degC",
         "tag": "measured",
         "conditions": {
@@ -22432,11 +22432,11 @@
           "method": "char_lib.tempco_ppm: (R150 - R_m40)/190/R27",
           "card_tc1": 0.0006,
           "card_tc2": 1e-06,
-          "R_m40_ohm": 13491.81706417901,
-          "R_27_ohm": 12285.73845243473,
-          "R_150_ohm": 10358.36129296731,
-          "R_150_over_R_27": 0.8431207723549201,
-          "R_m40_over_R_27": 1.0981689962238503,
+          "R_m40_ohm": 13491.816761537388,
+          "R_27_ohm": 12285.73814983149,
+          "R_150_ohm": 10358.36099043651,
+          "R_150_over_R_27": 0.8431207684968106,
+          "R_m40_over_R_27": 1.0981689986386727,
           "decks": {
             "m40": "pdk_validation/characterization/decks/passives/RPOLY_HI_temp_m40.cir",
             "27": "pdk_validation/characterization/decks/passives/RPOLY_HI_temp_27.cir",
@@ -22451,7 +22451,7 @@
       "vcr1": {
         "device": "RPOLY_HI",
         "fom": "vcr1",
-        "value": 199.75563849450577,
+        "value": 199.51159071973947,
         "units": "ppm/V",
         "tag": "measured",
         "conditions": {
@@ -22466,12 +22466,12 @@
           "fit": "least squares of R(V) on [1, |V|, V^2]; VCR1 = b/a, VCR2 = c/a",
           "card_vcr1_ppm_per_V": 200.0,
           "card_vcr2_ppm_per_V2": 10.0,
-          "fitted_R0_ohm": 12285.491806990121,
-          "fitted_vcr2_ppm_per_V2": 9.987814871817992,
+          "fitted_R0_ohm": 12285.491807944325,
+          "fitted_vcr2_ppm_per_V2": 9.963557747934225,
           "n_fit_points": 40,
-          "max_fit_residual_relative": 1.4077925782603415e-10,
-          "R_at_plus5V_ohm": 12300.829918278208,
-          "R_at_0V_fitted_ohm": 12285.491806990121
+          "max_fit_residual_relative": 9.637059813258429e-11,
+          "R_at_plus5V_ohm": 12300.80747829135,
+          "R_at_0V_fitted_ohm": 12285.491807944325
         },
         "deck": "pdk_validation/characterization/decks/passives/RPOLY_HI_rv.cir",
         "note": "both terms of the wrapper's R(V) law are fitted simultaneously over the full -5..+5 V sweep; reporting VCR1 from a |V|-only fit would absorb part of the quadratic term. The fitted VCR2 is in conditions. V=0 is excluded (R = V/I is 0/0 there); the zero-bias resistance is the fit intercept. A max residual below ~1e-6 confirms the two-term model form is exactly what the wrapper implements.",
@@ -22481,7 +22481,7 @@
       "golden_crosscheck": {
         "device": "RPOLY_HI",
         "fom": "golden_crosscheck",
-        "value": 4.365952834806522e-08,
+        "value": -2.677174984140783e-05,
         "units": "percent",
         "tag": "derived",
         "conditions": {
@@ -22493,7 +22493,7 @@
           "corner": "TT",
           "quantity": "R(V) [Ohm]",
           "harness_method": "dc Vp -5 5 0.25, R = V/(-i(Vp))",
-          "measured_value": 12288.068607784133,
+          "measured_value": 12288.065312688233,
           "golden_file": "pdk_validation/regression/goldens/RPOLY_HI.json",
           "golden_device": "RPOLY_HI",
           "golden_type": "r",
@@ -22509,7 +22509,7 @@
       "rsh_corner_spread": {
         "device": "RPOLY_HI",
         "fom": "rsh_corner_spread",
-        "value": 22.29316548000497,
+        "value": 22.293165167717923,
         "units": "percent",
         "tag": "derived",
         "conditions": {
@@ -22526,9 +22526,9 @@
           "MM_ON": 0,
           "metric": "max over corners of 100*|R_corner - R_TT|/R_TT",
           "R_ohm": {
-            "TT": 12285.73845243473,
-            "R_LO": 10046.26697554768,
-            "R_HI": 15024.618456076607
+            "TT": 12285.73814983149,
+            "R_LO": 10046.266751347383,
+            "R_HI": 15024.618047646756
           },
           "worst_corner": "R_HI",
           "decks": {
@@ -22545,7 +22545,7 @@
       "matching_A_R_pair_1sigma": {
         "device": "RPOLY_HI",
         "fom": "matching_A_R_pair_1sigma",
-        "value": 1.4938827538901587,
+        "value": 1.4938827507238264,
         "units": "%.um",
         "tag": "measured",
         "conditions": {
@@ -22566,12 +22566,12 @@
           "n_samples_returned": 200,
           "seed_note": "tools/mc_driver.py --deck pdk_validation/characterization/decks/passives_mc/passives_mc.cir --mode mismatch --n 200 --seed 0 --scheme sobol (byte-reproducible)",
           "mc_deck_note": "all nine matched pairs live in ONE deck; the driver draws each instance's knob independently",
-          "measured_pair_1sigma_percent": 0.14938827538901586,
-          "measured_per_device_1sigma_percent": 0.10563346255733654,
-          "mean_value": 1219.9201105509999,
+          "measured_pair_1sigma_percent": 0.14938827507238264,
+          "measured_per_device_1sigma_percent": 0.10563346233344303,
+          "mean_value": 1219.92010846225,
           "units_of_mean": "Ohm",
           "anchor_target_percent_um": 1.5,
-          "anchor_over_measured_ratio": 1.0040948635988411,
+          "anchor_over_measured_ratio": 1.0040948657270523,
           "quantity": "stdev((R1-R2)/mean(R)) * sqrt(W*L)"
         },
         "deck": "pdk_validation/characterization/decks/passives_mc/passives_mc.cir",
@@ -22584,7 +22584,7 @@
       "rsh": {
         "device": "RPOLY_LO",
         "fom": "rsh",
-        "value": 301.46000647580735,
+        "value": 301.45999916131905,
         "units": "Ohm/sq",
         "tag": "measured",
         "conditions": {
@@ -22601,8 +22601,8 @@
           "W_eff_um": 9.7,
           "edge_debias_correction": "R_geo = rsh*(L-2*short)/(W-2*narrow)",
           "card_rsh_ohm_per_sq": 25.0,
-          "R_measured_ohm": 3100.376314023355,
-          "rsh_uncorrected_ohm_per_sq": 310.0376314023355,
+          "R_measured_ohm": 3100.376238797236,
+          "rsh_uncorrected_ohm_per_sq": 310.03762387972364,
           "vcr_influence_at_bias": 5.02e-06
         },
         "deck": "pdk_validation/characterization/decks/passives/RPOLY_LO_rsh.cir",
@@ -22613,7 +22613,7 @@
       "tc1": {
         "device": "RPOLY_LO",
         "fom": "tc1",
-        "value": 11.941942526067004,
+        "value": 11.941942819343382,
         "units": "ppm/degC",
         "tag": "measured",
         "conditions": {
@@ -22631,11 +22631,11 @@
           "method": "char_lib.tempco_ppm: (R150 - R_m40)/190/R27",
           "card_tc1": 0.001,
           "card_tc2": 2e-06,
-          "R_m40_ohm": 3148.748843877803,
-          "R_27_ohm": 3100.376314023355,
-          "R_150_ohm": 3155.78350187054,
-          "R_150_over_R_27": 1.0178711169984662,
-          "R_m40_over_R_27": 1.0156021479185136,
+          "R_m40_ohm": 3148.748768645674,
+          "R_27_ohm": 3100.376238797236,
+          "R_150_ohm": 3155.7834266404857,
+          "R_150_over_R_27": 1.0178711174308137,
+          "R_m40_over_R_27": 1.0156021482951383,
           "decks": {
             "m40": "pdk_validation/characterization/decks/passives/RPOLY_LO_temp_m40.cir",
             "27": "pdk_validation/characterization/decks/passives/RPOLY_LO_temp_27.cir",
@@ -22650,7 +22650,7 @@
       "vcr1": {
         "device": "RPOLY_LO",
         "fom": "vcr1",
-        "value": 50.74264614106994,
+        "value": 49.517284189899016,
         "units": "ppm/V",
         "tag": "measured",
         "conditions": {
@@ -22665,12 +22665,12 @@
           "fit": "least squares of R(V) on [1, |V|, V^2]; VCR1 = b/a, VCR2 = c/a",
           "card_vcr1_ppm_per_V": 50.0,
           "card_vcr2_ppm_per_V2": 2.0,
-          "fitted_R0_ohm": 3100.3486779893183,
-          "fitted_vcr2_ppm_per_V2": 1.9222154580980766,
+          "fitted_R0_ohm": 3100.360825019759,
+          "fitted_vcr2_ppm_per_V2": 1.971142308682203,
           "n_fit_points": 40,
-          "max_fit_residual_relative": 3.6761339773127324e-06,
-          "R_at_plus5V_ohm": 3101.2833870864056,
-          "R_at_0V_fitted_ohm": 3100.3486779893183
+          "max_fit_residual_relative": 2.7352216573088155e-11,
+          "R_at_plus5V_ohm": 3101.2812135658496,
+          "R_at_0V_fitted_ohm": 3100.360825019759
         },
         "deck": "pdk_validation/characterization/decks/passives/RPOLY_LO_rv.cir",
         "note": "both terms of the wrapper's R(V) law are fitted simultaneously over the full -5..+5 V sweep; reporting VCR1 from a |V|-only fit would absorb part of the quadratic term. The fitted VCR2 is in conditions. V=0 is excluded (R = V/I is 0/0 there); the zero-bias resistance is the fit intercept. A max residual below ~1e-6 confirms the two-term model form is exactly what the wrapper implements.",
@@ -22680,7 +22680,7 @@
       "golden_crosscheck": {
         "device": "RPOLY_LO",
         "fom": "golden_crosscheck",
-        "value": 8.864361627119689e-08,
+        "value": 0.00031615250582081383,
         "units": "percent",
         "tag": "derived",
         "conditions": {
@@ -22692,7 +22692,7 @@
           "corner": "TT",
           "quantity": "R(V) [Ohm]",
           "harness_method": "dc Vp -5 5 0.25, R = V/(-i(Vp))",
-          "measured_value": 3100.510658093544,
+          "measured_value": 3100.5204576872693,
           "golden_file": "pdk_validation/regression/goldens/RPOLY_LO.json",
           "golden_device": "RPOLY_LO",
           "golden_type": "r",
@@ -22708,7 +22708,7 @@
       "rsh_corner_spread": {
         "device": "RPOLY_LO",
         "fom": "rsh_corner_spread",
-        "value": 16.393593656909577,
+        "value": 16.393593208635448,
         "units": "percent",
         "tag": "derived",
         "conditions": {
@@ -22725,9 +22725,9 @@
           "MM_ON": 0,
           "metric": "max over corners of 100*|R_corner - R_TT|/R_TT",
           "R_ohm": {
-            "TT": 3100.376314023355,
-            "R_LO": 2663.9880884695463,
-            "R_HI": 3608.6394087794147
+            "TT": 3100.376238797236,
+            "R_LO": 2663.988032695541,
+            "R_HI": 3608.639307322847
           },
           "worst_corner": "R_HI",
           "decks": {
@@ -22744,7 +22744,7 @@
       "matching_A_R_pair_1sigma": {
         "device": "RPOLY_LO",
         "fom": "matching_A_R_pair_1sigma",
-        "value": 1.4958103483086265,
+        "value": 1.4958103474135662,
         "units": "%.um",
         "tag": "measured",
         "conditions": {
@@ -22765,12 +22765,12 @@
           "n_samples_returned": 200,
           "seed_note": "tools/mc_driver.py --deck pdk_validation/characterization/decks/passives_mc/passives_mc.cir --mode mismatch --n 200 --seed 0 --scheme sobol (byte-reproducible)",
           "mc_deck_note": "all nine matched pairs live in ONE deck; the driver draws each instance's knob independently",
-          "measured_pair_1sigma_percent": 0.14958103483086266,
-          "measured_per_device_1sigma_percent": 0.10576976406580414,
-          "mean_value": 316.85603957855,
+          "measured_pair_1sigma_percent": 0.14958103474135662,
+          "measured_per_device_1sigma_percent": 0.10576976400251381,
+          "mean_value": 316.8560390795,
           "units_of_mean": "Ohm",
           "anchor_target_percent_um": 1.5,
-          "anchor_over_measured_ratio": 1.0028009243926617,
+          "anchor_over_measured_ratio": 1.002800924992716,
           "quantity": "stdev((R1-R2)/mean(R)) * sqrt(W*L)"
         },
         "deck": "pdk_validation/characterization/decks/passives_mc/passives_mc.cir",
@@ -22783,7 +22783,7 @@
       "rsh": {
         "device": "RNWELL",
         "fom": "rsh",
-        "value": 1802.897623051324,
+        "value": 1802.8964531131019,
         "units": "Ohm/sq",
         "tag": "measured",
         "conditions": {
@@ -22800,8 +22800,8 @@
           "W_eff_um": 9.64,
           "edge_debias_correction": "R_geo = rsh*(L-2*short)/(W-2*narrow)",
           "card_rsh_ohm_per_sq": 1800.0,
-          "R_measured_ohm": 18646.150728030807,
-          "rsh_uncorrected_ohm_per_sq": 1864.6150728030805,
+          "R_measured_ohm": 18646.138628151064,
+          "rsh_uncorrected_ohm_per_sq": 1864.6138628151064,
           "vcr_influence_at_bias": 0.000804
         },
         "deck": "pdk_validation/characterization/decks/passives/RNWELL_rsh.cir",
@@ -22812,7 +22812,7 @@
       "tc1": {
         "device": "RNWELL",
         "fom": "tc1",
-        "value": 4276.556930103927,
+        "value": 4276.559703366577,
         "units": "ppm/degC",
         "tag": "measured",
         "conditions": {
@@ -22830,11 +22830,11 @@
           "method": "char_lib.tempco_ppm: (R150 - R_m40)/190/R27",
           "card_tc1": 0.004,
           "card_tc2": 5e-06,
-          "R_m40_ohm": 14071.178511014661,
-          "R_27_ohm": 18646.150728030807,
-          "R_150_ohm": 29222.030283001943,
-          "R_150_over_R_27": 1.5671883548100032,
-          "R_m40_over_R_27": 0.7546425380902569,
+          "R_m40_ohm": 14071.1664143135,
+          "R_27_ohm": 18646.138628151064,
+          "R_150_ohm": 29222.01817961568,
+          "R_150_over_R_27": 1.5671887226826497,
+          "R_m40_over_R_27": 0.754642379043,
           "decks": {
             "m40": "pdk_validation/characterization/decks/passives/RNWELL_temp_m40.cir",
             "27": "pdk_validation/characterization/decks/passives/RNWELL_temp_27.cir",
@@ -22849,7 +22849,7 @@
       "vcr1": {
         "device": "RNWELL",
         "fom": "vcr1",
-        "value": 7993.552250930706,
+        "value": 7986.972319078156,
         "units": "ppm/V",
         "tag": "measured",
         "conditions": {
@@ -22864,12 +22864,12 @@
           "fit": "least squares of R(V) on [1, |V|, V^2]; VCR1 = b/a, VCR2 = c/a",
           "card_vcr1_ppm_per_V": 8000.0,
           "card_vcr2_ppm_per_V2": 400.0,
-          "fitted_R0_ohm": 18631.182797380152,
-          "fitted_vcr2_ppm_per_V2": 399.6789312058172,
+          "fitted_R0_ohm": 18631.18412866451,
+          "fitted_vcr2_ppm_per_V2": 399.1516229711391,
           "n_fit_points": 40,
-          "max_fit_residual_relative": 5.572829562712272e-09,
-          "R_at_plus5V_ohm": 19561.99171613598,
-          "R_at_0V_fitted_ohm": 18631.182797380152
+          "max_fit_residual_relative": 3.9169637954807884e-08,
+          "R_at_plus5V_ohm": 19561.135302533163,
+          "R_at_0V_fitted_ohm": 18631.18412866451
         },
         "deck": "pdk_validation/characterization/decks/passives/RNWELL_rv.cir",
         "note": "both terms of the wrapper's R(V) law are fitted simultaneously over the full -5..+5 V sweep; reporting VCR1 from a |V|-only fit would absorb part of the quadratic term. The fitted VCR2 is in conditions. V=0 is excluded (R = V/I is 0/0 there); the zero-bias resistance is the fit intercept. A max residual below ~1e-6 confirms the two-term model form is exactly what the wrapper implements.",
@@ -22879,7 +22879,7 @@
       "golden_crosscheck": {
         "device": "RNWELL",
         "fom": "golden_crosscheck",
-        "value": -1.8242719758870082e-08,
+        "value": -0.0006961810248907078,
         "units": "percent",
         "tag": "derived",
         "conditions": {
@@ -22891,7 +22891,7 @@
           "corner": "TT",
           "quantity": "R(V) [Ohm]",
           "harness_method": "dc Vp -5 5 0.25, R = V/(-i(Vp))",
-          "measured_value": 18787.558580689318,
+          "measured_value": 18787.427788698777,
           "golden_file": "pdk_validation/regression/goldens/RNWELL.json",
           "golden_device": "RNWELL",
           "golden_type": "r",
@@ -22907,7 +22907,7 @@
       "rsh_corner_spread": {
         "device": "RNWELL",
         "fom": "rsh_corner_spread",
-        "value": 30.999654397035243,
+        "value": 30.999651812537987,
         "units": "percent",
         "tag": "derived",
         "conditions": {
@@ -22924,9 +22924,9 @@
           "MM_ON": 0,
           "metric": "max over corners of 100*|R_corner - R_TT|/R_TT",
           "R_ohm": {
-            "TT": 18646.150728030807,
-            "R_LO": 14233.75069499459,
-            "R_HI": 24426.393012070628
+            "TT": 18646.138628151064,
+            "R_LO": 14233.741730958067,
+            "R_HI": 24426.37667936104
           },
           "worst_corner": "R_HI",
           "decks": {
@@ -22943,7 +22943,7 @@
       "matching_A_R_pair_1sigma": {
         "device": "RNWELL",
         "fom": "matching_A_R_pair_1sigma",
-        "value": 3.8869959533267284,
+        "value": 3.886995953956926,
         "units": "%.um",
         "tag": "measured",
         "conditions": {
@@ -22964,12 +22964,12 @@
           "n_samples_returned": 200,
           "seed_note": "tools/mc_driver.py --deck pdk_validation/characterization/decks/passives_mc/passives_mc.cir --mode mismatch --n 200 --seed 0 --scheme sobol (byte-reproducible)",
           "mc_deck_note": "all nine matched pairs live in ONE deck; the driver draws each instance's knob independently",
-          "measured_pair_1sigma_percent": 0.38869959533267284,
-          "measured_per_device_1sigma_percent": 0.27485211970419987,
-          "mean_value": 1826.2484502605,
+          "measured_pair_1sigma_percent": 0.3886995953956926,
+          "measured_per_device_1sigma_percent": 0.27485211974876156,
+          "mean_value": 1826.24836626675,
           "units_of_mean": "Ohm",
           "anchor_target_percent_um": 4.0,
-          "anchor_over_measured_ratio": 1.0290723345303603,
+          "anchor_over_measured_ratio": 1.029072334363517,
           "quantity": "stdev((R1-R2)/mean(R)) * sqrt(W*L)"
         },
         "deck": "pdk_validation/characterization/decks/passives_mc/passives_mc.cir",
@@ -22982,7 +22982,7 @@
       "rsh": {
         "device": "RNPLUS",
         "fom": "rsh",
-        "value": 61.45910861831488,
+        "value": 61.458894045286705,
         "units": "Ohm/sq",
         "tag": "measured",
         "conditions": {
@@ -22999,8 +22999,8 @@
           "W_eff_um": 9.64,
           "edge_debias_correction": "R_geo = rsh*(L-2*short)/(W-2*narrow)",
           "card_rsh_ohm_per_sq": 32.0,
-          "R_measured_ohm": 635.7575011844771,
-          "rsh_uncorrected_ohm_per_sq": 63.5757501184477,
+          "R_measured_ohm": 635.7552815556006,
+          "rsh_uncorrected_ohm_per_sq": 63.57552815556006,
           "vcr_influence_at_bias": 0.0001508
         },
         "deck": "pdk_validation/characterization/decks/passives/RNPLUS_rsh.cir",
@@ -23011,7 +23011,7 @@
       "tc1": {
         "device": "RNPLUS",
         "fom": "tc1",
-        "value": 960.7836007281768,
+        "value": 960.786879066757,
         "units": "ppm/degC",
         "tag": "measured",
         "conditions": {
@@ -23029,11 +23029,11 @@
           "method": "char_lib.tempco_ppm: (R150 - R_m40)/190/R27",
           "card_tc1": 0.0009,
           "card_tc2": 1.5e-06,
-          "R_m40_ohm": 602.5056944981606,
-          "R_27_ohm": 635.7575011844771,
-          "R_150_ohm": 718.5625169219749,
-          "R_150_over_R_27": 1.130246226876166,
-          "R_m40_over_R_27": 0.9476973427378125,
+          "R_m40_ohm": 602.5034778429807,
+          "R_27_ohm": 635.7552815556006,
+          "R_150_ohm": 718.5602910780232,
+          "R_150_over_R_27": 1.130246671832298,
+          "R_m40_over_R_27": 0.9476971648096142,
           "decks": {
             "m40": "pdk_validation/characterization/decks/passives/RNPLUS_temp_m40.cir",
             "27": "pdk_validation/characterization/decks/passives/RNPLUS_temp_27.cir",
@@ -23048,7 +23048,7 @@
       "vcr1": {
         "device": "RNPLUS",
         "fom": "vcr1",
-        "value": 1470.3215720216951,
+        "value": 1429.8789801645428,
         "units": "ppm/V",
         "tag": "measured",
         "conditions": {
@@ -23063,12 +23063,12 @@
           "fit": "least squares of R(V) on [1, |V|, V^2]; VCR1 = b/a, VCR2 = c/a",
           "card_vcr1_ppm_per_V": 1500.0,
           "card_vcr2_ppm_per_V2": 80.0,
-          "fitted_R0_ohm": 635.6614530990556,
-          "fitted_vcr2_ppm_per_V2": 76.68796693267979,
+          "fitted_R0_ohm": 635.6639537180688,
+          "fitted_vcr2_ppm_per_V2": 74.59068261337077,
           "n_fit_points": 40,
-          "max_fit_residual_relative": 2.4282351093304863e-05,
-          "R_at_plus5V_ohm": 641.5397546193137,
-          "R_at_0V_fitted_ohm": 635.6614530990556
+          "max_fit_residual_relative": 4.749171789599033e-08,
+          "R_at_plus5V_ohm": 641.3939617414576,
+          "R_at_0V_fitted_ohm": 635.6639537180688
         },
         "deck": "pdk_validation/characterization/decks/passives/RNPLUS_rv.cir",
         "note": "both terms of the wrapper's R(V) law are fitted simultaneously over the full -5..+5 V sweep; reporting VCR1 from a |V|-only fit would absorb part of the quadratic term. The fitted VCR2 is in conditions. V=0 is excluded (R = V/I is 0/0 there); the zero-bias resistance is the fit intercept. A max residual below ~1e-6 confirms the two-term model form is exactly what the wrapper implements.",
@@ -23078,7 +23078,7 @@
       "golden_crosscheck": {
         "device": "RNPLUS",
         "fom": "golden_crosscheck",
-        "value": -2.0398091466917097e-07,
+        "value": -0.00380897349389952,
         "units": "percent",
         "tag": "derived",
         "conditions": {
@@ -23090,7 +23090,7 @@
           "corner": "TT",
           "quantity": "R(V) [Ohm]",
           "harness_method": "dc Vp -5 5 0.25, R = V/(-i(Vp))",
-          "measured_value": 636.644549843052,
+          "measured_value": 636.620301519482,
           "golden_file": "pdk_validation/regression/goldens/RNPLUS.json",
           "golden_device": "RNPLUS",
           "golden_type": "r",
@@ -23106,7 +23106,7 @@
       "rsh_corner_spread": {
         "device": "RNPLUS",
         "fom": "rsh_corner_spread",
-        "value": 12.189815093729484,
+        "value": 12.189737830654106,
         "units": "percent",
         "tag": "derived",
         "conditions": {
@@ -23123,9 +23123,9 @@
           "MM_ON": 0,
           "metric": "max over corners of 100*|R_corner - R_TT|/R_TT",
           "R_ohm": {
-            "TT": 635.7575011844771,
-            "R_LO": 567.1524258175125,
-            "R_HI": 713.2551650233798
+            "TT": 635.7552815556006,
+            "R_LO": 567.1507747029699,
+            "R_HI": 713.2521836217652
           },
           "worst_corner": "R_HI",
           "decks": {
@@ -23142,7 +23142,7 @@
       "matching_A_R_pair_1sigma": {
         "device": "RNPLUS",
         "fom": "matching_A_R_pair_1sigma",
-        "value": 2.527679291910613,
+        "value": 2.527679291946941,
         "units": "%.um",
         "tag": "measured",
         "conditions": {
@@ -23163,12 +23163,12 @@
           "n_samples_returned": 200,
           "seed_note": "tools/mc_driver.py --deck pdk_validation/characterization/decks/passives_mc/passives_mc.cir --mode mismatch --n 200 --seed 0 --scheme sobol (byte-reproducible)",
           "mc_deck_note": "all nine matched pairs live in ONE deck; the driver draws each instance's knob independently",
-          "measured_pair_1sigma_percent": 0.2527679291910613,
-          "measured_per_device_1sigma_percent": 0.1787339167974805,
-          "mean_value": 75.4977895002,
+          "measured_pair_1sigma_percent": 0.2527679291946941,
+          "measured_per_device_1sigma_percent": 0.1787339168000493,
+          "mean_value": 75.4977774506025,
           "units_of_mean": "Ohm",
           "anchor_target_percent_um": 2.5,
-          "anchor_over_measured_ratio": 0.9890495238066017,
+          "anchor_over_measured_ratio": 0.9890495237923871,
           "quantity": "stdev((R1-R2)/mean(R)) * sqrt(W*L)"
         },
         "deck": "pdk_validation/characterization/decks/passives_mc/passives_mc.cir",
@@ -23181,7 +23181,7 @@
       "rsh": {
         "device": "RPPLUS",
         "fom": "rsh",
-        "value": 111.46996015840278,
+        "value": 111.46970004314282,
         "units": "Ohm/sq",
         "tag": "measured",
         "conditions": {
@@ -23198,8 +23198,8 @@
           "W_eff_um": 9.64,
           "edge_debias_correction": "R_geo = rsh*(L-2*short)/(W-2*narrow)",
           "card_rsh_ohm_per_sq": 58.0,
-          "R_measured_ohm": 1153.0896708501998,
-          "rsh_uncorrected_ohm_per_sq": 115.30896708501997,
+          "R_measured_ohm": 1153.0869801143363,
+          "rsh_uncorrected_ohm_per_sq": 115.30869801143362,
           "vcr_influence_at_bias": 0.0001809
         },
         "deck": "pdk_validation/characterization/decks/passives/RPPLUS_rsh.cir",
@@ -23210,7 +23210,7 @@
       "tc1": {
         "device": "RPPLUS",
         "fom": "tc1",
-        "value": 1174.1250543396845,
+        "value": 1174.127760615393,
         "units": "ppm/degC",
         "tag": "measured",
         "conditions": {
@@ -23228,11 +23228,11 @@
           "method": "char_lib.tempco_ppm: (R150 - R_m40)/190/R27",
           "card_tc1": 0.0011,
           "card_tc2": 1.6e-06,
-          "R_m40_ohm": 1077.3866773614293,
-          "R_27_ohm": 1153.0896708501998,
-          "R_150_ohm": 1334.622257126078,
-          "R_150_over_R_27": 1.1574314564296027,
-          "R_m40_over_R_27": 0.9343476961050627,
+          "R_m40_ohm": 1077.3839891279588,
+          "R_27_ohm": 1153.0869801143363,
+          "R_150_ohm": 1334.619561541677,
+          "R_150_over_R_27": 1.1574318195920836,
+          "R_m40_over_R_27": 0.934347545075159,
           "decks": {
             "m40": "pdk_validation/characterization/decks/passives/RPPLUS_temp_m40.cir",
             "27": "pdk_validation/characterization/decks/passives/RPPLUS_temp_27.cir",
@@ -23247,7 +23247,7 @@
       "vcr1": {
         "device": "RPPLUS",
         "fom": "vcr1",
-        "value": 1776.5789436401299,
+        "value": 1753.3397067986625,
         "units": "ppm/V",
         "tag": "measured",
         "conditions": {
@@ -23262,12 +23262,12 @@
           "fit": "least squares of R(V) on [1, |V|, V^2]; VCR1 = b/a, VCR2 = c/a",
           "card_vcr1_ppm_per_V": 1800.0,
           "card_vcr2_ppm_per_V2": 90.0,
-          "fitted_R0_ohm": 1152.8838205182449,
-          "fitted_vcr2_ppm_per_V2": 88.82924011610758,
+          "fitted_R0_ohm": 1152.8838922932277,
+          "fitted_vcr2_ppm_per_V2": 86.62837658034277,
           "n_fit_points": 40,
-          "max_fit_residual_relative": 1.2385477653080138e-09,
-          "R_at_plus5V_ohm": 1165.6850105781587,
-          "R_at_0V_fitted_ohm": 1152.8838205182449
+          "max_fit_residual_relative": 3.594233331591782e-08,
+          "R_at_plus5V_ohm": 1165.4877307580994,
+          "R_at_0V_fitted_ohm": 1152.8838922932277
         },
         "deck": "pdk_validation/characterization/decks/passives/RPPLUS_rv.cir",
         "note": "both terms of the wrapper's R(V) law are fitted simultaneously over the full -5..+5 V sweep; reporting VCR1 from a |V|-only fit would absorb part of the quadratic term. The fitted VCR2 is in conditions. V=0 is excluded (R = V/I is 0/0 there); the zero-bias resistance is the fit intercept. A max residual below ~1e-6 confirms the two-term model form is exactly what the wrapper implements.",
@@ -23277,7 +23277,7 @@
       "golden_crosscheck": {
         "device": "RPPLUS",
         "fom": "golden_crosscheck",
-        "value": 2.2638676163669196e-08,
+        "value": -0.0025317159526745832,
         "units": "percent",
         "tag": "derived",
         "conditions": {
@@ -23289,7 +23289,7 @@
           "corner": "TT",
           "quantity": "R(V) [Ohm]",
           "harness_method": "dc Vp -5 5 0.25, R = V/(-i(Vp))",
-          "measured_value": 1155.0344188664667,
+          "measured_value": 1155.0051764143475,
           "golden_file": "pdk_validation/regression/goldens/RPPLUS.json",
           "golden_device": "RPPLUS",
           "golden_type": "r",
@@ -23305,7 +23305,7 @@
       "rsh_corner_spread": {
         "device": "RPPLUS",
         "fom": "rsh_corner_spread",
-        "value": 16.42801656649707,
+        "value": 16.427973926356792,
         "units": "percent",
         "tag": "derived",
         "conditions": {
@@ -23322,9 +23322,9 @@
           "MM_ON": 0,
           "metric": "max over corners of 100*|R_corner - R_TT|/R_TT",
           "R_ohm": {
-            "TT": 1153.0896708501998,
-            "R_LO": 990.67513090276,
-            "R_HI": 1342.5194330040372
+            "TT": 1153.0869801143363,
+            "R_LO": 990.6731339175979,
+            "R_HI": 1342.5158085557343
           },
           "worst_corner": "R_HI",
           "decks": {
@@ -23341,7 +23341,7 @@
       "matching_A_R_pair_1sigma": {
         "device": "RPPLUS",
         "fom": "matching_A_R_pair_1sigma",
-        "value": 2.492944292594492,
+        "value": 2.4929442909770687,
         "units": "%.um",
         "tag": "measured",
         "conditions": {
@@ -23362,12 +23362,12 @@
           "n_samples_returned": 200,
           "seed_note": "tools/mc_driver.py --deck pdk_validation/characterization/decks/passives_mc/passives_mc.cir --mode mismatch --n 200 --seed 0 --scheme sobol (byte-reproducible)",
           "mc_deck_note": "all nine matched pairs live in ONE deck; the driver draws each instance's knob independently",
-          "measured_pair_1sigma_percent": 0.2492944292594492,
-          "measured_per_device_1sigma_percent": 0.1762777814413866,
-          "mean_value": 125.9143364189,
+          "measured_pair_1sigma_percent": 0.24929442909770688,
+          "measured_per_device_1sigma_percent": 0.1762777813270175,
+          "mean_value": 125.914320131075,
           "units_of_mean": "Ohm",
           "anchor_target_percent_um": 2.5,
-          "anchor_over_measured_ratio": 1.0028302707872245,
+          "anchor_over_measured_ratio": 1.0028302714378612,
           "quantity": "stdev((R1-R2)/mean(R)) * sqrt(W*L)"
         },
         "deck": "pdk_validation/characterization/decks/passives_mc/passives_mc.cir",
@@ -24246,15 +24246,15 @@
           "vov_V": 4.0,
           "vds_V": 10.0
         },
-        "id_via_wrapper_A": 0.001820812,
+        "id_via_wrapper_A": 0.001820751,
         "id_via_raw_instance_A": 0.001820812,
-        "ratio_raw_over_wrapper": 1.0,
+        "ratio_raw_over_wrapper": 1.0000335026590677,
         "agrees": true,
         "decks": {
           "wrapper": "pdk_validation/characterization/decks/d1_kp_convention/NDMOS200V_equiv_wrapper.cir",
           "raw": "pdk_validation/characterization/decks/d1_kp_convention/NDMOS200V_equiv_raw.cir"
         },
-        "note": "At W = W_REF and L = L_REF the wrapper adds only mtot=1, a 1e-6 ohm RDRIFT, a 0 V Vshift (MM_ON=0) and the gate-side Rgmin/Rcond shunts, which carry no drain current. A ratio of 1 confirms the raw-instance bypass changes nothing, so any difference seen later is the forced parameter and not the wiring."
+        "note": "At W = W_REF and L = L_REF the wrapper adds only mtot=1, a RDRIFT floor (<= 1e-4 of Ron), a 0 V Vshift (MM_ON=0) and the gate-side Rgmin/Rcond shunts, which carry no drain current. A ratio of 1 confirms the raw-instance bypass changes nothing, so any difference seen later is the forced parameter and not the wiring."
       },
       "dut": {
         "device": "NDMOS200V",
@@ -24471,7 +24471,7 @@
             "wrapper": "pdk_validation/characterization/decks/d3_rdrs_isolation/NDMOS20V_equiv_wrapper.cir",
             "raw": "pdk_validation/characterization/decks/d3_rdrs_isolation/NDMOS20V_equiv_raw.cir"
           },
-          "note": "At W = W_REF and L = L_REF the wrapper adds only mtot=1, a 1e-6 ohm RDRIFT, a 0 V Vshift (MM_ON=0) and the gate-side Rgmin/Rcond shunts, which carry no drain current. A ratio of 1 confirms the raw-instance bypass changes nothing, so any difference seen later is the forced parameter and not the wiring."
+          "note": "At W = W_REF and L = L_REF the wrapper adds only mtot=1, a RDRIFT floor (<= 1e-4 of Ron), a 0 V Vshift (MM_ON=0) and the gate-side Rgmin/Rcond shunts, which carry no drain current. A ratio of 1 confirms the raw-instance bypass changes nothing, so any difference seen later is the forced parameter and not the wiring."
         },
         "NDMOS200V": {
           "device": "NDMOS200V",
@@ -24479,15 +24479,15 @@
             "vov_V": 4.0,
             "vds_V": 10.0
           },
-          "id_via_wrapper_A": 0.001820812,
+          "id_via_wrapper_A": 0.001820751,
           "id_via_raw_instance_A": 0.001820812,
-          "ratio_raw_over_wrapper": 1.0,
+          "ratio_raw_over_wrapper": 1.0000335026590677,
           "agrees": true,
           "decks": {
             "wrapper": "pdk_validation/characterization/decks/d3_rdrs_isolation/NDMOS200V_equiv_wrapper.cir",
             "raw": "pdk_validation/characterization/decks/d3_rdrs_isolation/NDMOS200V_equiv_raw.cir"
           },
-          "note": "At W = W_REF and L = L_REF the wrapper adds only mtot=1, a 1e-6 ohm RDRIFT, a 0 V Vshift (MM_ON=0) and the gate-side Rgmin/Rcond shunts, which carry no drain current. A ratio of 1 confirms the raw-instance bypass changes nothing, so any difference seen later is the forced parameter and not the wiring."
+          "note": "At W = W_REF and L = L_REF the wrapper adds only mtot=1, a RDRIFT floor (<= 1e-4 of Ron), a 0 V Vshift (MM_ON=0) and the gate-side Rgmin/Rcond shunts, which carry no drain current. A ratio of 1 confirms the raw-instance bypass changes nothing, so any difference seen later is the forced parameter and not the wiring."
         }
       },
       "grid_2x2": {
@@ -24548,10 +24548,10 @@
             "card_rd_plus_rs_ohm": 4311.7699999999995,
             "card_kp": 0.00209281,
             "card_vto_V": 1.25,
-            "ron_ohm": 4730.897110557281,
-            "ron_times_w_ohm_um": 47308.97110557281,
-            "idsat_A": 0.001820812,
-            "idsat_density_mA_per_um": 0.1820812,
+            "ron_ohm": 4731.199278586734,
+            "ron_times_w_ohm_um": 47311.99278586734,
+            "idsat_A": 0.001820751,
+            "idsat_density_mA_per_um": 0.1820751,
             "bias": {
               "vov_V": 4.0,
               "vds_lin_V": 0.1,
@@ -24594,7 +24594,7 @@
           "rd_rs_zero": 3633.611340937029
         },
         "NDMOS200V": {
-          "stock": 47308.97110557281,
+          "stock": 47311.99278586734,
           "rd_rs_zero": 4192.4941776737105
         }
       },
@@ -24604,7 +24604,7 @@
           "rd_rs_zero": 0.9149443999999999
         },
         "NDMOS200V": {
-          "stock": 0.1820812,
+          "stock": 0.1820751,
           "rd_rs_zero": 1.115549
         }
       },
@@ -24622,15 +24622,15 @@
           "consistency_check": "ron_series_component should equal the card's rd+rs to within the accuracy of a 0.1 V linear-region measurement. The ratio series_component_over_card_rd_plus_rs quantifies that; a value near 1 means the decomposition is clean and the channel-only number can be trusted."
         },
         "NDMOS200V": {
-          "ron_stock_ohm": 4730.897110557281,
+          "ron_stock_ohm": 4731.199278586734,
           "ron_channel_only_ohm": 419.2494177673711,
-          "ron_series_component_ohm": 4311.64769278991,
-          "channel_fraction_of_stock_ron": 0.08861943262976293,
-          "series_fraction_of_stock_ron": 0.9113805673702372,
+          "ron_series_component_ohm": 4311.9498608193635,
+          "channel_fraction_of_stock_ron": 0.08861377276262307,
+          "series_fraction_of_stock_ron": 0.9113862272373771,
           "card_rd_plus_rs_ohm": 4311.7699999999995,
-          "series_component_over_card_rd_plus_rs": 0.9999716341061584,
+          "series_component_over_card_rd_plus_rs": 1.0000417139178026,
           "channel_only_ron_times_w_ohm_um": 4192.4941776737105,
-          "idsat_lift_from_removing_rd_rs": 6.126656678448955,
+          "idsat_lift_from_removing_rd_rs": 6.1268619377388776,
           "consistency_check": "ron_series_component should equal the card's rd+rs to within the accuracy of a 0.1 V linear-region measurement. The ratio series_component_over_card_rd_plus_rs quantifies that; a value near 1 means the decomposition is clean and the channel-only number can be trusted."
         }
       },
@@ -24650,25 +24650,25 @@
           "audit_2_5_disagreement_x": 0.08,
           "audit_2_1_W_from_kp_x": 287.0,
           "audit_2_2_W_from_rd_rs_x": 2327.0,
-          "series_share_of_measured_ron": 0.9113805673702372,
-          "audit_2_2_overstated_W_by_x": 1.0972364737658076,
-          "W_from_total_measured_ron_x": 2120.782580270542,
-          "disagreement_recomputed_on_total_ron_x": 0.1353274035112964,
-          "idsat_lift_from_removing_rd_rs_x": 6.126656678448955,
+          "series_share_of_measured_ron": 0.9113862272373771,
+          "audit_2_2_overstated_W_by_x": 1.097229659736281,
+          "W_from_total_measured_ron_x": 2120.7957507813762,
+          "disagreement_recomputed_on_total_ron_x": 0.13532656310456065,
+          "idsat_lift_from_removing_rd_rs_x": 6.1268619377388776,
           "kp_route_contamination_note": "Removing rd/rs raises Idsat density by only 6.127x. The kp route's implied-width gap is 287x. Series resistance accounts for 1.793% of it. The kp finding is not a series-resistance artifact."
         }
       },
       "verdict": {
         "series_share_of_measured_ron": {
           "NDMOS20V": 0.5424916327014846,
-          "NDMOS200V": 0.9113805673702372
+          "NDMOS200V": 0.9113862272373771
         },
         "channel_only_ron_times_w_ohm_um": {
           "NDMOS20V": 3633.611340937029,
           "NDMOS200V": 4192.4941776737105
         },
         "disagreement_swing_across_family_before_x": 30.375,
-        "disagreement_swing_across_family_after_x": 52.265433049308406,
+        "disagreement_swing_across_family_after_x": 52.265757628762536,
         "one_line": "SERIES-RESISTANCE INTERACTION -- the disagreement is substantially an artifact",
         "statement": "The decomposition is clean: subtracting the rd=rs=0 on-resistance from the stock one recovers the card's own rd+rs to 0.15% (NDMOS20V) and 0.00% (NDMOS200V), so Ron really does separate into a channel term and a series term and the split below can be trusted.\nSeries resistance is only 54.2% of NDMOS20V's Ron and 91.1% of NDMOS200V's -- the CHANNEL dominates both, which audit 2.2 did not allow for.\nTwo consequences, pulling in opposite directions.\n  (1) The kp route is CLEAN. Removing rd/rs lifts Idsat density by 1.446x on NDMOS20V and 6.127x on NDMOS200V, against implied-width gaps of 3649x and 287x. Series resistance explains under 0.2% of the kp finding. F1's kp half cannot be blamed on rd/rs.\n  (2) The Ron route was MISATTRIBUTED. Audit 2.2 took the card's whole on-resistance to be rd+rs, but rd+rs are only 54%/91% of it, so its implied widths are overstated by 1.84x and 1.10x. Re-cast on the total measured Ron they become 516x and 2121x.\nThe disagreement therefore does not collapse -- it MOVES. It goes from 2.43x/0.08x to 7.07x/0.14x, and the swing across the family widens from 30x to 52x. The correction is large enough that audit 2.5's numbers should not be quoted as they stand.",
         "channel_only_number_for_the_rd_rs_rederivation": "NDMOS20V 3634 Ohm.um, NDMOS200V 4192 Ohm.um, at Vov = 4 V and Vds = 0.1 V. This is a FLOOR. Whatever rd/rs are re-derived to, total Ron*W can never fall below these, because this is the channel resistance the same kp that sets Idsat also sets. Two things follow. First, any rd/rs proposal must be checked against it -- a divisor that would drive total Ron*W near or below the channel-only value is arithmetically impossible, not merely optimistic. Second, and more awkwardly, the channel-only floor is itself set by the same defective kp: fixing kp downward RAISES this floor, so fix #2 and fix #3 are coupled through it even though the defects are independent. Re-derive rd/rs AFTER kp, not before.",
@@ -24699,15 +24699,15 @@
           "vov_V": 4.0,
           "vds_V": 10.0
         },
-        "id_via_wrapper_A": 0.001820812,
+        "id_via_wrapper_A": 0.001820751,
         "id_via_raw_instance_A": 0.001820812,
-        "ratio_raw_over_wrapper": 1.0,
+        "ratio_raw_over_wrapper": 1.0000335026590677,
         "agrees": true,
         "decks": {
           "wrapper": "pdk_validation/characterization/decks/d4_kp_ladder_shape/NDMOS200V_equiv_wrapper.cir",
           "raw": "pdk_validation/characterization/decks/d4_kp_ladder_shape/NDMOS200V_equiv_raw.cir"
         },
-        "note": "At W = W_REF and L = L_REF the wrapper adds only mtot=1, a 1e-6 ohm RDRIFT, a 0 V Vshift (MM_ON=0) and the gate-side Rgmin/Rcond shunts, which carry no drain current. A ratio of 1 confirms the raw-instance bypass changes nothing, so any difference seen later is the forced parameter and not the wiring."
+        "note": "At W = W_REF and L = L_REF the wrapper adds only mtot=1, a RDRIFT floor (<= 1e-4 of Ron), a 0 V Vshift (MM_ON=0) and the gate-side Rgmin/Rcond shunts, which carry no drain current. A ratio of 1 confirms the raw-instance bypass changes nothing, so any difference seen later is the forced parameter and not the wiring."
       },
       "theta_extraction": [],
       "errors": [
@@ -24807,18 +24807,18 @@
     "ngspice_version": "ngspice-45 : Circuit level simulation program",
     "ngspice_binary": "ngspice_con.exe",
     "pdk_lib": "autohv_bicmos180_case.lib",
-    "generated": "2026-12-23T06:58:56+00:00",
-    "wall_seconds": 2417.7,
+    "generated": "2026-12-26T14:17:17+00:00",
+    "wall_seconds": 139.6,
     "timings_seconds": {
-      "bsim3_mos": 1142.9,
-      "vdmos": 981.7,
-      "bjt": 38.0,
-      "diodes": 31.4,
-      "passives": 127.1,
-      "exp:d1_kp_convention": 7.7,
-      "exp:d2_ksubthres": 26.1,
-      "exp:d3_rdrs_isolation": 20.8,
-      "exp:d4_kp_ladder_shape": 28.4
+      "bsim3_mos": 44.4,
+      "vdmos": 73.4,
+      "bjt": 3.0,
+      "diodes": 2.6,
+      "passives": 9.2,
+      "exp:d1_kp_convention": 0.6,
+      "exp:d2_ksubthres": 2.0,
+      "exp:d3_rdrs_isolation": 1.4,
+      "exp:d4_kp_ladder_shape": 2.2
     },
     "module_failures": {},
     "measurement_count": 561,

@@ -1,39 +1,40 @@
 # High-Side Gate-Driver Level Shifter — First-Qualification Report
 ### AutoHV BiCMOS180 PDK · 200 V class (NDMOS200V / PDMOS200V) · `circuits/hv_charge_pump/hv_up_lvlsh/`
 
-<sub>Models: **v2-grounded** (frozen) · simulator: **ngspice-45** · V_HV = 200 V rail, V_BOOT = 12 V bootstrap, V_DDL = 5 V logic.</sub>
+<sub>Models: **v3.0-stats** · simulator: **ngspice-45** · V_HV = 200 V rail, V_BOOT = 12 V bootstrap, V_DDL = 5 V logic.</sub>
 
-**First characterization of this circuit.** Its only prior testbench was the commented example in `levelshifter_top.spice`; it had never been simulated. This is a *minimal first qualification* (Step-0 ruling 4): verify function at the 200 V rail and measure output levels and bias currents. Placeholder sizings are the `levelshifter_top.spice` defaults (HV whv/whvp = 40 µm, lhv = 8 µm; LV wp = 20 µm / wn = 10 µm), consistent with `docs/sizing-guide.md`.
+Minimal first qualification (Step-0 ruling 4): verify function at the 200 V rail and measure levels, switching and bias, without redesigning. Sizings are the `levelshifter_top.spice` defaults (HV whv/whvp = 40 µm, lhv = 8 µm; LV wp = 20 µm / wn = 10 µm). Background for every finding below: D-2026-12-26-2 in `docs/DECISIONS.md`.
 
-## 1. Function at the 200 V rail — VERIFIED (DC operating point)
+## 1. DC operating point at the 200 V rail — FAIL
 
-SW held at 200 V, BOOT floating 12 V above it (212 V). The high-side latch is set/reset by the low-side ON/OFF commands and the buffered outputs `ON_HS`/`OFF_HS` swing between SW (200 V) and BOOT (212 V) — a clean 12 V high-side gate-drive referenced to the 200 V rail.
+SW held at 200 V, BOOT 12 V above it. Voltages relative to SW; a working latch sits at 0 V (SW) and +12 V (BOOT).
 
-| State | Q (V) | QB (V) | ON_HS (V) | OFF_HS (V) | I_BOOT | I_VDD |
+| State | Q − SW (V) | QB − SW (V) | ON_HS − SW (V) | OFF_HS − SW (V) | I_BOOT | I_VDD |
 |---|---|---|---|---|---|---|
-| idle | 210.65 | 210.65 | 200.0 | 200.0 | 690.8 µA | 0.17 µA |
-| set | 199.96 | 211.99 | 212.0 | 200.0 | 12.0 µA | 4.87 µA |
-| reset | 211.99 | 199.96 | 200.0 | 212.0 | 12.0 µA | 4.87 µA |
+| idle | +12.00 | -98.21 | +0.00 | +12.00 | 11.9 nA | 0.61 nA |
+| set | -196.24 | +12.00 | +12.00 | +0.00 | 22.5 nA | 0.46 nA |
+| reset | +12.00 | -196.24 | +0.00 | +12.00 | 22.5 nA | 0.46 nA |
 
-- **Set** (ON=5 V): `ON_HS` → 212 V (BOOT, high-side driver on), `OFF_HS` → 200 V (SW). Latch Q/QB = 200/212 V.
-- **Reset** (OFF=5 V): outputs flip — `ON_HS` → 200 V, `OFF_HS` → 212 V; Q/QB = 212/200 V.
-- **Idle** (ON=OFF=0): the cross-coupled latch sits metastable-symmetric (Q ≈ QB ≈ 210.7 V); set/reset resolves it deterministically.
-- **Bias current** from the 12 V bootstrap: ~0.69 mA standing (idle, through the R1/R2 bias resistors + mirror legs), ~12 µA in the resolved set/reset states.
+- **Outputs:** `ON_HS`/`OFF_HS` reach SW and BOOT in set and reset (within 0.5 V), so the output buffers and the second latch resolve correctly.
+- **High-side latch low level: -196.2 V below SW.** Nothing in the circuit holds Q/QB at or above SW. The low side is pulled toward the grounded leg by the PDMOS200V drain-source leakage until the off devices' leakages balance; the 5 V PMOS gates on Q/QB then see that full difference. Until D-2026-12-26-1 the VDMOS `Rcond` (1 MΩ in v2) tied Q/QB to SW, which is why the v2 run showed the low side at SW − 0.04 V. A forward clamp from SW to Q and QB (scratch test in D-2026-12-26-2) holds it at SW − 0.44…0.50 V with 12–22 nA standing bootstrap current.
+- **Idle** has two latched DC solutions and an unstable balanced one (Q = QB). The deck seeds the reset state with `.nodeset`; without it the solver returns the balanced point. The v2 "idle" row (Q ≈ QB ≈ 210.65 V, 691 µA) was that balanced point, not a state the latch holds.
+- **Standing current** is leakage only: 22.5 nA from BOOT in set. The v2 figures (12 µA set, 691 µA idle) were current through the 1 MΩ gate resistors and the balanced point.
 
-## 2. Switching (transient) — DOES NOT CONVERGE (redesign scope)
+## 2. Switching transient — DOES NOT COMPLETE
 
-The full switching transient (SW ramped to 200 V, then ON/OFF one-shots) **fails to complete**: the timestep collapses to ~1e-20 s at t ≈ 5.01e-07 s on node `von#branch`. This is *not* a sizing problem and is left for a later redesign (Step-0 ruling 4 — do not redesign here).
+SW ramps 0 → 200 V in 10 µs, then ON pulses at 20 µs and OFF at 30 µs. The run aborts with "timestep too small" at t = 20.77 µs (reported node `v.x1.xn5.vshift#branch`).
 
-**Failure mode.** The stall originates in the `DELAY_CELL` block: its series `RPOLY_HI` resistors carry a behavioral voltage-coefficient branch (BVCR), and in combination with the floating HV cascode nodes this forms a stiff loop that micro-steps to a standstill early in the ramp (before SW even reaches high voltage). Simulator aids (`rshunt`, `gmin`, `method=gear`, `uic`) shift the reported node but do not clear the collapse.
+- **Set edge propagates:** `ON_HS` − SW crosses +6 V at 20.043 µs, 43 ns after ON rises. The ramp to 200 V and the set edge both simulate; on v2 the run died at 0.50 µs.
+- **Level-shift legs float to tens of volts during the ramp.** Just before the ON edge (19.9 µs) the HV-cascode sources, which are also 5 V NMOS drains, sit at S5 = 31.3 V, S6 = 23.5 V, S9 = 62.0 V, S12 = 62.0 V. With ON = OFF = 0 both legs are off, so the ramp couples charge onto them through the DMOS capacitances and drain leakage, and nothing discharges them. The 5 V NMOS BSIM3 cards model no junction breakdown, so the simulator lets these nodes sit far above any 5 V rating; in silicon those junctions would break down. The run then fails while these floating nodes drift, after the set edge has completed. Model ablations of every 200 V DMOS term do not change the abort time (D-2026-12-26-2).
 
-**Redesign scope (later, not this program):**
-- Replace the delay-cell behavioral-R timing with a device-based delay, or gate the BVCR branch so it is well-defined from t=0 (this mirrors the `.tran uic` / behavioral-branch findings already documented for `delay_cells_voltage_ramp` and the VDMOS `Rcond` handoffs).
-- Give the HV cascode source nodes (S5/S6/S9/S12) a defined start (small pull-down or `.ic`) so the level-shift legs do not float at t=0.
-- Re-verify dynamic set/reset propagation and high-side slew once the above land; the **static function at 200 V is already correct**, so the redesign is a convergence/robustness task, not a topology change.
+## 3. Redesign scope
 
-## 3. Files
+- **Clamp Q and QB to SW** (forward diode or Zener with BV above the bootstrap voltage) so the high-side latch has a defined low level and the 5 V devices stay in rating.
+- **Give the level-shift legs (S5/S6/S9/S12) a defined DC path or clamp** so the 5 V NMOS drains cannot float above their rating while both legs are off, particularly during the rail ramp.
+- Then re-verify set/reset propagation and high-side slew.
 
-- `tb_levelshifter_op.cir` — DC operating-point verification (this report's §1).
-- `tb_levelshifter.cir` — full transient (documents the §2 non-convergence).
+## 4. Files
+
+- `tb_levelshifter_op.cir` — DC operating point (§1). `tb_levelshifter.cir` — transient (§2).
 - `run_lvlsh.py` — this harness. `lvlsh_results.json` — machine-readable results + provenance.
-- Design: `levelshifter_top.spice` (top), `levelshifter.spice`, `buffer.spice`, `delay_cell.spice`, `inv.spice` (unchanged — no redesign in this program).
+- Design: `levelshifter_top.spice`, `levelshifter.spice`, `buffer.spice`, `delay_cell.spice`, `inv.spice` (unchanged).
