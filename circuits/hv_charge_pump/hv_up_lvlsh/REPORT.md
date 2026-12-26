@@ -16,25 +16,27 @@ SW held at 200 V, BOOT 12 V above it. Voltages relative to SW.
 
 | State | Q − SW (V) | QB − SW (V) | ON_HS − SW (V) | OFF_HS − SW (V) | I_BOOT | I_VDD |
 |---|---|---|---|---|---|---|
-| idle | +12.00 | -25.13 | +0.00 | +12.00 | 1.20 nA | 0.49 nA |
-| set | -64.38 | +12.00 | +12.00 | +0.00 | 0.84 nA | 0.19 nA |
-| reset | +12.00 | -64.42 | +0.00 | +12.00 | 0.84 nA | 0.19 nA |
+| idle | +11.26 | +11.26 | +0.00 | +0.00 | 110.50 nA | 0.02 nA |
+| set | -0.82 | +12.00 | +12.00 | +0.00 | 1.36 nA | 0.03 nA |
+| reset | +12.00 | -0.84 | +0.00 | +12.00 | 1.36 nA | 0.03 nA |
 
 - **Outputs:** `ON_HS`/`OFF_HS` reach SW and BOOT in set and reset (within 0.5 V).
-- **Observation — latch low level -64.4 V from SW.** No element in the circuit holds Q/QB at SW, so the low side settles where the off-state leakages on Q/QB balance and moves with the leakage model (D-2026-12-26-4).
-- **Idle** has two latched DC solutions and an unstable balanced one (Q = QB); the deck seeds the reset state with `.nodeset`, which only picks between the circuit's own solutions.
+- **Observation — latch low level -0.84 V from SW** (BOOT − 12.84 V). No element in the circuit holds Q/QB at SW. The low side stops where the 5 V PMOS drain junctions on Q/QB, whose n-well is at BOOT, reach their 13.09 V breakdown (D-2026-12-26-5): the 12 V bootstrap leaves 1.09 V to that limit.
+- **Observation — idle returns the balanced point** (Q = QB = SW +11.26 V, I_BOOT 110 nA), although the deck seeds the full reset state (`.nodeset` on Q, QB, Q2, Q2B and both outputs). With ON = OFF = 0 no element pulls the low latch side down, and the off-state leakages on it pull it up, so the solver finds no latched DC state to keep. In the transient the latch holds its state between edges.
 
 ## 2. Switching transient
 
 SW ramps 0 → 200 V in 10 µs; ON pulses at 20 µs, OFF at 30 µs.
 
 - Completes to 40 µs.
-- **Set delay:** `ON_HS` − SW crosses +6 V 34 ns after ON rises.
+- **Power-up state:** the ramp leaves the latch set (`ON_HS` − SW = +12.00 V at 19.9 µs).
+- **Set delay:** not measurable in this run: the latch was already set when ON rose.
+- **Reset delay:** `OFF_HS` − SW crosses +6 V 21 ns after OFF rises.
 - ON_HS − SW after set (29 µs): +12.00 V.
-- Q − SW after set: -3.43 V.
+- Q − SW after set: -0.84 V.
 - OFF_HS − SW after reset (39 µs): +12.00 V.
-- QB − SW after reset: -3.58 V.
-- **Observation — level-shift leg nodes before the ON edge (19.9 µs):** S5 = 27.5 V, S6 = 25.2 V, S9 = 57.7 V, S12 = 57.7 V. These HV-cascode sources are also 5 V NMOS drains; with ON = OFF = 0 they have no DC path, so the rail ramp leaves them charged. The BSIM3 5 V cards carry no junction breakdown, so these values are unclamped by the model.
+- QB − SW after reset: -0.84 V.
+- **Observation — level-shift leg nodes before the ON edge (19.9 µs):** S5 = 13.3 V, S6 = 13.3 V, S9 = 13.3 V, S12 = 13.3 V. These HV-cascode sources are also 5 V NMOS drains; with ON = OFF = 0 they have no DC path, so the rail ramp charges them until the 5 V NMOS drain junction breaks down at 13.49 V (D-2026-12-26-5).
 
 ## 3. Files
 

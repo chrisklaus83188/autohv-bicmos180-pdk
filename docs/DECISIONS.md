@@ -9,6 +9,68 @@ Each entry: the decision, the evidence, and what it replaces. Newest first.
 
 ---
 
+## D-2026-12-26-5 — BSIM3 MOS drain/source junction avalanche breakdown, from each card's doping (Chris)
+
+**Decision.** All 8 BSIM3 wrappers gain drain-bulk and source-bulk avalanche breakdown.
+BSIM3 (level 49) has none, so a 5 V drain pushed to 60 V conducted nothing.
+`gen_wrappers.py` computes BV from the card's own `nsub` (bulk/well doping, the lightly
+doped side) and `xj`. A changed card therefore moves its breakdown, with no typed copy.
+- **Plane junction** (Sze, abrupt one-sided Si): BV_pp = 60·(N/1e16)^−3/4 V, with
+  W_pp = 2.67e10·N^−7/8 cm.
+- **Cylindrical edge** at r_j = xj (Sze & Gibbons 1966), r = r_j/W_pp:
+  BV/BV_pp = ½(r² + 2r^(6/7))·ln(1 + 2r^(−8/7)) − r^(6/7).
+- **Above BV:** the avalanche space-charge resistance R_sc = W²/(2·ε_Si·v_sat·A), with A
+  the breakdown edge, perimeter × (π/2)·xj. Scaled by the field-oxide junction perimeter
+  PDF·NF·M.
+
+| Card | nsub (cm⁻³) | xj (µm) | BV (V) | Vds_absmax (V) | R_sc (Ω·µm) |
+|---|---|---|---|---|---|
+| NMOS1V8 | 5.5e16 | 0.14 | 8.05 | 2.3 | 7.9e4 |
+| PMOS1V8 | 6.0e16 | 0.15 | 7.91 | 2.3 | 6.3e4 |
+| NMOS3V3 | 4.0e16 | 0.18 | 10.13 | 4.3 | 1.07e5 |
+| PMOS3V3 | 4.6e16 | 0.20 | 9.81 | 4.3 | 7.6e4 |
+| NMOS5V0 | 2.8e16 | 0.26 | 13.49 | 7.0 | 1.39e5 |
+| PMOS5V0 | 3.2e16 | 0.29 | 13.09 | 7.0 | 9.8e4 |
+| NMOS12V | 2.0e16 | 0.50 | 19.33 | 15 | 1.30e5 |
+| PMOS12V | 2.4e16 | 0.55 | 17.95 | 15 | 8.6e4 |
+
+Every BV sits 1.2–3.5× above the rated Vds. The 5 V value is in the usual 12–14 V range
+for 5 V CMOS drains.
+
+**Form: a behavioral current, not a diode.** I = (V_T/R)·[max(x,0) + ln(1+e^−|x|)],
+x = (V_rev − BV)/V_T.
+- It is exponentially negligible below BV (≈e^−38 at 1 V below), has a knee at BV, and
+  follows R above it.
+- A first version used breakdown-only diodes. ngspice puts its global gmin (1e-12 S) on
+  every diode, so each junction leaked 1 pA/V far below BV, and BSIM3 subthreshold swing
+  moved up to 13 mV/dec (PMOS12V 229.6 → 242.8). That changes the device below BV, which
+  breakdown must not do. The behavioral form adds no gmin.
+- Forward conduction, leakage and capacitance stay with the BSIM3 junction.
+
+**Check** (NMOS5V0, 10 µm, gate off, 27 °C): 7.0 pA at 7 V, unchanged from no breakdown
+(BSIM3 gmin); 1.4 µA at 13.49 V; 120 µA at 15 V (R ≈ 12.6 kΩ). PMOS5V0: 2.0 µA at −13.09 V.
+
+**Effect.**
+- Characterization identical to the previous commit: the scorecard has no value change.
+- Smoke 800/800, corners 76/76, passives 9/9, transients 13/13, acceptance 0 FAIL.
+- Delay/pulse timing and ramp slopes identical; 200 V reproducers unchanged.
+- **Level shifter** (all from the runs; see REPORT.md):
+  - The leg nodes stop at the 5 V NMOS drain breakdown, 13.3 V, instead of 25–58 V.
+  - The latch low side sits at BOOT − 12.84 V, at the 5 V PMOS drain-junction breakdown
+    (13.09 V) on Q/QB, whose n-well is at BOOT. The 12 V bootstrap leaves 1.09 V to it.
+  - Idle returns the balanced point Q = QB even when seeded with the full reset state:
+    with both legs off nothing pulls the low side down.
+  - The transient powers up set, and resets in 21 ns.
+  - −40 °C and 150 °C both simulate. At 150 °C the DC "set" stays in the reset state with
+    1.1 mA from BOOT, while the 150 °C transient sets and resets normally.
+
+**Not modelled.**
+- **No BV temperature coefficient:** avalanche BV rises with temperature, so hot results
+  with ~1 V of margin (the level shifter's latch) are pessimistic.
+- **No statistics or corners on BV.**
+- **No gated-diode (gate-edge) lowering**, which can bring thin-oxide drain BV below the
+  cylindrical value.
+
 ## D-2026-12-26-4 — VDMOS off-state leakage `rds` re-grounded: 3 pA/µm at the class voltage, n_i(T) law (Chris)
 
 **Decision.** All 13 VDMOS cards: `rds` = V_class / (3 pA/µm × 10 µm W_REF cell) at 27 °C,
@@ -110,6 +172,7 @@ the VCC. The VCC is preserved.
 >   circuit observation on the physical leakage model.
 > - The 5 V BSIM3 cards carry no junction breakdown, which in silicon would clamp those
 >   nodes. Adding it is an open model question for Chris.
+> - **Superseded by D-2026-12-26-5:** junction breakdown added; current level-shifter numbers are there.
 
 **Finding.** With the PDK fix (D-2026-12-26-1) the level shifter simulates, and the results
 show the v2 numbers were simulation artifacts. Both v2 results came from the 1 MΩ `Rcond`:

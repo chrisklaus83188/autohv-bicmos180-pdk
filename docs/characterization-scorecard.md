@@ -5,8 +5,8 @@ batches have landed; the PDK is measured against the amended, literature-grounde
 (`anchor-values.json` v4.0-phase4-grounded). Diff against the phase-2 baseline in git history.
 
 - ngspice: `ngspice-45 : Circuit level simulation program`
-- generated: 2026-12-26T20:56:26+00:00
-- wall time: 137.3 s
+- generated: 2026-12-26T21:37:01+00:00
+- wall time: 137.5 s
 - results: `pdk_validation/characterization/results/characterization-results.json`
 - anchors: `docs/anchor-values.json`
 - harness: `python pdk_validation/characterization/run_all.py`

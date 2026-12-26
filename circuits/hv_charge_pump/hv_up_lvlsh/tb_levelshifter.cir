@@ -84,6 +84,12 @@ X1 BOOT SW VDD 0 ON OFF ON_HS OFF_HS LEVELSHIFTER
 * --- set edge: ON rises at 20u; ON_HS - SW crossing half the bootstrap swing ---
   let t_on_hs=-999
   meas tran t_on_hs WHEN onhs_d=6 RISE=1 TD=19.9u
+* --- power-up state the ramp leaves (ON_HS - SW just before the ON edge) ---
+  let onhs_pre=-999
+  meas tran onhs_pre FIND onhs_d AT=19.9u
+* --- reset edge: OFF rises at 30u; OFF_HS - SW crossing half the bootstrap swing ---
+  let t_off_hs=-999
+  meas tran t_off_hs WHEN offhs_d=6 RISE=1 TD=29.9u
 * --- latch and outputs after set (29u) and after reset (39u), relative to SW ---
   let q_set=-999
   let qb_set=-999
@@ -99,6 +105,7 @@ X1 BOOT SW VDD 0 ON OFF ON_HS OFF_HS LEVELSHIFTER
   meas tran offhs_rst FIND offhs_d AT=39u
   echo "RESULT state=tran tend=$&tend s5_pre=$&s5_pre s6_pre=$&s6_pre s9_pre=$&s9_pre s12_pre=$&s12_pre"
   echo "RESULT state=tran t_on_hs=$&t_on_hs q_set=$&q_set qb_set=$&qb_set onhs_set=$&onhs_set"
+  echo "RESULT state=tran onhs_pre=$&onhs_pre t_off_hs=$&t_off_hs"
   echo "RESULT state=tran q_rst=$&q_rst qb_rst=$&qb_rst offhs_rst=$&offhs_rst"
 .endc
 .end

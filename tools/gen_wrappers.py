@@ -47,6 +47,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -163,7 +164,90 @@ def mos_wrapper(dev: str, w_def: str, l_def: str, lm: dict, gv: dict) -> list[st
         "M0 d gi s b %s_INT W={WF} L={LEFF} m={NF*M} delvto={DVTH_MM} mulu0={1+DBETA_MM}"
         " AD={ADF} AS={ADF} PD={PDF} PS={PDF}" % dev,
         "RGATE g gi {RG}",
+    ] + junction_breakdown_lines(dev) + [
         ".ends %s" % dev,
+    ]
+
+
+def card_value(dev: str, name: str) -> float:
+    """A TT number off this device's BSIM3 card in the template, read never typed."""
+    card = dev + "_INT"
+    body = re.search(r"^\.model\s+" + card + r"\s.*?(?=^\.model|\Z)",
+                     INC_TEMPLATE.read_text(encoding="utf-8"), re.S | re.M | re.I)
+    if not body:
+        raise SystemExit("gen_wrappers: no card %s" % card)
+    q = re.search(r"^\+\s*" + name + r"\s*=\s*(.+?)\s*$", body.group(0), re.M | re.I)
+    if not q:
+        raise SystemExit("gen_wrappers: %s has no %s" % (card, name))
+    try:
+        return tt_of(q.group(1))
+    except IncParseError as exc:
+        raise SystemExit("gen_wrappers: %s.%s: %s" % (card, name, exc))
+
+
+def junction_bv(dev: str) -> float:
+    """Drain/source junction avalanche breakdown (V) from the card's own nsub and xj.
+
+    Plane one-sided abrupt Si junction (Sze, Physics of Semiconductor Devices):
+        BV_pp = 60 * (N/1e16)^-3/4 V,   W_pp = 2.67e10 * N^-7/8 cm  (depletion width at BV)
+    A shallow source/drain breaks down at its cylindrical edge, radius r_j = xj
+    (Sze & Gibbons 1966, with r = r_j/W_pp):
+        BV_cyl/BV_pp = 1/2*(r^2 + 2 r^(6/7)) * ln(1 + 2 r^(-8/7)) - r^(6/7)
+    nsub is the bulk (well) doping, the lightly doped side of the junction. D-2026-12-26-5.
+    """
+    n = card_value(dev, "nsub")
+    xj_um = card_value(dev, "xj") * 1e6
+    bv_pp = 60.0 * (n / 1e16) ** -0.75
+    w_um = 2.67e10 * n ** -0.875 * 1e4
+    r = xj_um / w_um
+    ratio = 0.5 * (r * r + 2 * r ** (6 / 7)) * math.log(1 + 2 * r ** (-8 / 7)) - r ** (6 / 7)
+    return bv_pp * ratio
+
+
+def junction_rsc(dev: str) -> float:
+    """Avalanche space-charge resistance (ohm * um of perimeter), Sze:
+        R_sc = W^2 / (2 * eps_Si * v_sat * A)
+    with W the depletion width at breakdown and A the cylindrical edge that breaks down,
+    1 um of perimeter x (pi/2)*xj. eps_Si = 1.04e-12 F/cm, v_sat = 1e7 cm/s."""
+    n = card_value(dev, "nsub")
+    xj_cm = card_value(dev, "xj") * 1e2
+    w_cm = 2.67e10 * n ** -0.875
+    area_cm2 = 1e-4 * (math.pi / 2) * xj_cm
+    return w_cm * w_cm / (2 * 1.04e-12 * 1e7 * area_cm2)
+
+
+def junction_breakdown_lines(dev: str) -> list[str]:
+    """Avalanche breakdown of the drain and source junctions. BSIM3 (level 49) models
+    junction capacitance and leakage but no breakdown, so a drain pushed far past its
+    rating conducted nothing.
+
+    Written as a behavioral current, not a diode: ngspice puts its global gmin across every
+    diode, so a breakdown diode leaked 1 pA/V far below BV and moved the subthreshold-swing
+    extraction by up to 13 mV/dec. The current is a softplus in V_T,
+        I = (V_T / R) * [max(x, 0) + ln(1 + exp(-|x|))],   x = (V_rev - BV) / V_T,
+    exponentially negligible below BV (~e^-38 at 1 V below), a knee at BV, and the avalanche
+    space-charge resistance R above it. R = rsc / (perimeter in um): breakdown sits on the
+    cylindrical junction edge, so it scales with the field-oxide perimeter PDF * NF * M.
+    Forward conduction, leakage and capacitance stay with the BSIM3 junction. No
+    temperature coefficient on BV (D-2026-12-26-5)."""
+    bv = junction_bv(dev)
+    rsc = junction_rsc(dev)
+    vt = "(8.617e-5*(temper+273.15))"
+    pairs = (("d", "b"), ("s", "b")) if dev.startswith("N") else (("b", "d"), ("b", "s"))
+
+    def br(name, hi, lo):
+        x = "((V(%s,%s)-JBV)/%s)" % (hi, lo, vt)
+        return ("%s %s %s I={%s*JPER/%.4g*(max(%s,0)+ln(1+exp(-abs(%s))))}"
+                % (name, hi, lo, vt, rsc, x, x))
+
+    return [
+        "* Junction avalanche breakdown, BV from this card's nsub/xj (Sze; Sze-Gibbons",
+        "* cylindrical edge at r_j = xj): %.2f V; space-charge R %.3g ohm*um of" % (bv, rsc),
+        "* perimeter. BSIM3 models none (D-2026-12-26-5).",
+        ".param JBV=%.4g" % bv,
+        ".param JPER={PDF*NF*M/1u}",
+        br("BJBD", *pairs[0]),
+        br("BJBS", *pairs[1]),
     ]
 
 

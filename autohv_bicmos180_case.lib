@@ -52,6 +52,13 @@
 .param RG={8*exp(0.0667*Z_RSH_GATE)*WF/(3*LEFF*NF)}
 M0 d gi s b NMOS1V8_INT W={WF} L={LEFF} m={NF*M} delvto={DVTH_MM} mulu0={1+DBETA_MM} AD={ADF} AS={ADF} PD={PDF} PS={PDF}
 RGATE g gi {RG}
+* Junction avalanche breakdown, BV from this card's nsub/xj (Sze; Sze-Gibbons
+* cylindrical edge at r_j = xj): 8.05 V; space-charge R 7.89e+04 ohm*um of
+* perimeter. BSIM3 models none (D-2026-12-26-5).
+.param JBV=8.053
+.param JPER={PDF*NF*M/1u}
+BJBD d b I={(8.617e-5*(temper+273.15))*JPER/7.89e+04*(max(((V(d,b)-JBV)/(8.617e-5*(temper+273.15))),0)+ln(1+exp(-abs(((V(d,b)-JBV)/(8.617e-5*(temper+273.15)))))))}
+BJBS s b I={(8.617e-5*(temper+273.15))*JPER/7.89e+04*(max(((V(s,b)-JBV)/(8.617e-5*(temper+273.15))),0)+ln(1+exp(-abs(((V(s,b)-JBV)/(8.617e-5*(temper+273.15)))))))}
 .ends NMOS1V8
 
 .subckt PMOS1V8 d g s b params: W=0.22u L=0.18u M=1 NF=1 Z_VT=0 Z_BETA=0 Z_W=0 Z_L=0
@@ -75,6 +82,13 @@ RGATE g gi {RG}
 .param RG={8*exp(0.0667*Z_RSH_GATE)*WF/(3*LEFF*NF)}
 M0 d gi s b PMOS1V8_INT W={WF} L={LEFF} m={NF*M} delvto={DVTH_MM} mulu0={1+DBETA_MM} AD={ADF} AS={ADF} PD={PDF} PS={PDF}
 RGATE g gi {RG}
+* Junction avalanche breakdown, BV from this card's nsub/xj (Sze; Sze-Gibbons
+* cylindrical edge at r_j = xj): 7.91 V; space-charge R 6.32e+04 ohm*um of
+* perimeter. BSIM3 models none (D-2026-12-26-5).
+.param JBV=7.906
+.param JPER={PDF*NF*M/1u}
+BJBD b d I={(8.617e-5*(temper+273.15))*JPER/6.324e+04*(max(((V(b,d)-JBV)/(8.617e-5*(temper+273.15))),0)+ln(1+exp(-abs(((V(b,d)-JBV)/(8.617e-5*(temper+273.15)))))))}
+BJBS b s I={(8.617e-5*(temper+273.15))*JPER/6.324e+04*(max(((V(b,s)-JBV)/(8.617e-5*(temper+273.15))),0)+ln(1+exp(-abs(((V(b,s)-JBV)/(8.617e-5*(temper+273.15)))))))}
 .ends PMOS1V8
 
 .subckt NMOS3V3 d g s b params: W=0.30u L=0.35u M=1 NF=1 Z_VT=0 Z_BETA=0 Z_W=0 Z_L=0
@@ -98,6 +112,13 @@ RGATE g gi {RG}
 .param RG={8*exp(0.0667*Z_RSH_GATE)*WF/(3*LEFF*NF)}
 M0 d gi s b NMOS3V3_INT W={WF} L={LEFF} m={NF*M} delvto={DVTH_MM} mulu0={1+DBETA_MM} AD={ADF} AS={ADF} PD={PDF} PS={PDF}
 RGATE g gi {RG}
+* Junction avalanche breakdown, BV from this card's nsub/xj (Sze; Sze-Gibbons
+* cylindrical edge at r_j = xj): 10.13 V; space-charge R 1.07e+05 ohm*um of
+* perimeter. BSIM3 models none (D-2026-12-26-5).
+.param JBV=10.13
+.param JPER={PDF*NF*M/1u}
+BJBD d b I={(8.617e-5*(temper+273.15))*JPER/1.071e+05*(max(((V(d,b)-JBV)/(8.617e-5*(temper+273.15))),0)+ln(1+exp(-abs(((V(d,b)-JBV)/(8.617e-5*(temper+273.15)))))))}
+BJBS s b I={(8.617e-5*(temper+273.15))*JPER/1.071e+05*(max(((V(s,b)-JBV)/(8.617e-5*(temper+273.15))),0)+ln(1+exp(-abs(((V(s,b)-JBV)/(8.617e-5*(temper+273.15)))))))}
 .ends NMOS3V3
 
 .subckt PMOS3V3 d g s b params: W=0.30u L=0.35u M=1 NF=1 Z_VT=0 Z_BETA=0 Z_W=0 Z_L=0
@@ -121,6 +142,13 @@ RGATE g gi {RG}
 .param RG={8*exp(0.0667*Z_RSH_GATE)*WF/(3*LEFF*NF)}
 M0 d gi s b PMOS3V3_INT W={WF} L={LEFF} m={NF*M} delvto={DVTH_MM} mulu0={1+DBETA_MM} AD={ADF} AS={ADF} PD={PDF} PS={PDF}
 RGATE g gi {RG}
+* Junction avalanche breakdown, BV from this card's nsub/xj (Sze; Sze-Gibbons
+* cylindrical edge at r_j = xj): 9.81 V; space-charge R 7.55e+04 ohm*um of
+* perimeter. BSIM3 models none (D-2026-12-26-5).
+.param JBV=9.814
+.param JPER={PDF*NF*M/1u}
+BJBD b d I={(8.617e-5*(temper+273.15))*JPER/7.551e+04*(max(((V(b,d)-JBV)/(8.617e-5*(temper+273.15))),0)+ln(1+exp(-abs(((V(b,d)-JBV)/(8.617e-5*(temper+273.15)))))))}
+BJBS b s I={(8.617e-5*(temper+273.15))*JPER/7.551e+04*(max(((V(b,s)-JBV)/(8.617e-5*(temper+273.15))),0)+ln(1+exp(-abs(((V(b,s)-JBV)/(8.617e-5*(temper+273.15)))))))}
 .ends PMOS3V3
 
 .subckt NMOS5V0 d g s b params: W=0.40u L=0.50u M=1 NF=1 Z_VT=0 Z_BETA=0 Z_W=0 Z_L=0
@@ -144,6 +172,13 @@ RGATE g gi {RG}
 .param RG={8*exp(0.0667*Z_RSH_GATE)*WF/(3*LEFF*NF)}
 M0 d gi s b NMOS5V0_INT W={WF} L={LEFF} m={NF*M} delvto={DVTH_MM} mulu0={1+DBETA_MM} AD={ADF} AS={ADF} PD={PDF} PS={PDF}
 RGATE g gi {RG}
+* Junction avalanche breakdown, BV from this card's nsub/xj (Sze; Sze-Gibbons
+* cylindrical edge at r_j = xj): 13.49 V; space-charge R 1.38e+05 ohm*um of
+* perimeter. BSIM3 models none (D-2026-12-26-5).
+.param JBV=13.49
+.param JPER={PDF*NF*M/1u}
+BJBD d b I={(8.617e-5*(temper+273.15))*JPER/1.385e+05*(max(((V(d,b)-JBV)/(8.617e-5*(temper+273.15))),0)+ln(1+exp(-abs(((V(d,b)-JBV)/(8.617e-5*(temper+273.15)))))))}
+BJBS s b I={(8.617e-5*(temper+273.15))*JPER/1.385e+05*(max(((V(s,b)-JBV)/(8.617e-5*(temper+273.15))),0)+ln(1+exp(-abs(((V(s,b)-JBV)/(8.617e-5*(temper+273.15)))))))}
 .ends NMOS5V0
 
 .subckt PMOS5V0 d g s b params: W=0.40u L=0.50u M=1 NF=1 Z_VT=0 Z_BETA=0 Z_W=0 Z_L=0
@@ -167,6 +202,13 @@ RGATE g gi {RG}
 .param RG={8*exp(0.0667*Z_RSH_GATE)*WF/(3*LEFF*NF)}
 M0 d gi s b PMOS5V0_INT W={WF} L={LEFF} m={NF*M} delvto={DVTH_MM} mulu0={1+DBETA_MM} AD={ADF} AS={ADF} PD={PDF} PS={PDF}
 RGATE g gi {RG}
+* Junction avalanche breakdown, BV from this card's nsub/xj (Sze; Sze-Gibbons
+* cylindrical edge at r_j = xj): 13.09 V; space-charge R 9.83e+04 ohm*um of
+* perimeter. BSIM3 models none (D-2026-12-26-5).
+.param JBV=13.09
+.param JPER={PDF*NF*M/1u}
+BJBD b d I={(8.617e-5*(temper+273.15))*JPER/9.827e+04*(max(((V(b,d)-JBV)/(8.617e-5*(temper+273.15))),0)+ln(1+exp(-abs(((V(b,d)-JBV)/(8.617e-5*(temper+273.15)))))))}
+BJBS b s I={(8.617e-5*(temper+273.15))*JPER/9.827e+04*(max(((V(b,s)-JBV)/(8.617e-5*(temper+273.15))),0)+ln(1+exp(-abs(((V(b,s)-JBV)/(8.617e-5*(temper+273.15)))))))}
 .ends PMOS5V0
 
 .subckt NMOS12V d g s b params: W=0.22u L=0.50u M=1 NF=1 Z_VT=0 Z_BETA=0 Z_W=0 Z_L=0
@@ -190,6 +232,13 @@ RGATE g gi {RG}
 .param RG={8*exp(0.0667*Z_RSH_GATE)*WF/(3*LEFF*NF)}
 M0 d gi s b NMOS12V_INT W={WF} L={LEFF} m={NF*M} delvto={DVTH_MM} mulu0={1+DBETA_MM} AD={ADF} AS={ADF} PD={PDF} PS={PDF}
 RGATE g gi {RG}
+* Junction avalanche breakdown, BV from this card's nsub/xj (Sze; Sze-Gibbons
+* cylindrical edge at r_j = xj): 19.33 V; space-charge R 1.3e+05 ohm*um of
+* perimeter. BSIM3 models none (D-2026-12-26-5).
+.param JBV=19.33
+.param JPER={PDF*NF*M/1u}
+BJBD d b I={(8.617e-5*(temper+273.15))*JPER/1.297e+05*(max(((V(d,b)-JBV)/(8.617e-5*(temper+273.15))),0)+ln(1+exp(-abs(((V(d,b)-JBV)/(8.617e-5*(temper+273.15)))))))}
+BJBS s b I={(8.617e-5*(temper+273.15))*JPER/1.297e+05*(max(((V(s,b)-JBV)/(8.617e-5*(temper+273.15))),0)+ln(1+exp(-abs(((V(s,b)-JBV)/(8.617e-5*(temper+273.15)))))))}
 .ends NMOS12V
 
 .subckt PMOS12V d g s b params: W=0.22u L=0.50u M=1 NF=1 Z_VT=0 Z_BETA=0 Z_W=0 Z_L=0
@@ -213,6 +262,13 @@ RGATE g gi {RG}
 .param RG={8*exp(0.0667*Z_RSH_GATE)*WF/(3*LEFF*NF)}
 M0 d gi s b PMOS12V_INT W={WF} L={LEFF} m={NF*M} delvto={DVTH_MM} mulu0={1+DBETA_MM} AD={ADF} AS={ADF} PD={PDF} PS={PDF}
 RGATE g gi {RG}
+* Junction avalanche breakdown, BV from this card's nsub/xj (Sze; Sze-Gibbons
+* cylindrical edge at r_j = xj): 17.95 V; space-charge R 8.57e+04 ohm*um of
+* perimeter. BSIM3 models none (D-2026-12-26-5).
+.param JBV=17.95
+.param JPER={PDF*NF*M/1u}
+BJBD b d I={(8.617e-5*(temper+273.15))*JPER/8.572e+04*(max(((V(b,d)-JBV)/(8.617e-5*(temper+273.15))),0)+ln(1+exp(-abs(((V(b,d)-JBV)/(8.617e-5*(temper+273.15)))))))}
+BJBS b s I={(8.617e-5*(temper+273.15))*JPER/8.572e+04*(max(((V(b,s)-JBV)/(8.617e-5*(temper+273.15))),0)+ln(1+exp(-abs(((V(b,s)-JBV)/(8.617e-5*(temper+273.15)))))))}
 .ends PMOS12V
 
 .subckt NDMOS20V d g s params: W=3u M=1 Z_VT=0

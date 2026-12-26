@@ -34,11 +34,10 @@ Voff  OFF 0   0
 
 X1 BOOT SW VDD 0 ON OFF ON_HS OFF_HS LEVELSHIFTER
 
-* Idle (ON = OFF = 0) has two latched DC solutions and an unstable balanced one
-* (Q = QB). Without a seed the OP solver returns the balanced point, which is not a
-* state the circuit can hold. Seed the reset state (Q high); the driven set/reset OPs
-* converge to the same answer with or without it (D-2026-12-26-2).
-.nodeset v(X1.Q)=212 v(X1.QB)=200
+* Idle (ON = OFF = 0): seed the full reset state (latch, second latch, outputs). With the
+* realistic leakage of D-2026-12-26-4/-5 the solver may still return the balanced point
+* (Q = QB); the harness reports which one it got. Set/reset do not depend on the seed.
+.nodeset v(X1.Q)=212 v(X1.QB)=199 v(X1.Q2)=200 v(X1.Q2B)=212 v(ON_HS)=200 v(OFF_HS)=212
 
 .control
   * ---- idle ----

@@ -1,5 +1,29 @@
 ## [unreleased] -- corners set shared variables; process MC through the driver; every declared term reaches its card
 
+### 2026-12-26 -- BSIM3 MOS junction avalanche breakdown (D-2026-12-26-5, Chris)
+
+- **PDK: drain/source junction breakdown on all 8 BSIM3 wrappers.**
+  - BV is computed by `gen_wrappers.py` from each card's `nsub`/`xj` (Sze plane junction
+    with the Sze–Gibbons cylindrical-edge correction). Above BV the current follows the
+    avalanche space-charge resistance, scaled by junction perimeter.
+  - BV: 1.8 V class ≈ 8 V, 3.3 V ≈ 10 V, 5 V 13.1–13.5 V, 12 V 18–19 V, i.e. 1.2–3.5×
+    the rated Vds.
+- **Behavioral current, not a diode:** a breakdown diode carries ngspice's global gmin
+  (1 pA/V far below BV) and moved BSIM3 subthreshold swing by up to 13 mV/dec. The
+  softplus form adds nothing below BV: characterization, delay/pulse, ramp and the 200 V
+  reproducers are identical to the previous commit.
+- **Level shifter** (design unchanged):
+  - Leg nodes stop at the 5 V NMOS breakdown (13.3 V).
+  - The latch low side sits at the 5 V PMOS junction breakdown (BOOT − 12.84 V).
+  - Idle returns the balanced point.
+  - The transient powers up set and resets in 21 ns.
+  - The OP deck seeds the full reset state; the transient deck adds the power-up state and
+    the reset delay.
+- **Gates:** smoke 800/800, corners 76/76, passives 9/9, transients 13/13, acceptance
+  133 gated 0 FAIL, report_refresh `--check` (21 fences), gen_wrappers `--check`.
+- **Not modelled:** BV temperature coefficient (hot results pessimistic), BV statistics,
+  gated-diode lowering.
+
 ### 2026-12-26 -- 200 V level shifter simulates as drawn: MIM-cap VCC as a charge; DMOS leakage re-grounded
 
 - **PDK fix: capacitor voltage coefficient written as a charge (D-2026-12-26-3).**
@@ -33,9 +57,8 @@
 - **Gates:** gen_wrappers/gen_models `--check`, report_refresh `--check` (21 fences),
   preflight, liveness, naming, plausibility; passives 9/9, transients 13/13, smoke
   800/800, corners 76/76; acceptance B1–B11 133 gated, 0 FAIL.
-- **Open (Chris):** the 5 V BSIM3 cards model no drain/source junction breakdown. In the
-  level shifter the unbiased leg nodes (5 V NMOS drains) reach 25–58 V at 27 °C and
-  88–206 V at 150 °C, where silicon would clamp at roughly 10–15 V.
+- **Then open, now closed by D-2026-12-26-5:** the 5 V BSIM3 cards modelled no drain/source
+  junction breakdown, so the level shifter's leg nodes reached 25–206 V.
 
 ### 2026-12-26 -- 200 V DMOS convergence: root cause found and fixed
 

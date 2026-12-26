@@ -61,6 +61,7 @@ def ngspice_version():
 TIMEOUT_S = 1800
 TR_TSTOP = 40e-6      # tb_levelshifter.cir tran stop time
 ON_EDGE = 20e-6       # ON pulse delay in tb_levelshifter.cir
+OFF_EDGE = 30e-6      # OFF pulse delay in tb_levelshifter.cir
 SENTINEL = -999.0     # value the deck reports for a measure its run never reached
 
 
@@ -150,6 +151,17 @@ def main():
     return res
 
 
+def junction_bv(dev):
+    """The drain-junction breakdown the PDK library gives `dev` (D-2026-12-26-5), read
+    from the wrapper's JBV parameter so the report never carries a typed copy."""
+    lib = (HERE / "../../../autohv_bicmos180_case.lib").resolve().read_text(encoding="utf-8")
+    m = re.search(r"^\.subckt %s .*?^\.param JBV=([\d.eE+-]+)\s*$.*?^\.ends %s" % (dev, dev),
+                  lib, re.M | re.S)
+    if not m:
+        raise SystemExit("run_lvlsh: no JBV parameter in the %s wrapper" % dev)
+    return float(m.group(1))
+
+
 def v(op, state, key):
     x = op.get("op", {}).get(state, {}).get(key)
     return x if isinstance(x, (int, float)) else float("nan")
@@ -194,11 +206,26 @@ def write_report(res, op_ok, tr_ok):
       if op_ok else "`ON_HS`/`OFF_HS` do NOT reach SW and BOOT in set and reset (0.5 V band), "
       "or a state returned no solution."))
     low = min(v(op, "set", "q"), v(op, "reset", "qb")) - sw
-    A(f"- **Observation — latch low level {low:+.1f} V from SW.** No element in the circuit holds "
-      "Q/QB at SW, so the low side settles where the off-state leakages on Q/QB balance and moves "
-      "with the leakage model (D-2026-12-26-4).")
-    A("- **Idle** has two latched DC solutions and an unstable balanced one (Q = QB); the deck seeds "
-      "the reset state with `.nodeset`, which only picks between the circuit's own solutions.\n")
+    bvp, bvn = junction_bv("PMOS5V0"), junction_bv("NMOS5V0")
+    at_bv = abs((boot - (low + sw)) - bvp) <= 0.3
+    A(f"- **Observation — latch low level {low:+.2f} V from SW** (BOOT − {boot - (low + sw):.2f} V). "
+      "No element in the circuit holds Q/QB at SW. "
+      + (f"The low side stops where the 5 V PMOS drain junctions on Q/QB, whose n-well is at BOOT, "
+         f"reach their {bvp:.2f} V breakdown (D-2026-12-26-5): the {p['vboot']} V bootstrap leaves "
+         f"{bvp - p['vboot']:.2f} V to that limit."
+         if at_bv else
+         "The low side settles where the off-state leakages on Q/QB balance and moves with the "
+         "leakage model (D-2026-12-26-4)."))
+    qi, qbi = v(op, "idle", "q"), v(op, "idle", "qb")
+    if abs(qi - qbi) <= 0.5:
+        A(f"- **Observation — idle returns the balanced point** (Q = QB = SW {qi - sw:+.2f} V, "
+          f"I_BOOT {v(op,'idle','iboot')*1e9:.0f} nA), although the deck seeds the full reset state "
+          "(`.nodeset` on Q, QB, Q2, Q2B and both outputs). With ON = OFF = 0 no element pulls the "
+          "low latch side down, and the off-state leakages on it pull it up, so the solver finds no "
+          "latched DC state to keep. In the transient the latch holds its state between edges.\n")
+    else:
+        A("- **Idle** converged to the seeded reset state (`.nodeset` on Q, QB, Q2, Q2B and both "
+          "outputs); the seed only picks between the circuit's own solutions.\n")
 
     A(f"## 2. Switching transient\n")
     A(f"SW ramps 0 → {sw} V in 10 µs; ON pulses at 20 µs, OFF at 30 µs.\n")
@@ -209,10 +236,20 @@ def write_report(res, op_ok, tr_ok):
           + (f" (reported node `{t['trouble_node']}`)" if t['trouble_node'] else "") + ".")
     else:
         A(f"- Completes to {TR_TSTOP*1e6:g} µs.")
+    pre = tm(res, "onhs_pre")
+    if pre is not None:
+        A(f"- **Power-up state:** the ramp leaves the latch "
+          f"{'set' if pre > p['vboot']/2 else 'reset'} (`ON_HS` − SW = {pre:+.2f} V at 19.9 µs).")
     ton = tm(res, "t_on_hs")
     if ton is not None:
         A(f"- **Set delay:** `ON_HS` − SW crosses +{p['vboot']/2:g} V {(ton-ON_EDGE)*1e9:.0f} ns "
           "after ON rises.")
+    elif pre is not None and pre > p["vboot"] / 2:
+        A("- **Set delay:** not measurable in this run: the latch was already set when ON rose.")
+    toff = tm(res, "t_off_hs")
+    if toff is not None:
+        A(f"- **Reset delay:** `OFF_HS` − SW crosses +{p['vboot']/2:g} V "
+          f"{(toff-OFF_EDGE)*1e9:.0f} ns after OFF rises.")
     for key, lab in (("onhs_set", "ON_HS − SW after set (29 µs)"),
                      ("q_set", "Q − SW after set"),
                      ("offhs_rst", "OFF_HS − SW after reset (39 µs)"),
@@ -225,8 +262,11 @@ def write_report(res, op_ok, tr_ok):
         A("- **Observation — level-shift leg nodes before the ON edge (19.9 µs):** "
           + ", ".join(f"{n} = {x:.1f} V" for n, x in pre)
           + ". These HV-cascode sources are also 5 V NMOS drains; with ON = OFF = 0 they have no "
-          "DC path, so the rail ramp leaves them charged. The BSIM3 5 V cards carry no junction "
-          "breakdown, so these values are unclamped by the model.")
+          "DC path, so the rail ramp charges them"
+          + (f" until the 5 V NMOS drain junction breaks down at {junction_bv('NMOS5V0'):.2f} V "
+             "(D-2026-12-26-5)." if all(abs(x - junction_bv('NMOS5V0')) <= 0.3 for _, x in pre)
+             else f"; the 5 V NMOS drain-junction breakdown is {junction_bv('NMOS5V0'):.2f} V "
+             "(D-2026-12-26-5)."))
     A("")
     A("## 3. Files\n")
     A("- `tb_levelshifter_op.cir` — DC operating point (§1). `tb_levelshifter.cir` — transient (§2).")
