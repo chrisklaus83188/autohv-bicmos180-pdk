@@ -213,7 +213,7 @@ def write_report(res, op_ok, tr_ok):
     A(f"- **Observation — latch low level {low:+.2f} V from SW** (BOOT − {boot - (low + sw):.2f} V). "
       "No element in the circuit holds Q/QB at SW. "
       + (f"The low side stops where the 5 V PMOS drain junctions on Q/QB, whose n-well is at BOOT, "
-         f"reach their {bvp:.2f} V breakdown (D-2026-12-26-5): the {p['vboot']} V bootstrap leaves "
+         f"reach their {bvp:.2f} V breakdown (D-2026-12-26-5, D-2026-12-27-1): the {p['vboot']} V bootstrap leaves "
          f"{bvp - p['vboot']:.2f} V to that limit."
          if at_bv else
          "The low side settles where the off-state leakages on Q/QB balance and moves with the "
@@ -266,9 +266,9 @@ def write_report(res, op_ok, tr_ok):
           + ". These HV-cascode sources are also 5 V NMOS drains; with ON = OFF = 0 they have no "
           "DC path, so the rail ramp charges them"
           + (f" until the 5 V NMOS drain junction breaks down at {junction_bv('NMOS5V0'):.2f} V "
-             "(D-2026-12-26-5)." if all(abs(x - junction_bv('NMOS5V0')) <= 0.3 for _, x in pre)
+             "(D-2026-12-26-5, D-2026-12-27-1)." if all(abs(x - junction_bv('NMOS5V0')) <= 0.3 for _, x in pre)
              else f"; the 5 V NMOS drain-junction breakdown is {junction_bv('NMOS5V0'):.2f} V "
-             "(D-2026-12-26-5)."))
+             "(D-2026-12-26-5, D-2026-12-27-1)."))
     A("")
     A("## 3. Files\n")
     A("- `tb_levelshifter_op.cir` — DC operating point (§1). `tb_levelshifter.cir` — transient (§2).")

@@ -9,11 +9,90 @@ Each entry: the decision, the evidence, and what it replaces. Newest first.
 
 ---
 
+## D-2026-12-27-1 — Junction BV from the exact cylindrical edge, not Sze–Gibbons (Chris)
+
+Chris ruled on the side finding of D-2026-12-26-6 §4: switch the junction breakdown
+voltages to the exact calculation. He has no gate-grounded BVdss figures, so gate-edge
+lowering stays out (D-2026-12-26-6 §4 stands).
+
+**Change** (`gen_wrappers.junction_bv`, `junction_tcbv`, new `_oc_cyl_bv`):
+- BV = Sze's plane BV_pp (unchanged, measurement-anchored) × the exact cylinder/plane
+  ratio. Both terms of the ratio are Okuto–Crowell ionisation integrals at the card's
+  `nsub`: the cylinder of radius r_j = xj (depletion approximation,
+  E(r) = qN(r_d² − r²)/(2ε r)) against the plane. The Sze & Gibbons 1966 closed form is
+  gone.
+- **TCBV now comes from the same cylindrical-edge integral.** The edge is where the
+  junction breaks down. Its peak field is higher than a plane junction's, and ionisation
+  there depends less on temperature, so TCBV fell by about 40 %. Pairing an exact-edge BV
+  with a plane-junction tempco would have been inconsistent.
+- R_sc (space-charge resistance), sigma, the corners and the form are unchanged.
+- **Numerics:** the cylinder solve was checked three ways.
+  - Grid: 8000 against 2000 points agree to 3e-4.
+  - Large radius: at r_j = 50 µm the ratio is 0.991, approaching 1.
+  - Against the study's independent numpy reference
+    (`pdk_validation/gated_diode/cylinder_exact.py`): NMOS5V0 ratio 0.585 vs 0.589, the
+    0.7 % gap coming from the grid and ε_Si.
+
+| Card | Sze–Gibbons ratio | Exact ratio | BV 27 °C before → after (V) | TCBV before → after (1/K) | BV −40 / 27 / 150 °C (V) |
+|---|---|---|---|---|---|
+| NMOS1V8 | 0.482 | 0.614 | 8.05 → 10.27 | 5.52e-4 → 3.10e-4 | 10.04 / 10.24 / 10.61 |
+| PMOS1V8 | 0.505 | 0.638 | 7.91 → 9.99 | 5.40e-4 → 3.13e-4 | 9.75 / 9.95 / 10.31 |
+| NMOS3V3 | 0.478 | 0.594 | 10.13 → 12.61 | 5.93e-4 → 3.48e-4 | 12.31 / 12.59 / 13.11 |
+| PMOS3V3 | 0.514 | 0.632 | 9.81 → 12.08 | 5.75e-4 → 3.53e-4 | 11.78 / 12.05 / 12.55 |
+| NMOS5V0 | 0.487 | 0.585 | 13.49 → 16.22 | 6.36e-4 → 3.96e-4 | 15.79 / 16.21 / 16.98 |
+| PMOS5V0 | 0.522 | 0.624 | 13.09 → 15.64 | 6.20e-4 → 4.02e-4 | 15.21 / 15.62 / 16.37 |
+| NMOS12V | 0.542 | 0.625 | 19.33 → 22.31 | 6.73e-4 → 4.67e-4 | 21.61 / 22.30 / 23.56 |
+| PMOS12V | 0.577 | 0.670 | 17.95 → 20.84 | 6.53e-4 → 4.71e-4 | 20.17 / 20.81 / 22.00 |
+
+- The Sze–Gibbons ratios are before/BV_pp. The measured BVs are ngspice at 1 µA, with
+  gate, source and bulk grounded, W/L = 10/1 µm.
+- ±3σ is unchanged at ×1.051 / ×0.951 (NMOS5V0 17.04 / 15.42 V).
+- **Every BV rose by 15–27 %.** The 5 V devices now sit at 16 V. That is above the
+  12–14 V usually quoted for 5 V CMOS drains, which reflects that the cards' abrupt
+  `nsub`/`xj` junction is an idealisation: real drains are graded and break down at their
+  gate edge (D-2026-12-26-6 §4). This value is the exact answer for the junction the
+  cards describe, not a claim about silicon.
+- The DZ_12V cross-check of D-2026-12-26-6 (+5.9e-4/K) compared a plane-like Zener with
+  plane MOS values. The MOS edge values now sit below it, as the higher edge field
+  predicts.
+
+**Level shifter** (design unchanged; observations only):
+
+| | −40 °C | 27 °C | 150 °C |
+|---|---|---|---|
+| Latch low side (DC set/reset) | BOOT − 15.02 V | BOOT − 15.39 V | BOOT − 16.28 V |
+| Leg nodes before ON (transient) | 15.6 V | 16.0 V | 16.9 V |
+
+- **Cold is still the least margin, now 3.02 V above the 12 V bootstrap** (was 0.35 V).
+- **27 °C:** sets and resets as before (REPORT.md: reset in 21 ns).
+- **−40 °C transient:** sets and resets.
+- **150 °C transient no longer resets.** The ramp powers the latch up set; OFF leaves
+  Q at SW − 4.28 V and OFF_HS low.
+  - Under D-2026-12-26-6 it reset.
+  - **Ablation** on scratch library copies: restoring only the PMOS5V0 BV (13.09 V)
+    restores the reset; restoring only the NMOS5V0 BV changes nothing.
+  - **Swept PMOS5V0 BV27:** reset at 13.5 and 14.0 V; no reset at 14.5, 14.87 (case 17)
+    and 15.2 V.
+  - **Mechanism:** nothing in the circuit limits the latch low side except the PMOS drain
+    junction. The cross-coupled PMOS gate drive is therefore BOOT minus that breakdown
+    (≈16 V at 150 °C), and the reset leg cannot overpower it hot.
+- The 150 °C DC "set" still settles in the reset state (1.07 mA from BOOT), as before.
+- **Not modelled:** the PDK has no gate-oxide breakdown or overstress check. The latch
+  PMOS gates see ≈15–16 V here, far above a 5 V gate's rating.
+- Per the standing rule, these are reported, not designed around.
+
+---
+
 ## D-2026-12-26-6 — Junction breakdown: temperature coefficient, statistics and corners; gate-edge lowering studied, not adopted (Chris)
 
 Chris asked for everything D-2026-12-26-5 listed as not modelled: BV temperature
 dependence, BV statistics and corners, and gate-edge (gated-diode) lowering on the
 thin-oxide devices.
+
+*Superseded in part by D-2026-12-27-1:* the 27 °C BV and the TCBV now both come from the
+exact cylindrical edge, so the BV values and tempcos in the table below, and the
+level-shifter levels at the end, are historical. The statistics, corners and gate-edge
+study stand.
 
 **1. Temperature coefficient.** BV(T) = BV27 · (1 + TCBV · (T − 27 °C)).
 - TCBV is computed by `gen_wrappers.py` per card from the Okuto–Crowell (1975) Si
@@ -97,7 +176,7 @@ BV values in V are ngspice measurements at 1 µA, gate, source and bulk grounded
     can supply.
 - **Side finding:** the exact cylinder-to-plane ratio for this card is 0.589. The
   Sze–Gibbons closed form the generator uses gives 0.487, so the shipped junction BVs are
-  about 17 % conservative (16.3 V exact against 13.49 V). Left unchanged, pending a ruling.
+  about 17 % conservative (16.3 V exact against 13.49 V). Adopted in D-2026-12-27-1.
 
 **Level shifter** (design unchanged). The latch low side follows the PMOS5V0 breakdown:
 

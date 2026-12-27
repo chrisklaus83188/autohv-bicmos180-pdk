@@ -41,9 +41,12 @@ avalanche model overstates it.
 ## A side finding on the committed BV
 
 The exact cylinder (17.57 V) and the exact plane (29.84 V) give a cylinder/plane ratio of
-0.589 for this card. Sze–Gibbons' closed form, which the generator uses, gives 0.487.
+0.589 for this card. Sze–Gibbons' closed form, which the generator then used, gives 0.487.
 On the Sze plane scale the exact cylinder is 16.3 V against the 13.49 V shipped, so the
-committed junction BVs are about 17 % conservative (low). Left as is, pending a ruling.
+committed junction BVs were about 17 % conservative (low). Chris ruled to switch:
+since D-2026-12-27-1 `gen_wrappers.py` computes this exact ratio itself (`_oc_cyl_bv`;
+0.585 there for NMOS5V0, 16.22 V; the 0.7 % gap to this script is grid and ε_Si), and
+takes the tempco from the same cylindrical-edge integral.
 
 ## Reproduce
 

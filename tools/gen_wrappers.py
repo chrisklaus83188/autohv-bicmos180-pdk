@@ -189,19 +189,19 @@ def junction_bv(dev: str) -> float:
     """Drain/source junction avalanche breakdown (V) from the card's own nsub and xj.
 
     Plane one-sided abrupt Si junction (Sze, Physics of Semiconductor Devices):
-        BV_pp = 60 * (N/1e16)^-3/4 V,   W_pp = 2.67e10 * N^-7/8 cm  (depletion width at BV)
-    A shallow source/drain breaks down at its cylindrical edge, radius r_j = xj
-    (Sze & Gibbons 1966, with r = r_j/W_pp):
-        BV_cyl/BV_pp = 1/2*(r^2 + 2 r^(6/7)) * ln(1 + 2 r^(-8/7)) - r^(6/7)
+        BV_pp = 60 * (N/1e16)^-3/4 V
+    A shallow source/drain breaks down at its cylindrical edge, radius r_j = xj. The edge
+    factor BV_cyl/BV_pp is the EXACT ratio of two Okuto-Crowell ionisation integrals, the
+    cylinder at r_j against the plane, both at this card's nsub (D-2026-12-27-1). It
+    replaced Sze & Gibbons' 1966 closed form, which is ~17 % low at these r_j/W ratios
+    (0.487 against 0.589 for NMOS5V0; pdk_validation/gated_diode/). Only the ratio comes
+    from the integral; the plane BV stays Sze's measurement-anchored curve.
     nsub is the bulk (well) doping, the lightly doped side of the junction. D-2026-12-26-5.
     """
     n = card_value(dev, "nsub")
-    xj_um = card_value(dev, "xj") * 1e6
+    xj_cm = card_value(dev, "xj") * 1e2
     bv_pp = 60.0 * (n / 1e16) ** -0.75
-    w_um = 2.67e10 * n ** -0.875 * 1e4
-    r = xj_um / w_um
-    ratio = 0.5 * (r * r + 2 * r ** (6 / 7)) * math.log(1 + 2 * r ** (-8 / 7)) - r ** (6 / 7)
-    return bv_pp * ratio
+    return bv_pp * _oc_cyl_bv(n, xj_cm, 300.15) / _oc_plane_bv(n, 300.15)
 
 
 def junction_rsc(dev: str) -> float:
@@ -249,13 +249,47 @@ def _oc_plane_bv(n: float, t: float, pts: int = 400) -> float:
     return math.sqrt(lo * hi)
 
 
+def _oc_cyl_bv(n: float, rj: float, t: float, pts: int = 2000) -> float:
+    """Cylindrical one-sided abrupt junction BV (V), radius rj (cm), doping n, temperature
+    t (K), depletion approximation: E(r) = q n (rd^2 - r^2) / (2 eps r) on rj <= r <= rd.
+    Bisects the depletion edge rd until the hole-initiated ionisation integral (taken from
+    the junction outward, as in _oc_plane_bv) reaches 1; returns the integral of E."""
+    k = Q_E * n / (2 * EPS_SI)
+
+    def integral(rd):
+        dr = (rd - rj) / pts
+        acc, total, volts = 0.0, 0.0, 0.0
+        for i in range(pts):
+            r = rj + (i + 0.5) * dr
+            e = max(k * (rd * rd - r * r) / r, 1.0)
+            ap, an = _oc_alpha("p", e, t), _oc_alpha("n", e, t)
+            total += ap * math.exp(-acc) * dr
+            acc += (ap - an) * dr
+            volts += e * dr
+        return total, volts
+    # Bracket: the cylinder's depletion reach at breakdown is below the plane's (its field
+    # crowds at r_j), so rj + w_plane already overshoots; a fixed far bound overflows exp().
+    w_plane = math.sqrt(2 * EPS_SI * _oc_plane_bv(n, t) / (Q_E * n))
+    lo, hi = rj * 1.0001, rj + w_plane
+    if integral(hi)[0] < 1:
+        raise SystemExit("gen_wrappers: cylinder BV bracket too small (n=%g rj=%g)" % (n, rj))
+    for _ in range(60):
+        mid = 0.5 * (lo + hi)
+        lo, hi = (mid, hi) if integral(mid)[0] < 1 else (lo, mid)
+    return integral(0.5 * (lo + hi))[1]
+
+
 def junction_tcbv(dev: str) -> float:
     """Relative BV temperature coefficient (1/K) of this card's junction, from the
     Okuto-Crowell ionisation integral at the card's nsub: the secant from -40 to 150 C,
     normalised to 27 C. Avalanche BV rises with T because the phonon-limited mean free
-    path shortens. Only the RATIO is taken from the integral; the 27 C BV stays Sze's."""
+    path shortens. Only the RATIO is taken from the integral; the 27 C BV stays Sze's.
+    Evaluated on the cylindrical edge at r_j = xj, where the junction breaks down
+    (D-2026-12-27-1): its peak field is higher than a plane junction's and ionisation
+    there depends less on T, so the edge tempco is ~40 % below the plane one."""
     n = card_value(dev, "nsub")
-    b_cold, b_27, b_hot = (_oc_plane_bv(n, t) for t in (233.15, 300.15, 423.15))
+    xj_cm = card_value(dev, "xj") * 1e2
+    b_cold, b_27, b_hot = (_oc_cyl_bv(n, xj_cm, t) for t in (233.15, 300.15, 423.15))
     return (b_hot - b_cold) / (b_27 * 190.0)
 
 
@@ -296,10 +330,11 @@ def junction_breakdown_lines(dev: str, gv: dict) -> list[str]:
                 % (name, hi, lo, vt, rsc, x, x))
 
     return [
-        "* Junction avalanche breakdown, BV from this card's nsub/xj (Sze; Sze-Gibbons",
-        "* cylindrical edge at r_j = xj): %.2f V at 27 C; space-charge R %.3g ohm*um of" % (bv, rsc),
-        "* perimeter. BSIM3 models none (D-2026-12-26-5). Tempco %+.3g /K from the" % tc,
-        "* Okuto-Crowell ionisation integral; lognormal %.3g sigma (D-2026-12-26-6)." % sigma,
+        "* Junction avalanche breakdown, BV from this card's nsub/xj (Sze plane BV x exact",
+        "* Okuto-Crowell cylinder/plane ratio at r_j = xj, D-2026-12-27-1): %.2f V at 27 C;" % bv,
+        "* space-charge R %.3g ohm*um of perimeter. BSIM3 models none (D-2026-12-26-5)." % rsc,
+        "* Tempco %+.3g /K from the same edge integral; lognormal %.3g sigma (D-2026-12-26-6)."
+        % (tc, sigma),
         ".param JBV={%.4g*exp(%s*Z_BV_%s)}" % (bv, fmt(sigma), dev),
         ".param JPER={PDF*NF*M/1u}",
         br("BJBD", *pairs[0]),

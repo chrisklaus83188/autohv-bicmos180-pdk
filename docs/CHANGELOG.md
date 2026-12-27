@@ -1,5 +1,26 @@
 ## [unreleased] -- corners set shared variables; process MC through the driver; every declared term reaches its card
 
+### 2026-12-27 -- Junction BV from the exact cylindrical edge (D-2026-12-27-1, Chris)
+
+- **BV = Sze plane BV × the exact Okuto–Crowell cylinder/plane ratio at r_j = xj**,
+  replacing the Sze–Gibbons closed form, which was 15–27 % low.
+  - NMOS5V0 goes 13.49 → 16.22 V, PMOS5V0 13.09 → 15.64 V; the other six cards rise
+    in proportion (table in DECISIONS).
+- **The tempco now comes from the same edge integral:** +3.1e-4 to +4.7e-4 /K, about
+  40 % below the plane values. NMOS5V0 measures 15.79 / 16.21 / 16.98 V at
+  −40 / 27 / 150 °C.
+- Sigma, R_sc, corners, presets and the stat directions outside the 8 breakdown
+  benches are unchanged.
+- **Level shifter** (design unchanged): the latch low side is BOOT − 15.02 / 15.39 /
+  16.28 V at −40 / 27 / 150 °C, so cold margin is now 3.02 V.
+  - The 150 °C transient no longer resets.
+  - An ablation pins this on the PMOS5V0 BV alone: reset fails for a 27 °C BV of
+    14.5 V and above.
+  - Recorded as an observation.
+- **Gates:** all generator `--check`s, naming, preflight, plausibility, liveness; smoke 800/800,
+  passives 9/9, transients 13/13, corners 76/76, MC mm + proc; acceptance 133 gated, 0 FAIL;
+  report_refresh 21 fences OK.
+
 ### 2026-12-26 -- Junction breakdown tempco, statistics, corners; gate-edge lowering studied (D-2026-12-26-6, Chris)
 
 - **Tempco:** BV(T) = BV27·(1 + TCBV·(T − 27)), with TCBV computed per card from the

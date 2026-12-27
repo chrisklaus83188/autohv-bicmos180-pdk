@@ -70,24 +70,24 @@
      "L_um": 1.0,
      "bias": "gate, source, bulk grounded (BVdss)"
     },
-    "metric_V": 8.079598595416,
+    "metric_V": 10.2965984369,
     "g_classic": {
-     "BV_NMOS1V8": 0.016645018817809776
+     "BV_NMOS1V8": 0.016656856858564106
     },
     "excluded": {
-     "DL_POLY": "no lever on this metric (measured |g| = 1.8e-11 per sigma, floor 0.0001)",
-     "DW_ACT_LV": "no lever on this metric (measured |g| = 1.2e-05 per sigma, floor 0.0001)",
-     "JS_MOS": "no lever on this metric (measured |g| = 9.3e-13 per sigma, floor 0.0001)",
-     "RDSW_NMOS1V8": "no lever on this metric (measured |g| = 1.3e-11 per sigma, floor 0.0001)",
+     "DL_POLY": "no lever on this metric (measured |g| = 4e-11 per sigma, floor 0.0001)",
+     "DW_ACT_LV": "no lever on this metric (measured |g| = 9.6e-06 per sigma, floor 0.0001)",
+     "JS_MOS": "no lever on this metric (measured |g| = 4.9e-13 per sigma, floor 0.0001)",
+     "RDSW_NMOS1V8": "no lever on this metric (measured |g| = 2.9e-11 per sigma, floor 0.0001)",
      "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
-     "TOX_18": "no lever on this metric (measured |g| = 9.6e-10 per sigma, floor 0.0001)",
-     "VTH_NMOS1V8": "no lever on this metric (measured |g| = 1.6e-09 per sigma, floor 0.0001)",
-     "U0_NMOS1V8": "no lever on this metric (measured |g| = 1.8e-10 per sigma, floor 0.0001)"
+     "TOX_18": "no lever on this metric (measured |g| = 1.8e-09 per sigma, floor 0.0001)",
+     "VTH_NMOS1V8": "no lever on this metric (measured |g| = 3.1e-09 per sigma, floor 0.0001)",
+     "U0_NMOS1V8": "no lever on this metric (measured |g| = 3.6e-10 per sigma, floor 0.0001)"
     },
     "z_fast": {
      "BV_NMOS1V8": 3.0
     },
-    "metric_3sigma_swing": 0.04993505645342933
+    "metric_3sigma_swing": 0.04997057057569232
    }
   },
   "PMOS1V8": {
@@ -155,24 +155,24 @@
      "L_um": 1.0,
      "bias": "gate, source, bulk grounded (BVdss)"
     },
-    "metric_V": 7.89629645122,
+    "metric_V": 9.97529637063,
     "g_classic": {
-     "BV_PMOS1V8": 0.016720522541800342
+     "BV_PMOS1V8": 0.01671624528145199
     },
     "excluded": {
-     "DL_POLY": "no lever on this metric (measured |g| = 3.8e-12 per sigma, floor 0.0001)",
-     "DW_ACT_LV": "no lever on this metric (measured |g| = 4.4e-06 per sigma, floor 0.0001)",
+     "DL_POLY": "no lever on this metric (measured |g| = 7.5e-12 per sigma, floor 0.0001)",
+     "DW_ACT_LV": "no lever on this metric (measured |g| = 3.5e-06 per sigma, floor 0.0001)",
      "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
-     "RDSW_PMOS1V8": "no lever on this metric (measured |g| = 3.2e-12 per sigma, floor 0.0001)",
+     "RDSW_PMOS1V8": "no lever on this metric (measured |g| = 6.5e-12 per sigma, floor 0.0001)",
      "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
-     "TOX_18": "no lever on this metric (measured |g| = 6.9e-06 per sigma, floor 0.0001)",
-     "VTH_PMOS1V8": "no lever on this metric (measured |g| = 3.9e-09 per sigma, floor 0.0001)",
-     "U0_PMOS1V8": "no lever on this metric (measured |g| = 4.9e-11 per sigma, floor 0.0001)"
+     "TOX_18": "no lever on this metric (measured |g| = 4.7e-10 per sigma, floor 0.0001)",
+     "VTH_PMOS1V8": "no lever on this metric (measured |g| = 8.6e-10 per sigma, floor 0.0001)",
+     "U0_PMOS1V8": "no lever on this metric (measured |g| = 8.7e-11 per sigma, floor 0.0001)"
     },
     "z_fast": {
      "BV_PMOS1V8": 3.0
     },
-    "metric_3sigma_swing": 0.05016156762540103
+    "metric_3sigma_swing": 0.050148735844355974
    }
   },
   "NMOS3V3": {
@@ -240,24 +240,24 @@
      "L_um": 1.0,
      "bias": "gate, source, bulk grounded (BVdss)"
     },
-    "metric_V": 10.15548367889,
+    "metric_V": 12.63548356239,
     "g_classic": {
-     "BV_NMOS3V3": 0.016658091139347242
+     "BV_NMOS3V3": 0.01666631670501273
     },
     "excluded": {
-     "DL_POLY": "no lever on this metric (measured |g| = 1.5e-12 per sigma, floor 0.0001)",
-     "DW_ACT_LV": "no lever on this metric (measured |g| = 6.9e-06 per sigma, floor 0.0001)",
+     "DL_POLY": "no lever on this metric (measured |g| = 1.6e-12 per sigma, floor 0.0001)",
+     "DW_ACT_LV": "no lever on this metric (measured |g| = 5.5e-06 per sigma, floor 0.0001)",
      "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
-     "RDSW_NMOS3V3": "no lever on this metric (measured |g| = 4.9e-13 per sigma, floor 0.0001)",
+     "RDSW_NMOS3V3": "no lever on this metric (measured |g| = 7.9e-13 per sigma, floor 0.0001)",
      "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
-     "TOX_33": "no lever on this metric (measured |g| = 5.7e-11 per sigma, floor 0.0001)",
-     "VTH_NMOS3V3": "no lever on this metric (measured |g| = 6.5e-11 per sigma, floor 0.0001)",
-     "U0_NMOS3V3": "no lever on this metric (measured |g| = 9.4e-12 per sigma, floor 0.0001)"
+     "TOX_33": "no lever on this metric (measured |g| = 2.7e-11 per sigma, floor 0.0001)",
+     "VTH_NMOS3V3": "no lever on this metric (measured |g| = 5.7e-11 per sigma, floor 0.0001)",
+     "U0_NMOS3V3": "no lever on this metric (measured |g| = 5.9e-12 per sigma, floor 0.0001)"
     },
     "z_fast": {
      "BV_NMOS3V3": 3.0
     },
-    "metric_3sigma_swing": 0.049974273418041726
+    "metric_3sigma_swing": 0.04999895011503819
    }
   },
   "PMOS3V3": {
@@ -325,24 +325,24 @@
      "L_um": 1.0,
      "bias": "gate, source, bulk grounded (BVdss)"
     },
-    "metric_V": 9.79696395994,
+    "metric_V": 12.0629638918,
     "g_classic": {
-     "BV_PMOS3V3": 0.016729040653843397
+     "BV_PMOS3V3": 0.016723585429153642
     },
     "excluded": {
-     "DL_POLY": "no lever on this metric (measured |g| = 1.5e-12 per sigma, floor 0.0001)",
-     "DW_ACT_LV": "no lever on this metric (measured |g| = 2.2e-06 per sigma, floor 0.0001)",
+     "DL_POLY": "no lever on this metric (measured |g| = 4.1e-12 per sigma, floor 0.0001)",
+     "DW_ACT_LV": "no lever on this metric (measured |g| = 1.7e-06 per sigma, floor 0.0001)",
      "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
-     "RDSW_PMOS3V3": "no lever on this metric (measured |g| = 5.1e-13 per sigma, floor 0.0001)",
+     "RDSW_PMOS3V3": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
      "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
-     "TOX_33": "no lever on this metric (measured |g| = 2.2e-11 per sigma, floor 0.0001)",
+     "TOX_33": "no lever on this metric (measured |g| = 9.9e-11 per sigma, floor 0.0001)",
      "VTH_PMOS3V3": "no lever on this metric (measured |g| = 1.7e-11 per sigma, floor 0.0001)",
-     "U0_PMOS3V3": "no lever on this metric (measured |g| = 7.7e-12 per sigma, floor 0.0001)"
+     "U0_PMOS3V3": "no lever on this metric (measured |g| = 4.1e-12 per sigma, floor 0.0001)"
     },
     "z_fast": {
      "BV_PMOS3V3": 3.0
     },
-    "metric_3sigma_swing": 0.05018712196153019
+    "metric_3sigma_swing": 0.05017075628746093
    }
   },
   "NMOS5V0": {
@@ -410,24 +410,24 @@
      "L_um": 1.0,
      "bias": "gate, source, bulk grounded (BVdss)"
     },
-    "metric_V": 13.50243019243,
+    "metric_V": 16.23243011136,
     "g_classic": {
-     "BV_NMOS5V0": 0.01667914562138506
+     "BV_NMOS5V0": 0.016687210633847815
     },
     "excluded": {
-     "DL_POLY": "no lever on this metric (measured |g| = 1.6e-09 per sigma, floor 0.0001)",
-     "DW_ACT_LV": "no lever on this metric (measured |g| = 2.4e-06 per sigma, floor 0.0001)",
-     "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
-     "RDSW_NMOS5V0": "no lever on this metric (measured |g| = 5.6e-10 per sigma, floor 0.0001)",
+     "DL_POLY": "no lever on this metric (measured |g| = 6.2e-13 per sigma, floor 0.0001)",
+     "DW_ACT_LV": "no lever on this metric (measured |g| = 2e-06 per sigma, floor 0.0001)",
+     "JS_MOS": "no lever on this metric (measured |g| = 6.2e-13 per sigma, floor 0.0001)",
+     "RDSW_NMOS5V0": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
      "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
-     "TOX_50": "no lever on this metric (measured |g| = 1.8e-05 per sigma, floor 0.0001)",
-     "VTH_NMOS5V0": "no lever on this metric (measured |g| = 5e-06 per sigma, floor 0.0001)",
-     "U0_NMOS5V0": "no lever on this metric (measured |g| = 2.4e-08 per sigma, floor 0.0001)"
+     "TOX_50": "no lever on this metric (measured |g| = 9.2e-13 per sigma, floor 0.0001)",
+     "VTH_NMOS5V0": "no lever on this metric (measured |g| = 3.4e-12 per sigma, floor 0.0001)",
+     "U0_NMOS5V0": "no lever on this metric (measured |g| = 3.1e-13 per sigma, floor 0.0001)"
     },
     "z_fast": {
      "BV_NMOS5V0": 3.0
     },
-    "metric_3sigma_swing": 0.05003743686415518
+    "metric_3sigma_swing": 0.050061631901543446
    }
   },
   "PMOS5V0": {
@@ -495,24 +495,24 @@
      "L_um": 1.0,
      "bias": "gate, source, bulk grounded (BVdss)"
     },
-    "metric_V": 13.0607265455,
+    "metric_V": 15.6107189456,
     "g_classic": {
-     "BV_PMOS5V0": 0.01673743161157759
+     "BV_PMOS5V0": 0.01671378130574741
     },
     "excluded": {
-     "DL_POLY": "no lever on this metric (measured |g| = 7.7e-12 per sigma, floor 0.0001)",
-     "DW_ACT_LV": "no lever on this metric (measured |g| = 6.7e-07 per sigma, floor 0.0001)",
+     "DL_POLY": "no lever on this metric (measured |g| = 1.3e-07 per sigma, floor 0.0001)",
+     "DW_ACT_LV": "no lever on this metric (measured |g| = 5.7e-07 per sigma, floor 0.0001)",
      "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
-     "RDSW_PMOS5V0": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+     "RDSW_PMOS5V0": "no lever on this metric (measured |g| = 3.7e-08 per sigma, floor 0.0001)",
      "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
-     "TOX_50": "no lever on this metric (measured |g| = 8.8e-11 per sigma, floor 0.0001)",
-     "VTH_PMOS5V0": "no lever on this metric (measured |g| = 3.8e-11 per sigma, floor 0.0001)",
-     "U0_PMOS5V0": "no lever on this metric (measured |g| = 3.8e-11 per sigma, floor 0.0001)"
+     "TOX_50": "no lever on this metric (measured |g| = 5.6e-10 per sigma, floor 0.0001)",
+     "VTH_PMOS5V0": "no lever on this metric (measured |g| = 7.5e-06 per sigma, floor 0.0001)",
+     "U0_PMOS5V0": "no lever on this metric (measured |g| = 1.7e-06 per sigma, floor 0.0001)"
     },
     "z_fast": {
      "BV_PMOS5V0": 3.0
     },
-    "metric_3sigma_swing": 0.050212294834732774
+    "metric_3sigma_swing": 0.05014134391724223
    }
   },
   "NMOS12V": {
@@ -580,24 +580,24 @@
      "L_um": 1.0,
      "bias": "gate, source, bulk grounded (BVdss)"
     },
-    "metric_V": 19.2957449151,
+    "metric_V": 22.2757448473,
     "g_classic": {
-     "BV_NMOS12V": 0.016729647951418514
+     "BV_NMOS12V": 0.016725681713050555
     },
     "excluded": {
      "DL_POLY": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
-     "DW_ACT_HV": "no lever on this metric (measured |g| = 3.4e-07 per sigma, floor 0.0001)",
+     "DW_ACT_HV": "no lever on this metric (measured |g| = 2.9e-07 per sigma, floor 0.0001)",
      "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
      "RDSW_NMOS12V": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
      "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
      "TOX_12": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
-     "VTH_NMOS12V": "no lever on this metric (measured |g| = 2.6e-13 per sigma, floor 0.0001)",
+     "VTH_NMOS12V": "no lever on this metric (measured |g| = 6.7e-13 per sigma, floor 0.0001)",
      "U0_NMOS12V": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)"
     },
     "z_fast": {
      "BV_NMOS12V": 3.0
     },
-    "metric_3sigma_swing": 0.05018894385425554
+    "metric_3sigma_swing": 0.050177045139151666
    }
   },
   "PMOS12V": {
@@ -665,13 +665,13 @@
      "L_um": 1.0,
      "bias": "gate, source, bulk grounded (BVdss)"
     },
-    "metric_V": 17.8798812188,
+    "metric_V": 20.7698811696,
     "g_classic": {
-     "BV_PMOS12V": 0.016765494484175525
+     "BV_PMOS12V": 0.016756381328977055
     },
     "excluded": {
      "DL_POLY": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
-     "DW_ACT_HV": "no lever on this metric (measured |g| = 9.9e-08 per sigma, floor 0.0001)",
+     "DW_ACT_HV": "no lever on this metric (measured |g| = 8.5e-08 per sigma, floor 0.0001)",
      "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
      "RDSW_PMOS12V": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
      "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
@@ -682,7 +682,7 @@
     "z_fast": {
      "BV_PMOS12V": 3.0
     },
-    "metric_3sigma_swing": 0.050296483452526575
+    "metric_3sigma_swing": 0.050269143986931164
    }
   },
   "NDMOS20V": {
