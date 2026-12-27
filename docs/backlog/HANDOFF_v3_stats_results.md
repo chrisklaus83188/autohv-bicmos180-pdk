@@ -199,4 +199,21 @@ library on the affected deck (D-2026-12-27-2). The two that matter:
 
 ## 10. Remote verification
 
-<!-- VERIFY -->
+Tag `v3.0-stats` (annotated) is on the baseline commit `6b5fb17`. The close-out commits:
+- `5f7ff19`: regeneration, B12, results;
+- `6b5fb17`: baseline `v3_0`;
+- this record.
+
+Verified against GitHub on 2026-12-27:
+
+```
+$ git ls-remote --tags origin v3.0-stats
+43ad6d614409949c490b67e2ff41f3698f1bd210	refs/tags/v3.0-stats
+$ git ls-remote origin "refs/tags/v3.0-stats^{}" refs/heads/mc-realism
+6b5fb17b3703c115881ac891f2dd949a0e00a597	refs/heads/mc-realism
+6b5fb17b3703c115881ac891f2dd949a0e00a597	refs/tags/v3.0-stats^{}
+```
+
+`43ad6d6` is the tag object, and it peels to `6b5fb17`. The CI result for these pushes
+(`regression.yml`, now including B12) could not be read from the close-out machine, because
+`gh` is not authenticated there. Check it on the repository's Actions page.
