@@ -1,0 +1,118 @@
+ngspice : C:/Users/chris/SPICE/Qucs-S-25.2.0-win64/bin/ngspice_con.exe
+lib     : C:\Users\chris\ngspice\BiCMOS Process - Automotive\autohv-bicmos180-pdk-mc-realism\autohv_bicmos180_case.lib
+probes  : 9
+cases   : [1, 2, 3, 4, 7, 8, 9, 10, 11, 12] vs typical (0)
+
+  BSIM3 NMOS  (NMOS1V8)  ID @ VGS=VDS=1.2 V
+     0 typ       = +375.992 uA
+     1 FF        = +491.194 uA  delta=+30.639%  expected sign +1   OK
+     2 SS        = +284.429 uA  delta=-24.352%  expected sign -1   OK
+     3 FS        = +445.320 uA  delta=+18.439%  expected sign +1   OK
+     4 SF        = +316.027 uA  delta=-15.948%  expected sign -1   OK
+     7 R lo      = +372.686 uA  delta= -0.879%  expected sign -1   OK
+     8 R hi      = +379.357 uA  delta= +0.895%  expected sign +1   OK
+     9 C lo      = +375.992 uA  delta= +0.000%  expected sign +0   OK
+    11 BJT/D lo  = +375.992 uA  delta= +0.000%  expected sign +0   OK
+    case 1 == c_NMOS1V8=1 alone:  +491.194 uA  rel diff 0.0e+00   OK
+    case 2 == c_NMOS1V8=2 alone:  +284.429 uA  rel diff 0.0e+00   OK
+    [PROBE OK]
+
+  BSIM3 PMOS  (PMOS1V8)  |ID| @ |VGS|=|VDS|=1.2 V
+     0 typ       =  +99.696 uA
+     1 FF        = +134.150 uA  delta=+34.558%  expected sign +1   OK
+     2 SS        =  +72.976 uA  delta=-26.802%  expected sign -1   OK
+     3 FS        =  +81.893 uA  delta=-17.858%  expected sign -1   OK
+     4 SF        = +120.685 uA  delta=+21.052%  expected sign +1   OK
+     7 R lo      =  +98.819 uA  delta= -0.880%  expected sign -1   OK
+     8 R hi      = +100.589 uA  delta= +0.896%  expected sign +1   OK
+     9 C lo      =  +99.696 uA  delta= +0.000%  expected sign +0   OK
+    11 BJT/D lo  =  +99.696 uA  delta= +0.000%  expected sign +0   OK
+    case 1 == c_PMOS1V8=1 alone:  +134.150 uA  rel diff 0.0e+00   OK
+    case 2 == c_PMOS1V8=2 alone:   +72.976 uA  rel diff 0.0e+00   OK
+    [PROBE OK]
+
+  VDMOS NMOS  (NDMOS20V) ID @ Vgs=2.5 Vds=3 V
+     0 typ       =   +2.820 mA
+     1 FF        =   +3.536 mA  delta=+25.371%  expected sign +1   OK
+     2 SS        =   +2.233 mA  delta=-20.826%  expected sign -1   OK
+     3 FS        =   +3.299 mA  delta=+16.960%  expected sign +1   OK
+     4 SF        =   +2.404 mA  delta=-14.766%  expected sign -1   OK
+     7 R lo      =   +2.820 mA  delta= +0.000%  expected sign +0   OK
+     9 C lo      =   +2.820 mA  delta= +0.000%  expected sign +0   OK
+    11 BJT/D lo  =   +2.820 mA  delta= +0.000%  expected sign +0   OK
+    case 1 == c_NDMOS20V=1 alone:    +3.536 mA  rel diff 0.0e+00   OK
+    case 2 == c_NDMOS20V=2 alone:    +2.233 mA  rel diff 0.0e+00   OK
+    [PROBE OK]
+
+  VDMOS PMOS  (PDMOS20V) |ID| @ Vgs=-2.5 Vds=-3 V
+     0 typ       =   +1.064 mA
+     1 FF        =   +1.349 mA  delta=+26.735%  expected sign +1   OK
+     2 SS        = +831.995 uA  delta=-21.832%  expected sign -1   OK
+     3 FS        = +909.255 uA  delta=-14.573%  expected sign -1   OK
+     4 SF        =   +1.242 mA  delta=+16.642%  expected sign +1   OK
+     7 R lo      =   +1.064 mA  delta= +0.000%  expected sign +0   OK
+     9 C lo      =   +1.064 mA  delta= +0.000%  expected sign +0   OK
+    11 BJT/D lo  =   +1.064 mA  delta= +0.000%  expected sign +0   OK
+    case 1 == c_PDMOS20V=1 alone:    +1.349 mA  rel diff 0.0e+00   OK
+    case 2 == c_PDMOS20V=2 alone:  +831.995 uA  rel diff 0.0e+00   OK
+    [PROBE OK]
+
+  BJT NPN     (NPN_LV)  Ic @ Ib=10uA Vc=2 V
+     0 typ       =   +1.105 mA
+     1 FF        =   +1.105 mA  delta= +0.000%  expected sign +0   OK
+     7 R lo      =   +1.105 mA  delta= +0.000%  expected sign +0   OK
+     9 C lo      =   +1.105 mA  delta= +0.000%  expected sign +0   OK
+    11 BJT/D lo  = +863.354 uA  delta=-21.885%  expected sign -1   OK
+    12 BJT/D hi  =   +1.415 mA  delta=+27.997%  expected sign +1   OK
+    case 11 == c_NPN_LV=2 alone:  +863.354 uA  rel diff 0.0e+00   OK
+    case 12 == c_NPN_LV=1 alone:    +1.415 mA  rel diff 0.0e+00   OK
+    [PROBE OK]
+
+  BJT PNP     (PNP_LAT) |Ic| @ Ib=10uA Vec=2 V
+     0 typ       = +318.070 uA
+     1 FF        = +318.070 uA  delta= +0.000%  expected sign +0   OK
+     7 R lo      = +318.070 uA  delta= +0.000%  expected sign +0   OK
+     9 C lo      = +318.070 uA  delta= +0.000%  expected sign +0   OK
+    11 BJT/D lo  = +248.430 uA  delta=-21.895%  expected sign -1   OK
+    12 BJT/D hi  = +407.005 uA  delta=+27.961%  expected sign +1   OK
+    case 11 == c_PNP_LAT=2 alone:  +248.430 uA  rel diff 0.0e+00   OK
+    case 12 == c_PNP_LAT=1 alone:  +407.005 uA  rel diff 0.0e+00   OK
+    [PROBE OK]
+
+  Diode       (DIO_PN)  Vf @ Ifwd=1 mA
+     0 typ       = +0.6702 V
+     1 FF        = +0.6702 V  delta= +0.000%  expected sign +0   OK
+     7 R lo      = +0.6702 V  delta= +0.000%  expected sign +0   OK
+     9 C lo      = +0.6702 V  delta= +0.000%  expected sign +0   OK
+    11 BJT/D lo  = +0.6785 V  delta= +1.235%  expected sign +1   OK
+    12 BJT/D hi  = +0.6620 V  delta= -1.228%  expected sign -1   OK
+    case 11 == c_DIO_PN=2 alone:  +0.6785 V  rel diff 0.0e+00   OK
+    case 12 == c_DIO_PN=1 alone:  +0.6620 V  rel diff 0.0e+00   OK
+    [PROBE OK]
+
+  Resistor    (RPOLY_HI) R = V/I @ V=1 V
+     0 typ       =  +12.288 kohm
+     1 FF        =  +12.301 kohm  delta= +0.102%  expected sign +1   OK
+     2 SS        =  +12.276 kohm  delta= -0.102%  expected sign -1   OK
+     3 FS        =  +12.288 kohm  delta= +0.000%  expected sign +0   OK
+     4 SF        =  +12.288 kohm  delta= +0.000%  expected sign +0   OK
+     7 R lo      =  +10.048 kohm  delta=-18.228%  expected sign -1   OK
+     8 R hi      =  +15.027 kohm  delta=+22.293%  expected sign +1   OK
+     9 C lo      =  +12.288 kohm  delta= +0.000%  expected sign +0   OK
+    11 BJT/D lo  =  +12.288 kohm  delta= +0.000%  expected sign +0   OK
+    case 7 == c_RPOLY_HI=2 alone:   +10.048 kohm  rel diff 0.0e+00   OK
+    case 8 == c_RPOLY_HI=1 alone:   +15.027 kohm  rel diff 0.0e+00   OK
+    [PROBE OK]
+
+  Cap         (CMIM_STD) C from dV/dt = 1 kV/s ramp
+     0 typ       =  +10.027 pF
+     1 FF        =  +10.027 pF  delta= +0.000%  expected sign +0   OK
+     7 R lo      =  +10.027 pF  delta= +0.000%  expected sign +0   OK
+     9 C lo      =   +8.890 pF  delta=-11.336%  expected sign -1   OK
+    10 C hi      =  +11.310 pF  delta=+12.790%  expected sign +1   OK
+    11 BJT/D lo  =  +10.027 pF  delta= +0.000%  expected sign +0   OK
+    case 9 == c_CMIM_STD=2 alone:    +8.890 pF  rel diff 0.0e+00   OK
+    case 10 == c_CMIM_STD=1 alone:   +11.310 pF  rel diff 0.0e+00   OK
+    [PROBE OK]
+
+ALL PASS: 76/76 corner checks across 9 probes

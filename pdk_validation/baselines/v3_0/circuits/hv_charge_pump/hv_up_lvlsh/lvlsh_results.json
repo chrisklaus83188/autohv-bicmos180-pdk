@@ -1,0 +1,62 @@
+{
+  "_provenance": {
+    "model_tag": "v3.0-stats",
+    "ngspice_version": "ngspice-45",
+    "vhv": 200,
+    "vboot": 12,
+    "vddl": 5
+  },
+  "op": {
+    "idle": {
+      "state": "idle",
+      "q": 211.26,
+      "qb": 211.26,
+      "onhs": 200.0,
+      "offhs": 200.0,
+      "sw": 200.0,
+      "boot": 212.0,
+      "iboot": 1.09116e-07,
+      "ivdd": 6.03917e-12
+    },
+    "set": {
+      "state": "set",
+      "q": 196.615,
+      "qb": 212.0,
+      "onhs": 212.0,
+      "offhs": 200.0,
+      "iboot": 1.33856e-09,
+      "ivdd": 2.20277e-11
+    },
+    "reset": {
+      "state": "reset",
+      "q": 212.0,
+      "qb": 196.615,
+      "onhs": 200.0,
+      "offhs": 212.0,
+      "iboot": 1.3391e-09,
+      "ivdd": 2.20276e-11
+    }
+  },
+  "transient": {
+    "converged": true,
+    "timed_out_s": null,
+    "abort_time_s": null,
+    "trouble_node": null,
+    "measured": {
+      "tend": 4e-05,
+      "s5_pre": 15.9942,
+      "s6_pre": 15.9987,
+      "s9_pre": 15.992,
+      "s12_pre": 15.992,
+      "t_on_hs": -999.0,
+      "q_set": -3.39026,
+      "qb_set": 12.0,
+      "onhs_set": 12.0,
+      "onhs_pre": 12.0,
+      "t_off_hs": 3.00215e-05,
+      "q_rst": 12.0,
+      "qb_rst": -3.39024,
+      "offhs_rst": 12.0
+    }
+  }
+}

@@ -1,0 +1,269 @@
+{
+  "_provenance": {
+    "model_tag": "v3.0-stats",
+    "ngspice_version": "ngspice-45",
+    "pdk_lib": "autohv_bicmos180_case.lib",
+    "mode": "margin",
+    "thresh": 1.1,
+    "cm_scan": false,
+    "vsup": 1.8
+  },
+  "mode": "margin",
+  "overall_pass": true,
+  "results": [
+    {
+      "variant": "nin_gp",
+      "input": "NMOS",
+      "cm": 1.08,
+      "min_ratio": 3.711,
+      "worst_dev": "xtail",
+      "worst_dev_label": "tail",
+      "worst_corner": "SS",
+      "thresh": 1.1,
+      "pass": true,
+      "per_dev_min": {
+        "xmb": 5.565,
+        "xtail": 3.711,
+        "xm1": 60.696,
+        "xm2": 60.573,
+        "xm3": 5.249,
+        "xm4": 5.288,
+        "xm5": 18.388,
+        "xm6": 22.706
+      }
+    },
+    {
+      "variant": "nin_lo",
+      "input": "NMOS",
+      "cm": 1.08,
+      "min_ratio": 3.8,
+      "worst_dev": "xtail",
+      "worst_dev_label": "tail",
+      "worst_corner": "SS",
+      "thresh": 1.1,
+      "pass": true,
+      "per_dev_min": {
+        "xmb": 5.565,
+        "xtail": 3.8,
+        "xm1": 58.087,
+        "xm2": 57.514,
+        "xm3": 5.08,
+        "xm4": 5.313,
+        "xm5": 18.429,
+        "xm6": 22.705
+      }
+    },
+    {
+      "variant": "nin_lo2",
+      "input": "NMOS",
+      "cm": 1.08,
+      "min_ratio": 3.828,
+      "worst_dev": "xtail",
+      "worst_dev_label": "tail",
+      "worst_corner": "SS",
+      "thresh": 1.1,
+      "pass": true,
+      "per_dev_min": {
+        "xmb": 5.565,
+        "xtail": 3.828,
+        "xm1": 57.001,
+        "xm2": 56.328,
+        "xm3": 5.026,
+        "xm4": 5.324,
+        "xm5": 18.394,
+        "xm6": 22.706
+      }
+    },
+    {
+      "variant": "nin_hyst",
+      "input": "NMOS",
+      "cm": 1.08,
+      "min_ratio": 3.303,
+      "worst_dev": "xm4",
+      "worst_dev_label": "mir-out",
+      "worst_corner": "FF",
+      "thresh": 1.1,
+      "pass": true,
+      "per_dev_min": {
+        "xmb": 5.565,
+        "xtail": 3.77,
+        "xm1": 59.506,
+        "xm2": 67.569,
+        "xm3": 4.914,
+        "xm4": 3.303,
+        "xm5": 60.634,
+        "xm6": 22.686,
+        "xhtail": 35.391
+      }
+    },
+    {
+      "variant": "nin_lp",
+      "input": "NMOS",
+      "cm": 1.08,
+      "min_ratio": 7.195,
+      "worst_dev": "xtail",
+      "worst_dev_label": "tail",
+      "worst_corner": "SS",
+      "thresh": 1.1,
+      "pass": true,
+      "per_dev_min": {
+        "xmb": 7.895,
+        "xtail": 7.195,
+        "xm1": 79.217,
+        "xm2": 79.118,
+        "xm3": 7.914,
+        "xm4": 7.962,
+        "xm5": 33.694,
+        "xm6": 38.953
+      }
+    },
+    {
+      "variant": "nin_fast",
+      "input": "NMOS",
+      "cm": 1.08,
+      "min_ratio": 2.612,
+      "worst_dev": "xtail",
+      "worst_dev_label": "tail",
+      "worst_corner": "SS",
+      "thresh": 1.1,
+      "pass": true,
+      "per_dev_min": {
+        "xmb": 4.564,
+        "xtail": 2.612,
+        "xm1": 49.535,
+        "xm2": 49.392,
+        "xm3": 4.256,
+        "xm4": 4.293,
+        "xm5": 13.583,
+        "xm6": 17.064
+      }
+    },
+    {
+      "variant": "pin_gp",
+      "input": "PMOS",
+      "cm": 0.54,
+      "min_ratio": 5.009,
+      "worst_dev": "xm4",
+      "worst_dev_label": "mir-out",
+      "worst_corner": "FF",
+      "thresh": 1.1,
+      "pass": true,
+      "per_dev_min": {
+        "xmb": 5.244,
+        "xtail": 24.44,
+        "xm1": 9.059,
+        "xm2": 9.226,
+        "xm3": 5.192,
+        "xm4": 5.009,
+        "xm5": 23.478,
+        "xm6": 18.838
+      }
+    },
+    {
+      "variant": "pin_lo",
+      "input": "PMOS",
+      "cm": 0.54,
+      "min_ratio": 4.994,
+      "worst_dev": "xm3",
+      "worst_dev_label": "mir-diode",
+      "worst_corner": "FF",
+      "thresh": 1.1,
+      "pass": true,
+      "per_dev_min": {
+        "xmb": 5.244,
+        "xtail": 24.596,
+        "xm1": 9.071,
+        "xm2": 9.031,
+        "xm3": 4.994,
+        "xm4": 5.0,
+        "xm5": 23.678,
+        "xm6": 18.838
+      }
+    },
+    {
+      "variant": "pin_lo2",
+      "input": "PMOS",
+      "cm": 0.54,
+      "min_ratio": 4.929,
+      "worst_dev": "xm3",
+      "worst_dev_label": "mir-diode",
+      "worst_corner": "FF",
+      "thresh": 1.1,
+      "pass": true,
+      "per_dev_min": {
+        "xmb": 5.244,
+        "xtail": 24.652,
+        "xm1": 9.075,
+        "xm2": 8.951,
+        "xm3": 4.929,
+        "xm4": 5.019,
+        "xm5": 24.41,
+        "xm6": 18.838
+      }
+    },
+    {
+      "variant": "pin_hyst",
+      "input": "PMOS",
+      "cm": 0.54,
+      "min_ratio": 5.072,
+      "worst_dev": "xm3",
+      "worst_dev_label": "mir-diode",
+      "worst_corner": "FF",
+      "thresh": 1.1,
+      "pass": true,
+      "per_dev_min": {
+        "xmb": 5.244,
+        "xtail": 24.373,
+        "xm1": 9.209,
+        "xm2": 5.346,
+        "xm3": 5.072,
+        "xm4": 8.591,
+        "xm5": 31.308,
+        "xm6": 18.836,
+        "xhtail": 27.104
+      }
+    },
+    {
+      "variant": "pin_lp",
+      "input": "PMOS",
+      "cm": 0.54,
+      "min_ratio": 7.261,
+      "worst_dev": "xm4",
+      "worst_dev_label": "mir-out",
+      "worst_corner": "FF",
+      "thresh": 1.1,
+      "pass": true,
+      "per_dev_min": {
+        "xmb": 7.929,
+        "xtail": 45.581,
+        "xm1": 14.093,
+        "xm2": 14.302,
+        "xm3": 7.52,
+        "xm4": 7.261,
+        "xm5": 40.431,
+        "xm6": 34.437
+      }
+    },
+    {
+      "variant": "pin_fast",
+      "input": "PMOS",
+      "cm": 0.54,
+      "min_ratio": 4.12,
+      "worst_dev": "xm4",
+      "worst_dev_label": "mir-out",
+      "worst_corner": "FF",
+      "thresh": 1.1,
+      "pass": true,
+      "per_dev_min": {
+        "xmb": 4.245,
+        "xtail": 17.812,
+        "xm1": 7.002,
+        "xm2": 7.159,
+        "xm3": 4.273,
+        "xm4": 4.12,
+        "xm5": 17.543,
+        "xm6": 13.883
+      }
+    }
+  ]
+}
