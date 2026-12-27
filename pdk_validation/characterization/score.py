@@ -368,6 +368,9 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--quiet", action="store_true")
     ap.add_argument("--results", default=str(RESULTS))
+    ap.add_argument("--exit-zero", action="store_true",
+                    help="exit 0 whatever the hard-fail count (the count is in the scorecard); "
+                         "a nonzero exit then means the scorer itself failed")
     a = ap.parse_args()
     with open(a.results, encoding="utf-8") as f:
         results = json.load(f)
@@ -385,6 +388,8 @@ def main() -> int:
         for s in STATUS_ORDER:
             if counts.get(s):
                 print(f"  {s:15s} {counts[s]}")
+    if a.exit_zero:
+        return 0
     return sum(1 for r in rows if r["status"] == "hard-fail")
 
 

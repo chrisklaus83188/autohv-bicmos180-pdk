@@ -64,6 +64,15 @@ by neither flavour — the headroom floor of a single tail+pair stage at that ra
   3.2 V), this corner never occurs. If mid-rail at 1.62 V must be covered, drop the
   current (`lp` ≈ 1 µA closes it) or use a rail-to-rail front end.
 
+> **Note, 2026-12-27 (D-2026-12-27-2).** The table above predates v3.0-stats and is not
+> regenerated; `saturation_icmr.json` holds the current values. At 1.62 V the gp PMOS-in range
+> now reads 0.20–0.78 V, and the NMOS-in range 0.78–1.42 V. Several of the PVT points behind
+> the 1.62 V PMOS-in edge are **outside the bias source's compliance**. At SS −40 °C, for
+> example, the ideal 5 µA testbench source drives `ibn_5uA` to −8.2 V because `Xser` cannot
+> pass 5 µA, and the junction breakdown model now catches the pin there. The edge at these
+> points is a testbench artifact, not a property of the cell. The same occurs at 1.80 V for
+> pin_gp (SS −40 °C) and pin_fast; see D-2026-12-27-2 for the full scan.
+
 Reproduce: `python run_comparators.py` (specs) · `python run_saturation.py --pvt`
 (ICMR; default threshold is 1.1 here). `VSUP=1.8` in `run_comparators.py`; supply
 range auto-derives to ±10 %.

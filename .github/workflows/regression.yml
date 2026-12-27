@@ -125,7 +125,11 @@ jobs:
       # Acceptance (brief v3 S10), the deterministic items: generator closed form
       # through ngspice plus a negative control (B1), NF equivalence (B3), per-finger
       # edge bias (B4), capacitor M copies and perimeter (B6). B4 and B6 each caught a
-      # wrapper defect on 2026-12-22. The full B1-B11 table (~15 min, N = 200 MC) is
-      # run by hand: python pdk_validation/acceptance/run_all.py --out docs/acceptance-results.md
-      - name: Acceptance - deterministic subset (B1, B3, B4, B6)
-        run: python pdk_validation/acceptance/run_all.py --only B1,B3,B4,B6
+      # wrapper defect on 2026-12-22. B12 (published numbers current) needs no
+      # simulation: it fails if the model library no longer matches the fingerprint
+      # tools/regenerate_all.py recorded, or a published output no longer matches its
+      # recorded hash (D-2026-12-27-2). Change a model and this step stays red until the
+      # numbers are regenerated. The full B1-B12 table (~15 min, N = 200 MC) is run by
+      # hand: python pdk_validation/acceptance/run_all.py --out docs/acceptance-results.md
+      - name: Acceptance - deterministic subset (B1, B3, B4, B6, B12)
+        run: python pdk_validation/acceptance/run_all.py --only B1,B3,B4,B6,B12

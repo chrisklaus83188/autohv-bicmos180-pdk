@@ -34,3 +34,4 @@ a defect.
 |---|---|
 | `mc_baseline_v2.2.json` | the MC realism program baseline, written by `circuits/mc_mismatch_check/05_baseline.py` |
 | `v2_2/` | a tree snapshot of docs, characterization results and circuit results at `v2.2-defaults` |
+| `v3_0/` | the same file set plus every B12 output, at the `v3.0-stats` close-out, written by `tools/freeze_baseline.py`; uses the current device names (`MANIFEST.json` names the commit) |

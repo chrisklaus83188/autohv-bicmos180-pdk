@@ -1,7 +1,7 @@
 {
  "supply": 10.0,
  "vdmos": true,
- "idss_per_um_A": 0.00011844,
+ "idss_per_um_A": 0.000118439,
  "points": {
   "1e-06": {
    "W_um": 0.008,

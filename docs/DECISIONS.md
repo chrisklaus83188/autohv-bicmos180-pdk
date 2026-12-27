@@ -9,6 +9,98 @@ Each entry: the decision, the evidence, and what it replaces. Newest first.
 
 ---
 
+## D-2026-12-27-2 — B12: every published number regenerated under a model fingerprint; movers attributed
+
+Close-out item B12 of the brief: every published number regenerated, with provenance that
+shows it is current.
+
+**Why a fingerprint.** Results files carry `model_tag: v3.0-stats`, but the library changed
+six times under that one tag (D-2026-12-26-1 … D-2026-12-27-1). A tag cannot say whether a
+number is current.
+
+**Mechanism.**
+- `tools/regenerate_all.py` reruns every generator in dependency order: characterization,
+  sizing, comparators, mirror, delay/pulse, ramp, async, transmission gates, level shifter,
+  then `report_refresh`. After a complete run with every exit code 0, it writes
+  `pdk_validation/acceptance/b12_manifest.json`. The manifest holds sha256 hashes of the two
+  model files (CRLF folded to LF), a hash of every output, and each step's exit code and
+  wall time.
+- `pdk_validation/acceptance/b12_published.py` (acceptance B12) fails on any of these:
+  - the library changed since the run;
+  - an output no longer matches its hash (a hand edit or a partial rerun);
+  - a step is missing, out of order or failed;
+  - `report_refresh --check` is red.
+
+  A negative control confirms that a perturbed fingerprint is caught. Change a model, and
+  B12 stays red until the script is run again.
+- **Not rerun, by rule.** Geometry is never re-sized (Chris, 2026-12-24: "resimulate"), so
+  `build_designs.py`, `dp_run.py` and `async_run.py` are excluded. The delay/pulse
+  `results.json`/`REPORT.md` stay the labelled design-time record; the current numbers are in
+  `CHARACTERIZATION.md`. `circuits/mc_mismatch_check/` and `pdk_validation/baselines/` are
+  the program's frozen "before" evidence.
+
+**A defect found by the first run.** `characterization/run_all.py` exits with the
+scorecard's hard-fail count. That is 24, the same known literature-anchor rows as before, and
+it is not a run failure. The step is now split in two:
+- `run_all.py --no-score`, which now exits 1 if any module crashed;
+- `score.py --exit-zero`, a new flag.
+
+A nonzero exit code now always means a crash.
+
+**Movers against the last committed outputs** (runs of 12-22 to 12-24; models changed since:
+D-2026-12-26-1/3/4/5/6, D-2026-12-27-1). Each was attributed by bisecting the library
+across those commits on the affected deck:
+
+- **Mirror, B_100n wide-swing cascode at SS −55 °C (4 of 1440 DC sweeps).**
+  - The output went from 48 pA, a collapsed state, to 100 nA. The bisection lands on
+    `c89a036`, the junction-breakdown B-sources.
+  - At these biases the B-sources carry ~0 A (an 8 fA floor at Vout = Vdd). They remove a
+    zero-current DC solution of this self-biased cell; they don't change device physics.
+  - The other 1436 sweeps agree within 6 ppm. MIRROR_CHAR.md already said this corner
+    "holds 1.0000" on v3; the committed data had not.
+- **Mirror MC.**
+  - `procmm` σ/µ moved by 0.07 points at most; `mismatch` is unchanged.
+  - Process statistics changed after the 12-22 run.
+- **1.8 V comparators, PMOS-input, 1.62 V: ICMR upper edge 0.74 → 0.78 V.**
+  - The NIN/PIN "gap" flag at 1.62 V flipped to False; the two ranges now touch at 0.78 V.
+  - Cause: the comparator testbench feeds the bias pin from an ideal 5 µA source through
+    the enable series switch `Xser`. At SS −40 °C and 1.62 V, `Xser` has about 0.85 V of
+    gate drive and cannot pass 5 µA, so the ideal source drives the pin out of the rails.
+  - Before the breakdown model, the pin sat at −11.98 V: 13.6 V across a 1.8 V device, with
+    5 µA forced through. It now breaks down at the −40 °C BV, landing at −8.17 V with
+    1.59 µA in the junction. The tail then carries 6.45 µA instead of 9.26 µA.
+  - **Neither value is physical.** The tolerance tests (reltol to 1e-6, gmin 1e-15) leave
+    both unchanged to 6 digits, so this is the testbench, not the solver.
+- **Bias-pin compliance scan** (operating point at mid-rail CM, 5 corners × 3 temperatures
+  × 3 supplies; pin outside the rails):
+
+  | family | PVT points out of compliance |
+  |---|---|
+  | 3.3 V | none |
+  | 5 V | `pin_gp` 1/45, `pin_fast` 7/45, all at the 3.2 V UVLO supply |
+  | 1.8 V | `pin_gp` 6/45 (SS −40 °C at 1.80 V among them), `pin_lp` 1/45, `pin_fast` 16/45 (TT −40 °C at 1.80 V among them), `nin_fast` 2/45 (pin above VDD) |
+
+  ICMR and saturation numbers at those points are testbench artifacts, before and after this
+  change. This is reported to Chris as an observation. Nothing in the circuits or
+  testbenches was changed (design is his).
+- **Delay/pulse MC.**
+  - The distributions are unchanged: means within 0.2 %, σ within 4 %.
+  - Individual samples moved because the BV statistical variables (`bb11fb2`) extend the
+    draw vector, so sample k is a different die.
+  - 3.3 V DLYR now completes 200/200 samples (198 before).
+  - PVT extremes moved by 2 % at most.
+- **Small, not bisected.** Async 5 V OR2/NOR2 Cin +0.36 %; TG charge injection +0.2 %;
+  comparator systematic offsets within ±0.03 mV.
+
+**Pre-registered mover (brief §11), measured on the final models.**
+- The origin case, an NMOS5V0 4.7/1 µm mirror at 10 µA, now gives σ/µ = 2.48 %. Brief §11
+  pre-registered 4.3–5.0 % (v2.2: 4.33 %).
+- Cause: A_VT went 11.0 (v2.2) → 6.89 (G1) → 5.96 mV·µm, RDF-derived at f_RDF = 0.30
+  (ruling Z1, `db2e2eb`). A_BETA 1.5 %·µm was added.
+- Reported, not tuned.
+
+---
+
 ## D-2026-12-27-1 — Junction BV from the exact cylindrical edge, not Sze–Gibbons (Chris)
 
 Chris ruled on the side finding of D-2026-12-26-6 §4: switch the junction breakdown

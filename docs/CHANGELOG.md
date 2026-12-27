@@ -1,5 +1,36 @@
 ## [unreleased] -- corners set shared variables; process MC through the driver; every declared term reaches its card
 
+### 2026-12-27 -- B12: every published number regenerated under a model fingerprint (D-2026-12-27-2)
+
+- **New `tools/regenerate_all.py`.** It reruns every published number in dependency order (no
+  re-sizing) and records `pdk_validation/acceptance/b12_manifest.json`:
+  - a fingerprint of the model library;
+  - a hash of every output;
+  - every step's exit code.
+- **New acceptance B12** (`pdk_validation/acceptance/b12_published.py`). It fails if:
+  - the library changed since that run;
+  - an output was edited or partly rerun;
+  - a report fence is stale.
+
+  B12 is added to the CI deterministic subset, so a model change pushed without regeneration
+  turns CI red.
+- **Characterization exit codes.** `run_all.py --no-score` now exits 1 on a module crash,
+  and `score.py --exit-zero` is new. A nonzero exit code from the run now means a crash, not
+  the 24 known anchor hard-fails.
+- **Movers attributed by bisecting the library on the affected deck:**
+  - **Mirror.** A wide-swing cascode at SS −55 °C left a zero-current DC state. The
+    breakdown B-sources removed the degenerate solution.
+  - **1.8 V PMOS-input comparators.** At 1.62 V the ICMR edge moved 0.74 → 0.78 V. The
+    testbench's ideal bias source drives the pin outside the rails at several PVT points,
+    so those numbers are artifacts before and after. Reported to Chris, nothing changed.
+  - **Delay MC.** The distributions are unchanged; individual samples differ because the
+    BV variables extend the draw vector.
+- **Origin mirror on the final models: σ/µ = 2.48 %.** v2.2 gave 4.33 %; the
+  pre-registered range was 4.3–5.0 %. The cause is A_VT 11.0 → 5.96 mV·µm (Z1). Reported,
+  not tuned.
+- **Close-out document:** `docs/backlog/HANDOFF_v3_stats_results.md`. Baseline
+  `pdk_validation/baselines/v3_0/` is frozen.
+
 ### 2026-12-27 -- Junction BV from the exact cylindrical edge (D-2026-12-27-1, Chris)
 
 - **BV = Sze plane BV × the exact Okuto–Crowell cylinder/plane ratio at r_j = xj**,

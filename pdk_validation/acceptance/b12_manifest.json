@@ -1,0 +1,467 @@
+{
+ "_about": "Written by tools/regenerate_all.py after a full run; checked by pdk_validation/acceptance/b12_published.py. Do not edit.",
+ "model_fingerprint": {
+  "autohv_bicmos180_case.lib": "d6cf612ceb2923f75f056942e54b0d0543cc5a99ee3e3ca64aca4e6772b36bfc",
+  "autohv_bicmos180_case_models.inc": "f50ed331ef7fcb39fda938f38a2ee142312bda5bb693f944ee0e5e3cb54ee735"
+ },
+ "outputs": {
+  "circuits/async_logic_design/REPORT.md": "4cab6a322a6f7d31875e935add8e6203a0be53d22a04f3c671df1e237255ed89",
+  "circuits/async_logic_design/SUMMARY.md": "ef5ab0d168c9d3a8f6b0a093c9f5ef6b5d9a01adb15414655b44c2705d05c118",
+  "circuits/async_logic_design/results.json": "c3c521e862780254ca04dbe1a09b7a03912dea58ceffcaec47cfff990c65b7f0",
+  "circuits/comparators/general_purpose/comparator_results.json": "e4eb39b6ab608e9c6a055df29d49eb6165a26d6184f426ed32219727d8369e3f",
+  "circuits/comparators/general_purpose/saturation_icmr.json": "713caeaa0d5fa0ca52b96e0f8b4a002a727e740b12edbb03bb1379d2df47f0fe",
+  "circuits/comparators/general_purpose/saturation_margin.json": "69b439b90ad1977626225b0b7a70a9c5a966363594086741caceae4598bb4350",
+  "circuits/comparators/general_purpose_1v8/comparator_results.json": "8a5410c7da436b32562c46302bebf2b9f7737470f202d74dfae0484ef93b3183",
+  "circuits/comparators/general_purpose_1v8/saturation_icmr.json": "ca17d0d6073ddcdc507b3c24bb270b103485f7f03d6efc1cd50b9d018098025a",
+  "circuits/comparators/general_purpose_1v8/saturation_margin.json": "97be59d1ef5d6b37477a0882d203843be7ece26e2a5df5aba9f601e40a4d83ed",
+  "circuits/comparators/general_purpose_3v3/comparator_results.json": "a9d0d596d8065a66a3f54071159faea324d9d21ffe03b124ceb14b026fcfc053",
+  "circuits/comparators/general_purpose_3v3/saturation_icmr.json": "0e903a8c0477b4337d08916a9a58879175055fa9e93fe1c8088950716929109f",
+  "circuits/comparators/general_purpose_3v3/saturation_margin.json": "eac4e441ecc5b5d24b3dae8b58ab7c615155bc2b8b1f99efcd4f765506d5243c",
+  "circuits/comparators/rail_to_rail_1v8/comparator_results.json": "cc1d536a72bcf091df3b3cf7912cf0964a986d8705ebb19388492e2409cb71c5",
+  "circuits/comparators/rail_to_rail_1v8/saturation_margin.json": "fa6139eb90be2a82e9fff20c75010b0fc0e61f871b6136b11759f73aa23bb156",
+  "circuits/comparators/rail_to_rail_3v3/comparator_results.json": "f239863ed4f3bf204bab23950657e343d82b391e906d61712d6c35fbb955e16b",
+  "circuits/comparators/rail_to_rail_3v3/saturation_margin.json": "623a5078770bdfc2e0d42d4e8d75d4dd43d8822865711bb67d24446cd9248be9",
+  "circuits/comparators/rail_to_rail_5v0/comparator_results.json": "1e35071b1f26f4cf4a19f7af7f33b8263c1a94d4cb46b467abdb97463ca63aea",
+  "circuits/comparators/rail_to_rail_5v0/saturation_margin.json": "2f291f9b64ecf03bbbf3898819823060cc777b14f125d6b94a504066ea38c484",
+  "circuits/current_mirror_char/crosscheck.json": "8e9bd399bd53c7bc9400910f7b4d751d49b9d3c3c717bdcffdb5b3b616ee9c52",
+  "circuits/current_mirror_char/mc_results.json": "85de6cd104fae0c7c8b09d1e7d892d14d0cc5904c1f637f919491914819a68e2",
+  "circuits/current_mirror_char/metrics.csv": "21deee6e36dd412c98d750cf0c6dd06ad3b785681c28fc1fef1e4da7917a92ee",
+  "circuits/current_mirror_char/phase0.json": "e1a7efbd7c0b032ce5f3adbf9d1ddf3454e4af18bebc3e87d8519cf429ccff12",
+  "circuits/current_mirror_char/results.json": "18766cc055c62a505fbb9b9b0e445f6a935b50dd41576e015b1a7d0528d74eda",
+  "circuits/current_mirror_char/sb_check.json": "a16e2605a45dc69ea8a2098184a8db0e66122d9db6f25430dcc31be3d8293bba",
+  "circuits/delay_cells_voltage_ramp/results.json": "21e5b93a650330171a69b728278b59e4e647bffaad33c086bfb8de35b195414b",
+  "circuits/delay_pulse_design/CHARACTERIZATION.md": "bcf58732f6c641c58432a3f67d53d52fefc29e1413b31ae62f00e7e277e2d938",
+  "circuits/delay_pulse_design/char.json": "999953014d3acffb9473f5e9cecb6196f93c18944ac5d05ef74034c0d385b0b5",
+  "circuits/hv_charge_pump/hv_up_lvlsh/REPORT.md": "9774be5bf59bccaaf96e2a864e025a8ed6d2de206b732b04d77536bdd26f7618",
+  "circuits/hv_charge_pump/hv_up_lvlsh/lvlsh_results.json": "8812c517b2ce8e3c5f35171008d8e8a370d8fc1c20eebcea94d551d999d07e12",
+  "circuits/transmission_gates/REPORT.md": "7ecfbddc06d14a26bf2830f982933c581ef5c3a0fe521d24684a4ec350ae9b55",
+  "circuits/transmission_gates/results/01_level.json": "cf562cda6ae3ab8a03f1e9bdba93988872e5b367cba115f3a5cb765d3b6e29b8",
+  "circuits/transmission_gates/results/02_ratio.json": "00ac6895c95390ee84cf6c0baef5788253828c2bbe7739c44516358c3d7785fd",
+  "circuits/transmission_gates/results/03_ladder.json": "c1cae01effa3873bad0308a306fca888553755a50545eacb00f208cb322c2c35",
+  "circuits/transmission_gates/results/04_pvt.json": "9feff4f065c5d956a6f08e9223dea26545e23c5f44bb889f2f2af7e76ab5b8d9",
+  "circuits/transmission_gates/results/05_limits.json": "3f7961d182493398abb66cf9dba3f35cf2e6e819f31a5b732827a774f4184d68",
+  "circuits/transmission_gates/results/06_verify.json": "4df5c7094eb9fab91b1fb8ab42722717be4b9b96787a416a626cc7745d499153",
+  "docs/characterization-scorecard.md": "b78e279ef71586a3687cb9fb377c30d950de9315aba489b0ff07f044f30d6302",
+  "docs/sizing-guide.json": "88654ed00ad4fe8745015b5190bb976f13f8f608db7fa28c840ea6f409881799",
+  "docs/sizing-guide.md": "71b66c66fa69469bbf3da3e1833aef59d534906cecfcd8630a3ce3a96b9febec",
+  "pdk_validation/characterization/results/characterization-results.json": "24de43483d46a5a303db4c1b3410be40486353b6ffdb89eb080e11da7ac30b0d",
+  "pdk_validation/characterization/results/sizing_bsim.json": "ae11bee3c9872da7532c006fd38570c769ade8a189e63fc9658c7c8a30df6dc3",
+  "pdk_validation/characterization/results/sizing_depletion.json": "93b7f5e99ba9f8676c76f50169eb622e3b879cf2a34e7c61046eb0247b4224fc",
+  "pdk_validation/characterization/results/sizing_vdmos.json": "df2caf8b08d045e187485133c272313f4a5bf137db7dc2f5a8dbcda120b8d7f5"
+ },
+ "steps": [
+  {
+   "group": "characterization",
+   "cwd": "pdk_validation/characterization",
+   "argv": [
+    "run_all.py",
+    "--no-score"
+   ],
+   "rc": 0,
+   "wall_s": 103
+  },
+  {
+   "group": "characterization",
+   "cwd": "pdk_validation/characterization",
+   "argv": [
+    "score.py",
+    "--exit-zero"
+   ],
+   "rc": 0,
+   "wall_s": 0
+  },
+  {
+   "group": "sizing",
+   "cwd": "pdk_validation/characterization",
+   "argv": [
+    "sizing_guide.py",
+    "vdmos"
+   ],
+   "rc": 0,
+   "wall_s": 103
+  },
+  {
+   "group": "sizing",
+   "cwd": "pdk_validation/characterization",
+   "argv": [
+    "sizing_guide.py",
+    "bsim"
+   ],
+   "rc": 0,
+   "wall_s": 101
+  },
+  {
+   "group": "sizing",
+   "cwd": "pdk_validation/characterization",
+   "argv": [
+    "sizing_guide.py",
+    "depletion"
+   ],
+   "rc": 0,
+   "wall_s": 7
+  },
+  {
+   "group": "sizing",
+   "cwd": "pdk_validation/characterization",
+   "argv": [
+    "gen_sizing_docs.py"
+   ],
+   "rc": 0,
+   "wall_s": 0
+  },
+  {
+   "group": "comparators",
+   "cwd": "circuits/comparators/general_purpose",
+   "argv": [
+    "run_comparators.py"
+   ],
+   "rc": 0,
+   "wall_s": 51
+  },
+  {
+   "group": "comparators",
+   "cwd": "circuits/comparators/general_purpose_1v8",
+   "argv": [
+    "run_comparators.py"
+   ],
+   "rc": 0,
+   "wall_s": 49
+  },
+  {
+   "group": "comparators",
+   "cwd": "circuits/comparators/general_purpose_3v3",
+   "argv": [
+    "run_comparators.py"
+   ],
+   "rc": 0,
+   "wall_s": 48
+  },
+  {
+   "group": "comparators",
+   "cwd": "circuits/comparators/general_purpose",
+   "argv": [
+    "run_saturation.py"
+   ],
+   "rc": 0,
+   "wall_s": 25
+  },
+  {
+   "group": "comparators",
+   "cwd": "circuits/comparators/general_purpose_1v8",
+   "argv": [
+    "run_saturation.py"
+   ],
+   "rc": 0,
+   "wall_s": 26
+  },
+  {
+   "group": "comparators",
+   "cwd": "circuits/comparators/general_purpose_3v3",
+   "argv": [
+    "run_saturation.py"
+   ],
+   "rc": 0,
+   "wall_s": 27
+  },
+  {
+   "group": "comparators",
+   "cwd": "circuits/comparators/general_purpose",
+   "argv": [
+    "run_saturation.py",
+    "--pvt"
+   ],
+   "rc": 0,
+   "wall_s": 768
+  },
+  {
+   "group": "comparators",
+   "cwd": "circuits/comparators/general_purpose_1v8",
+   "argv": [
+    "run_saturation.py",
+    "--pvt"
+   ],
+   "rc": 0,
+   "wall_s": 706
+  },
+  {
+   "group": "comparators",
+   "cwd": "circuits/comparators/general_purpose_3v3",
+   "argv": [
+    "run_saturation.py",
+    "--pvt"
+   ],
+   "rc": 0,
+   "wall_s": 697
+  },
+  {
+   "group": "comparators",
+   "cwd": "circuits/comparators/rail_to_rail_1v8",
+   "argv": [
+    "run_rr.py"
+   ],
+   "rc": 0,
+   "wall_s": 20
+  },
+  {
+   "group": "comparators",
+   "cwd": "circuits/comparators/rail_to_rail_3v3",
+   "argv": [
+    "run_rr.py"
+   ],
+   "rc": 0,
+   "wall_s": 19
+  },
+  {
+   "group": "comparators",
+   "cwd": "circuits/comparators/rail_to_rail_5v0",
+   "argv": [
+    "run_rr.py"
+   ],
+   "rc": 0,
+   "wall_s": 20
+  },
+  {
+   "group": "comparators",
+   "cwd": "circuits/comparators/rail_to_rail_1v8",
+   "argv": [
+    "run_saturation.py"
+   ],
+   "rc": 0,
+   "wall_s": 29
+  },
+  {
+   "group": "comparators",
+   "cwd": "circuits/comparators/rail_to_rail_3v3",
+   "argv": [
+    "run_saturation.py"
+   ],
+   "rc": 0,
+   "wall_s": 28
+  },
+  {
+   "group": "comparators",
+   "cwd": "circuits/comparators/rail_to_rail_5v0",
+   "argv": [
+    "run_saturation.py"
+   ],
+   "rc": 0,
+   "wall_s": 29
+  },
+  {
+   "group": "mirror",
+   "cwd": "circuits/current_mirror_char",
+   "argv": [
+    "run_phase0.py"
+   ],
+   "rc": 0,
+   "wall_s": 3
+  },
+  {
+   "group": "mirror",
+   "cwd": "circuits/current_mirror_char",
+   "argv": [
+    "run_dc.py"
+   ],
+   "rc": 0,
+   "wall_s": 58
+  },
+  {
+   "group": "mirror",
+   "cwd": "circuits/current_mirror_char",
+   "argv": [
+    "run_mc.py"
+   ],
+   "rc": 0,
+   "wall_s": 30
+  },
+  {
+   "group": "mirror",
+   "cwd": "circuits/current_mirror_char",
+   "argv": [
+    "run_sb_check.py"
+   ],
+   "rc": 0,
+   "wall_s": 0
+  },
+  {
+   "group": "mirror",
+   "cwd": "circuits/current_mirror_char",
+   "argv": [
+    "compute_metrics.py"
+   ],
+   "rc": 0,
+   "wall_s": 0
+  },
+  {
+   "group": "mirror",
+   "cwd": "circuits/current_mirror_char",
+   "argv": [
+    "make_plots.py"
+   ],
+   "rc": 0,
+   "wall_s": 2
+  },
+  {
+   "group": "delay_pulse",
+   "cwd": "circuits/delay_pulse_design",
+   "argv": [
+    "dp_char.py"
+   ],
+   "rc": 0,
+   "wall_s": 202
+  },
+  {
+   "group": "delay_pulse",
+   "cwd": "circuits/delay_pulse_design",
+   "argv": [
+    "dp_char_dly.py"
+   ],
+   "rc": 0,
+   "wall_s": 76
+  },
+  {
+   "group": "delay_pulse",
+   "cwd": "circuits/delay_pulse_design",
+   "argv": [
+    "char_report.py"
+   ],
+   "rc": 0,
+   "wall_s": 0
+  },
+  {
+   "group": "delay_pulse",
+   "cwd": "circuits/delay_pulse_design",
+   "argv": [
+    "verify.py"
+   ],
+   "rc": 0,
+   "wall_s": 30
+  },
+  {
+   "group": "ramp",
+   "cwd": "circuits/delay_cells_voltage_ramp",
+   "argv": [
+    "run_ramp.py"
+   ],
+   "rc": 0,
+   "wall_s": 5
+  },
+  {
+   "group": "async",
+   "cwd": "circuits/async_logic_design",
+   "argv": [
+    "async_char.py"
+   ],
+   "rc": 0,
+   "wall_s": 553
+  },
+  {
+   "group": "async",
+   "cwd": "circuits/async_logic_design",
+   "argv": [
+    "report.py"
+   ],
+   "rc": 0,
+   "wall_s": 0
+  },
+  {
+   "group": "async",
+   "cwd": "circuits/async_logic_design",
+   "argv": [
+    "summary.py"
+   ],
+   "rc": 0,
+   "wall_s": 0
+  },
+  {
+   "group": "tg",
+   "cwd": "circuits/transmission_gates",
+   "argv": [
+    "01_ron_vs_level.py"
+   ],
+   "rc": 0,
+   "wall_s": 1
+  },
+  {
+   "group": "tg",
+   "cwd": "circuits/transmission_gates",
+   "argv": [
+    "02_ratio.py"
+   ],
+   "rc": 0,
+   "wall_s": 1
+  },
+  {
+   "group": "tg",
+   "cwd": "circuits/transmission_gates",
+   "argv": [
+    "03_size_ladder.py"
+   ],
+   "rc": 0,
+   "wall_s": 1
+  },
+  {
+   "group": "tg",
+   "cwd": "circuits/transmission_gates",
+   "argv": [
+    "04_pvt.py"
+   ],
+   "rc": 0,
+   "wall_s": 6
+  },
+  {
+   "group": "tg",
+   "cwd": "circuits/transmission_gates",
+   "argv": [
+    "05_limits.py"
+   ],
+   "rc": 0,
+   "wall_s": 2
+  },
+  {
+   "group": "tg",
+   "cwd": "circuits/transmission_gates",
+   "argv": [
+    "gen_cells.py"
+   ],
+   "rc": 0,
+   "wall_s": 0
+  },
+  {
+   "group": "tg",
+   "cwd": "circuits/transmission_gates",
+   "argv": [
+    "06_verify.py"
+   ],
+   "rc": 0,
+   "wall_s": 95
+  },
+  {
+   "group": "tg",
+   "cwd": "circuits/transmission_gates",
+   "argv": [
+    "report.py"
+   ],
+   "rc": 0,
+   "wall_s": 0
+  },
+  {
+   "group": "lvlsh",
+   "cwd": "circuits/hv_charge_pump/hv_up_lvlsh",
+   "argv": [
+    "run_lvlsh.py"
+   ],
+   "rc": 0,
+   "wall_s": 2
+  },
+  {
+   "group": "refresh",
+   "cwd": "circuits",
+   "argv": [
+    "report_refresh.py"
+   ],
+   "rc": 0,
+   "wall_s": 0
+  }
+ ]
+}

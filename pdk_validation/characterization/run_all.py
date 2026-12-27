@@ -149,7 +149,7 @@ def main() -> int:
             print(f"  {k}: {v}")
 
     if args.no_score:
-        return 0
+        return 1 if failures else 0   # a crashed module must not pass silently
     print()
     import score
     return score.main()

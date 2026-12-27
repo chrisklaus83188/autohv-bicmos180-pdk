@@ -52,7 +52,7 @@ W is Wmin-clamped to the fab floor where the gm/Id-6 width falls below it (\*).
 | PMOS12V | 12.0V | 0.22 | 0.31 | 1uA: 8.0um / 1.935 / 5.62 / 3.94% | 10uA: 106.2um / 1.88 / 6.39 / 1.2% | 100uA: 844.6um / 1.917 / 5.79 / 0.39% |
 
 ### DNMOS20V (depletion) -- Vgs=0 self-biased current source
-Idss = **118.44 uA/um** at Vgs=0. Not a mirror-Vov device; size for self-biased duty:
+Idss = **118.439 uA/um** at Vgs=0. Not a mirror-Vov device; size for self-biased duty:
 
 | target I | W (Vgs=0) | sigma(dI/I) | note |
 |---|---|---|---|

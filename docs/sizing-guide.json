@@ -614,7 +614,7 @@
    "supply_V": 10.0,
    "L_policy": "process-min (depletion)",
    "convention": "Vgs=0 self-biased current source (Idss), not a mirror-Vov device",
-   "idss_per_um_uA": 118.44,
+   "idss_per_um_uA": 118.439,
    "fab_Wmin_um": 3.0,
    "selfbias_points": {
     "1e-06": {
