@@ -23,9 +23,13 @@
 *   case 14  fast everything                  40 group(s)
 *   case 15  SS with resistors lo             26 group(s)
 *   case 16  FF with resistors hi             26 group(s)
+*   case 17  MOS junction breakdown lo         8 group(s)
+*   case 18  MOS junction breakdown hi         8 group(s)
 *   case -1  per-group control: set c_<GROUP> to 0 (typ), 1 (fast/hi), 2 (slow/lo)
 * Presets 1-4 move the MOS groups only; passives and bipolars stay typical there.
 * The all-device sign-off corners are 13-16. Each variable sits at its own +-3 sigma.
+* 17/18 move only the BSIM3 drain/source breakdown (groups <DEV>_BV, D-2026-12-26-6):
+* breakdown has no lever on drive current, so no speed corner moves it.
 * ============================================================================
 .include "autohv_bicmos180_case_models.inc"
 

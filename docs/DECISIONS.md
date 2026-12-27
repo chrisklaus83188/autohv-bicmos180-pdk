@@ -9,6 +9,109 @@ Each entry: the decision, the evidence, and what it replaces. Newest first.
 
 ---
 
+## D-2026-12-26-6 — Junction breakdown: temperature coefficient, statistics and corners; gate-edge lowering studied, not adopted (Chris)
+
+Chris asked for everything D-2026-12-26-5 listed as not modelled: BV temperature
+dependence, BV statistics and corners, and gate-edge (gated-diode) lowering on the
+thin-oxide devices.
+
+**1. Temperature coefficient.** BV(T) = BV27 · (1 + TCBV · (T − 27 °C)).
+- TCBV is computed by `gen_wrappers.py` per card from the Okuto–Crowell (1975) Si
+  ionisation coefficients and their temperature terms (a, b, c, d for electrons and holes;
+  the COMSOL/Sentaurus default set).
+- The plane-junction ionisation integral is solved at the card's `nsub` at −40, 27 and
+  150 °C; TCBV is the secant normalised to 27 °C. Only the ratio is taken: the 27 °C BV is
+  still the Sze/Sze–Gibbons value.
+- It is linear to 0.06 % over −40…150 °C.
+- **Cross-check:** this PDK's DZ_12V Zener measures +7.12 mV/°C, i.e. 5.9e-4/K.
+
+| Card | TCBV (1/K) | BV −40 °C | BV 27 °C | BV 150 °C |
+|---|---|---|---|---|
+| NMOS1V8 | 5.52e-4 | 7.74 | 8.02 | 8.54 |
+| PMOS1V8 | 5.40e-4 | | 7.90 | |
+| NMOS3V3 | 5.93e-4 | | 10.16 | |
+| PMOS3V3 | 5.75e-4 | | 9.80 | |
+| NMOS5V0 | 6.36e-4 | 12.91 | 13.48 | 14.51 |
+| PMOS5V0 | 6.20e-4 | 12.53 | 13.07 | 14.04 |
+| NMOS12V | 6.73e-4 | | 19.30 | |
+| PMOS12V | 6.53e-4 | | 17.88 | |
+
+BV values in V are ngspice measurements at 1 µA, gate, source and bulk grounded, W/L = 10/1 µm.
+- The factor sits inside the B-source expression. ngspice evaluates `temper` in a
+  `.param` only once at setup; in a B source it evaluates it at each temperature.
+
+**2. Statistics.** JBV = BV27 · exp(σ · Z_BV_<dev>), with σ = 0.0167 (5 % at 3σ).
+- This is the same lognormal form, sigma and basis as every other BV in this PDK
+  (`_BV_template`, ruling AD1).
+- The 8 BSIM3 devices join `_BV_template` with a new `wrapper_JBV` target. There is one
+  process variable per device, because the well doping that sets BV is lot-level.
+- Monte Carlo draws it through `ZP_BV_<dev>`. No driver change was needed:
+  `deckkit.pdk_variables` reads it from the wrapper body.
+- Verified: ±3σ moves NMOS5V0 BV to 14.17 / 12.82 V (×1.051 / ×0.951).
+- **Cross-check against the reference PDK** (details in the gitignored
+  `LOCAL_bv_reference_crosscheck.md`):
+  - Is its core-junction BV sigma tighter than 1.67 %? Yes.
+  - Does it carry BV statistics with ±3σ corners? Yes.
+  - Does it carry a BV tempco on its MOS junctions? No.
+  This PDK keeps its single, wider BV tolerance class.
+
+**3. Corners.**
+- Breakdown has no lever on the Id benches. BV_<mos> measures |g| < 1e-5 there and is
+  pruned from the speed direction, so FF/SS/FS/SF do not move it.
+- Each MOS group is now also measured on a current-driven BVdss bench (1 µA; gate,
+  source and bulk grounded), like the Zeners.
+- `build_corners.py` turns those benches into 8 new groups `<DEV>_BV`:
+  - kind `mos_bv`, manual knob `c_<DEV>_BV`;
+  - **case 17 "MOS junction breakdown lo"** and **case 18 "… hi"**, each at ±3σ on the
+    8 BV_<mos>.
+- **Noise floor:** the knee solve has noise of about 1e-5 per sigma. DW_ACT_LV and
+  TOX_50 measured −1.0e-5 and +2.0e-5 on it, though JBV reads neither. The breakdown
+  bench therefore uses a 1e-4 no-lever floor; BV_<mos> itself measures 0.0167.
+- **Refresh:** the directions were regenerated for all 40 groups. The committed file
+  predated the sizing-guide regeneration in b90a4cc, so the BJT benches moved by up to
+  0.05 in z, VDMOS and resistors by ≤ 1.4e-4. No sign flipped, so presets 0–16 are
+  unchanged.
+
+**4. Gate-edge lowering: studied, not adopted.** See `pdk_validation/gated_diode/`.
+- **Method:** a 2D gated-diode Poisson solve (NMOS5V0 card), with breakdown where the
+  Okuto–Crowell ionisation integral along field lines reaches 1.
+- **Validation:** with the gate removed it reproduces the exact cylindrical junction to
+  0.6 % (17.47 vs 17.57 V).
+- **Grove's thin-oxide slope holds:** with the gate, BV − V_G is constant (slope 1.00
+  from V_G = 0 to 2 V).
+- **The level depends entirely on the drain profile:**
+
+  | Drain | BV at V_G = 0 |
+  |---|---|
+  | Abrupt 1e20 | 3.70 V |
+  | Gaussian-diffused | 6.33 V |
+
+  Both are below NMOS5V0's rated 7.0 V absolute maximum. The silicon fields there
+  (1.5–2.9 MV/cm, in a few-nm layer) are gate-induced drain leakage territory, where a
+  local avalanche model overstates the current.
+- **Why not adopted:**
+  - A real 5 V device survives 7 V because of a lightly doped drain, which no card
+    describes.
+  - Does the reference PDK model gate-edge lowering on its core MOS? No.
+  - Adopting it would need a declared, reference-class BVdss per device, which only Chris
+    can supply.
+- **Side finding:** the exact cylinder-to-plane ratio for this card is 0.589. The
+  Sze–Gibbons closed form the generator uses gives 0.487, so the shipped junction BVs are
+  about 17 % conservative (16.3 V exact against 13.49 V). Left unchanged, pending a ruling.
+
+**Level shifter** (design unchanged). The latch low side follows the PMOS5V0 breakdown:
+
+| | −40 °C | 27 °C | 150 °C |
+|---|---|---|---|
+| Latch low side | BOOT − 12.35 V | BOOT − 12.84 V | BOOT − 13.95 V |
+| Leg nodes | 12.74 V | 13.27 V | 14.47 V |
+
+- **Cold is now the least margin:** 0.35 V above the 12 V bootstrap. That is the real
+  avalanche direction; with no tempco, hot had looked worst.
+- 27 °C is identical to c89a036.
+- At 150 °C the DC "set" still settles in the reset state (1.07 mA from BOOT, unchanged
+  by this decision); the 150 °C transient sets and resets.
+
 ## D-2026-12-26-5 — BSIM3 MOS drain/source junction avalanche breakdown, from each card's doping (Chris)
 
 **Decision.** All 8 BSIM3 wrappers gain drain-bulk and source-bulk avalanche breakdown.
@@ -64,7 +167,8 @@ x = (V_rev − BV)/V_T.
   - −40 °C and 150 °C both simulate. At 150 °C the DC "set" stays in the reset state with
     1.1 mA from BOOT, while the 150 °C transient sets and resets normally.
 
-**Not modelled.**
+**Not modelled** (as of this decision; D-2026-12-26-6 adds the tempco, statistics and
+corners, and studies the gate-edge lowering without adopting it).
 - **No BV temperature coefficient:** avalanche BV rises with temperature, so hot results
   with ~1 V of margin (the level shifter's latch) are pessimistic.
 - **No statistics or corners on BV.**

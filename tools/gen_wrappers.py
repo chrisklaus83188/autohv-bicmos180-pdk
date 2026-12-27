@@ -164,7 +164,7 @@ def mos_wrapper(dev: str, w_def: str, l_def: str, lm: dict, gv: dict) -> list[st
         "M0 d gi s b %s_INT W={WF} L={LEFF} m={NF*M} delvto={DVTH_MM} mulu0={1+DBETA_MM}"
         " AD={ADF} AS={ADF} PD={PDF} PS={PDF}" % dev,
         "RGATE g gi {RG}",
-    ] + junction_breakdown_lines(dev) + [
+    ] + junction_breakdown_lines(dev, gv) + [
         ".ends %s" % dev,
     ]
 
@@ -216,7 +216,50 @@ def junction_rsc(dev: str) -> float:
     return w_cm * w_cm / (2 * 1.04e-12 * 1e7 * area_cm2)
 
 
-def junction_breakdown_lines(dev: str) -> list[str]:
+# Okuto & Crowell (1975) impact-ionisation coefficients for Si, with their temperature
+# terms (the COMSOL / Sentaurus default set): (a [1/V], b [V/cm], c [1/K], d [1/K]),
+#   alpha(E, T) = a*(1 + c*(T-300)) * E * exp(-[b*(1 + d*(T-300)) / E]^2)
+OKUTO_CROWELL = {"n": (0.426, 4.81e5, 3.05e-4, 6.86e-4),
+                 "p": (0.243, 6.53e5, 5.35e-4, 5.67e-4)}
+Q_E, EPS_SI = 1.602e-19, 1.04e-12
+
+
+def _oc_alpha(carrier: str, e: float, t: float) -> float:
+    a, b, c, d = OKUTO_CROWELL[carrier]
+    return a * (1 + c * (t - 300)) * e * math.exp(-(b * (1 + d * (t - 300)) / e) ** 2)
+
+
+def _oc_plane_bv(n: float, t: float, pts: int = 400) -> float:
+    """Plane one-sided abrupt junction BV (V) at doping n and temperature t (K): the
+    voltage at which the hole-initiated ionisation integral reaches 1 (Sze)."""
+    def integral(v):
+        w = math.sqrt(2 * EPS_SI * v / (Q_E * n))
+        em, dx = 2 * v / w, w / pts
+        acc, total = 0.0, 0.0
+        for i in range(pts):
+            e = max(em * (1 - (i + 0.5) / pts), 1.0)
+            ap, an = _oc_alpha("p", e, t), _oc_alpha("n", e, t)
+            total += ap * math.exp(-acc) * dx
+            acc += (ap - an) * dx
+        return total
+    lo, hi = 1.0, 2000.0
+    for _ in range(50):
+        mid = math.sqrt(lo * hi)
+        lo, hi = (mid, hi) if integral(mid) < 1 else (lo, mid)
+    return math.sqrt(lo * hi)
+
+
+def junction_tcbv(dev: str) -> float:
+    """Relative BV temperature coefficient (1/K) of this card's junction, from the
+    Okuto-Crowell ionisation integral at the card's nsub: the secant from -40 to 150 C,
+    normalised to 27 C. Avalanche BV rises with T because the phonon-limited mean free
+    path shortens. Only the RATIO is taken from the integral; the 27 C BV stays Sze's."""
+    n = card_value(dev, "nsub")
+    b_cold, b_27, b_hot = (_oc_plane_bv(n, t) for t in (233.15, 300.15, 423.15))
+    return (b_hot - b_cold) / (b_27 * 190.0)
+
+
+def junction_breakdown_lines(dev: str, gv: dict) -> list[str]:
     """Avalanche breakdown of the drain and source junctions. BSIM3 (level 49) models
     junction capacitance and leakage but no breakdown, so a drain pushed far past its
     rating conducted nothing.
@@ -228,23 +271,36 @@ def junction_breakdown_lines(dev: str) -> list[str]:
     exponentially negligible below BV (~e^-38 at 1 V below), a knee at BV, and the avalanche
     space-charge resistance R above it. R = rsc / (perimeter in um): breakdown sits on the
     cylindrical junction edge, so it scales with the field-oxide perimeter PDF * NF * M.
-    Forward conduction, leakage and capacitance stay with the BSIM3 junction. No
-    temperature coefficient on BV (D-2026-12-26-5)."""
+    Forward conduction, leakage and capacitance stay with the BSIM3 junction.
+
+    TEMPERATURE (D-2026-12-26-6): BV(T) = JBV*(1 + TCBV*(T - 27)), TCBV from the
+    Okuto-Crowell ionisation integral at this card's doping (junction_tcbv). The factor
+    sits in the B expression, not in a .param, because ngspice evaluates `temper` in a
+    .param once at setup but in a B source at every temperature.
+
+    STATISTICS (D-2026-12-26-6): JBV = BV27*exp(sigma*Z_BV_<dev>), the same lognormal
+    form and sigma as every other BV in this PDK (_BV_template, ruling AD1). One process
+    variable per device: the well doping that sets BV is a lot-level quantity. MC draws
+    it through ZP_BV_<dev>; presets 17/18 set it to -/+3 sigma."""
     bv = junction_bv(dev)
     rsc = junction_rsc(dev)
+    tc = junction_tcbv(dev)
+    sigma = gv["_BV_template"]["sigma"]
     vt = "(8.617e-5*(temper+273.15))"
+    bvt = "(JBV*(1+%.4g*(temper-27)))" % tc
     pairs = (("d", "b"), ("s", "b")) if dev.startswith("N") else (("b", "d"), ("b", "s"))
 
     def br(name, hi, lo):
-        x = "((V(%s,%s)-JBV)/%s)" % (hi, lo, vt)
+        x = "((V(%s,%s)-%s)/%s)" % (hi, lo, bvt, vt)
         return ("%s %s %s I={%s*JPER/%.4g*(max(%s,0)+ln(1+exp(-abs(%s))))}"
                 % (name, hi, lo, vt, rsc, x, x))
 
     return [
         "* Junction avalanche breakdown, BV from this card's nsub/xj (Sze; Sze-Gibbons",
-        "* cylindrical edge at r_j = xj): %.2f V; space-charge R %.3g ohm*um of" % (bv, rsc),
-        "* perimeter. BSIM3 models none (D-2026-12-26-5).",
-        ".param JBV=%.4g" % bv,
+        "* cylindrical edge at r_j = xj): %.2f V at 27 C; space-charge R %.3g ohm*um of" % (bv, rsc),
+        "* perimeter. BSIM3 models none (D-2026-12-26-5). Tempco %+.3g /K from the" % tc,
+        "* Okuto-Crowell ionisation integral; lognormal %.3g sigma (D-2026-12-26-6)." % sigma,
+        ".param JBV={%.4g*exp(%s*Z_BV_%s)}" % (bv, fmt(sigma), dev),
         ".param JPER={PDF*NF*M/1u}",
         br("BJBD", *pairs[0]),
         br("BJBS", *pairs[1]),

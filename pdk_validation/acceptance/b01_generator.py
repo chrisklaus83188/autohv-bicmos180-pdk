@@ -3,7 +3,7 @@
 
   a. every --check gate is green: inc_parse unit tests, gen_models, gen_wrappers,
      build_corners, expected_terms, stat_model_inventory, calibrate_oxide_vth.
-  b. every preset (case 0-16) and every per-group state (case=-1, c_<GROUP> = 1 fast/hi and
+  b. every preset (case 0..N-1 from corners.json) and every per-group state (case=-1, c_<GROUP> = 1 fast/hi and
      2 slow/lo, for all 40 groups) resolves EVERY Z_<VAR> in ngspice to exactly the
      z-vector models/corners.json stores for it (absent = 0). Read back through one
      B-source per variable, so it is ngspice's own evaluation of the case/c_ ternaries,
@@ -78,7 +78,8 @@ def run() -> list[Check]:
     cj = json.loads((ROOT / "models" / "corners.json").read_text(encoding="utf-8"))
     names = z_vars()
     runs, want, label = [], [], []
-    for c in range(17):
+    npre = len(cj["presets"])
+    for c in range(npre):
         runs.append({"case": c})
         want.append(cj["presets"].get(str(c), {}).get("z", {}) if c else {})
         label.append("case %d" % c)
@@ -97,7 +98,7 @@ def run() -> list[Check]:
             if e > worst:
                 worst, where = e, "%s %s" % (lab, v)
     rows.append(Check("B1", "every Z_<VAR> (%d) resolved by ngspice = corners.json z, "
-                      "17 presets + %d group states" % (len(names), len(runs) - 17),
+                      "%d presets + %d group states" % (len(names), npre, len(runs) - npre),
                       "worst %.1e%s" % (worst, " at " + where if where else ""),
                       "exact (<= 1e-12); no unknown variable",
                       worst <= 1e-12 and not unknown))

@@ -1,5 +1,38 @@
 ## [unreleased] -- corners set shared variables; process MC through the driver; every declared term reaches its card
 
+### 2026-12-26 -- Junction breakdown tempco, statistics, corners; gate-edge lowering studied (D-2026-12-26-6, Chris)
+
+- **Tempco:** BV(T) = BV27·(1 + TCBV·(T − 27)), with TCBV computed per card from the
+  Okuto–Crowell ionisation integral at the card's `nsub`: +5.4e-4 to +6.7e-4 /K.
+  - NMOS5V0 measures 12.91 / 13.48 / 14.51 V at −40 / 27 / 150 °C.
+  - It sits in the B expression, so it tracks the run temperature.
+- **Statistics:** JBV = BV27·exp(0.0167·Z_BV_<dev>), the PDK's existing BV class. The 8
+  BSIM3 devices join `_BV_template`, and MC draws `ZP_BV_<dev>` automatically.
+- **Corners:**
+  - A current-driven BVdss bench was added to each MOS direction (`bv_share`, 1e-4
+    no-lever floor).
+  - 8 new groups `<DEV>_BV` with knobs `c_<DEV>_BV`.
+  - **case 17/18 = MOS junction breakdown lo/hi.**
+  - Presets 0–16 are unchanged. The directions were regenerated for all 40 groups, which
+    also refreshed stale BJT/VDMOS z (no sign flips).
+- **Gate-edge (gated-diode) lowering: not adopted.**
+  - A validated 2D Poisson + ionisation study (`pdk_validation/gated_diode/`) shows
+    Grove's slope of 1.
+  - But the level is set by the LDD profile no card carries: 3.7 V abrupt vs 6.3 V graded
+    for NMOS5V0, both below its 7 V absolute maximum.
+  - It also found the Sze–Gibbons BVs about 17 % conservative against an exact cylinder.
+    Left unchanged, pending a ruling.
+- **Level shifter** (design unchanged): the latch low side is BOOT − 12.35 / 12.84 /
+  13.95 V at −40 / 27 / 150 °C. Cold is now the least margin, 0.35 V above the 12 V
+  bootstrap.
+- **Gates:** generators/corners/inventory `--check`, preflight, liveness, naming,
+  plausibility; passives 9/9, transients 13/13, smoke 800/800, corners 76/76.
+  - Acceptance: 133 gated, 0 FAIL. B1 resolves 144 Z over 19 presets + 96 group states,
+    exactly.
+  - Characterization, delay/pulse verify, ramp and the 27 °C level-shifter report are
+    identical to c89a036.
+  - report_refresh `--check` passes (21 fences).
+
 ### 2026-12-26 -- BSIM3 MOS junction avalanche breakdown (D-2026-12-26-5, Chris)
 
 - **PDK: drain/source junction breakdown on all 8 BSIM3 wrappers.**

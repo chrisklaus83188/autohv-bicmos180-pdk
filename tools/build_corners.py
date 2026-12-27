@@ -45,6 +45,10 @@ RES = ["RPOLY_HI", "RPOLY_LO", "RNWELL", "RNPLUS", "RPPLUS"]
 CAP = ["CMIM_STD", "CMIM_HI", "CMOM", "CFRINGE"]
 BJT = ["NPN_LV", "PNP_LAT", "NPN_HV", "PNP_HV"]
 DIO = ["DIO_PN", "DIO_FAST", "DIO_SCH", "DZ_5V6", "DZ_12V", "DZ_24V"]
+# Drain/source junction breakdown of the BSIM3 devices (D-2026-12-26-6): its own groups,
+# built from each MOS group's bv_share (a current-driven BVdss bench), because breakdown
+# has no lever on the Id benches that set the speed corners. "lo" = LOWER breakdown.
+MOS_BV = [g + "_BV" for g in LV_MOS]
 
 # case -> (label, {group: +1 fast/hi | -1 slow/lo})
 def _all(groups, sign):
@@ -75,6 +79,8 @@ PRESETS: dict[int, tuple[str, dict[str, int]]] = {
                              **_all(CAP, +1), **_all(BJT, +1), **_all(DIO, +1)}),
     15: ("SS with resistors lo", {**_all(LV_MOS, -1), **_all(VDMOS, -1), **_all(RES, -1)}),
     16: ("FF with resistors hi", {**_all(LV_MOS, +1), **_all(VDMOS, +1), **_all(RES, +1)}),
+    17: ("MOS junction breakdown lo", _all(MOS_BV, -1)),
+    18: ("MOS junction breakdown hi", _all(MOS_BV, +1)),
 }
 
 
@@ -105,6 +111,13 @@ def z_corner_of(rec: dict) -> dict[str, float]:
 def build() -> dict:
     model = json.loads(MODEL.read_text(encoding="utf-8"))
     dirs = json.loads(DIRECTIONS.read_text(encoding="utf-8"))["groups"]
+    # Each BSIM3 group's breakdown bench becomes a group of its own, <dev>_BV.
+    for g in LV_MOS:
+        bv = (dirs.get(g) or {}).get("bv_share")
+        if bv:
+            dirs[g + "_BV"] = {"kind": "mos_bv", "g_classic": bv["g_classic"],
+                               "z_fast": bv["z_fast"], "excluded": bv["excluded"],
+                               "bench": bv["bench"]}
 
     presets = {}
     for case, (label, selection) in PRESETS.items():

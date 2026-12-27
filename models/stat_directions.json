@@ -50,6 +50,7 @@
     "U0_NMOS1V8": 0.026309291802973256
    },
    "excluded": {
+    "BV_NMOS1V8": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)",
     "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)",
     "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)"
    },
@@ -61,7 +62,33 @@
     "VTH_NMOS1V8": -1.1332389722314407,
     "U0_NMOS1V8": 1.4955349236034716
    },
-   "mahalanobis": 3.0
+   "mahalanobis": 3.0,
+   "bv_share": {
+    "bench": {
+     "I_A": 1e-06,
+     "W_um": 1.3,
+     "L_um": 1.0,
+     "bias": "gate, source, bulk grounded (BVdss)"
+    },
+    "metric_V": 8.079598595416,
+    "g_classic": {
+     "BV_NMOS1V8": 0.016645018817809776
+    },
+    "excluded": {
+     "DL_POLY": "no lever on this metric (measured |g| = 1.8e-11 per sigma, floor 0.0001)",
+     "DW_ACT_LV": "no lever on this metric (measured |g| = 1.2e-05 per sigma, floor 0.0001)",
+     "JS_MOS": "no lever on this metric (measured |g| = 9.3e-13 per sigma, floor 0.0001)",
+     "RDSW_NMOS1V8": "no lever on this metric (measured |g| = 1.3e-11 per sigma, floor 0.0001)",
+     "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+     "TOX_18": "no lever on this metric (measured |g| = 9.6e-10 per sigma, floor 0.0001)",
+     "VTH_NMOS1V8": "no lever on this metric (measured |g| = 1.6e-09 per sigma, floor 0.0001)",
+     "U0_NMOS1V8": "no lever on this metric (measured |g| = 1.8e-10 per sigma, floor 0.0001)"
+    },
+    "z_fast": {
+     "BV_NMOS1V8": 3.0
+    },
+    "metric_3sigma_swing": 0.04993505645342933
+   }
   },
   "PMOS1V8": {
    "u0_sigma_1s": 0.026667,
@@ -108,6 +135,7 @@
     "U0_PMOS1V8": 0.026745245195636258
    },
    "excluded": {
+    "BV_PMOS1V8": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)",
     "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)",
     "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)"
    },
@@ -119,7 +147,33 @@
     "VTH_PMOS1V8": 1.2852781011396186,
     "U0_PMOS1V8": 1.595174793100217
    },
-   "mahalanobis": 3.0
+   "mahalanobis": 3.0,
+   "bv_share": {
+    "bench": {
+     "I_A": 1e-06,
+     "W_um": 3.7,
+     "L_um": 1.0,
+     "bias": "gate, source, bulk grounded (BVdss)"
+    },
+    "metric_V": 7.89629645122,
+    "g_classic": {
+     "BV_PMOS1V8": 0.016720522541800342
+    },
+    "excluded": {
+     "DL_POLY": "no lever on this metric (measured |g| = 3.8e-12 per sigma, floor 0.0001)",
+     "DW_ACT_LV": "no lever on this metric (measured |g| = 4.4e-06 per sigma, floor 0.0001)",
+     "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+     "RDSW_PMOS1V8": "no lever on this metric (measured |g| = 3.2e-12 per sigma, floor 0.0001)",
+     "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+     "TOX_18": "no lever on this metric (measured |g| = 6.9e-06 per sigma, floor 0.0001)",
+     "VTH_PMOS1V8": "no lever on this metric (measured |g| = 3.9e-09 per sigma, floor 0.0001)",
+     "U0_PMOS1V8": "no lever on this metric (measured |g| = 4.9e-11 per sigma, floor 0.0001)"
+    },
+    "z_fast": {
+     "BV_PMOS1V8": 3.0
+    },
+    "metric_3sigma_swing": 0.05016156762540103
+   }
   },
   "NMOS3V3": {
    "u0_sigma_1s": 0.026667,
@@ -166,6 +220,7 @@
     "U0_NMOS3V3": 0.02654826378870112
    },
    "excluded": {
+    "BV_NMOS3V3": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)",
     "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)",
     "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)"
    },
@@ -177,7 +232,33 @@
     "VTH_NMOS3V3": -1.0221395259116421,
     "U0_NMOS3V3": 2.1359632525679837
    },
-   "mahalanobis": 3.0
+   "mahalanobis": 3.0,
+   "bv_share": {
+    "bench": {
+     "I_A": 1e-06,
+     "W_um": 2.2,
+     "L_um": 1.0,
+     "bias": "gate, source, bulk grounded (BVdss)"
+    },
+    "metric_V": 10.15548367889,
+    "g_classic": {
+     "BV_NMOS3V3": 0.016658091139347242
+    },
+    "excluded": {
+     "DL_POLY": "no lever on this metric (measured |g| = 1.5e-12 per sigma, floor 0.0001)",
+     "DW_ACT_LV": "no lever on this metric (measured |g| = 6.9e-06 per sigma, floor 0.0001)",
+     "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+     "RDSW_NMOS3V3": "no lever on this metric (measured |g| = 4.9e-13 per sigma, floor 0.0001)",
+     "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+     "TOX_33": "no lever on this metric (measured |g| = 5.7e-11 per sigma, floor 0.0001)",
+     "VTH_NMOS3V3": "no lever on this metric (measured |g| = 6.5e-11 per sigma, floor 0.0001)",
+     "U0_NMOS3V3": "no lever on this metric (measured |g| = 9.4e-12 per sigma, floor 0.0001)"
+    },
+    "z_fast": {
+     "BV_NMOS3V3": 3.0
+    },
+    "metric_3sigma_swing": 0.049974273418041726
+   }
   },
   "PMOS3V3": {
    "u0_sigma_1s": 0.026667,
@@ -224,6 +305,7 @@
     "U0_PMOS3V3": 0.027098873077018304
    },
    "excluded": {
+    "BV_PMOS3V3": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)",
     "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)",
     "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)"
    },
@@ -235,7 +317,33 @@
     "VTH_PMOS3V3": 1.121017784504388,
     "U0_PMOS3V3": 2.244276176685454
    },
-   "mahalanobis": 3.0
+   "mahalanobis": 3.0,
+   "bv_share": {
+    "bench": {
+     "I_A": 1e-06,
+     "W_um": 6.1,
+     "L_um": 1.0,
+     "bias": "gate, source, bulk grounded (BVdss)"
+    },
+    "metric_V": 9.79696395994,
+    "g_classic": {
+     "BV_PMOS3V3": 0.016729040653843397
+    },
+    "excluded": {
+     "DL_POLY": "no lever on this metric (measured |g| = 1.5e-12 per sigma, floor 0.0001)",
+     "DW_ACT_LV": "no lever on this metric (measured |g| = 2.2e-06 per sigma, floor 0.0001)",
+     "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+     "RDSW_PMOS3V3": "no lever on this metric (measured |g| = 5.1e-13 per sigma, floor 0.0001)",
+     "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+     "TOX_33": "no lever on this metric (measured |g| = 2.2e-11 per sigma, floor 0.0001)",
+     "VTH_PMOS3V3": "no lever on this metric (measured |g| = 1.7e-11 per sigma, floor 0.0001)",
+     "U0_PMOS3V3": "no lever on this metric (measured |g| = 7.7e-12 per sigma, floor 0.0001)"
+    },
+    "z_fast": {
+     "BV_PMOS3V3": 3.0
+    },
+    "metric_3sigma_swing": 0.05018712196153019
+   }
   },
   "NMOS5V0": {
    "u0_sigma_1s": 0.026667,
@@ -282,6 +390,7 @@
     "U0_NMOS5V0": 0.027060392298577263
    },
    "excluded": {
+    "BV_NMOS5V0": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)",
     "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)",
     "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)"
    },
@@ -293,7 +402,33 @@
     "VTH_NMOS5V0": -0.9427465498122461,
     "U0_NMOS5V0": 2.3488765897367565
    },
-   "mahalanobis": 3.0
+   "mahalanobis": 3.0,
+   "bv_share": {
+    "bench": {
+     "I_A": 1e-06,
+     "W_um": 4.7,
+     "L_um": 1.0,
+     "bias": "gate, source, bulk grounded (BVdss)"
+    },
+    "metric_V": 13.50243019243,
+    "g_classic": {
+     "BV_NMOS5V0": 0.01667914562138506
+    },
+    "excluded": {
+     "DL_POLY": "no lever on this metric (measured |g| = 1.6e-09 per sigma, floor 0.0001)",
+     "DW_ACT_LV": "no lever on this metric (measured |g| = 2.4e-06 per sigma, floor 0.0001)",
+     "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+     "RDSW_NMOS5V0": "no lever on this metric (measured |g| = 5.6e-10 per sigma, floor 0.0001)",
+     "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+     "TOX_50": "no lever on this metric (measured |g| = 1.8e-05 per sigma, floor 0.0001)",
+     "VTH_NMOS5V0": "no lever on this metric (measured |g| = 5e-06 per sigma, floor 0.0001)",
+     "U0_NMOS5V0": "no lever on this metric (measured |g| = 2.4e-08 per sigma, floor 0.0001)"
+    },
+    "z_fast": {
+     "BV_NMOS5V0": 3.0
+    },
+    "metric_3sigma_swing": 0.05003743686415518
+   }
   },
   "PMOS5V0": {
    "u0_sigma_1s": 0.026667,
@@ -340,6 +475,7 @@
     "U0_PMOS5V0": 0.027530107969358397
    },
    "excluded": {
+    "BV_PMOS5V0": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)",
     "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)",
     "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)"
    },
@@ -351,7 +487,33 @@
     "VTH_PMOS5V0": 1.0109755754424081,
     "U0_PMOS5V0": 2.441449364208883
    },
-   "mahalanobis": 3.0
+   "mahalanobis": 3.0,
+   "bv_share": {
+    "bench": {
+     "I_A": 1e-06,
+     "W_um": 13.4,
+     "L_um": 1.0,
+     "bias": "gate, source, bulk grounded (BVdss)"
+    },
+    "metric_V": 13.0607265455,
+    "g_classic": {
+     "BV_PMOS5V0": 0.01673743161157759
+    },
+    "excluded": {
+     "DL_POLY": "no lever on this metric (measured |g| = 7.7e-12 per sigma, floor 0.0001)",
+     "DW_ACT_LV": "no lever on this metric (measured |g| = 6.7e-07 per sigma, floor 0.0001)",
+     "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+     "RDSW_PMOS5V0": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+     "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+     "TOX_50": "no lever on this metric (measured |g| = 8.8e-11 per sigma, floor 0.0001)",
+     "VTH_PMOS5V0": "no lever on this metric (measured |g| = 3.8e-11 per sigma, floor 0.0001)",
+     "U0_PMOS5V0": "no lever on this metric (measured |g| = 3.8e-11 per sigma, floor 0.0001)"
+    },
+    "z_fast": {
+     "BV_PMOS5V0": 3.0
+    },
+    "metric_3sigma_swing": 0.050212294834732774
+   }
   },
   "NMOS12V": {
    "u0_sigma_1s": 0.026667,
@@ -398,6 +560,7 @@
     "U0_NMOS12V": 0.029826241275650922
    },
    "excluded": {
+    "BV_NMOS12V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)",
     "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)",
     "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)"
    },
@@ -409,7 +572,33 @@
     "VTH_NMOS12V": -0.9341391218501068,
     "U0_NMOS12V": 2.345499650533293
    },
-   "mahalanobis": 3.0
+   "mahalanobis": 3.0,
+   "bv_share": {
+    "bench": {
+     "I_A": 1e-06,
+     "W_um": 22.4,
+     "L_um": 1.0,
+     "bias": "gate, source, bulk grounded (BVdss)"
+    },
+    "metric_V": 19.2957449151,
+    "g_classic": {
+     "BV_NMOS12V": 0.016729647951418514
+    },
+    "excluded": {
+     "DL_POLY": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+     "DW_ACT_HV": "no lever on this metric (measured |g| = 3.4e-07 per sigma, floor 0.0001)",
+     "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+     "RDSW_NMOS12V": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+     "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+     "TOX_12": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+     "VTH_NMOS12V": "no lever on this metric (measured |g| = 2.6e-13 per sigma, floor 0.0001)",
+     "U0_NMOS12V": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)"
+    },
+    "z_fast": {
+     "BV_NMOS12V": 3.0
+    },
+    "metric_3sigma_swing": 0.05018894385425554
+   }
   },
   "PMOS12V": {
    "u0_sigma_1s": 0.026667,
@@ -456,6 +645,7 @@
     "U0_PMOS12V": 0.029240015614313997
    },
    "excluded": {
+    "BV_PMOS12V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)",
     "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)",
     "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)"
    },
@@ -467,16 +657,42 @@
     "VTH_PMOS12V": 0.9855224019927689,
     "U0_PMOS12V": 2.4293354674290364
    },
-   "mahalanobis": 3.0
+   "mahalanobis": 3.0,
+   "bv_share": {
+    "bench": {
+     "I_A": 1e-06,
+     "W_um": 63.2,
+     "L_um": 1.0,
+     "bias": "gate, source, bulk grounded (BVdss)"
+    },
+    "metric_V": 17.8798812188,
+    "g_classic": {
+     "BV_PMOS12V": 0.016765494484175525
+    },
+    "excluded": {
+     "DL_POLY": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+     "DW_ACT_HV": "no lever on this metric (measured |g| = 9.9e-08 per sigma, floor 0.0001)",
+     "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+     "RDSW_PMOS12V": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+     "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+     "TOX_12": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+     "VTH_PMOS12V": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+     "U0_PMOS12V": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)"
+    },
+    "z_fast": {
+     "BV_PMOS12V": 3.0
+    },
+    "metric_3sigma_swing": 0.050296483452526575
+   }
   },
   "NDMOS20V": {
    "u0_sigma_1s": 0.026667,
    "u0_source": "declared (_U0_declared)",
-   "u0_slope_measured": 0.6927645624906553,
+   "u0_slope_measured": 0.6927656560572704,
    "dominant_variable": "U0_NDMOS20V",
    "u0_floor_3sigma": 0.03,
-   "predicted_3sigma_swing": 0.08449719570396577,
-   "metric_3sigma_swing": 0.08449719570396577,
+   "predicted_3sigma_swing": 0.08449732910426605,
+   "metric_3sigma_swing": 0.08449732910426605,
    "bench": {
     "W_um": 3.0,
     "supply_V": 10.0,
@@ -494,19 +710,19 @@
     "note": "W is clamped to the 3 um fab floor in the sizing guide; used as-is"
    },
    "kind": "vdmos",
-   "metric_classic": 0.00189765710487,
-   "metric_analog": 2.403835031974e-05,
+   "metric_classic": 0.001897654109369,
+   "metric_analog": 2.403685256963e-05,
    "g_classic": {
-    "RDSW_NDMOS20V": -0.01480324871211769,
-    "TOX_50": -0.013494187034083005,
-    "VTH_NDMOS20V": -0.006885151757828112,
-    "U0_NDMOS20V": 0.018565394761900222
+    "RDSW_NDMOS20V": -0.01480327208581489,
+    "TOX_50": -0.013494208336555236,
+    "VTH_NDMOS20V": -0.006885162626546482,
+    "U0_NDMOS20V": 0.01856542407127204
    },
    "g_analog": {
-    "RDSW_NDMOS20V": -0.0032908410668870403,
-    "TOX_50": -0.09030282744523088,
-    "VTH_NDMOS20V": -0.12671803367885381,
-    "U0_NDMOS20V": 0.02490823060366143
+    "RDSW_NDMOS20V": -0.0032910461366428834,
+    "TOX_50": -0.09030847112470486,
+    "VTH_NDMOS20V": -0.12672598403235558,
+    "U0_NDMOS20V": 0.024909782842350126
    },
    "excluded": {
     "DL_POLY": "VDMOS cards carry no channel-length parameter to bias",
@@ -514,21 +730,21 @@
     "BV_NDMOS20V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)"
    },
    "z_fast": {
-    "RDSW_NDMOS20V": -1.5767297044487152,
-    "TOX_50": -1.4372983895493592,
-    "VTH_NDMOS20V": -0.7333541107985515,
-    "U0_NDMOS20V": 1.9774449490903032
+    "RDSW_NDMOS20V": -1.5767297047689475,
+    "TOX_50": -1.4372983893861981,
+    "VTH_NDMOS20V": -0.7333541106660827,
+    "U0_NDMOS20V": 1.9774449490026837
    },
    "mahalanobis": 3.0
   },
   "PDMOS20V": {
    "u0_sigma_1s": 0.026667,
    "u0_source": "declared (_U0_declared)",
-   "u0_slope_measured": 0.9574243637701763,
+   "u0_slope_measured": 0.9574277484684313,
    "dominant_variable": "U0_PDMOS20V",
    "u0_floor_3sigma": 0.03,
-   "predicted_3sigma_swing": 0.0966834458863369,
-   "metric_3sigma_swing": 0.0966834458863369,
+   "predicted_3sigma_swing": 0.09668378771210906,
+   "metric_3sigma_swing": 0.09668378771210906,
    "bench": {
     "W_um": 4.7,
     "supply_V": 10.0,
@@ -545,19 +761,19 @@
     "source": "derived:docs/sizing-guide.json mos.<dev>.mirror_points['1e-05']"
    },
    "kind": "vdmos",
-   "metric_classic": 0.001327514227055,
-   "metric_analog": 1.034055523619e-05,
+   "metric_classic": 0.001327509534104,
+   "metric_analog": 1.033820876101e-05,
    "g_classic": {
-    "RDSW_PDMOS20V": -0.0018437379411957444,
-    "TOX_50": -0.01774622273589177,
-    "VTH_PDMOS20V": 0.007869695383480924,
-    "U0_PDMOS20V": 0.0256587642395516
+    "RDSW_PDMOS20V": -0.0018437444593821795,
+    "TOX_50": -0.017746285475617185,
+    "VTH_PDMOS20V": 0.00786972320501933,
+    "U0_PDMOS20V": 0.02565885495870157
    },
    "g_analog": {
-    "RDSW_PDMOS20V": -0.0002607322931140743,
-    "TOX_50": -0.10816403713948564,
-    "VTH_PDMOS20V": 0.15109202299026325,
-    "U0_PDMOS20V": 0.026521735136341817
+    "RDSW_PDMOS20V": -0.0002607914726908689,
+    "TOX_50": -0.10818868813222604,
+    "VTH_PDMOS20V": 0.15112663477741872,
+    "U0_PDMOS20V": 0.02652775552119646
    },
    "excluded": {
     "DL_POLY": "VDMOS cards carry no channel-length parameter to bias",
@@ -565,21 +781,21 @@
     "BV_PDMOS20V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)"
    },
    "z_fast": {
-    "RDSW_PDMOS20V": -0.171628569075512,
-    "TOX_50": -1.6519477885675635,
-    "VTH_PDMOS20V": 0.7325686191883803,
-    "U0_PDMOS20V": 2.388504836985737
+    "RDSW_PDMOS20V": -0.17162856904044682,
+    "TOX_50": -1.6519477883524325,
+    "VTH_PDMOS20V": 0.7325686190126708,
+    "U0_PDMOS20V": 2.3885048371909368
    },
    "mahalanobis": 3.0
   },
   "NDMOS40V": {
    "u0_sigma_1s": 0.026667,
    "u0_source": "declared (_U0_declared)",
-   "u0_slope_measured": 0.553583811825975,
+   "u0_slope_measured": 0.5535843720661848,
    "dominant_variable": "U0_NDMOS40V",
    "u0_floor_3sigma": 0.03,
-   "predicted_3sigma_swing": 0.089644894781485,
-   "metric_3sigma_swing": 0.089644894781485,
+   "predicted_3sigma_swing": 0.08964498552281876,
+   "metric_3sigma_swing": 0.08964498552281876,
    "bench": {
     "W_um": 3.0,
     "supply_V": 10.0,
@@ -597,19 +813,19 @@
     "note": "W is clamped to the 3 um fab floor in the sizing guide; used as-is"
    },
    "kind": "vdmos",
-   "metric_classic": 0.00147997743445,
-   "metric_analog": 2.349237173824e-05,
+   "metric_classic": 0.0014799759367,
+   "metric_analog": 2.349162286352e-05,
    "g_classic": {
-    "RDSW_NDMOS40V": -0.022048487796444416,
-    "TOX_50": -0.011754491899640396,
-    "VTH_NDMOS40V": -0.0069651216311936714,
-    "U0_NDMOS40V": 0.014835602227186051
+    "RDSW_NDMOS40V": -0.02204851011706266,
+    "TOX_50": -0.011754503795943005,
+    "VTH_NDMOS40V": -0.006965128680502364,
+    "U0_NDMOS40V": 0.014835617242610954
    },
    "g_analog": {
-    "RDSW_NDMOS40V": -0.006039460775966177,
-    "TOX_50": -0.08887260190011137,
-    "VTH_NDMOS40V": -0.12352030658786983,
-    "U0_NDMOS40V": 0.023444406042059995
+    "RDSW_NDMOS40V": -0.006039653329280803,
+    "TOX_50": -0.08887544352670318,
+    "VTH_NDMOS40V": -0.12352427062223015,
+    "U0_NDMOS40V": 0.023445153506230554
    },
    "excluded": {
     "DL_POLY": "VDMOS cards carry no channel-length parameter to bias",
@@ -617,21 +833,21 @@
     "BV_NDMOS40V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)"
    },
    "z_fast": {
-    "RDSW_NDMOS40V": -2.2135827216006083,
-    "TOX_50": -1.180105429925868,
-    "VTH_NDMOS40V": -0.6992712171010328,
-    "U0_NDMOS40V": 1.4894369653747574
+    "RDSW_NDMOS40V": -2.213582721847311,
+    "TOX_50": -1.1801054297293463,
+    "VTH_NDMOS40V": -0.6992712170003617,
+    "U0_NDMOS40V": 1.4894369652110824
    },
    "mahalanobis": 3.0
   },
   "PDMOS40V": {
    "u0_sigma_1s": 0.026667,
    "u0_source": "declared (_U0_declared)",
-   "u0_slope_measured": 0.8634198510720115,
+   "u0_slope_measured": 0.8634215330705963,
    "dominant_variable": "U0_PDMOS40V",
    "u0_floor_3sigma": 0.03,
-   "predicted_3sigma_swing": 0.09110586229358182,
-   "metric_3sigma_swing": 0.09110586229358182,
+   "predicted_3sigma_swing": 0.09110603978887549,
+   "metric_3sigma_swing": 0.09110603978887549,
    "bench": {
     "W_um": 4.7,
     "supply_V": 10.0,
@@ -648,19 +864,19 @@
     "source": "derived:docs/sizing-guide.json mos.<dev>.mirror_points['1e-05']"
    },
    "kind": "vdmos",
-   "metric_classic": 0.001204538181393,
-   "metric_analog": 1.022294219055e-05,
+   "metric_classic": 0.001204535834919,
+   "metric_analog": 1.022176895349e-05,
    "g_classic": {
-    "RDSW_PDMOS40V": -0.006577586730416307,
-    "TOX_50": -0.01668332257916516,
-    "VTH_PDMOS40V": 0.00807625983374427,
-    "U0_PDMOS40V": 0.023139344302743226
+    "RDSW_PDMOS40V": -0.006577599545609214,
+    "TOX_50": -0.016683355081024587,
+    "VTH_PDMOS40V": 0.008076275566714308,
+    "U0_PDMOS40V": 0.02313938938469562
    },
    "g_analog": {
-    "RDSW_PDMOS40V": -0.0010172748278520771,
-    "TOX_50": -0.11007885824539265,
-    "VTH_PDMOS40V": 0.1525436300174503,
-    "U0_PDMOS40V": 0.026121383965470812
+    "RDSW_PDMOS40V": -0.0010173915918025855,
+    "TOX_50": -0.11009154716645764,
+    "VTH_PDMOS40V": 0.15256130464534756,
+    "U0_PDMOS40V": 0.026124382494302267
    },
    "excluded": {
     "DL_POLY": "VDMOS cards carry no channel-length parameter to bias",
@@ -668,21 +884,21 @@
     "BV_PDMOS40V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)"
    },
    "z_fast": {
-    "RDSW_PDMOS40V": -0.6497746586601062,
-    "TOX_50": -1.6480816868692776,
-    "VTH_PDMOS40V": 0.7978228477710045,
-    "U0_PDMOS40V": 2.285847403031056
+    "RDSW_PDMOS40V": -0.6497746587127076,
+    "TOX_50": -1.6480816867594257,
+    "VTH_PDMOS40V": 0.7978228476275419,
+    "U0_PDMOS40V": 2.2858474031453784
    },
    "mahalanobis": 3.0
   },
   "NDMOS60V": {
    "u0_sigma_1s": 0.026667,
    "u0_source": "declared (_U0_declared)",
-   "u0_slope_measured": 0.4587386033338525,
+   "u0_slope_measured": 0.4587388322032204,
    "dominant_variable": "U0_NDMOS60V",
    "u0_floor_3sigma": 0.03,
-   "predicted_3sigma_swing": 0.09610342604161135,
-   "metric_3sigma_swing": 0.09610342604161135,
+   "predicted_3sigma_swing": 0.09610347400151134,
+   "metric_3sigma_swing": 0.09610347400151134,
    "bench": {
     "W_um": 3.0,
     "supply_V": 10.0,
@@ -700,19 +916,19 @@
     "note": "W is clamped to the 3 um fab floor in the sizing guide; used as-is"
    },
    "kind": "vdmos",
-   "metric_classic": 0.001199631040212,
-   "metric_analog": 2.300196392803e-05,
+   "metric_classic": 0.001199630441712,
+   "metric_analog": 2.300166467803e-05,
    "g_classic": {
-    "RDSW_NDMOS60V": -0.026896711100288684,
-    "TOX_50": -0.010297134762145443,
-    "VTH_NDMOS60V": -0.00675300710425919,
-    "U0_NDMOS60V": 0.012293919370902628
+    "RDSW_NDMOS60V": -0.026896724524146265,
+    "TOX_50": -0.010297139899675845,
+    "VTH_NDMOS60V": -0.006753010473450782,
+    "U0_NDMOS60V": 0.012293925504973657
    },
    "g_analog": {
-    "RDSW_NDMOS60V": -0.008629989284271389,
-    "TOX_50": -0.0818518512975297,
-    "VTH_NDMOS60V": -0.11493193953004255,
-    "U0_NDMOS60V": 0.022063779279158702
+    "RDSW_NDMOS60V": -0.008630101579416127,
+    "TOX_50": -0.08185291900249325,
+    "VTH_NDMOS60V": -0.11493344366981528,
+    "U0_NDMOS60V": 0.02206406636377789
    },
    "excluded": {
     "DL_POLY": "VDMOS cards carry no channel-length parameter to bias",
@@ -720,21 +936,21 @@
     "BV_NDMOS60V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)"
    },
    "z_fast": {
-    "RDSW_NDMOS60V": -2.518852967820162,
-    "TOX_50": -0.9643174720866086,
-    "VTH_NDMOS60V": -0.6324130828802831,
-    "U0_NDMOS60V": 1.1513145669772056
+    "RDSW_NDMOS60V": -2.518852967932351,
+    "TOX_50": -0.9643174719742721,
+    "VTH_NDMOS60V": -0.6324130827997044,
+    "U0_NDMOS60V": 1.15131456687011
    },
    "mahalanobis": 3.0
   },
   "PDMOS60V": {
    "u0_sigma_1s": 0.026667,
    "u0_source": "declared (_U0_declared)",
-   "u0_slope_measured": 0.5243698195632085,
+   "u0_slope_measured": 0.5243705204071691,
    "dominant_variable": "U0_PDMOS60V",
    "u0_floor_3sigma": 0.03,
-   "predicted_3sigma_swing": 0.0919867391874772,
-   "metric_3sigma_swing": 0.0919867391874772,
+   "predicted_3sigma_swing": 0.09198686215979032,
+   "metric_3sigma_swing": 0.09198686215979032,
    "bench": {
     "W_um": 4.7,
     "supply_V": 10.0,
@@ -751,19 +967,19 @@
     "source": "derived:docs/sizing-guide.json mos.<dev>.mirror_points['1e-05']"
    },
    "kind": "vdmos",
-   "metric_classic": 0.0007015587373691,
-   "metric_analog": 9.938727351573e-06,
+   "metric_classic": 0.0007015577997191,
+   "metric_analog": 9.938258526573e-06,
    "g_classic": {
-    "RDSW_PDMOS60V": -0.023620858718294446,
-    "TOX_50": -0.011524028177023027,
-    "VTH_PDMOS60V": 0.007206673278035147,
-    "U0_PDMOS60V": 0.01405307874764583
+    "RDSW_PDMOS60V": -0.023620890299333563,
+    "TOX_50": -0.011524043580009913,
+    "VTH_PDMOS60V": 0.007206682910232853,
+    "U0_PDMOS60V": 0.014053097531949721
    },
    "g_analog": {
-    "RDSW_PDMOS60V": -0.006137846953595094,
-    "TOX_50": -0.09590548883252481,
-    "VTH_PDMOS60V": 0.13456272456499807,
-    "U0_PDMOS60V": 0.02339245037876303
+    "RDSW_PDMOS60V": -0.006138136537095384,
+    "TOX_50": -0.09591002878130706,
+    "VTH_PDMOS60V": 0.1345691218941587,
+    "U0_PDMOS60V": 0.023393554028427133
    },
    "excluded": {
     "DL_POLY": "VDMOS cards carry no channel-length parameter to bias",
@@ -771,21 +987,21 @@
     "BV_PDMOS60V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)"
    },
    "z_fast": {
-    "RDSW_PDMOS60V": -2.3110692947966904,
-    "TOX_50": -1.1275131014463318,
-    "VTH_PDMOS60V": 0.7051022796897466,
-    "U0_PDMOS60V": 1.3749558887073885
+    "RDSW_PDMOS60V": -2.311069295142556,
+    "TOX_50": -1.1275131011635502,
+    "VTH_PDMOS60V": 0.7051022794910338,
+    "U0_PDMOS60V": 1.3749558884598416
    },
    "mahalanobis": 3.0
   },
   "NDMOS80V": {
    "u0_sigma_1s": 0.0,
    "u0_source": "declared (_U0_declared), sigma forced to 0: drift-dominated",
-   "u0_slope_measured": 0.36502904440784967,
+   "u0_slope_measured": 0.36502920807848227,
    "dominant_variable": "RDSW_NDMOS80V",
    "u0_floor_3sigma": 0.03,
-   "predicted_3sigma_swing": 0.09888596949574582,
-   "metric_3sigma_swing": 0.09888596949574582,
+   "predicted_3sigma_swing": 0.09888601384936843,
+   "metric_3sigma_swing": 0.09888601384936843,
    "bench": {
     "W_um": 3.0,
     "supply_V": 10.0,
@@ -803,17 +1019,17 @@
     "note": "W is clamped to the 3 um fab floor in the sizing guide; used as-is"
    },
    "kind": "vdmos",
-   "metric_classic": 0.0009533649014659,
-   "metric_analog": 2.253664381631e-05,
+   "metric_classic": 0.0009533644740194,
+   "metric_analog": 2.253643009303e-05,
    "g_classic": {
-    "RDSW_NDMOS80V": -0.031235620143415854,
-    "TOX_50": -0.008653987364531712,
-    "VTH_NDMOS80V": -0.005994773609574011
+    "RDSW_NDMOS80V": -0.031235634154098246,
+    "TOX_50": -0.008653991244986337,
+    "VTH_NDMOS80V": -0.005994776297603366
    },
    "g_analog": {
-    "RDSW_NDMOS80V": -0.011540561337247013,
-    "TOX_50": -0.080229869631955,
-    "VTH_NDMOS80V": -0.1112322579874796
+    "RDSW_NDMOS80V": -0.011540670805636921,
+    "TOX_50": -0.08023063248480877,
+    "VTH_NDMOS80V": -0.111233318892757
    },
    "excluded": {
     "DL_POLY": "VDMOS cards carry no channel-length parameter to bias",
@@ -822,20 +1038,20 @@
     "BV_NDMOS80V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)"
    },
    "z_fast": {
-    "RDSW_NDMOS80V": -2.8428763223364744,
-    "TOX_50": -0.7876333384599737,
-    "VTH_NDMOS80V": -0.5456078628878408
+    "RDSW_NDMOS80V": -2.842876322379736,
+    "TOX_50": -0.7876333383558111,
+    "VTH_NDMOS80V": -0.5456078628127943
    },
    "mahalanobis": 3.0
   },
   "PDMOS80V": {
    "u0_sigma_1s": 0.026667,
    "u0_source": "declared (_U0_declared)",
-   "u0_slope_measured": 0.4121496683248793,
+   "u0_slope_measured": 0.4121501721714438,
    "dominant_variable": "U0_PDMOS80V",
    "u0_floor_3sigma": 0.03,
-   "predicted_3sigma_swing": 0.09952572651452261,
-   "metric_3sigma_swing": 0.09952572651452261,
+   "predicted_3sigma_swing": 0.0995258482262125,
+   "metric_3sigma_swing": 0.0995258482262125,
    "bench": {
     "W_um": 4.7,
     "supply_V": 10.0,
@@ -852,19 +1068,19 @@
     "source": "derived:docs/sizing-guide.json mos.<dev>.mirror_points['1e-05']"
    },
    "kind": "vdmos",
-   "metric_classic": 0.0005478007784252,
-   "metric_analog": 9.721029792675e-06,
+   "metric_classic": 0.0005478001087589,
+   "metric_analog": 9.720694959529e-06,
    "g_classic": {
-    "RDSW_PDMOS80V": -0.02905868719175686,
-    "TOX_50": -0.009623776868963763,
-    "VTH_PDMOS80V": 0.006447054070539693,
-    "U0_PDMOS80V": 0.011045714300928378
+    "RDSW_PDMOS80V": -0.029058722730826325,
+    "TOX_50": -0.009623788635153563,
+    "VTH_PDMOS80V": 0.006447061952684852,
+    "U0_PDMOS80V": 0.011045727805510719
    },
    "g_analog": {
-    "RDSW_PDMOS80V": -0.008910926447340373,
-    "TOX_50": -0.09462009506045721,
-    "VTH_PDMOS80V": 0.13122342087041172,
-    "U0_PDMOS80V": 0.02191381716713181
+    "RDSW_PDMOS80V": -0.008911233442630007,
+    "TOX_50": -0.09462336577156893,
+    "VTH_PDMOS80V": 0.13122797538359876,
+    "U0_PDMOS80V": 0.021914572092894602
    },
    "excluded": {
     "DL_POLY": "VDMOS cards carry no channel-length parameter to bias",
@@ -872,21 +1088,21 @@
     "BV_PDMOS80V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)"
    },
    "z_fast": {
-    "RDSW_PDMOS80V": -2.627744542891129,
-    "TOX_50": -0.8702673655744206,
-    "VTH_PDMOS80V": 0.5829998802007293,
-    "U0_PDMOS80V": 0.9988515752643058
+    "RDSW_PDMOS80V": -2.6277445431362545,
+    "TOX_50": -0.8702673653131469,
+    "VTH_PDMOS80V": 0.5829998800139017,
+    "U0_PDMOS80V": 0.9988515749561236
    },
    "mahalanobis": 3.0
   },
   "NDMOS120V": {
    "u0_sigma_1s": 0.0,
    "u0_source": "declared (_U0_declared), sigma forced to 0: drift-dominated",
-   "u0_slope_measured": 0.26460511926278407,
+   "u0_slope_measured": 0.2646052330884885,
    "dominant_variable": "RDSW_NDMOS120V",
    "u0_floor_3sigma": 0.03,
-   "predicted_3sigma_swing": 0.11103028873308211,
-   "metric_3sigma_swing": 0.11103028873308211,
+   "predicted_3sigma_swing": 0.11103033651464364,
+   "metric_3sigma_swing": 0.11103033651464364,
    "bench": {
     "W_um": 3.0,
     "supply_V": 10.0,
@@ -904,17 +1120,17 @@
     "note": "W is clamped to the 3 um fab floor in the sizing guide; used as-is"
    },
    "kind": "vdmos",
-   "metric_classic": 0.000695659576458,
-   "metric_analog": 2.205878954975e-05,
+   "metric_classic": 0.000695659277208,
+   "metric_analog": 2.205863992475e-05,
    "g_classic": {
-    "RDSW_NDMOS120V": -0.03609014495426699,
-    "TOX_50": -0.006632422062062382,
-    "VTH_NDMOS120V": -0.004822824772631407
+    "RDSW_NDMOS120V": -0.036090160485821254,
+    "TOX_50": -0.006632424915361312,
+    "VTH_NDMOS120V": -0.004822826847432626
    },
    "g_analog": {
-    "RDSW_NDMOS120V": -0.015967308642066413,
-    "TOX_50": -0.07529421777986922,
-    "VTH_NDMOS120V": -0.1032600794658185
+    "RDSW_NDMOS120V": -0.015967416978146076,
+    "TOX_50": -0.07529472976985563,
+    "VTH_NDMOS120V": -0.10326078349514312
    },
    "excluded": {
     "DL_POLY": "VDMOS cards carry no channel-length parameter to bias",
@@ -923,20 +1139,20 @@
     "BV_NDMOS120V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)"
    },
    "z_fast": {
-    "RDSW_NDMOS120V": -2.9254297029637777,
-    "TOX_50": -0.5376172505689966,
-    "VTH_NDMOS120V": -0.3909331719205893
+    "RDSW_NDMOS120V": -2.925429702985295,
+    "TOX_50": -0.5376172504924286,
+    "VTH_NDMOS120V": -0.390933171864871
    },
    "mahalanobis": 3.0
   },
   "PDMOS120V": {
    "u0_sigma_1s": 0.0,
    "u0_source": "declared (_U0_declared), sigma forced to 0: drift-dominated",
-   "u0_slope_measured": 0.2845481025468999,
+   "u0_slope_measured": 0.2845484465512804,
    "dominant_variable": "RDSW_PDMOS120V",
    "u0_floor_3sigma": 0.03,
-   "predicted_3sigma_swing": 0.10875675144714284,
-   "metric_3sigma_swing": 0.10875675144714284,
+   "predicted_3sigma_swing": 0.10875688298325797,
+   "metric_3sigma_swing": 0.10875688298325797,
    "bench": {
     "W_um": 4.7,
     "supply_V": 10.0,
@@ -953,17 +1169,17 @@
     "source": "derived:docs/sizing-guide.json mos.<dev>.mirror_points['1e-05']"
    },
    "kind": "vdmos",
-   "metric_classic": 0.000387800078438,
-   "metric_analog": 9.537663786729e-06,
+   "metric_classic": 0.000387799609613,
+   "metric_analog": 9.537429374229e-06,
    "g_classic": {
-    "RDSW_PDMOS120V": -0.035267656881907694,
-    "TOX_50": -0.0069034581425930774,
-    "VTH_PDMOS120V": 0.0047707765375024636
+    "RDSW_PDMOS120V": -0.03526769953729225,
+    "TOX_50": -0.006903466489133869,
+    "VTH_PDMOS120V": 0.004770782305522747
    },
    "g_analog": {
-    "RDSW_PDMOS120V": -0.013283977635425437,
-    "TOX_50": -0.08942497411936312,
-    "VTH_PDMOS120V": 0.12267970858608024
+    "RDSW_PDMOS120V": -0.013284304208672992,
+    "TOX_50": -0.08942717937084943,
+    "VTH_PDMOS120V": 0.12268274487124486
    },
    "excluded": {
     "DL_POLY": "VDMOS cards carry no channel-length parameter to bias",
@@ -972,20 +1188,20 @@
     "BV_PDMOS120V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)"
    },
    "z_fast": {
-    "RDSW_PDMOS120V": -2.918521450058519,
-    "TOX_50": -0.5712852071858198,
-    "VTH_PDMOS120V": 0.39479837588188804
+    "RDSW_PDMOS120V": -2.9185214501273657,
+    "TOX_50": -0.5712852069488724,
+    "VTH_PDMOS120V": 0.39479837571581056
    },
    "mahalanobis": 3.0
   },
   "NDMOS200V": {
    "u0_sigma_1s": 0.0,
    "u0_source": "declared (_U0_declared), sigma forced to 0: drift-dominated",
-   "u0_slope_measured": 0.21196702767709574,
+   "u0_slope_measured": 0.21185218674006911,
    "dominant_variable": "RDSW_NDMOS200V",
    "u0_floor_3sigma": 0.03,
-   "predicted_3sigma_swing": 0.11867517290094759,
-   "metric_3sigma_swing": 0.11867517290094759,
+   "predicted_3sigma_swing": 0.11867816732401126,
+   "metric_3sigma_swing": 0.11867816732401126,
    "bench": {
     "W_um": 3.0,
     "supply_V": 10.0,
@@ -1003,17 +1219,17 @@
     "note": "W is clamped to the 3 um fab floor in the sizing guide; used as-is"
    },
    "kind": "vdmos",
-   "metric_classic": 0.0005246121436357,
-   "metric_analog": 2.169422805309e-05,
+   "metric_classic": 0.0005246010915219,
+   "metric_analog": 2.169518281825e-05,
    "g_classic": {
-    "RDSW_NDMOS200V": -0.038946201542868764,
-    "TOX_50": -0.005528468884182569,
-    "VTH_NDMOS200V": -0.004182787715808267
+    "RDSW_NDMOS200V": -0.03894740754363246,
+    "TOX_50": -0.005526724742541678,
+    "VTH_NDMOS200V": -0.004183303222194734
    },
    "g_analog": {
-    "RDSW_NDMOS200V": -0.02005162868150112,
-    "TOX_50": -0.06752104637247225,
-    "VTH_NDMOS200V": -0.09249704707474216
+    "RDSW_NDMOS200V": -0.020033915930316226,
+    "TOX_50": -0.0675291404438676,
+    "VTH_NDMOS200V": -0.09249348568956783
    },
    "excluded": {
     "DL_POLY": "VDMOS cards carry no channel-length parameter to bias",
@@ -1022,20 +1238,20 @@
     "BV_NDMOS200V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)"
    },
    "z_fast": {
-    "RDSW_NDMOS200V": -2.9535732311793423,
-    "TOX_50": -0.4192639348347293,
-    "VTH_NDMOS200V": -0.3172111615434084
+    "RDSW_NDMOS200V": -2.953590165710056,
+    "TOX_50": -0.4191210886082791,
+    "VTH_NDMOS200V": -0.31724225144935503
    },
    "mahalanobis": 3.0
   },
   "PDMOS200V": {
    "u0_sigma_1s": 0.0,
    "u0_source": "declared (_U0_declared), sigma forced to 0: drift-dominated",
-   "u0_slope_measured": 0.21641854926910398,
+   "u0_slope_measured": 0.21600799503440626,
    "dominant_variable": "RDSW_PDMOS200V",
    "u0_floor_3sigma": 0.03,
-   "predicted_3sigma_swing": 0.11854669096776808,
-   "metric_3sigma_swing": 0.11854669096776808,
+   "predicted_3sigma_swing": 0.11855383148083766,
+   "metric_3sigma_swing": 0.11855383148083766,
    "bench": {
     "W_um": 4.7,
     "supply_V": 10.0,
@@ -1052,17 +1268,17 @@
     "source": "derived:docs/sizing-guide.json mos.<dev>.mirror_points['1e-05']"
    },
    "kind": "vdmos",
-   "metric_classic": 0.0002771373838186,
-   "metric_analog": 9.345822036266e-06,
+   "metric_classic": 0.0002771286985972,
+   "metric_analog": 9.34542931752e-06,
    "g_classic": {
-    "RDSW_PDMOS200V": -0.03889541148789455,
-    "TOX_50": -0.005625853315259555,
-    "VTH_PDMOS200V": 0.0041202561458995035
+    "RDSW_PDMOS200V": -0.03889755035596831,
+    "TOX_50": -0.0056272394072669485,
+    "VTH_PDMOS200V": 0.004120999547180482
    },
    "g_analog": {
-    "RDSW_PDMOS200V": -0.01779227938723782,
-    "TOX_50": -0.08442467491056682,
-    "VTH_PDMOS200V": 0.1141785412361438
+    "RDSW_PDMOS200V": -0.017809330126931755,
+    "TOX_50": -0.08440808290693713,
+    "VTH_PDMOS200V": 0.1141534315899122
    },
    "excluded": {
     "DL_POLY": "VDMOS cards carry no channel-length parameter to bias",
@@ -1071,20 +1287,20 @@
     "BV_PDMOS200V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)"
    },
    "z_fast": {
-    "RDSW_PDMOS200V": -2.9529183862772617,
-    "TOX_50": -0.4271117095212942,
-    "VTH_PDMOS200V": 0.3128075951371592
+    "RDSW_PDMOS200V": -2.952902903524458,
+    "TOX_50": -0.4271912095358008,
+    "VTH_PDMOS200V": 0.3128451899137413
    },
    "mahalanobis": 3.0
   },
   "DNMOS20V": {
    "u0_sigma_1s": 0.026667,
    "u0_source": "declared (_U0_declared)",
-   "u0_slope_measured": 0.8374715295075941,
+   "u0_slope_measured": 0.8374785899442738,
    "dominant_variable": "U0_DNMOS20V",
    "u0_floor_3sigma": 0.03,
-   "predicted_3sigma_swing": 0.11851959478810241,
-   "metric_3sigma_swing": 0.11851959478810241,
+   "predicted_3sigma_swing": 0.11852059413701024,
+   "metric_3sigma_swing": 0.11852059413701024,
    "bench": {
     "W_um": 3.0,
     "supply_V": 10.0,
@@ -1100,19 +1316,19 @@
     "note": "Depletion device: the sizing guide lists no mirror point, and Vgs=0 is its operating condition (Idss). Metric is ln Idss at Vgs=0."
    },
    "kind": "vdmos",
-   "metric_classic": 0.0003553200679922,
-   "metric_analog": 0.0003482436669955,
+   "metric_classic": 0.000355317072492,
+   "metric_analog": 0.0003482421692454,
    "g_classic": {
-    "RDSW_DNMOS20V": -0.007887910012351895,
-    "TOX_50": -0.02392533724562851,
-    "VTH_DNMOS20V": -0.0205509805222297,
-    "U0_DNMOS20V": 0.02244509638302672
+    "RDSW_DNMOS20V": -0.00788797652255413,
+    "TOX_50": -0.023925538982392247,
+    "VTH_DNMOS20V": -0.02055115381493655,
+    "U0_DNMOS20V": 0.0224452856309596
    },
    "g_analog": {
-    "RDSW_DNMOS20V": -0.007744282925527202,
-    "TOX_50": -0.023984804042316288,
-    "VTH_DNMOS20V": -0.020579526956646443,
-    "U0_DNMOS20V": 0.02252887886738497
+    "RDSW_DNMOS20V": -0.007744316238257554,
+    "TOX_50": -0.02398490721584068,
+    "VTH_DNMOS20V": -0.020579615486139957,
+    "U0_DNMOS20V": 0.02252897577419377
    },
    "excluded": {
     "DL_POLY": "VDMOS cards carry no channel-length parameter to bias",
@@ -1120,129 +1336,129 @@
     "BV_DNMOS20V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)"
    },
    "z_fast": {
-    "RDSW_DNMOS20V": -0.598982727186083,
-    "TOX_50": -1.8168137985590909,
-    "VTH_DNMOS20V": -1.560575911778551,
-    "U0_DNMOS20V": 1.7044090288057485
+    "RDSW_DNMOS20V": -0.5989827271783703,
+    "TOX_50": -1.8168137985589925,
+    "VTH_DNMOS20V": -1.5605759124073753,
+    "U0_DNMOS20V": 1.7044090282328057
    },
    "mahalanobis": 3.0
   },
   "RPOLY_HI": {
-   "predicted_3sigma_swing": 0.19991088855362976,
-   "metric_3sigma_swing": 0.19991088855362976,
+   "predicted_3sigma_swing": 0.19991089396867887,
+   "metric_3sigma_swing": 0.19991089396867887,
    "bench": {
     "W_um": 2.0,
     "L_um": 16.5,
     "V": 0.1
    },
    "kind": "resistor",
-   "metric_classic": 11128.859758840981,
+   "metric_classic": 11128.859456272967,
    "metric_analog": null,
    "g_classic": {
-    "DL_POLY": -0.0018894975245453693,
-    "RHEAD_RPOLY_HI": 0.00013500854156767161,
-    "RSH_RPOLY_HI": 0.06661003220110295
+    "DL_POLY": -0.001889497575837673,
+    "RHEAD_RPOLY_HI": 0.00013500582564596186,
+    "RSH_RPOLY_HI": 0.06661003401089882
    },
    "g_analog": {},
    "excluded": {},
    "z_fast": {
-    "DL_POLY": -0.08506529005970725,
-    "RHEAD_RPOLY_HI": 0.006078092508618299,
-    "RSH_RPOLY_HI": 2.9987875805429294
+    "DL_POLY": -0.08506529006469953,
+    "RHEAD_RPOLY_HI": 0.006077970073026764,
+    "RSH_RPOLY_HI": 2.998787580790944
    },
    "mahalanobis": 3.0
   },
   "RPOLY_LO": {
-   "predicted_3sigma_swing": 0.14934227233616465,
-   "metric_3sigma_swing": 0.14934227233616465,
+   "predicted_3sigma_swing": 0.14934227612918166,
+   "metric_3sigma_swing": 0.14934227612918166,
    "bench": {
     "W_um": 2.0,
     "L_um": 16.5,
     "V": 0.1
    },
    "kind": "resistor",
-   "metric_classic": 2884.426169870553,
+   "metric_classic": 2884.4260946693457,
    "metric_analog": null,
    "g_classic": {
-    "DL_POLY": -0.0019486394842456178,
-    "RHEAD_RPOLY_LO": 0.0005208877603064543,
-    "RSH_RPOLY_LO": 0.04973987627586318
+    "DL_POLY": -0.0019486395348295993,
+    "RHEAD_RPOLY_LO": 0.0005208851761371314,
+    "RSH_RPOLY_LO": 0.04973987756632159
    },
    "g_analog": {},
    "excluded": {},
    "z_fast": {
-    "DL_POLY": -0.11743329657348213,
-    "RHEAD_RPOLY_LO": 0.03139091008475868,
-    "RSH_RPOLY_LO": 2.9975363269892052
+    "DL_POLY": -0.11743329663929969,
+    "RHEAD_RPOLY_LO": 0.0313907535544662,
+    "RSH_RPOLY_LO": 2.997536328625845
    },
    "mahalanobis": 3.0
   },
   "RNWELL": {
-   "predicted_3sigma_swing": 0.269772409283812,
-   "metric_3sigma_swing": 0.269772409283812,
+   "predicted_3sigma_swing": 0.2697725924572122,
+   "metric_3sigma_swing": 0.2697725924572122,
    "bench": {
     "W_um": 2.0,
     "L_um": 16.5,
     "V": 0.1
    },
    "kind": "resistor",
-   "metric_classic": 17809.784028274298,
+   "metric_classic": 17809.7719288516,
    "metric_analog": null,
    "g_classic": {
-    "RHEAD_RNWELL": 8.436345540818735e-05,
-    "RSH_RNWELL": 0.08992409685461222
+    "RHEAD_RNWELL": 8.429552127786621e-05,
+    "RSH_RNWELL": 0.08992415797614672
    },
    "g_analog": {},
    "excluded": {},
    "z_fast": {
-    "RHEAD_RNWELL": 0.00281448759229822,
-    "RSH_RNWELL": 2.9999986797763083
+    "RHEAD_RNWELL": 0.0028122193014144853,
+    "RSH_RNWELL": 2.9999986819034774
    },
    "mahalanobis": 3.0
   },
   "RNPLUS": {
-   "predicted_3sigma_swing": 0.10764052509503148,
-   "metric_3sigma_swing": 0.10764052509503148,
+   "predicted_3sigma_swing": 0.10764083402044082,
+   "metric_3sigma_swing": 0.10764083402044082,
    "bench": {
     "W_um": 2.0,
     "L_um": 16.5,
     "V": 0.1
    },
    "kind": "resistor",
-   "metric_classic": 608.5041255236864,
+   "metric_classic": 608.501908306284,
    "metric_analog": null,
    "g_classic": {
-    "RHEAD_RNPLUS": 0.0024688723054144823,
-    "RSH_RNPLUS": 0.035795134164343434
+    "RHEAD_RNPLUS": 0.0024685255317820065,
+    "RSH_RNPLUS": 0.035795261300138215
    },
    "g_analog": {},
    "excluded": {},
    "z_fast": {
-    "RHEAD_RNPLUS": 0.2064264432853085,
-    "RSH_RNPLUS": 2.992889594273831
+    "RHEAD_RNPLUS": 0.20639685662245183,
+    "RSH_RNPLUS": 2.992891634786728
    },
    "mahalanobis": 3.0
   },
   "RPPLUS": {
-   "predicted_3sigma_swing": 0.1480159258022058,
-   "metric_3sigma_swing": 0.1480159258022058,
+   "predicted_3sigma_swing": 0.14801626182096228,
+   "metric_3sigma_swing": 0.14801626182096228,
    "bench": {
     "W_um": 2.0,
     "L_um": 16.5,
     "V": 0.1
    },
    "kind": "resistor",
-   "metric_classic": 1103.1236450228002,
+   "metric_classic": 1103.120955899877,
    "metric_analog": null,
    "g_classic": {
-    "RHEAD_RPPLUS": 0.0013619506341173704,
-    "RSH_RPPLUS": 0.04931984061580552
+    "RHEAD_RPPLUS": 0.0013617131738783428,
+    "RSH_RPPLUS": 0.04931995922155252
    },
    "g_analog": {},
    "excluded": {},
    "z_fast": {
-    "RHEAD_RPPLUS": 0.0828124111687559,
-    "RSH_RPPLUS": 2.9988567996082134
+    "RHEAD_RPPLUS": 0.08279778460916011,
+    "RSH_RPPLUS": 2.998857203479988
    },
    "mahalanobis": 3.0
   },
@@ -1335,19 +1551,19 @@
    "mahalanobis": 3.0
   },
   "NPN_LV": {
-   "predicted_3sigma_swing": 0.2626780952797338,
-   "metric_3sigma_swing": 0.2626780952797338,
+   "predicted_3sigma_swing": 0.2653579163317592,
+   "metric_3sigma_swing": 0.2653579163317592,
    "bench": {
     "Vbe": 0.637,
     "Vce": 2.0,
     "AREA": 1.0,
-    "Ib": 7.142857142857144e-08
+    "Ib": 8.849557522123895e-08
    },
    "kind": "bjt",
    "metric_classic": 9.775986954619e-06,
    "metric_analog": null,
    "g_classic": {
-    "BF_NPN_LV": 0.041063855657304416,
+    "BF_NPN_LV": 0.04293561613126151,
     "RPAR_NPN_LV": -2.7084482783656938e-05,
     "VBE_NPN_LV": 0.07733305529021184
    },
@@ -1356,32 +1572,32 @@
     "BV_NPN_LV": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 6e-06 per sigma, floor 1e-05)"
    },
    "z_fast": {
-    "BF_NPN_LV": 1.4069490663931021,
-    "RPAR_NPN_LV": -0.0009279812418059631,
-    "VBE_NPN_LV": 2.6496213811460674
+    "BF_NPN_LV": 1.4562239202173939,
+    "RPAR_NPN_LV": -0.0009186096590695083,
+    "VBE_NPN_LV": 2.622863139842218
    },
    "mahalanobis": 3.0,
    "bf_share": {
     "bench": "base-current driven (ruling G3)",
-    "g_beta_bench": 0.041063855657304416,
+    "g_beta_bench": 0.04293561613126151,
     "g_fixed_vbe_bench": 6.978426283055228e-06,
     "note": "BF has no lever at a fixed-Vbe bench; the beta-bench value is what a beta-only corner must use"
    }
   },
   "PNP_LAT": {
-   "predicted_3sigma_swing": 0.31629850498422113,
-   "metric_3sigma_swing": 0.31629850498422113,
+   "predicted_3sigma_swing": 0.31710832779527676,
+   "metric_3sigma_swing": 0.31710832779527676,
    "bench": {
     "Vbe": 0.601,
     "Vce": 2.0,
     "AREA": 1.0,
-    "Ib": 2.8571428571428575e-07
+    "Ib": 3.2258064516129035e-07
    },
    "kind": "bjt",
    "metric_classic": 6.124744077241e-06,
    "metric_analog": null,
    "g_classic": {
-    "BF_PNP_LAT": 0.07333245577559744,
+    "BF_PNP_LAT": 0.0737200326555234,
     "RPAR_PNP_LAT": -8.167134991943215e-05,
     "VBE_PNP_LAT": 0.07575240560364271
    },
@@ -1390,32 +1606,32 @@
     "BV_PNP_LAT": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 2.4e-06 per sigma, floor 1e-05)"
    },
    "z_fast": {
-    "BF_PNP_LAT": 2.086611512796437,
-    "RPAR_PNP_LAT": -0.002323887522995272,
-    "VBE_PNP_LAT": 2.155469089133998
+    "BF_PNP_LAT": 2.0922827808169377,
+    "RPAR_PNP_LAT": -0.002317952840864615,
+    "VBE_PNP_LAT": 2.1499645095190694
    },
    "mahalanobis": 3.0,
    "bf_share": {
     "bench": "base-current driven (ruling G3)",
-    "g_beta_bench": 0.07333245577559744,
+    "g_beta_bench": 0.0737200326555234,
     "g_fixed_vbe_bench": 5.1697889480450954e-05,
     "note": "BF has no lever at a fixed-Vbe bench; the beta-bench value is what a beta-only corner must use"
    }
   },
   "NPN_HV": {
-   "predicted_3sigma_swing": 0.2613314842655493,
-   "metric_3sigma_swing": 0.2613314842655493,
+   "predicted_3sigma_swing": 0.26417801956654374,
+   "metric_3sigma_swing": 0.26417801956654374,
    "bench": {
     "Vbe": 0.678,
     "Vce": 2.0,
     "AREA": 1.0,
-    "Ib": 1.2500000000000002e-07
+    "Ib": 1.6129032258064518e-07
    },
    "kind": "bjt",
    "metric_classic": 9.618406158651e-06,
    "metric_analog": null,
    "g_classic": {
-    "BF_NPN_HV": 0.040189063826272964,
+    "BF_NPN_HV": 0.042206277856836394,
     "RPAR_NPN_HV": -7.87937750565959e-05,
     "VBE_NPN_HV": 0.07728564702971408
    },
@@ -1424,32 +1640,32 @@
     "BV_NPN_HV": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 5e-08 per sigma, floor 1e-05)"
    },
    "z_fast": {
-    "BF_NPN_HV": 1.3840719400993313,
-    "RPAR_NPN_HV": -0.0027135803307525466,
-    "VBE_NPN_HV": 2.661641880702861
+    "BF_NPN_HV": 1.437880794680746,
+    "RPAR_NPN_HV": -0.0026843413266285656,
+    "VBE_NPN_HV": 2.6329625167479898
    },
    "mahalanobis": 3.0,
    "bf_share": {
     "bench": "base-current driven (ruling G3)",
-    "g_beta_bench": 0.040189063826272964,
+    "g_beta_bench": 0.042206277856836394,
     "g_fixed_vbe_bench": 2.393646264930993e-05,
     "note": "BF has no lever at a fixed-Vbe bench; the beta-bench value is what a beta-only corner must use"
    }
   },
   "PNP_HV": {
-   "predicted_3sigma_swing": 0.3239151394219689,
-   "metric_3sigma_swing": 0.3239151394219689,
+   "predicted_3sigma_swing": 0.32438268767152295,
+   "metric_3sigma_swing": 0.32438268767152295,
    "bench": {
     "Vbe": 0.655,
     "Vce": 2.0,
     "AREA": 1.0,
-    "Ib": 5.555555555555556e-07
+    "Ib": 6.25e-07
    },
    "kind": "bjt",
    "metric_classic": 4.671346018448e-06,
    "metric_analog": null,
    "g_classic": {
-    "BF_PNP_HV": 0.07770370660101555,
+    "BF_PNP_HV": 0.0779201191321226,
     "RPAR_PNP_HV": -0.00011742345473031435,
     "VBE_PNP_HV": 0.07496673282679289
    },
@@ -1458,14 +1674,14 @@
     "BV_PNP_HV": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 2.1e-07 per sigma, floor 1e-05)"
    },
    "z_fast": {
-    "BF_PNP_HV": 2.159001770207808,
-    "RPAR_PNP_HV": -0.0032626171609598832,
-    "VBE_PNP_HV": 2.08295480305474
+    "BF_PNP_HV": 2.161894265144125,
+    "RPAR_PNP_HV": -0.0032579145951308576,
+    "VBE_PNP_HV": 2.07995254088391
    },
    "mahalanobis": 3.0,
    "bf_share": {
     "bench": "base-current driven (ruling G3)",
-    "g_beta_bench": 0.07770370660101555,
+    "g_beta_bench": 0.0779201191321226,
     "g_fixed_vbe_bench": 0.00010055728601443548,
     "note": "BF has no lever at a fixed-Vbe bench; the beta-bench value is what a beta-only corner must use"
    }

@@ -11,11 +11,16 @@ for *k* contributing variables — see `per_group.mahalanobis_corner` in `models
 **Cases 13–16 are deliberately pessimistic sign-off corners.** Yield questions are answered by MC,
 not by corners (`docs/mc-application-note.md`).
 
+`case 17/18` move only the BSIM3 drain/source junction breakdown (groups `<DEV>_BV`, lo/hi at
+±3σ, D-2026-12-26-6). Breakdown has no lever on drive current, so no speed corner moves it; a
+circuit that runs a junction near breakdown checks these two. `--exhaustive` enumerates the
+instantiated devices' speed groups only; reach the `_BV` groups with `--groups NMOS5V0_BV=lo`.
+
 ## Three ways to run corners
 
 | way | how | runs | use it for |
 |---|---|---|---|
-| **preset** | `.param case=N` in the deck (0 = typical, 1–16 below), or `tools/corner_sweep.py --preset 0-16` | 1 per preset | the standard sign-off list |
+| **preset** | `.param case=N` in the deck (0 = typical, 1–18 below), or `tools/corner_sweep.py --preset 0-18` | 1 per preset | the standard sign-off list |
 | **per group** | `.param case=-1` and `c_<GROUP>=0\|1\|2` (typical / fast or hi / slow or lo) for each group, or `corner_sweep.py --groups NMOS5V0=slow,RPOLY_HI=hi` | 1 per combination | a specific combination, e.g. fast NMOS with high-R poly |
 | **exhaustive** | `corner_sweep.py --exhaustive` finds the k groups the deck instantiates and runs all 3^k combinations | 3^k (refused above `--max-runs`, default 6561) | finding the worst corner for *this* circuit |
 
@@ -114,6 +119,8 @@ measures how unlikely the *simultaneous* worst case is, which is the point of re
 | 14 | fast everything | 40 | 103 | **30.45** |
 | 15 | SS with resistors lo | 26 | 75 | **25.98** |
 | 16 | FF with resistors hi | 26 | 75 | **25.98** |
+| 17 | MOS junction breakdown lo | 8 | 8 | **8.49** |
+| 18 | MOS junction breakdown hi | 8 | 8 | **8.49** |
 
 Presets with shared-variable conflicts: **3, 4, 5, 6** — see above.
 <!-- END distances -->

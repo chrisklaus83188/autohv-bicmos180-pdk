@@ -44,9 +44,13 @@
 .param c_NDMOS60V=0
 .param c_NDMOS80V=0
 .param c_NMOS12V=0
+.param c_NMOS12V_BV=0
 .param c_NMOS1V8=0
+.param c_NMOS1V8_BV=0
 .param c_NMOS3V3=0
+.param c_NMOS3V3_BV=0
 .param c_NMOS5V0=0
+.param c_NMOS5V0_BV=0
 .param c_NPN_HV=0
 .param c_NPN_LV=0
 .param c_PDMOS120V=0
@@ -56,9 +60,13 @@
 .param c_PDMOS60V=0
 .param c_PDMOS80V=0
 .param c_PMOS12V=0
+.param c_PMOS12V_BV=0
 .param c_PMOS1V8=0
+.param c_PMOS1V8_BV=0
 .param c_PMOS3V3=0
+.param c_PMOS3V3_BV=0
 .param c_PMOS5V0=0
+.param c_PMOS5V0_BV=0
 .param c_PNP_HV=0
 .param c_PNP_LAT=0
 .param c_RNPLUS=0
@@ -101,6 +109,14 @@
 .param Z_BV_NDMOS60V={((case==-1) ? (0) : (0)) + ZP_BV_NDMOS60V}
 .param ZP_BV_NDMOS80V=0
 .param Z_BV_NDMOS80V={((case==-1) ? (0) : (0)) + ZP_BV_NDMOS80V}
+.param ZP_BV_NMOS12V=0
+.param Z_BV_NMOS12V={((case==-1) ? (3*(c_NMOS12V_BV==1) - 3*(c_NMOS12V_BV==2)) : ((case==17)*-3 + (case==18)*3)) + ZP_BV_NMOS12V}
+.param ZP_BV_NMOS1V8=0
+.param Z_BV_NMOS1V8={((case==-1) ? (3*(c_NMOS1V8_BV==1) - 3*(c_NMOS1V8_BV==2)) : ((case==17)*-3 + (case==18)*3)) + ZP_BV_NMOS1V8}
+.param ZP_BV_NMOS3V3=0
+.param Z_BV_NMOS3V3={((case==-1) ? (3*(c_NMOS3V3_BV==1) - 3*(c_NMOS3V3_BV==2)) : ((case==17)*-3 + (case==18)*3)) + ZP_BV_NMOS3V3}
+.param ZP_BV_NMOS5V0=0
+.param Z_BV_NMOS5V0={((case==-1) ? (3*(c_NMOS5V0_BV==1) - 3*(c_NMOS5V0_BV==2)) : ((case==17)*-3 + (case==18)*3)) + ZP_BV_NMOS5V0}
 .param ZP_BV_NPN_HV=0
 .param Z_BV_NPN_HV={((case==-1) ? (0) : (0)) + ZP_BV_NPN_HV}
 .param ZP_BV_NPN_LV=0
@@ -117,6 +133,14 @@
 .param Z_BV_PDMOS60V={((case==-1) ? (0) : (0)) + ZP_BV_PDMOS60V}
 .param ZP_BV_PDMOS80V=0
 .param Z_BV_PDMOS80V={((case==-1) ? (0) : (0)) + ZP_BV_PDMOS80V}
+.param ZP_BV_PMOS12V=0
+.param Z_BV_PMOS12V={((case==-1) ? (3*(c_PMOS12V_BV==1) - 3*(c_PMOS12V_BV==2)) : ((case==17)*-3 + (case==18)*3)) + ZP_BV_PMOS12V}
+.param ZP_BV_PMOS1V8=0
+.param Z_BV_PMOS1V8={((case==-1) ? (3*(c_PMOS1V8_BV==1) - 3*(c_PMOS1V8_BV==2)) : ((case==17)*-3 + (case==18)*3)) + ZP_BV_PMOS1V8}
+.param ZP_BV_PMOS3V3=0
+.param Z_BV_PMOS3V3={((case==-1) ? (3*(c_PMOS3V3_BV==1) - 3*(c_PMOS3V3_BV==2)) : ((case==17)*-3 + (case==18)*3)) + ZP_BV_PMOS3V3}
+.param ZP_BV_PMOS5V0=0
+.param Z_BV_PMOS5V0={((case==-1) ? (3*(c_PMOS5V0_BV==1) - 3*(c_PMOS5V0_BV==2)) : ((case==17)*-3 + (case==18)*3)) + ZP_BV_PMOS5V0}
 .param ZP_BV_PNP_HV=0
 .param Z_BV_PNP_HV={((case==-1) ? (0) : (0)) + ZP_BV_PNP_HV}
 .param ZP_BV_PNP_LAT=0

@@ -98,6 +98,9 @@ DIO_GROUPS = ["DIO_PN", "DIO_FAST", "DIO_SCH", "DZ_5V6", "DZ_12V", "DZ_24V"]
 # not an off-state limit, so a forward-conduction bench measures the wrong thing
 # entirely and would prune BV as "no lever" (ruling Q5/B).
 ZEN_GROUPS = ["DZ_5V6", "DZ_12V", "DZ_24V"]
+# Drain-breakdown bench current for the BSIM3 groups (bv_share): 1 uA, the usual BVdss
+# definition current, on the group's own bench width.
+BV_BENCH_A = 1e-6
 POLY_RES = {"RPOLY_HI", "RPOLY_LO"}
 
 
@@ -233,9 +236,16 @@ def tt_of(name: str, card: str | None = None) -> float | None:
 # ------------------------------------------------------------------ decks
 
 def deck_mos(group: str, bench: dict, bias: str) -> tuple[str, str]:
-    b = bench["classic"] if bias == "classic" else bench["analog"]
     sign = -1.0 if group.startswith("P") else 1.0
     w = bench["W_um"]
+    if bias == "breakdown":
+        # Drain junction breakdown, CURRENT-driven like the Zener bench (same reason: on
+        # the knee a voltage-driven bench is numerically hopeless). Gate, source and bulk
+        # grounded -- BVdss. Metric ln V_bd. D-2026-12-26-6.
+        body = [f"Ibd 0 d1 {sign * BV_BENCH_A:.6g}",
+                f"XM1 d1 0 0 0 {group} W={w:.6g}u L={bench['L_analog_um']:.6g}u M=1"]
+        return "\n".join(_wrap(f"{group} BVdss", body, ["op", "print v(d1)"])), "z"
+    b = bench["classic"] if bias == "classic" else bench["analog"]
     l = bench["L_classic_um"] if bias == "classic" else bench["L_analog_um"]
     body = [f"Vd1 d1 0 {sign * b['Vds']:.6g}", f"Vg1 g1 0 {sign * b['Vgs']:.6g}",
             f"XM1 d1 g1 0 0 {group} W={w:.6g}u L={l:.6g}u M=1"]
@@ -670,14 +680,21 @@ NO_LEVER = 1e-5
 
 
 
-def prune_no_lever(rec: dict) -> None:
+# The breakdown bench solves on the avalanche knee, where the op's own noise is ~1e-5
+# per sigma: DW_ACT_LV and TOX_50 measured -1.0e-5 and +2.0e-5 there, though JBV reads
+# neither, and would have entered the BV corner at +-3 sigma with a sign set by noise.
+# 1e-4 is a 3 sigma draw moving BV by < 0.03 %; BV_<mos> itself measures 0.0167.
+BV_NO_LEVER = 1e-4
+
+
+def prune_no_lever(rec: dict, floor: float = NO_LEVER) -> None:
     """Move measured-zero variables out of the direction, with a reason."""
     for var, g in list(rec["g"].items()):
-        if abs(g) > NO_LEVER:
+        if abs(g) > floor:
             continue
         reason = next((r for pre, r in NO_LEVER_REASON.items() if var.startswith(pre)),
                       "no lever on this metric")
-        reason += " (measured |g| = %.2g per sigma, floor %g)" % (abs(g), NO_LEVER)
+        reason += " (measured |g| = %.2g per sigma, floor %g)" % (abs(g), floor)
         rec["excluded"][var] = reason
         rec["g"].pop(var)
         rec["g_analog"].pop(var, None)
@@ -771,6 +788,21 @@ def main(argv=None) -> int:
                 }
                 if beta["g"].get(bf_var) is not None:
                     full["g"][bf_var] = beta["g"][bf_var]
+            # Drain breakdown is an off-state limit with no lever on the Id benches, so
+            # BV_<mos> is pruned from the speed direction below. It gets its own bench and
+            # its own corner group (<dev>_BV, presets 17/18), the way the Zeners do.
+            bv_rec = None
+            if kind == "mos":
+                bvm = measure_group(ng, g, model, sizing, work, None,
+                                    bias_override="breakdown")
+                prune_no_lever(bvm, BV_NO_LEVER)
+                bz, bnorm = direction(bvm["g"])
+                bv_rec = {"bench": {"I_A": BV_BENCH_A, "W_um": bvm["bench"]["W_um"],
+                                    "L_um": bvm["bench"]["L_analog_um"],
+                                    "bias": "gate, source, bulk grounded (BVdss)"},
+                          "metric_V": bvm.get("metric_breakdown"),
+                          "g_classic": bvm["g"], "excluded": bvm["excluded"],
+                          "z_fast": bz, "metric_3sigma_swing": 3.0 * bnorm}
             prune_no_lever(full)
             z_fast, norm = direction(full["g"])
             rec["predicted_3sigma_swing"] = 3.0 * norm
@@ -785,6 +817,8 @@ def main(argv=None) -> int:
                         "mahalanobis": 3.0})
             if "bf_share" in full:
                 rec["bf_share"] = full["bf_share"]
+            if bv_rec:
+                rec["bv_share"] = bv_rec
             out["groups"][g] = rec
     finally:
         if not args.keep:

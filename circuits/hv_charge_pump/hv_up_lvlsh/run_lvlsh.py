@@ -153,10 +153,12 @@ def main():
 
 def junction_bv(dev):
     """The drain-junction breakdown the PDK library gives `dev` (D-2026-12-26-5), read
-    from the wrapper's JBV parameter so the report never carries a typed copy."""
+    from the wrapper's JBV parameter so the report never carries a typed copy. Since
+    D-2026-12-26-6 JBV is {BV27*exp(sigma*Z_BV_<dev>)}; the leading number is the 27 C
+    nominal value, which is the temperature and corner this report runs at."""
     lib = (HERE / "../../../autohv_bicmos180_case.lib").resolve().read_text(encoding="utf-8")
-    m = re.search(r"^\.subckt %s .*?^\.param JBV=([\d.eE+-]+)\s*$.*?^\.ends %s" % (dev, dev),
-                  lib, re.M | re.S)
+    m = re.search(r"^\.subckt %s .*?^\.param JBV=\{?([\d.eE+-]+)[*}\s].*?^\.ends %s"
+                  % (dev, dev), lib, re.M | re.S)
     if not m:
         raise SystemExit("run_lvlsh: no JBV parameter in the %s wrapper" % dev)
     return float(m.group(1))

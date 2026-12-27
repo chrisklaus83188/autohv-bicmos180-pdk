@@ -2,10 +2,10 @@
 """Deterministic corner runs on any deck (brief v3 S1.2, S6). Same loop as mc_driver.py.
 
     python tools/corner_sweep.py --deck x.cir --analysis {op,tran,ac} [--probe NAME=EXPR ...]
-        ( --preset 0-16 | --groups NMOS5V0=slow,RPOLY_HI=hi [--groups ...] | --exhaustive )
+        ( --preset 0-18 | --groups NMOS5V0=slow,RPOLY_HI=hi [--groups ...] | --exhaustive )
         --out r.json
 
-  --preset LIST     presets by number: "0-16", "1,2,13".
+  --preset LIST     presets by number: "0-18", "1,2,13".
   --groups SPEC     one full-control combination (case = -1); repeat for several. A group
                     not named is typical. States: typ/fast/slow, also 0/1/2, hi/lo, ff/ss.
   --exhaustive      find the k PDK groups the deck instantiates and run all 3^k

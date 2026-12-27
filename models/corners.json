@@ -1423,6 +1423,58 @@
    "mahalanobis": 25.9808,
    "shared_variable_conflicts": {},
    "missing_groups": []
+  },
+  "17": {
+   "label": "MOS junction breakdown lo",
+   "groups": {
+    "NMOS1V8_BV": -1,
+    "NMOS3V3_BV": -1,
+    "NMOS5V0_BV": -1,
+    "NMOS12V_BV": -1,
+    "PMOS1V8_BV": -1,
+    "PMOS3V3_BV": -1,
+    "PMOS5V0_BV": -1,
+    "PMOS12V_BV": -1
+   },
+   "z": {
+    "BV_NMOS12V": -3.0,
+    "BV_NMOS1V8": -3.0,
+    "BV_NMOS3V3": -3.0,
+    "BV_NMOS5V0": -3.0,
+    "BV_PMOS12V": -3.0,
+    "BV_PMOS1V8": -3.0,
+    "BV_PMOS3V3": -3.0,
+    "BV_PMOS5V0": -3.0
+   },
+   "mahalanobis": 8.4853,
+   "shared_variable_conflicts": {},
+   "missing_groups": []
+  },
+  "18": {
+   "label": "MOS junction breakdown hi",
+   "groups": {
+    "NMOS1V8_BV": 1,
+    "NMOS3V3_BV": 1,
+    "NMOS5V0_BV": 1,
+    "NMOS12V_BV": 1,
+    "PMOS1V8_BV": 1,
+    "PMOS3V3_BV": 1,
+    "PMOS5V0_BV": 1,
+    "PMOS12V_BV": 1
+   },
+   "z": {
+    "BV_NMOS12V": 3.0,
+    "BV_NMOS1V8": 3.0,
+    "BV_NMOS3V3": 3.0,
+    "BV_NMOS5V0": 3.0,
+    "BV_PMOS12V": 3.0,
+    "BV_PMOS1V8": 3.0,
+    "BV_PMOS3V3": 3.0,
+    "BV_PMOS5V0": 3.0
+   },
+   "mahalanobis": 8.4853,
+   "shared_variable_conflicts": {},
+   "missing_groups": []
   }
  },
  "per_group": {
@@ -1448,6 +1500,7 @@
    "mahalanobis_direction": 3.0,
    "terms": 6,
    "excluded": {
+    "BV_NMOS1V8": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)",
     "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)",
     "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)"
    },
@@ -1491,6 +1544,7 @@
    "mahalanobis_direction": 3.0,
    "terms": 6,
    "excluded": {
+    "BV_PMOS1V8": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)",
     "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)",
     "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)"
    },
@@ -1534,6 +1588,7 @@
    "mahalanobis_direction": 3.0,
    "terms": 6,
    "excluded": {
+    "BV_NMOS3V3": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)",
     "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)",
     "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)"
    },
@@ -1577,6 +1632,7 @@
    "mahalanobis_direction": 3.0,
    "terms": 6,
    "excluded": {
+    "BV_PMOS3V3": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)",
     "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)",
     "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)"
    },
@@ -1620,6 +1676,7 @@
    "mahalanobis_direction": 3.0,
    "terms": 6,
    "excluded": {
+    "BV_NMOS5V0": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)",
     "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)",
     "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)"
    },
@@ -1663,6 +1720,7 @@
    "mahalanobis_direction": 3.0,
    "terms": 6,
    "excluded": {
+    "BV_PMOS5V0": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)",
     "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)",
     "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)"
    },
@@ -1706,6 +1764,7 @@
    "mahalanobis_direction": 3.0,
    "terms": 6,
    "excluded": {
+    "BV_NMOS12V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)",
     "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)",
     "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)"
    },
@@ -1749,6 +1808,7 @@
    "mahalanobis_direction": 3.0,
    "terms": 6,
    "excluded": {
+    "BV_PMOS12V": "breakdown has no lever on drain current at the bench bias (the device is biased far below its rating) (measured |g| = 0 per sigma, floor 1e-05)",
     "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)",
     "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 1e-05)"
    },
@@ -2161,9 +2221,9 @@
    },
    "mahalanobis_corner": 5.1962,
    "z_direction": {
-    "RDSW_NDMOS200V": -2.953573,
-    "TOX_50": -0.419264,
-    "VTH_NDMOS200V": -0.317211
+    "RDSW_NDMOS200V": -2.95359,
+    "TOX_50": -0.419121,
+    "VTH_NDMOS200V": -0.317242
    },
    "mahalanobis_direction": 3.0,
    "terms": 3,
@@ -2199,9 +2259,9 @@
    },
    "mahalanobis_corner": 5.1962,
    "z_direction": {
-    "RDSW_PDMOS200V": -2.952918,
-    "TOX_50": -0.427112,
-    "VTH_PDMOS200V": 0.312808
+    "RDSW_PDMOS200V": -2.952903,
+    "TOX_50": -0.427191,
+    "VTH_PDMOS200V": 0.312845
    },
    "mahalanobis_direction": 3.0,
    "terms": 3,
@@ -2316,7 +2376,7 @@
    },
    "mahalanobis_corner": 4.2426,
    "z_direction": {
-    "RHEAD_RNWELL": 0.002814,
+    "RHEAD_RNWELL": 0.002812,
     "RSH_RNWELL": 2.999999
    },
    "mahalanobis_direction": 3.0,
@@ -2336,8 +2396,8 @@
    },
    "mahalanobis_corner": 4.2426,
    "z_direction": {
-    "RHEAD_RNPLUS": 0.206426,
-    "RSH_RNPLUS": 2.99289
+    "RHEAD_RNPLUS": 0.206397,
+    "RSH_RNPLUS": 2.992892
    },
    "mahalanobis_direction": 3.0,
    "terms": 2,
@@ -2356,7 +2416,7 @@
    },
    "mahalanobis_corner": 4.2426,
    "z_direction": {
-    "RHEAD_RPPLUS": 0.082812,
+    "RHEAD_RPPLUS": 0.082798,
     "RSH_RPPLUS": 2.998857
    },
    "mahalanobis_direction": 3.0,
@@ -2453,9 +2513,9 @@
    },
    "mahalanobis_corner": 5.1962,
    "z_direction": {
-    "BF_NPN_LV": 1.406949,
-    "RPAR_NPN_LV": -0.000928,
-    "VBE_NPN_LV": 2.649621
+    "BF_NPN_LV": 1.456224,
+    "RPAR_NPN_LV": -0.000919,
+    "VBE_NPN_LV": 2.622863
    },
    "mahalanobis_direction": 3.0,
    "terms": 3,
@@ -2466,7 +2526,7 @@
     "Vbe": 0.637,
     "Vce": 2.0,
     "AREA": 1.0,
-    "Ib": 7.142857142857144e-08
+    "Ib": 8.849557522123895e-08
    }
   },
   "PNP_LAT": {
@@ -2478,9 +2538,9 @@
    },
    "mahalanobis_corner": 5.1962,
    "z_direction": {
-    "BF_PNP_LAT": 2.086612,
-    "RPAR_PNP_LAT": -0.002324,
-    "VBE_PNP_LAT": 2.155469
+    "BF_PNP_LAT": 2.092283,
+    "RPAR_PNP_LAT": -0.002318,
+    "VBE_PNP_LAT": 2.149965
    },
    "mahalanobis_direction": 3.0,
    "terms": 3,
@@ -2491,7 +2551,7 @@
     "Vbe": 0.601,
     "Vce": 2.0,
     "AREA": 1.0,
-    "Ib": 2.8571428571428575e-07
+    "Ib": 3.2258064516129035e-07
    }
   },
   "NPN_HV": {
@@ -2503,9 +2563,9 @@
    },
    "mahalanobis_corner": 5.1962,
    "z_direction": {
-    "BF_NPN_HV": 1.384072,
-    "RPAR_NPN_HV": -0.002714,
-    "VBE_NPN_HV": 2.661642
+    "BF_NPN_HV": 1.437881,
+    "RPAR_NPN_HV": -0.002684,
+    "VBE_NPN_HV": 2.632963
    },
    "mahalanobis_direction": 3.0,
    "terms": 3,
@@ -2516,7 +2576,7 @@
     "Vbe": 0.678,
     "Vce": 2.0,
     "AREA": 1.0,
-    "Ib": 1.2500000000000002e-07
+    "Ib": 1.6129032258064518e-07
    }
   },
   "PNP_HV": {
@@ -2528,9 +2588,9 @@
    },
    "mahalanobis_corner": 5.1962,
    "z_direction": {
-    "BF_PNP_HV": 2.159002,
-    "RPAR_PNP_HV": -0.003263,
-    "VBE_PNP_HV": 2.082955
+    "BF_PNP_HV": 2.161894,
+    "RPAR_PNP_HV": -0.003258,
+    "VBE_PNP_HV": 2.079953
    },
    "mahalanobis_direction": 3.0,
    "terms": 3,
@@ -2541,7 +2601,7 @@
     "Vbe": 0.655,
     "Vce": 2.0,
     "AREA": 1.0,
-    "Ib": 5.555555555555556e-07
+    "Ib": 6.25e-07
    }
   },
   "DIO_PN": {
@@ -2675,6 +2735,230 @@
     "AREA": 1.0,
     "Iz": 0.0001,
     "Iz_source": "declared 100 uA (ruling Q5/B)"
+   }
+  },
+  "NMOS1V8_BV": {
+   "kind": "mos_bv",
+   "z_corner": {
+    "BV_NMOS1V8": 3.0
+   },
+   "mahalanobis_corner": 3.0,
+   "z_direction": {
+    "BV_NMOS1V8": 3.0
+   },
+   "mahalanobis_direction": 3.0,
+   "terms": 1,
+   "excluded": {
+    "DL_POLY": "no lever on this metric (measured |g| = 1.8e-11 per sigma, floor 0.0001)",
+    "DW_ACT_LV": "no lever on this metric (measured |g| = 1.2e-05 per sigma, floor 0.0001)",
+    "JS_MOS": "no lever on this metric (measured |g| = 9.3e-13 per sigma, floor 0.0001)",
+    "RDSW_NMOS1V8": "no lever on this metric (measured |g| = 1.3e-11 per sigma, floor 0.0001)",
+    "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+    "TOX_18": "no lever on this metric (measured |g| = 9.6e-10 per sigma, floor 0.0001)",
+    "VTH_NMOS1V8": "no lever on this metric (measured |g| = 1.6e-09 per sigma, floor 0.0001)",
+    "U0_NMOS1V8": "no lever on this metric (measured |g| = 1.8e-10 per sigma, floor 0.0001)"
+   },
+   "bench": {
+    "I_A": 1e-06,
+    "W_um": 1.3,
+    "L_um": 1.0,
+    "bias": "gate, source, bulk grounded (BVdss)"
+   }
+  },
+  "NMOS3V3_BV": {
+   "kind": "mos_bv",
+   "z_corner": {
+    "BV_NMOS3V3": 3.0
+   },
+   "mahalanobis_corner": 3.0,
+   "z_direction": {
+    "BV_NMOS3V3": 3.0
+   },
+   "mahalanobis_direction": 3.0,
+   "terms": 1,
+   "excluded": {
+    "DL_POLY": "no lever on this metric (measured |g| = 1.5e-12 per sigma, floor 0.0001)",
+    "DW_ACT_LV": "no lever on this metric (measured |g| = 6.9e-06 per sigma, floor 0.0001)",
+    "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+    "RDSW_NMOS3V3": "no lever on this metric (measured |g| = 4.9e-13 per sigma, floor 0.0001)",
+    "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+    "TOX_33": "no lever on this metric (measured |g| = 5.7e-11 per sigma, floor 0.0001)",
+    "VTH_NMOS3V3": "no lever on this metric (measured |g| = 6.5e-11 per sigma, floor 0.0001)",
+    "U0_NMOS3V3": "no lever on this metric (measured |g| = 9.4e-12 per sigma, floor 0.0001)"
+   },
+   "bench": {
+    "I_A": 1e-06,
+    "W_um": 2.2,
+    "L_um": 1.0,
+    "bias": "gate, source, bulk grounded (BVdss)"
+   }
+  },
+  "NMOS5V0_BV": {
+   "kind": "mos_bv",
+   "z_corner": {
+    "BV_NMOS5V0": 3.0
+   },
+   "mahalanobis_corner": 3.0,
+   "z_direction": {
+    "BV_NMOS5V0": 3.0
+   },
+   "mahalanobis_direction": 3.0,
+   "terms": 1,
+   "excluded": {
+    "DL_POLY": "no lever on this metric (measured |g| = 1.6e-09 per sigma, floor 0.0001)",
+    "DW_ACT_LV": "no lever on this metric (measured |g| = 2.4e-06 per sigma, floor 0.0001)",
+    "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+    "RDSW_NMOS5V0": "no lever on this metric (measured |g| = 5.6e-10 per sigma, floor 0.0001)",
+    "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+    "TOX_50": "no lever on this metric (measured |g| = 1.8e-05 per sigma, floor 0.0001)",
+    "VTH_NMOS5V0": "no lever on this metric (measured |g| = 5e-06 per sigma, floor 0.0001)",
+    "U0_NMOS5V0": "no lever on this metric (measured |g| = 2.4e-08 per sigma, floor 0.0001)"
+   },
+   "bench": {
+    "I_A": 1e-06,
+    "W_um": 4.7,
+    "L_um": 1.0,
+    "bias": "gate, source, bulk grounded (BVdss)"
+   }
+  },
+  "NMOS12V_BV": {
+   "kind": "mos_bv",
+   "z_corner": {
+    "BV_NMOS12V": 3.0
+   },
+   "mahalanobis_corner": 3.0,
+   "z_direction": {
+    "BV_NMOS12V": 3.0
+   },
+   "mahalanobis_direction": 3.0,
+   "terms": 1,
+   "excluded": {
+    "DL_POLY": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+    "DW_ACT_HV": "no lever on this metric (measured |g| = 3.4e-07 per sigma, floor 0.0001)",
+    "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+    "RDSW_NMOS12V": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+    "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+    "TOX_12": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+    "VTH_NMOS12V": "no lever on this metric (measured |g| = 2.6e-13 per sigma, floor 0.0001)",
+    "U0_NMOS12V": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)"
+   },
+   "bench": {
+    "I_A": 1e-06,
+    "W_um": 22.4,
+    "L_um": 1.0,
+    "bias": "gate, source, bulk grounded (BVdss)"
+   }
+  },
+  "PMOS1V8_BV": {
+   "kind": "mos_bv",
+   "z_corner": {
+    "BV_PMOS1V8": 3.0
+   },
+   "mahalanobis_corner": 3.0,
+   "z_direction": {
+    "BV_PMOS1V8": 3.0
+   },
+   "mahalanobis_direction": 3.0,
+   "terms": 1,
+   "excluded": {
+    "DL_POLY": "no lever on this metric (measured |g| = 3.8e-12 per sigma, floor 0.0001)",
+    "DW_ACT_LV": "no lever on this metric (measured |g| = 4.4e-06 per sigma, floor 0.0001)",
+    "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+    "RDSW_PMOS1V8": "no lever on this metric (measured |g| = 3.2e-12 per sigma, floor 0.0001)",
+    "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+    "TOX_18": "no lever on this metric (measured |g| = 6.9e-06 per sigma, floor 0.0001)",
+    "VTH_PMOS1V8": "no lever on this metric (measured |g| = 3.9e-09 per sigma, floor 0.0001)",
+    "U0_PMOS1V8": "no lever on this metric (measured |g| = 4.9e-11 per sigma, floor 0.0001)"
+   },
+   "bench": {
+    "I_A": 1e-06,
+    "W_um": 3.7,
+    "L_um": 1.0,
+    "bias": "gate, source, bulk grounded (BVdss)"
+   }
+  },
+  "PMOS3V3_BV": {
+   "kind": "mos_bv",
+   "z_corner": {
+    "BV_PMOS3V3": 3.0
+   },
+   "mahalanobis_corner": 3.0,
+   "z_direction": {
+    "BV_PMOS3V3": 3.0
+   },
+   "mahalanobis_direction": 3.0,
+   "terms": 1,
+   "excluded": {
+    "DL_POLY": "no lever on this metric (measured |g| = 1.5e-12 per sigma, floor 0.0001)",
+    "DW_ACT_LV": "no lever on this metric (measured |g| = 2.2e-06 per sigma, floor 0.0001)",
+    "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+    "RDSW_PMOS3V3": "no lever on this metric (measured |g| = 5.1e-13 per sigma, floor 0.0001)",
+    "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+    "TOX_33": "no lever on this metric (measured |g| = 2.2e-11 per sigma, floor 0.0001)",
+    "VTH_PMOS3V3": "no lever on this metric (measured |g| = 1.7e-11 per sigma, floor 0.0001)",
+    "U0_PMOS3V3": "no lever on this metric (measured |g| = 7.7e-12 per sigma, floor 0.0001)"
+   },
+   "bench": {
+    "I_A": 1e-06,
+    "W_um": 6.1,
+    "L_um": 1.0,
+    "bias": "gate, source, bulk grounded (BVdss)"
+   }
+  },
+  "PMOS5V0_BV": {
+   "kind": "mos_bv",
+   "z_corner": {
+    "BV_PMOS5V0": 3.0
+   },
+   "mahalanobis_corner": 3.0,
+   "z_direction": {
+    "BV_PMOS5V0": 3.0
+   },
+   "mahalanobis_direction": 3.0,
+   "terms": 1,
+   "excluded": {
+    "DL_POLY": "no lever on this metric (measured |g| = 7.7e-12 per sigma, floor 0.0001)",
+    "DW_ACT_LV": "no lever on this metric (measured |g| = 6.7e-07 per sigma, floor 0.0001)",
+    "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+    "RDSW_PMOS5V0": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+    "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+    "TOX_50": "no lever on this metric (measured |g| = 8.8e-11 per sigma, floor 0.0001)",
+    "VTH_PMOS5V0": "no lever on this metric (measured |g| = 3.8e-11 per sigma, floor 0.0001)",
+    "U0_PMOS5V0": "no lever on this metric (measured |g| = 3.8e-11 per sigma, floor 0.0001)"
+   },
+   "bench": {
+    "I_A": 1e-06,
+    "W_um": 13.4,
+    "L_um": 1.0,
+    "bias": "gate, source, bulk grounded (BVdss)"
+   }
+  },
+  "PMOS12V_BV": {
+   "kind": "mos_bv",
+   "z_corner": {
+    "BV_PMOS12V": 3.0
+   },
+   "mahalanobis_corner": 3.0,
+   "z_direction": {
+    "BV_PMOS12V": 3.0
+   },
+   "mahalanobis_direction": 3.0,
+   "terms": 1,
+   "excluded": {
+    "DL_POLY": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+    "DW_ACT_HV": "no lever on this metric (measured |g| = 9.9e-08 per sigma, floor 0.0001)",
+    "JS_MOS": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+    "RDSW_PMOS12V": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+    "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+    "TOX_12": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+    "VTH_PMOS12V": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
+    "U0_PMOS12V": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)"
+   },
+   "bench": {
+    "I_A": 1e-06,
+    "W_um": 63.2,
+    "L_um": 1.0,
+    "bias": "gate, source, bulk grounded (BVdss)"
    }
   }
  }

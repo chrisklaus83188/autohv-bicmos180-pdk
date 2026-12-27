@@ -11,7 +11,7 @@ tools, which drive ngspice in a single invocation and write JSON:
 |---|---|---|
 | how much does my output spread, and why? | `tools/mc_driver.py --mode sensitivity` | 1 + 2 per term |
 | what is the distribution, the mean shift, the yield? | `tools/mc_driver.py --mode mismatch\|process\|both` | N (default 200) |
-| what does my output do at the sign-off corners? | `tools/corner_sweep.py --preset 0-16` | 17 |
+| what does my output do at the sign-off corners? | `tools/corner_sweep.py --preset 0-18` | 19 |
 | which corner is worst for *this* circuit? | `tools/corner_sweep.py --exhaustive` | 3^k |
 
 Both tools need ngspice: set `NGSPICE_BIN` to `ngspice_con.exe` (or have `ngspice` on `PATH`).
@@ -87,7 +87,7 @@ typical/fast/slow on its own. A preset puts every variable it moves at its own �
 device's Idsat sits 5–7σ from the process mean at FF/SS (B9), not 3σ: sign-off corners are
 deliberately pessimistic, and cases 13–16 more so.
 
-- `corner_sweep.py --preset 0-16` runs the presets; `--groups NMOS5V0=slow,RPOLY_HI=hi` runs one
+- `corner_sweep.py --preset 0-18` runs the presets (17/18: junction breakdown lo/hi); `--groups NMOS5V0=slow,RPOLY_HI=hi` runs one
   per-group combination (repeat the flag for more); `--exhaustive` finds the k groups your deck
   uses and runs all 3^k combinations (refused above `--max-runs`, default 6561). Each measure's
   minimum and maximum are reported with the run that produced them.
