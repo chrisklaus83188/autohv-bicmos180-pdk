@@ -102,8 +102,11 @@ TIMING = {
     "100n": ("200n", "48u",  "100u", "20n",   "48.5u"),
     "1u":   ("200n", "4.8u", "10u",  "2n",    "5.2u"),
     "10u":  ("100n", "500n", "2u",   "0.2n",  "620n"),
-    "100u": ("100n", "80n",  "400n", "0.05n", "200n"),
+    "100u": ("100n", "280n", "600n", "0.05n", "400n"),
 }
+# 100u window 200 -> 400 ns (Chris, 2026-12-28, D-2026-12-28-1): with quasi-static gate
+# charge (nqsmod=0) MIR_CS's cascode bias takes ~28 ns longer to settle and its 3 V
+# crossing (208 ns) fell after reset re-asserted at 181 ns.
 
 def testbench(lbl, iref):
     td, pw, per, tstep, tstop = TIMING[lbl]

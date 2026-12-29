@@ -231,15 +231,15 @@ would put volts across the switch.
 
 | cell | terminal C, off | terminal C, on | worst-case injected charge | inverter delay |
 |---|---|---|---|---|
-| `TG_1K_1V8` | 15.55 fF | 20.67 fF | +0.009 pC at 1.62 V | 0.08 / 0.10 ns |
-| `TG_100R_1V8` | 154.1 fF | 205.6 fF | +0.087 pC at 1.62 V | 0.04 / 0.06 ns |
-| `TG_10R_1V8` | 1541 fF | 2055 fF | +0.612 pC at 1.35 V | 0.11 / 0.18 ns |
-| `TG_1K_3V3` | 14.81 fF | 23.62 fF | +0.025 pC at 2.97 V | 0.14 / 0.17 ns |
-| `TG_100R_3V3` | 147 fF | 235.3 fF | +0.245 pC at 2.97 V | 0.10 / 0.15 ns |
-| `TG_10R_3V3` | 1469 fF | 2352 fF | +1.614 pC at 2.48 V | 0.10 / 0.12 ns |
-| `TG_1K_5V0` | 22.6 fF | 35.81 fF | +0.064 pC at 4.50 V | 0.24 / 0.28 ns |
-| `TG_100R_5V0` | 225 fF | 357.3 fF | +0.628 pC at 4.50 V | 0.16 / 0.24 ns |
-| `TG_10R_5V0` | 2249 fF | 3572 fF | +3.895 pC at 3.75 V | 0.16 / 0.17 ns |
+| `TG_1K_1V8` | 15.55 fF | 22.48 fF | +0.009 pC at 1.62 V | 0.10 / 0.11 ns |
+| `TG_100R_1V8` | 154.1 fF | 223.7 fF | +0.087 pC at 1.62 V | 0.04 / 0.06 ns |
+| `TG_10R_1V8` | 1541 fF | 2236 fF | +0.595 pC at 1.35 V | 0.11 / 0.21 ns |
+| `TG_1K_3V3` | 14.81 fF | 26.64 fF | +0.025 pC at 2.97 V | 0.18 / 0.20 ns |
+| `TG_100R_3V3` | 147 fF | 265.5 fF | +0.244 pC at 2.97 V | 0.12 / 0.16 ns |
+| `TG_10R_3V3` | 1469 fF | 2654 fF | +1.567 pC at 2.48 V | 0.10 / 0.13 ns |
+| `TG_1K_5V0` | 22.6 fF | 40.35 fF | +0.063 pC at 4.50 V | 0.33 / 0.33 ns |
+| `TG_100R_5V0` | 225 fF | 402.7 fF | +0.620 pC at 4.50 V | 0.22 / 0.28 ns |
+| `TG_10R_5V0` | 2249 fF | 4027 fF | +3.725 pC at 3.75 V | 0.17 / 0.19 ns |
 
 All three scale as the width does, so the choice of class is a straight trade
 of resistance against node loading and injected charge. Injection is worst near

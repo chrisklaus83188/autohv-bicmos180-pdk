@@ -556,9 +556,10 @@
 + em=4.1e7
 + af=1
 + ef=1
-* HF NQS (item #2: non-quasi-static channel charge model)
-+ nqsmod=1
-+ elm=5
+* Quasi-static channel charge (D-2026-12-28-1). nqsmod=1 (item #2, 2026-05-30) is OFF:
+* ngspice-45's BSIM3 NQS ignores elm and rolled Cgg off ~100x below the channel's
+* distributed-RC frequency (PMOS12V 10/10 um: -12 % at 1 MHz; RC/12 puts it at ~300 MHz).
++ nqsmod=0
 + k3=2
 + k3b=0
 + w0=2.5e-07
@@ -624,9 +625,10 @@
 + em=4.1e7
 + af=1
 + ef=1
-* HF NQS (item #2: non-quasi-static channel charge model)
-+ nqsmod=1
-+ elm=5
+* Quasi-static channel charge (D-2026-12-28-1). nqsmod=1 (item #2, 2026-05-30) is OFF:
+* ngspice-45's BSIM3 NQS ignores elm and rolled Cgg off ~100x below the channel's
+* distributed-RC frequency (PMOS12V 10/10 um: -12 % at 1 MHz; RC/12 puts it at ~300 MHz).
++ nqsmod=0
 + k3=2
 + k3b=0
 + w0=2.5e-07
@@ -692,9 +694,10 @@
 + em=4.1e7
 + af=1
 + ef=1
-* HF NQS (item #2: non-quasi-static channel charge model)
-+ nqsmod=1
-+ elm=5
+* Quasi-static channel charge (D-2026-12-28-1). nqsmod=1 (item #2, 2026-05-30) is OFF:
+* ngspice-45's BSIM3 NQS ignores elm and rolled Cgg off ~100x below the channel's
+* distributed-RC frequency (PMOS12V 10/10 um: -12 % at 1 MHz; RC/12 puts it at ~300 MHz).
++ nqsmod=0
 + k3=2
 + k3b=0
 + w0=2.5e-07
@@ -760,9 +763,10 @@
 + em=4.1e7
 + af=1
 + ef=1
-* HF NQS (item #2: non-quasi-static channel charge model)
-+ nqsmod=1
-+ elm=5
+* Quasi-static channel charge (D-2026-12-28-1). nqsmod=1 (item #2, 2026-05-30) is OFF:
+* ngspice-45's BSIM3 NQS ignores elm and rolled Cgg off ~100x below the channel's
+* distributed-RC frequency (PMOS12V 10/10 um: -12 % at 1 MHz; RC/12 puts it at ~300 MHz).
++ nqsmod=0
 + k3=2
 + k3b=0
 + w0=2.5e-07
@@ -828,9 +832,10 @@
 + em=4.1e7
 + af=1
 + ef=1
-* HF NQS (item #2: non-quasi-static channel charge model)
-+ nqsmod=1
-+ elm=5
+* Quasi-static channel charge (D-2026-12-28-1). nqsmod=1 (item #2, 2026-05-30) is OFF:
+* ngspice-45's BSIM3 NQS ignores elm and rolled Cgg off ~100x below the channel's
+* distributed-RC frequency (PMOS12V 10/10 um: -12 % at 1 MHz; RC/12 puts it at ~300 MHz).
++ nqsmod=0
 + k3=2
 + k3b=0
 + w0=2.5e-07
@@ -896,9 +901,10 @@
 + em=4.1e7
 + af=1
 + ef=1
-* HF NQS (item #2: non-quasi-static channel charge model)
-+ nqsmod=1
-+ elm=5
+* Quasi-static channel charge (D-2026-12-28-1). nqsmod=1 (item #2, 2026-05-30) is OFF:
+* ngspice-45's BSIM3 NQS ignores elm and rolled Cgg off ~100x below the channel's
+* distributed-RC frequency (PMOS12V 10/10 um: -12 % at 1 MHz; RC/12 puts it at ~300 MHz).
++ nqsmod=0
 + k3=2
 + k3b=0
 + w0=2.5e-07
@@ -963,9 +969,10 @@
 + em=4.1e7
 + af=1
 + ef=1
-* HF NQS (item #2: non-quasi-static channel charge model)
-+ nqsmod=1
-+ elm=5
+* Quasi-static channel charge (D-2026-12-28-1). nqsmod=1 (item #2, 2026-05-30) is OFF:
+* ngspice-45's BSIM3 NQS ignores elm and rolled Cgg off ~100x below the channel's
+* distributed-RC frequency (PMOS12V 10/10 um: -12 % at 1 MHz; RC/12 puts it at ~300 MHz).
++ nqsmod=0
 + k3=2
 + k3b=0
 + w0=2.5e-07
@@ -1030,9 +1037,10 @@
 + em=4.1e7
 + af=1
 + ef=1
-* HF NQS (item #2: non-quasi-static channel charge model)
-+ nqsmod=1
-+ elm=5
+* Quasi-static channel charge (D-2026-12-28-1). nqsmod=1 (item #2, 2026-05-30) is OFF:
+* ngspice-45's BSIM3 NQS ignores elm and rolled Cgg off ~100x below the channel's
+* distributed-RC frequency (PMOS12V 10/10 um: -12 % at 1 MHz; RC/12 puts it at ~300 MHz).
++ nqsmod=0
 + k3=2
 + k3b=0
 + w0=2.5e-07
@@ -1579,7 +1587,9 @@
 + bv={5.6*exp(0.0167*Z_BV_DZ_5V6)}
 + ibv=0.00025
 + nbv=2.5
-+ cjo={1.2e-10*exp(0.01*Z_CJ_DZ_5V6)}
+* cjo at the AREA=1 = 100 um^2 cell (D3), one-sided abrupt C=sqrt(q*eps*N/(2*vj)), N=1e18 (tunnelling regime; Sze BV-vs-N incl. tunnelling), vj 0.75: 3.333 fF/um^2.
+* Was 1.2e-10 F, a discrete-package value 360x/575x/471x too large for the cell (D-2026-12-28-1).
++ cjo={3.333e-13*exp(0.01*Z_CJ_DZ_5V6)}
 + vj=0.75
 + m=0.35
 + tt=4e-08
@@ -1594,7 +1604,9 @@
 + bv={12*exp(0.0167*Z_BV_DZ_12V)}
 + ibv=0.00012
 + nbv=2.2
-+ cjo={5.5e-11*exp(0.01*Z_CJ_DZ_12V)}
+* cjo at the AREA=1 = 100 um^2 cell (D3), one-sided abrupt C=sqrt(q*eps*N/(2*vj)), N=8.55e16 from Sze plane BV 12 V, vj 0.78: 0.956 fF/um^2.
+* Was 5.5e-11 F, a discrete-package value 360x/575x/471x too large for the cell (D-2026-12-28-1).
++ cjo={9.556e-14*exp(0.01*Z_CJ_DZ_12V)}
 + vj=0.78
 + m=0.33
 + tt=5.5e-08
@@ -1609,7 +1621,9 @@
 + bv={24*exp(0.0167*Z_BV_DZ_24V)}
 + ibv=8e-05
 + nbv=2
-+ cjo={2.8e-11*exp(0.01*Z_CJ_DZ_24V)}
+* cjo at the AREA=1 = 100 um^2 cell (D3), one-sided abrupt C=sqrt(q*eps*N/(2*vj)), N=3.39e16 from Sze plane BV 24 V, vj 0.80: 0.594 fF/um^2.
+* Was 2.8e-11 F, a discrete-package value 360x/575x/471x too large for the cell (D-2026-12-28-1).
++ cjo={5.944e-14*exp(0.01*Z_CJ_DZ_24V)}
 + vj=0.8
 + m=0.3
 + tt=7.5e-08

@@ -108,6 +108,22 @@ def main() -> int:
             timings[f"exp:{short}"] = round(time.time() - ts, 1)
             print(f"[exp:{short}] done in {timings[f'exp:{short}']}s")
 
+    # VDMOS `theta` is the oxide mobility-degradation term, so it is scored on D4's
+    # series-resistance-free extraction; the terminal fit is `theta_terminal`, unscored.
+    # D-2026-12-28-1.
+    d4 = col.experiments.get("d4_kp_ladder_shape")
+    if d4:
+        for row in d4.get("theta_extraction", []):
+            col.derived(row["device"], "theta", row["theta_measured_1_per_V"], "1/V",
+                        conditions={"method": "experiment D4: isolation copy with "
+                                    "rd=rs=1e-9 ohm, linfit(Vov, Vov^2/Id)",
+                                    "card_theta": row["card_theta"],
+                                    "fit_r2": row["fit_r2"],
+                                    "vds_V": row["vds_V"], "temp_C": 27, "corner": "TT"},
+                        deck=row["decks"]["sweep"],
+                        note="intrinsic theta; the terminal-level fit is theta_terminal")
+        for err in d4.get("errors", []):
+            col.derived(err["device"], "theta", None, "1/V", error=err["error"])
     wall = round(time.time() - t0, 1)
     payload = col.to_json()
     payload["_meta"] = {

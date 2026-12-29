@@ -78,7 +78,7 @@
       "variant": "nin_hyst",
       "input": "NMOS",
       "cm": 1.98,
-      "min_ratio": 3.312,
+      "min_ratio": 3.315,
       "worst_dev": "xm4",
       "worst_dev_label": "mir-out",
       "worst_corner": "FF",
@@ -90,7 +90,7 @@
         "xm1": 31.625,
         "xm2": 38.898,
         "xm3": 5.387,
-        "xm4": 3.312,
+        "xm4": 3.315,
         "xm5": 61.815,
         "xm6": 16.718,
         "xhtail": 24.721
@@ -214,7 +214,7 @@
       "per_dev_min": {
         "xmb": 5.755,
         "xtail": 14.447,
-        "xm1": 12.096,
+        "xm1": 12.097,
         "xm2": 6.66,
         "xm3": 5.621,
         "xm4": 9.487,

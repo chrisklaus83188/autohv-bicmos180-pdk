@@ -6,8 +6,8 @@
 .param case=0
 .param MM_ON=0
 XQ c b 0 NPN_LV AREA=1
-Vb bx 0 dc 26.502513073105302 ac 1
-Rsrc bx b 167565303.30913284
+Vb bx 0 dc 26.5025130731053 ac 1
+Rsrc bx b 167565194.75242203
 Vdd dd 0 dc 3.0
 Rc dd c 99999.99999999999
 .control

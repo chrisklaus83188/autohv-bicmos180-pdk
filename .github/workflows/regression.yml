@@ -8,6 +8,11 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+  # Monthly audit (D-2026-12-28-2): the full run on the 1st of every month even when
+  # nobody pushed, so drift outside the repo (unpinned numpy/scipy behind the MC draws,
+  # the runner image) and stale scan acceptances surface on a schedule.
+  schedule:
+    - cron: "0 6 1 * *"
 
 env:
   # Pinned simulator. Matches the local development baseline (ngspice-45, Qucs-S
@@ -132,4 +137,25 @@ jobs:
       # numbers are regenerated. The full B1-B12 table (~15 min, N = 200 MC) is run by
       # hand: python pdk_validation/acceptance/run_all.py --out docs/acceptance-results.md
       - name: Acceptance - deterministic subset (B1, B3, B4, B6, B12)
+        if: github.event_name != 'schedule'
         run: python pdk_validation/acceptance/run_all.py --only B1,B3,B4,B6,B12
+
+      # Warning-sign scan of every published result (tools/scan_results.py): non-finite
+      # values, recorded errors, dropped PVT points, 100x outliers inside a PVT grid (the
+      # 48 pA mirror), impossible voltages, stale model tags. A built-in self-test checks it
+      # still catches the v2.2 mirror defect. Explained findings live, with reasons, in
+      # pdk_validation/scan/accepted.json; a new one fails the step.
+      - name: Results scan - layer 1 (no simulation)
+        if: github.event_name != 'schedule'
+        run: python tools/scan_results.py --no-report
+
+      # Monthly: the whole acceptance table (~15 min) and the operating-point layer of the
+      # scan at 5 corners x 3 temperatures (nodes pushed outside the supply range by an
+      # ideal source, as the 1.8 V comparator bias pin was).
+      - name: Monthly - full acceptance B1-B12
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python pdk_validation/acceptance/run_all.py
+
+      - name: Monthly - results scan, layers 1 + 2 at PVT
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python tools/scan_results.py --ops --pvt --no-report

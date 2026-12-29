@@ -9,6 +9,172 @@ Each entry: the decision, the evidence, and what it replaces. Newest first.
 
 ---
 
+## D-2026-12-28-2 — How we know the PDK stays good: results scan and a monthly audit (Chris)
+
+Chris asked how we would know the work is good enough, since the Monte Carlo problem was
+found only by running simulations. He adopted three of five proposed steps: settle the
+scorecard hard-fails (D-2026-12-28-1), check the statistics against published values, and
+scan results for warning signs automatically. There is no Cadence license, so the
+reference-simulator comparison is out. He asked for a regular, roughly monthly audit.
+
+**The limit, stated.** The PDK is derived from physics and other processes, not fitted to
+silicon. Every check here tests it against physics, published ranges and itself; none can
+show it matches a fab.
+
+**Results scan, `tools/scan_results.py`.** It mechanises what found the last two problems by
+eye (the 48 pA cascode mirror; the comparator bias pin at −8 V).
+- Layer 1, no simulator, seconds. It reads every committed results JSON and flags:
+  non-finite values; recorded errors and solver-failure text; PVT summaries with
+  n < n_total; level metrics more than 100× from their PVT-group median; impossible
+  voltages; and stale `model_tag`s.
+- Layer 2 (`--ops`, `--pvt`). It re-runs every committed testbench deck as an operating
+  point, at 5 corners × (−40, 27, 150) °C, and flags any node more than 0.3 V outside the
+  deck's own source range.
+- **Self-test on every run.** The scan must flag the B_100n MIR_CW degenerate solutions in
+  the frozen v2.2 mirror results and find nothing in the v3.0 freeze; otherwise it stops.
+- **Accepted list.** `pdk_validation/scan/accepted.json` holds every explained finding with
+  its reason. The exit code counts only new findings, and the report lists acceptances that
+  no longer match anything.
+
+**Monthly audit.** `.github/workflows/regression.yml` also runs at 06:00 UTC on the 1st of
+every month. It runs the full B1–B12 acceptance and scan layers 1 and 2 at PVT, on top of the
+usual regression suite. Every push runs scan layer 1.
+- Unchanged files simulate deterministically. The monthly run therefore catches drift outside
+  the repo (numpy/scipy are unpinned and drive the MC draws; the runner image), newly
+  committed results, and stale acceptances.
+- The model fingerprint (B12) still catches the main risk on every push: a model change
+  without regeneration.
+
+**Literature check of the statistical layer (step 3).** Every published A is quoted for a
+pair; these comparisons convert to single-device (÷√2).
+- **Inside the published range:** A_VT for 1.8 V (3.44/3.66 mV·µm) and 3.3 V; MIM
+  matching; BJT β matching.
+- **Conservative:** A_β 1.5 %·µm (0.18 µm data: ≤0.5–1.3); NPN Is matching (about 2–3×
+  good BiCMOS); MOM matching.
+- **Possibly optimistic: 5 V A_VT 5.96 mV·µm.** It is consistent with the reference-process
+  cross-check of P3-5 (5.1), but measured 0.18 µm thick-oxide data (GF180 6 V) read about
+  8–10. Reported, not changed.
+- **Possibly optimistic: global σ(VTH).** The values are 10.3 mV (1.8 V) and 16.5 mV (5 V).
+  Published 0.18 µm corner windows are ±100–130 mV; if those are ±3σ, the published σ is
+  33–43 mV. The windows are spec limits and the sources do not say 3σ. Put to Chris.
+- **No numeric literature source:** LDMOS matching (the reference cross-check P3-5 gives
+  about 20 mV·µm), and well/diffusion resistor matching.
+
+---
+
+## D-2026-12-28-1 — Scorecard hard-fails 24 → 5: NQS off, BJT avalanche rebuilt, zener C per cell; harness bugs fixed
+
+Step 1 of D-2026-12-28-2: every characterization hard-fail was triaged to a model defect, a
+harness defect, or a wrong anchor. Chris's rulings: "Im fine with your recommendations".
+
+**Model changes (templates and generators; the .lib/.inc regenerated):**
+- **BSIM3 `nqsmod=1` → `0`, all 8 MOS cards.** ngspice-45's BSIM3 NQS ignores `elm` and rolls
+  Cgg off about 100× below the channel's distributed-RC frequency.
+  - PMOS12V 10/10 µm Cgg: 1.142 fF/µm² flat to 100 kHz, then 1.007 at 1 MHz and 0.084 at 10 MHz.
+  - A 20-segment quasi-static channel (no NQS model) stays flat to about 30 MHz. g_ds gives
+    τ = 6.0 ns and RC/12 ≈ 300 MHz. `elm` 0.5/5/50 gave identical curves.
+  - Item #2 (2026-05-30) introduced it. It made long-channel and fast-edge circuits
+    optimistic. Quasi-static charge is the textbook default at these geometries.
+- **BJT avalanche, `tools/gen_wrappers.py`.** The old wrapper sensed a current that included
+  its own avalanche current. The loop ran away at M = 2, so every device broke down at
+  0.841·BVCBO. Both PNPs injected current in the NPN direction, so they had no breakdown.
+  - Now: a sense source `Vq` in series with the intrinsic collector, and a polarity-aware
+    Miller term M = 1/(1−(V/BVCBO)^4).
+  - Plus a softplus space-charge knee at BVCBO. R_sc = W²/(2·ε·v_sat·A), with W from the
+    plane BV law (Sze). R_sc per µm²: NPN_LV 11 490 Ω, PNP_LAT 20 650 Ω, NPN_HV 175 160 Ω,
+    PNP_HV 79 060 Ω.
+  - Measured BVCBO: 13.86, 44.93, 17.88 and 31.91 V (NPN_LV, NPN_HV, PNP_LAT, PNP_HV), on target.
+  - BVCEO, as the sustaining voltage after snapback: 5.18, 16.67, 7.94 and 15.47 V. The implied
+    β+1 agrees with the cards: PNP_LAT 26 vs bf 35, PNP_HV 18 vs 18, NPN_HV 53 vs 62–80.
+- **Zener `cjo` per 100 µm² cell (D3 AREA=1).** The old values (1.2e-10, 5.5e-11, 2.8e-11 F)
+  belong to a discrete packaged part: 360–575× the junction. Now C = A·√(qεN/(2·Vbi)), with N
+  from inverting Sze's plane BV law.
+  - DZ_5V6: 3.333e-13 F (N = 1e18, tunnelling regime). DZ_12V: 9.556e-14 F (8.55e16).
+    DZ_24V: 5.944e-14 F (3.39e16).
+  - All five corner values are scaled by the same factor.
+
+**Harness fixes (no model effect):**
+- `exp_lib.vclass()` matched the pre-rename voltage suffix. D4 (theta extraction) had failed on
+  all 13 devices since the September rename, and no one saw it.
+- VDMOS `theta` is scored from D4's isolated copy (rd = rs = 1e-9), not from terminals.
+  Terminal theta includes RD/RS, so it was 2–5× the card. With isolation, all 13 devices are
+  within 0.3–4.5 % of the card, R² ≈ 1. The terminal value is kept, unscored, as
+  `theta_terminal`.
+- Zener `bv` is read at the card's I_ZT, not at 1 µA. Now 5.600, 12.000 and 24.000 V.
+- Diode and zener C per area divided by 1 µm²; the cell is 100 µm² (D3). It read 100× high.
+- BJT BVCEO was interpolated across the snapback jump (8.25 V on NPN_LV). The criterion crossing
+  inside a jump is now refused, and the headline is the sustaining voltage.
+
+**Anchor amended (P4-1, `docs/anchor-amendments-reference.md`).** The NMOS12V/PMOS12V `cox`
+anchor was (0, 0.95, 0) fF/µm². It could never pass against TOX_50 = 31 nm (1.114). It is now
+target 1.1139, range 1.0053–1.1696; the measured values are 1.140 and 1.142.
+
+**Result:** 334 pass, 60 warn, **5 hard-fail**, 0 errors (574 measurements). Smoke 800/800,
+corners 76/76, passives 9/9, transients 13/13. The five left are put to Chris; not changed:
+- **VDMOS `cgdmin_per_cell` ×4** (DNMOS20V, NDMOS20V, PDMOS20V, PDMOS40V: 8.6–9.4 fF vs hi 8.6).
+  - The anchor basis is field-plate oxide (about 2.9 fF). The cards were derived as gate
+    Cox·W·0.25 µm, so they were always 2.3–2.7× the anchor; Z2 (998dd0e) scaled them over the
+    bound.
+  - Physics decides which basis is right. The choice sets the level shifter's high-voltage
+    Miller plateau.
+- **PDMOS200V `cjo_per_cell`** (16.97 vs lo 20.2). Across the classes, card cjo falls 8×
+  (1.4e-13 → 1.8e-14 F). The physics anchor rises 50 → 71 fF, since per-cell C ∝ BV^(1/3).
+  This sets Coss on the 200 V devices.
+
+**Regenerated (`tools/regenerate_all.py`, 12-28).** Every mover is a MOS transient or AC
+number; no circuit uses BJTs or zeners. DC is unchanged: the mirrors move ≤ 0.5 %, on λ only,
+because `nqsmod=0` drops the internal charge node.
+- **Comparators:** tpd rises, as expected now that NQS no longer hides gate charge.
+  - General-purpose 5 V: tpd up to +29 %.
+  - 3.3 V: up to +33 %.
+  - 1.8 V: up to +36 %.
+  - Rail-to-rail: tpd_lh up to +15 %.
+  - The slow, low-current variants move most (e.g. 5 V `results[4]` tpd_hl 63.7 → 89.1 ns).
+  - Gain, Iq and the DC-trip offsets are unchanged (≤ 1e-6 dB, 0 µA, ≤ 1e-8 mV).
+  - Only the hysteretic variants' offsets move, by ≤ 0.067 mV (e.g. 1.8 V nin_hyst 0.30 → 0.23
+    mV). Their offset is the hysteresis centre from a 100 µs transient ramp.
+- **Async cells:** trise max up to +41 % (XOR2/XNOR2 at SS, low V, 150 °C); tfall ±4 %. At
+  SS 3.2 V 150 °C, XOR2 5 V 10–90 % rise is 1.666 → 2.306 ns (reproduced in isolation).
+  - Most of it is earlier 10 % crossing. The 20 ps input edge now couples through the full
+    gate-drain charge (10 % at 2.020 ns vs 2.606 ns). The 90 % point moves only 4.271 →
+    4.326 ns (+1.3 %).
+  - The cell is barely slower; the 10–90 % metric now includes the feedthrough. Reported; the
+    measurement definition is the designer's.
+- **Delay cells (`char.json`):** delays +0.5 to +1.6 %, edges up to +10 % (1.8 V PHI tf).
+  - MC σ of the edges moves by up to ±20 % (3.3 V PLO tf: 6.91 → 5.54 ps; mean unchanged).
+  - No statistical variable was added, so the draws are the same and these are model effects.
+    With n = 200 the sampling error on σ is about ±5 %.
+- **Transmission gates:** on-state C +11.3 % (all sizes), because the inverted channel's
+  charge is now fully present.
+  - Charge injection at the lowest signal level moves up to +63 % (5 V 10R:
+    0.279 → 0.454 pC). At every other level it moves ≤ 4 %.
+- **HV level shifter:** the 0 → 200 V ramp now leaves the latch reset, not set. That makes the
+  set delay measurable for the first time: 35 ns. Reset delay is 22 ns (was 21).
+  - A model detail decides the power-up state, so the design does not determine it. Reported
+    to Chris, not changed.
+- **Delay-cell voltage ramp, 100 µA (`tb_100u.cir`): window lengthened (Chris).** MIR_CS
+  starts 28 ns later: 0.1 V at 132.6 vs 104.6 ns. That is the cascode bias node charging real
+  gate capacitance.
+  - On the old 200 ns window, reset re-asserted at 181 ns, before the 3 V crossing (208 ns), so
+    the `.meas` failed.
+  - Chris ruled 400 ns. In `gen_delay_cells.py` TIMING: PW 80 → 280 ns, period 400 → 600 ns,
+    tstop 200 → 400 ns. Only `tb_100u.cir` changed; the cell netlists are byte-identical.
+  - MIR_CS is now 50.26 V/µs (was 52.72, −4.7 %). MIR_S is 48.66 and MIR_CW is 59.04, both
+    unchanged.
+
+**Results scan (D-2026-12-28-2), on these outputs.**
+- Layer 1: 10 findings, all accepted.
+- Layer 2 `--ops`: clean.
+- Layer 2 `--ops --pvt` (270 decks × 15 points): 10 findings, all on the 1.8 V
+  general-purpose comparator's `ibn` pin, at the SS/FS/FF points D-2026-12-27-2 found by hand.
+  - That is R7's positive control. They are accepted as the known testbench compliance
+    artifact.
+  - Two scanner bugs were found while running it and fixed: `{VDD}`-style levels went
+    unresolved and PULSE times were read as levels; floating sources (BOOT on SW) were not
+    added to the range.
+
+---
+
 ## D-2026-12-27-2 — B12: every published number regenerated under a model fingerprint; movers attributed
 
 Close-out item B12 of the brief: every published number regenerated, with provenance that

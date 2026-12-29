@@ -36,8 +36,9 @@ Read-only with respect to the PDK.
 from __future__ import annotations
 
 import math
+from pathlib import Path
 
-from char_lib import (header, run_deck, deck_path, parse_dc_sweep, parse_prints,
+from char_lib import (LIB_PATH, header, run_deck, deck_path, parse_dc_sweep, parse_prints,
                       ngspice_errored, Collector, linfit, cap_from_ac,
                       load_anchors, T300, Q, K_B)
 
@@ -71,15 +72,10 @@ REV_VMAX = {"DIO_PN": 130.0, "DIO_FAST": 110.0, "DIO_SCH": 70.0,
 
 TEMPS_C = [-40.0, 27.0, 150.0]
 
-AREA_NOTE = ("CONDITIONAL. The value is the density under the assumption that "
-             "AREA=1 corresponds to 1 um^2. The PDK does not declare what "
-             "physical area AREA=1 is -- there is no diode analogue of the MOS "
-             "W_REF=10u convention, and device_limits.csv calls AREA a "
-             "'relative area multiplier (unitless)'. Declaring the reference "
-             "cell is an OPEN MAINTAINER DECISION (audit 4.3), so this density "
-             "cannot be scored against the anchor band until it is made. The "
-             "unconditional measurement is cjo_absolute_fF in conditions; "
-             "rescale by the declared cell area once it exists.")
+CELL_UM2 = 100.0      # D3: AREA = 1 is the 10x10 um cell (docs/process-declarations.md)
+AREA_NOTE = ("Density at the declared reference cell, AREA = 1 = 100 um^2 (D3, "
+             "process-declarations.md). Until 2026-12-28 the harness divided by 1 um^2 "
+             "and read 100x high; the absolute cjo is in conditions.")
 
 
 def _f(x: float) -> str:
@@ -285,8 +281,8 @@ def _fwd_and_n(col, dev, cond_base, emit=True):
     return vf, n, dp
 
 
-def _reverse(dev: str, temp: float | None = None):
-    """Reverse sweep -> (bv_at_1uA, bv_at_1mA, deck_path, imax)."""
+def _reverse(dev: str, temp: float | None = None, izt: float | None = None):
+    """Reverse sweep -> (bv_at_1uA, bv_at_1mA, deck_path, imax[, bv_at_izt])."""
     tag = "" if temp is None else f"_{_tempslug(temp)}"
     nm = f"{dev}_rev{tag}"
     dp = deck_path(nm, SUBDIR)
@@ -301,7 +297,27 @@ def _reverse(dev: str, temp: float | None = None):
     if bv1 is None:
         raise RuntimeError(f"|I| never reached {BV_CRIT_A:g} A up to "
                            f"{REV_VMAX[dev]} V (max {max(idd):.3g} A)")
+    if izt is not None:
+        bvz = _interp_x_at_y(vd, idd, izt)
+        if bvz is None:
+            raise RuntimeError(f"|I| never reached I_ZT = {izt:g} A up to "
+                               f"{REV_VMAX[dev]} V (max {max(idd):.3g} A)")
+        return bv1, bv2, dp, max(idd), bvz
     return bv1, bv2, dp, max(idd)
+
+
+def _card_plain(dev: str, name: str) -> float:
+    """A plain-number parameter off the simulated card (autohv_bicmos180_case_models.inc).
+    Raises if absent or not a plain number: never a silent default."""
+    import re
+    inc = Path(LIB_PATH).with_name("autohv_bicmos180_case_models.inc")
+    body = re.search(r"^\.model\s+" + dev + r"_INT\s.*?(?=^\.model|\Z)",
+                     inc.read_text(encoding="utf-8"), re.S | re.M | re.I)
+    q = body and re.search(r"^\+\s*" + name + r"\s*=\s*([-+0-9.eE]+)\s*$",
+                           body.group(0), re.M)
+    if not q:
+        raise RuntimeError(f"{dev}_INT has no plain-number `{name}`")
+    return float(q.group(1))
 
 
 def _tempslug(t: float) -> str:
@@ -386,7 +402,7 @@ def _cjo(col, dev, cond_base):
     nm = f"{dev}_cjo"
     dp = deck_path(nm, SUBDIR)
     cond = dict(cond_base, v_bias_V=0.0, freq_Hz=CAP_FREQ, vac_V=1.0,
-                assumed_cell_um2=1.0,
+                cell_um2=CELL_UM2,
                 method="C = |imag(i(Vk))| / (2*pi*f*Vac) at zero DC bias, "
                        "where the SPICE junction expression reduces to cjo "
                        "exactly")
@@ -395,7 +411,7 @@ def _cjo(col, dev, cond_base):
         _check(out, nm)
         p = parse_prints(out)
         cj = cap_from_ac(_need(p, "imag(i(vk))", nm), CAP_FREQ)
-        col.measured(dev, "cjo_density", cj / 1e-15, "fF/um^2",
+        col.measured(dev, "cjo_density", cj / 1e-15 / CELL_UM2, "fF/um^2",
                      conditions=dict(cond, cjo_absolute_fF=cj / 1e-15,
                                      cjo_absolute_pF=cj / 1e-12),
                      deck=dp, note=AREA_NOTE)
@@ -410,8 +426,7 @@ def _cjo(col, dev, cond_base):
 
 def _run_signal(col: Collector, dev: str) -> None:
     base = dict(AREA=1, temp_C=27, corner="TT", MM_ON=0,
-                reference_cell="AREA=1 is an UNDECLARED physical area "
-                               "(audit 4.3)")
+                reference_cell="AREA=1 = 100 um^2 (D3)")
     _vf, n, _dp = _fwd_and_n(col, dev, base, emit=True)
 
     # ---- bv
@@ -445,8 +460,7 @@ def _run_signal(col: Collector, dev: str) -> None:
 def _run_zener(col: Collector, dev: str) -> None:
     base = dict(AREA=1, temp_C=27, corner="TT", MM_ON=0,
                 usage="REVERSE breakdown -- how a zener is actually used",
-                reference_cell="AREA=1 is an UNDECLARED physical area "
-                               "(audit 4.3)")
+                reference_cell="AREA=1 = 100 um^2 (D3)")
     # forward sweep is run only to obtain n for the diffusion-cap extraction;
     # vf_at_1mA / n_ideality are not anchor keys for the zeners.
     _vf, n, _dp = _fwd_and_n(col, dev, base, emit=False)
@@ -460,24 +474,28 @@ def _run_zener(col: Collector, dev: str) -> None:
     bv2 = {}
     decks = {}
     errs = {}
+    izt = _card_plain(dev, "ibv")
+    bvz = {}
     for t in TEMPS_C:
         try:
-            a, b, d, _imax = _reverse(dev, t)
-            bv1[t], bv2[t], decks[t] = a, b, d
+            a, b, d, _imax, z = _reverse(dev, t, izt)
+            bv1[t], bv2[t], decks[t], bvz[t] = a, b, d, z
         except Exception as e:                                    # noqa: BLE001
             errs[t] = str(e)
 
     if 27.0 in bv1:
-        col.measured(dev, "bv", bv1[27.0], "V",
-                     conditions=dict(cond_b, bv_at_1mA_V=bv2[27.0],
+        # A zener's voltage is specified at its test current I_ZT (JEDEC Vz at Izt),
+        # which is the card's `ibv`; the 1 uA reading sits on the soft (nbv) knee below
+        # it and read DZ_5V6 at 5.24 V against a 5.6 V part. D-2026-12-28-1.
+        col.measured(dev, "bv", bvz[27.0], "V",
+                     conditions=dict(cond_b, criterion_A=izt, i_zt_source="card ibv",
+                                     bv_at_1uA_V=bv1[27.0], bv_at_1mA_V=bv2[27.0],
                                      method="reverse terminal voltage v(k) at "
-                                            "|I| = 1 uA"),
+                                            "|I| = I_ZT (card ibv)"),
                      deck=decks[27.0],
-                     note="the 1 uA criterion sits below the card's `ibv`, so "
-                          "this reads a little under the nameplate bv; the "
-                          "1 mA value in conditions brackets it from above. "
-                          "The distance between them is nbv*Vt*ln(I2/I1) and "
-                          "is a direct read of how soft the modelled knee is.")
+                     note="Vz at the test current I_ZT = ibv. The 1 uA and 1 mA "
+                          "values in conditions bracket the knee; their spread is "
+                          "nbv*Vt*ln(I2/I1), a direct read of how soft it is.")
     else:
         col.measured(dev, "bv", None, "V", conditions=cond_b,
                      error=errs.get(27.0, "27 degC sweep failed"))

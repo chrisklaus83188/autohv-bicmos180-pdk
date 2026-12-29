@@ -216,6 +216,19 @@ def junction_rsc(dev: str) -> float:
     return w_cm * w_cm / (2 * 1.04e-12 * 1e7 * area_cm2)
 
 
+def bjt_cb_rsc(bvcbo: float) -> float:
+    """Collector-base avalanche space-charge resistance (ohm * um^2), Sze, as junction_rsc:
+        R_sc = W^2 / (2 * eps_Si * v_sat * A)
+    The BJT cards carry no collector doping, so N is the one-sided plane junction that
+    breaks down at the authored BVCBO (Sze's BV_pp = 60*(N/1e16)^-3/4 inverted), and W is
+    its depletion width at breakdown, 2.67e10*N^-7/8 cm. A is the drawn emitter area,
+    AREA*100 um^2*M (D3), the smallest area the collector-base junction can have, so R_sc
+    is an upper bound. It sets only the slope above BVCBO. D-2026-12-28-1."""
+    n = 1e16 * (bvcbo / 60.0) ** (-4.0 / 3.0)
+    w_cm = 2.67e10 * n ** -0.875
+    return w_cm * w_cm / (2 * 1.04e-12 * 1e7 * 1e-8)
+
+
 # Okuto & Crowell (1975) impact-ionisation coefficients for Si, with their temperature
 # terms (the COMSOL / Sentaurus default set): (a [1/V], b [V/cm], c [1/K], d [1/K]),
 #   alpha(E, T) = a*(1 + c*(T-300)) * E * exp(-[b*(1 + d*(T-300)) / E]^2)
@@ -567,13 +580,35 @@ def bjt_wrapper(dev: str, keep: list, lm: dict, gv: dict, n: float,
              if k.startswith("*KEEPLINE ") and ".param MAV" in k]
     body += [k[len("*KEEPLINE "):] for k in keep
              if k.startswith("*KEEPLINE ") and k[len("*KEEPLINE "):].startswith("Vsen ")]
+    # Avalanche (D-2026-12-28-1). Vq senses Q0's OWN collector current, so only the
+    # transport current is multiplied: Iaval = (M-1)*Ic. The previous wrapper sensed at
+    # the terminal, which includes Iaval itself, so Iaval = (M-1)/(2-M)*Ic ran away at
+    # M = 2, i.e. at 0.841*BVCBO for n = 4, and an emitter-open device broke down there.
+    # With the base open the loop now runs away where (beta+1)(M-1) = 1, which is
+    # BVCEO = BVCBO/(beta+1)^(1/n). The current flows collector->base inside an NPN and
+    # base->collector inside a PNP; the old wrapper used the NPN direction on both PNPs.
+    # Bbv is the collector-base junction's own breakdown at BVCBO, the softplus form of
+    # the MOS junctions (D-2026-12-26-5): the clamped Miller factor alone (M <= 84)
+    # multiplies a leakage-level Ic and never conducts with the emitter open.
+    stale = [k for k in keep if k.startswith("*KEEPLINE Bavl ")]
+    if stale:
+        raise SystemExit("%s: *KEEPLINE Bavl in the template; the avalanche lines are "
+                         "generated now (D-2026-12-28-1): %s" % (dev, stale[0]))
+    pnp = dev.startswith("PNP")
+    vrev = "V(b,ci)" if pnp else "V(ci,b)"
+    pins = "b ci" if pnp else "ci b"
+    vt = "(8.617e-5*(temper+273.15))"
+    x = "((%s-BVCBO)/%s)" % (vrev, vt)
     body += [
         "Vbsen b bi DC 0",
-        "Q0 ci bi e %s_INT area={AREAEFF}" % dev,
+        "Vq ci cq DC 0",
+        "Q0 cq bi e %s_INT area={AREAEFF}" % dev,
         "Fbeta e b Vbsen {GB}",
+        "Bavl %s I={ abs(i(Vq))*( 1/(1 - (min(max(%s,0)/BVCBO,0.997))**MAV_BJT) - 1 ) }"
+        % (pins, vrev),
+        ".param RSC={%s/(AREA*100*M)}" % fmt(round(bjt_cb_rsc(float(entry["tt_V"][dev])), -1)),
+        "Bbv %s I={%s/RSC*(max(%s,0)+ln(1+exp(-abs(%s))))}" % (pins, vt, x, x),
     ]
-    body += [k[len("*KEEPLINE "):] for k in keep
-             if k.startswith("*KEEPLINE ") and k[len("*KEEPLINE "):].startswith("Bavl ")]
     body += [".ends %s" % dev]
     return body
 

@@ -356,3 +356,15 @@ correct.** The 1 mV·µm-per-nm-oxide rule (pass-1) is re-confirmed per-device.
     removes a residual on the v1-sized scorecard). Apply the zener `bv_tempco` ladder alongside.
 14. **P3-4**: re-fit the 200 V LDMOS λ upward (VA 3900 → ~300–1000 V) — the last flattering parameter.
 15. **P3-2** (DNMOS20V Idss ~2× up), **P3-5** (matching — no change, confirmation only).
+
+---
+
+## P4-1. NMOS12V / PMOS12V `cox` band (2026-12-28, D-2026-12-28-1) `[physics]`
+
+The entry carried `target 0, lo 0.95, hi 0`, so no measurement could pass; it scored as a
+hard-fail since phase 4. Amended to the rule every other MOS class uses: target
+ε_ox/t_ox at the ruled 31 nm (D6) = **1.1139 fF/µm²**, band **0.9025–1.05×** (1.0053–1.1696),
+the low side relaxed for the capmod=3 inversion capacitance. Measured after the NQS fix of
+the same decision: NMOS12V 1.1403, PMOS12V 1.1418 (1.024×). The PMOS read 1.007 before
+that fix; the 9 % deficit was the broken NQS roll-off at the 1 MHz measurement frequency,
+not the oxide.

@@ -138,45 +138,32 @@ def _r2(x, y, slope, icept):
 
 
 def _guard_avalanche(dev, cfg, idev, what):
-    """Fail loudly and specifically when the wrapper has no avalanche at all.
+    """Fail loudly when a sweep never leaves the leakage floor.
 
-    The Bavl branch in every BJT wrapper reads
-
-        min(max(V(ci,b)/BVCBO, 0), 0.997)
-
-    and BVCBO is a POSITIVE .param on all four devices. On a PNP in normal
-    operation the collector sits BELOW the base, so V(ci,b) is negative, the
-    outer max() clamps it to 0, and the multiplication factor is identically
-    1 -- the avalanche branch is dead code. The expression was written for NPN
-    polarity and copy-pasted to the PNPs without an abs() or a sign flip, so
-    PNP_LAT and PNP_HV have NO collector breakdown of any kind and will happily
-    simulate at hundreds of volts.
+    Until D-2026-12-28-1 this caught both PNPs: their Bavl branch injected the
+    avalanche current in the NPN direction, so they had no collector breakdown.
     """
     if max(idev) >= 1e-9:
         return
-    extra = ""
-    if cfg["pnp"]:
-        extra = (" ROOT CAUSE (PDK defect, not a harness failure): the Bavl "
-                 "avalanche branch in the .subckt uses "
-                 "min(max(V(ci,b)/BVCBO,0),0.997) with a POSITIVE BVCBO "
-                 ".param. On a PNP the collector is below the base in normal "
-                 "operation, so V(ci,b) < 0, the max(...,0) clamps the "
-                 "argument to zero, and the multiplication factor is "
-                 "identically 1. The branch is dead code on both PNPs: "
-                 "PNP_LAT and PNP_HV have NO modelled collector breakdown at "
-                 "any voltage. The expression is the NPN one copy-pasted "
-                 "without a sign flip. This is unmeasurable until the wrapper "
-                 "is fixed.")
     raise RuntimeError(
         f"{what} is not measurable: the collector current never leaves the "
         f"leakage floor (max |I| = {max(idev):.3g} A) anywhere in the sweep, "
-        f"so there is no breakdown to find.{extra}")
+        f"so there is no breakdown to find.")
 
 
 def _bv_from_sweep(vdev, idev, crit=BV_CRIT_A):
-    """Breakdown voltage: device-node voltage at |I| = crit."""
-    v = _interp_x_at_y(vdev, idev, crit, logy=True)
-    return v
+    """Breakdown voltage: device-node voltage at |I| = crit.
+
+    None when the crossing falls inside a snapback jump: there the ballasted DC sweep
+    steps from the turnover peak straight onto the sustaining branch, and a value
+    interpolated between the two rows is a point the device never occupies. (NPN_LV read
+    8.25 V that way, between a 13.8 V peak and a 5.2 V sustaining branch.)"""
+    for k in range(1, len(idev)):
+        if idev[k - 1] <= crit <= idev[k] and idev[k] > idev[k - 1]:
+            if vdev[k] < vdev[k - 1]:
+                return None
+            break
+    return _interp_x_at_y(vdev, idev, crit, logy=True)
 
 
 def _bv_shape(vdev, idev):
@@ -492,8 +479,7 @@ def _run_device(col: Collector, dev: str, anchors: dict) -> None:
     c = CFG[dev]
     gum_lo, gum_hi = c["gum"]
     base_cond = dict(AREA=1, temp_C=27, corner="TT", MM_ON=0,
-                     reference_cell="AREA=1 is an UNDECLARED physical area "
-                                    "(audit 4.3)")
+                     reference_cell="AREA=1 = 100 um^2 (D3)")
 
     # ================= 1. Gummel: beta, vbe_at_100uA, n, is ==============
     nm = f"{dev}_gummel_TT"
@@ -689,9 +675,9 @@ def _run_device(col: Collector, dev: str, anchors: dict) -> None:
     dp = deck_path(nm, SUBDIR)
     cond_b = dict(base_cond, criterion_A=BV_CRIT_A, base="open (1 Gohm)",
                   ballast_ohm=BALLAST, sweep_max_V=c["vmax_ceo"],
-                  method="collector node voltage at |Ic| = 1 uA; the collector "
-                         "is fed through a ballast so the sweep can be pushed "
-                         "past the knee without the solver running away")
+                  method="sustaining collector voltage, read at the highest-current "
+                         "point of the sweep; the collector is fed through a ballast "
+                         "so the sweep can be pushed past the knee and the snapback")
     try:
         out, _ = run_deck(_deck_bvceo(dev), nm, SUBDIR)
         _check(out, nm)
@@ -700,14 +686,17 @@ def _run_device(col: Collector, dev: str, anchors: dict) -> None:
             raise RuntimeError(f"BVCEO sweep returned {len(xs)} rows")
         vdev, idev = cols
         _guard_avalanche(dev, c, idev, "BVCEO")
-        bv = _bv_from_sweep(vdev, idev)
-        if bv is None:
-            raise RuntimeError(f"|Ic| never reached {BV_CRIT_A:g} A up to "
-                               f"{c['vmax_ceo']} V (max |Ic| = {max(idev):.3g} A)")
-        bvceo = bv
+        if max(idev) < 1e-5:
+            raise RuntimeError(f"no sustaining branch: |Ic| peaked at {max(idev):.3g} A "
+                               f"up to {c['vmax_ceo']} V")
         ladder = {f"{t:g}": _bv_from_sweep(vdev, idev, t)
                   for t in (1e-6, 1e-5, 1e-4)}
         peak, sus = _bv_shape(vdev, idev)
+        # Headline = the sustaining voltage: BVCBO/beta^(1/n), the anchor's own
+        # definition, holds at the beta in force on the sustaining branch.
+        # D-2026-12-28-1 (it was the 1 uA reading, interpolated across the jump).
+        bv = sus
+        bvceo = bv
         col.measured(dev, "bvceo_implied", bv, "V",
                      conditions=dict(cond_b, ic_max_in_sweep_A=max(idev),
                                      bvceo_turnover_peak_V=peak,
@@ -715,28 +704,13 @@ def _run_device(col: Collector, dev: str, anchors: dict) -> None:
                                      snapback_V=(peak - sus),
                                      bvceo_vs_criterion_V=ladder),
                      deck=dp,
-                     note="MEASURED, not inferred. The PDK documents BVCBO as "
-                          "a subckt .param but says nothing about BVCEO, which "
-                          "is the number a designer actually needs: the "
-                          "open-base ceiling is what limits a cascode or a "
-                          "level shifter. STRONGLY CRITERION-DEPENDENT, and "
-                          "the conditions carry the whole ladder. The 1 uA "
-                          "headline sits on the soft knee, where the DC beta "
-                          "is still far below its peak; push the criterion up "
-                          "and the number falls to the sustaining voltage "
-                          "(bvceo_sustaining_V), which is the vertical "
-                          "asymptote of the curve and the number a designer "
-                          "should hold themselves to -- note that the device "
-                          "SNAPS BACK (snapback_V in conditions): it turns "
-                          "over at bvceo_turnover_peak_V and then sustains "
-                          "several volts lower while carrying far more "
-                          "current, which is the classic open-base bipolar "
-                          "signature and is the reason the turnover peak must "
-                          "not be quoted as a rating. Audit 4.1 predicts "
-                          "BVCBO/beta^(1/4) = 4.07 V for NPN_LV using the PEAK "
-                          "beta of 140; the sustaining value lands higher "
-                          "because the beta in force at the breakdown current "
-                          "is roughly a third of peak.")
+                     note="MEASURED. The open-base device turns over at "
+                          "bvceo_turnover_peak_V, where beta at pA currents is "
+                          "tiny, then SNAPS BACK onto the sustaining branch. The "
+                          "headline is the sustaining voltage, BVCBO/(beta+1)^(1/n) "
+                          "at the beta in force there, and the ceiling a cascode "
+                          "or level shifter must respect. Criterion readings "
+                          "that fall inside the snapback jump are None.")
     except Exception as e:                                        # noqa: BLE001
         col.measured(dev, "bvceo_implied", None, "V", conditions=cond_b,
                      deck=dp, error=str(e))
@@ -769,22 +743,11 @@ def _run_device(col: Collector, dev: str, anchors: dict) -> None:
                                          for t in (1e-6, 1e-5, 1e-4)}),
                      deck=dpc,
                      note="collector node voltage at |Icb| = 1 uA with the "
-                          "emitter open. The knee is essentially vertical, so "
-                          "the criterion barely matters here (see the ladder "
-                          "in conditions) and there is no snapback, unlike "
-                          "BVCEO. EXPECT THIS TO LAND ~16% BELOW THE "
-                          "CARD'S BVCBO PARAM, and that is a structural "
-                          "property of the wrapper, not a measurement error: "
-                          "Bavl feeds back on i(Vsen), the EXTERNAL collector "
-                          "sense current, which already contains the avalanche "
-                          "current itself. That closes a positive feedback "
-                          "loop which runs away when M-1 = 1, i.e. M = 2, "
-                          "rather than when M diverges. Solving "
-                          "1/(1-x^4)-1 = 1 gives x = 0.841, so the wrapper "
-                          "breaks down at 0.841*BVCBO. A designer reading the "
-                          "BVCBO .param off the subckt will therefore "
-                          "overestimate the usable collector-base voltage by "
-                          "about 19%.")
+                          "emitter open: the collector-base knee at the card's "
+                          "BVCBO. Until D-2026-12-28-1 the wrapper multiplied a "
+                          "current that included its own avalanche current, ran "
+                          "away at M = 2 and read 0.841*BVCBO; the PNPs had no "
+                          "breakdown at all.")
     except Exception as e:                                        # noqa: BLE001
         col.measured(dev, "bvcbo", None, "V", conditions=cond_c, deck=dpc,
                      error=str(e))

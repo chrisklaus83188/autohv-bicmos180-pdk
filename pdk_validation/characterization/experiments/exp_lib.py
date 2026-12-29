@@ -244,10 +244,13 @@ def mu(dev: str) -> float:
 
 
 def vclass(dev: str) -> int:
+    # The rename (227350a) put a trailing "V" on every class (NDMOS200V). Matching the
+    # bare number raised on every device from then on, and D4 reported 13 errors and no
+    # theta at all, unnoticed until 2026-12-28.
     for v in (200, 120, 80, 60, 40, 20):
-        if dev.endswith(str(v)):
+        if dev.endswith(f"{v}V"):
             return v
-    raise ValueError(dev)
+    raise ValueError(f"no voltage class in device name {dev!r}")
 
 
 def inst(dev: str, ref: str = "XH1") -> str:

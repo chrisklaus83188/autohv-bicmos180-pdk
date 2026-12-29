@@ -47,8 +47,8 @@ RR = ("rail_to_rail_1v8", "rail_to_rail_3v3", "rail_to_rail_5v0")
 
 # (group, working directory, argv, outputs written: repo-relative globs)
 STEPS = [
-    # run_all.py without --no-score exits with the scorecard's hard-fail count (24 known
-    # literature-anchor rows), which is not a run failure; score separately with --exit-zero so
+    # run_all.py without --no-score exits with the scorecard's hard-fail count (5 known
+    # VDMOS capacitance rows since D-2026-12-28-1), which is not a run failure; score separately with --exit-zero so
     # a nonzero rc here always means a crash.
     ("characterization", "pdk_validation/characterization", ["run_all.py", "--no-score"],
      ["pdk_validation/characterization/results/characterization-results.json"]),

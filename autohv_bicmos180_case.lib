@@ -609,9 +609,12 @@ M0 d g_int s DNMOS20V_INT m={mtot}
 .param MAV_BJT=4
 Vsen c ci DC 0
 Vbsen b bi DC 0
-Q0 ci bi e NPN_LV_INT area={AREAEFF}
+Vq ci cq DC 0
+Q0 cq bi e NPN_LV_INT area={AREAEFF}
 Fbeta e b Vbsen {GB}
-Bavl ci b I={ abs(i(Vsen))*( 1/(1 - (min(abs(V(ci,b))/BVCBO,0.997))**MAV_BJT) - 1 ) }
+Bavl ci b I={ abs(i(Vq))*( 1/(1 - (min(max(V(ci,b),0)/BVCBO,0.997))**MAV_BJT) - 1 ) }
+.param RSC={11490/(AREA*100*M)}
+Bbv ci b I={(8.617e-5*(temper+273.15))/RSC*(max(((V(ci,b)-BVCBO)/(8.617e-5*(temper+273.15))),0)+ln(1+exp(-abs(((V(ci,b)-BVCBO)/(8.617e-5*(temper+273.15)))))))}
 .ends NPN_LV
 
 .subckt PNP_LAT c b e params: AREA=0.10 M=1 Z_VBE=0 Z_BF=0
@@ -627,9 +630,12 @@ Bavl ci b I={ abs(i(Vsen))*( 1/(1 - (min(abs(V(ci,b))/BVCBO,0.997))**MAV_BJT) - 
 .param MAV_BJT=4
 Vsen c ci DC 0
 Vbsen b bi DC 0
-Q0 ci bi e PNP_LAT_INT area={AREAEFF}
+Vq ci cq DC 0
+Q0 cq bi e PNP_LAT_INT area={AREAEFF}
 Fbeta e b Vbsen {GB}
-Bavl ci b I={ abs(i(Vsen))*( 1/(1 - (min(abs(V(ci,b))/BVCBO,0.997))**MAV_BJT) - 1 ) }
+Bavl b ci I={ abs(i(Vq))*( 1/(1 - (min(max(V(b,ci),0)/BVCBO,0.997))**MAV_BJT) - 1 ) }
+.param RSC={20650/(AREA*100*M)}
+Bbv b ci I={(8.617e-5*(temper+273.15))/RSC*(max(((V(b,ci)-BVCBO)/(8.617e-5*(temper+273.15))),0)+ln(1+exp(-abs(((V(b,ci)-BVCBO)/(8.617e-5*(temper+273.15)))))))}
 .ends PNP_LAT
 
 .subckt NPN_HV c b e params: AREA=0.10 M=1 Z_VBE=0 Z_BF=0
@@ -645,9 +651,12 @@ Bavl ci b I={ abs(i(Vsen))*( 1/(1 - (min(abs(V(ci,b))/BVCBO,0.997))**MAV_BJT) - 
 .param MAV_BJT=4
 Vsen c ci DC 0
 Vbsen b bi DC 0
-Q0 ci bi e NPN_HV_INT area={AREAEFF}
+Vq ci cq DC 0
+Q0 cq bi e NPN_HV_INT area={AREAEFF}
 Fbeta e b Vbsen {GB}
-Bavl ci b I={ abs(i(Vsen))*( 1/(1 - (min(abs(V(ci,b))/BVCBO,0.997))**MAV_BJT) - 1 ) }
+Bavl ci b I={ abs(i(Vq))*( 1/(1 - (min(max(V(ci,b),0)/BVCBO,0.997))**MAV_BJT) - 1 ) }
+.param RSC={175160/(AREA*100*M)}
+Bbv ci b I={(8.617e-5*(temper+273.15))/RSC*(max(((V(ci,b)-BVCBO)/(8.617e-5*(temper+273.15))),0)+ln(1+exp(-abs(((V(ci,b)-BVCBO)/(8.617e-5*(temper+273.15)))))))}
 .ends NPN_HV
 
 .subckt PNP_HV c b e params: AREA=0.10 M=1 Z_VBE=0 Z_BF=0
@@ -663,9 +672,12 @@ Bavl ci b I={ abs(i(Vsen))*( 1/(1 - (min(abs(V(ci,b))/BVCBO,0.997))**MAV_BJT) - 
 .param MAV_BJT=4
 Vsen c ci DC 0
 Vbsen b bi DC 0
-Q0 ci bi e PNP_HV_INT area={AREAEFF}
+Vq ci cq DC 0
+Q0 cq bi e PNP_HV_INT area={AREAEFF}
 Fbeta e b Vbsen {GB}
-Bavl ci b I={ abs(i(Vsen))*( 1/(1 - (min(abs(V(ci,b))/BVCBO,0.997))**MAV_BJT) - 1 ) }
+Bavl b ci I={ abs(i(Vq))*( 1/(1 - (min(max(V(b,ci),0)/BVCBO,0.997))**MAV_BJT) - 1 ) }
+.param RSC={79060/(AREA*100*M)}
+Bbv b ci I={(8.617e-5*(temper+273.15))/RSC*(max(((V(b,ci)-BVCBO)/(8.617e-5*(temper+273.15))),0)+ln(1+exp(-abs(((V(b,ci)-BVCBO)/(8.617e-5*(temper+273.15)))))))}
 .ends PNP_HV
 
 .subckt DIO_PN a c params: AREA=0.04 M=1 Z_IS=0

@@ -8,7 +8,7 @@
 
 Vdd vdd 0 5
 * RST: reset held (5V), released to 0V at 100n for the ramp, re-asserted at end
-Vrst rst 0 PULSE(5 0 100n 1n 1n 80n 400n)
+Vrst rst 0 PULSE(5 0 100n 1n 1n 280n 600n)
 
 Xs  rst ramp_s  vdd 0 DLYRAMP_S_100U
 Xcs rst ramp_cs vdd 0 DLYRAMP_CS_100U
@@ -19,7 +19,7 @@ Xcw rst ramp_cw vdd 0 DLYRAMP_CW_100U
 * behavioral voltage-coefficient branch that otherwise stalls the transient
 * when all three topologies share one deck.  The reset hold (TD above) gives
 * the cascode bias time to settle before the ramp is released.
-.tran 0.05n 200n uic
+.tran 0.05n 400n uic
 .control
 run
 meas tran t1_s when v(ramp_s)=1 rise=1

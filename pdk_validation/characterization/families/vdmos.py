@@ -748,7 +748,11 @@ def _do_vto_tempco(col: Collector, dev: str, pol: float, card: dict) -> None:
 
 
 def _do_theta(col: Collector, dev: str, pol: float, card: dict) -> None:
-    """theta from the strong-inversion Id = (kp/2)Vov^2/(1+theta*Vov) form.
+    """theta_terminal: the strong-inversion Id = (kp/2)Vov^2/(1+theta*Vov) fit AT THE TERMINALS.
+
+    It folds rs/rd/rq into theta (1.53/V on NDMOS200V against a 0.142 card), so it is
+    reported unscored. The oxide `theta` the anchor describes comes from experiment D4
+    (rd=rs~0 isolation copy) and is added by run_all.py (D-2026-12-28-1).
 
     Rearranged to a straight line so a single least-squares fit does it:
         Vov^2 / Id = (2/kp')*(1 + theta*Vov)
@@ -813,7 +817,7 @@ def _do_theta(col: Collector, dev: str, pol: float, card: dict) -> None:
             note += (f"series drop {ir_drop:.4g} V ({100*ir_drop/xs[-1]:.0f}% "
                      f"of Vov) at the top of the range, R^2={r2:.5f}; the fit "
                      f"is acceptably conditioned.")
-        col.derived(dev, "theta", theta, "1/V",
+        col.derived(dev, "theta_terminal", theta, "1/V",
                     conditions=dict(cond, fit_points=raw, fit_r2=r2,
                                     fit_slope=slope, fit_intercept=intercept,
                                     kp_eff_implied=kp_eff,
@@ -821,7 +825,7 @@ def _do_theta(col: Collector, dev: str, pol: float, card: dict) -> None:
                                     ir_drop_at_top_of_range_V=ir_drop),
                     deck=dp, note=note)
     except Exception as e:                                        # noqa: BLE001
-        col.derived(dev, "theta", None, "1/V", conditions=cond, deck=dp,
+        col.derived(dev, "theta_terminal", None, "1/V", conditions=cond, deck=dp,
                     error=str(e))
 
 

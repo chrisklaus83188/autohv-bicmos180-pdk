@@ -792,12 +792,12 @@
  },
  "NMOS12V": {
   "cox": {
-   "target": 0.0,
-   "lo": 0.95,
-   "hi": 0.0,
+   "target": 1.1139,
+   "lo": 1.0053,
+   "hi": 1.1696,
    "units": "fF/um^2",
    "sigma_convention": "n/a",
-   "basis": "Cox at 31nm (D6 thick oxide)",
+   "basis": "Cox=eps_ox/tox at 31nm (D6 thick oxide), eps_ox=3.9*8.854e-12 F/m; band 0.9025-1.05x as every other MOS class (lo relaxed for capmod=3 inversion cap). Was target 0, hi 0: no value could pass (amended 2026-12-28, D-2026-12-28-1)",
    "tag": "physics"
   },
   "vth_lin": {
@@ -920,12 +920,12 @@
  },
  "PMOS12V": {
   "cox": {
-   "target": 0.0,
-   "lo": 0.95,
-   "hi": 0.0,
+   "target": 1.1139,
+   "lo": 1.0053,
+   "hi": 1.1696,
    "units": "fF/um^2",
    "sigma_convention": "n/a",
-   "basis": "Cox at 31nm (D6 thick oxide)",
+   "basis": "Cox=eps_ox/tox at 31nm (D6 thick oxide), eps_ox=3.9*8.854e-12 F/m; band 0.9025-1.05x as every other MOS class (lo relaxed for capmod=3 inversion cap). Was target 0, hi 0: no value could pass (amended 2026-12-28, D-2026-12-28-1)",
    "tag": "physics"
   },
   "vth_lin": {

@@ -367,22 +367,18 @@ M0 d g_int s DNMOS20V_INT m={mtot}
 * <<<BJT_WRAPPER NPN_LV AREA=0.04>>>
 *KEEPLINE .param MAV_BJT=4
 *KEEPLINE Vsen c ci DC 0
-*KEEPLINE Bavl ci b I={ abs(i(Vsen))*( 1/(1 - (min(abs(V(ci,b))/BVCBO,0.997))**MAV_BJT) - 1 ) }
 
 * <<<BJT_WRAPPER PNP_LAT AREA=0.10>>>
 *KEEPLINE .param MAV_BJT=4
 *KEEPLINE Vsen c ci DC 0
-*KEEPLINE Bavl ci b I={ abs(i(Vsen))*( 1/(1 - (min(abs(V(ci,b))/BVCBO,0.997))**MAV_BJT) - 1 ) }
 
 * <<<BJT_WRAPPER NPN_HV AREA=0.10>>>
 *KEEPLINE .param MAV_BJT=4
 *KEEPLINE Vsen c ci DC 0
-*KEEPLINE Bavl ci b I={ abs(i(Vsen))*( 1/(1 - (min(abs(V(ci,b))/BVCBO,0.997))**MAV_BJT) - 1 ) }
 
 * <<<BJT_WRAPPER PNP_HV AREA=0.10>>>
 *KEEPLINE .param MAV_BJT=4
 *KEEPLINE Vsen c ci DC 0
-*KEEPLINE Bavl ci b I={ abs(i(Vsen))*( 1/(1 - (min(abs(V(ci,b))/BVCBO,0.997))**MAV_BJT) - 1 ) }
 
 * <<<DIO_WRAPPER DIO_PN AREA=0.04>>>
 

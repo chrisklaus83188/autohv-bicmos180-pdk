@@ -1,0 +1,25 @@
+{
+ "_doc": "Findings of tools/scan_results.py that are explained. Each needs a reason; an id ending in * accepts every finding it prefixes. Entries no longer seen are listed in the report so they can be removed. D-2026-12-28-2.",
+ "accepted": [
+  {
+   "id": "R6:circuits/mc_mismatch_check/results/*",
+   "reason": "Frozen record of the origin investigation (the NMOS5V0 mirror that started the program). Never re-run: its v2-grounded numbers are the before-picture the program is measured against."
+  },
+  {
+   "id": "R6:circuits/delay_pulse_design/results.json:_provenance.model_tag",
+   "reason": "Labelled design-time sizing record (regenerate_all.py header). Re-running it re-sizes the cells; the v3 characterization of the same cells is char.json."
+  },
+  {
+   "id": "R6:circuits/delay_cells_voltage_ramp/results.json:previous.model_tag",
+   "reason": "The 'previous' block is the stored v2-grounded comparison point, kept on purpose next to the current run."
+  },
+  {
+   "id": "R5:circuits/delay_pulse_design/results.json:*",
+   "reason": "Unit mislabel in the frozen sizing record: vrest is a voltage stored inside nominal_ns and scaled by 1e9 with the times, so 1.8e9 means 1.8 V (PLO rests at VDD). Not regenerated (re-running re-sizes); flagged so no one reads it as a voltage."
+  },
+  {
+   "id": "R7:circuits/comparators/general_purpose_1v8/*",
+   "reason": "Known testbench artifact (D-2026-12-27-2, README note): at SS (and FF/FS for pin_fast) the ideal 5 uA bias source drives the ibn pin below ground because Xser cannot pass 5 uA at 1.8 V; the pin junction catches it. Positive control for R7: the hand scan of D-2026-12-27-2 found these same points. Owned by the designer; the PDK is not involved."
+  }
+ ]
+}

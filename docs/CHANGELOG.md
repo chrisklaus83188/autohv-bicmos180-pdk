@@ -1,5 +1,36 @@
 ## [unreleased] -- corners set shared variables; process MC through the driver; every declared term reaches its card
 
+### 2026-12-28 -- Results scan and monthly audit (D-2026-12-28-2, Chris)
+
+- **New `tools/scan_results.py`.** It scans every committed result for warning signs.
+  - Layer 1: non-finite values, recorded errors, n < n_total, 100× PVT outliers,
+    impossible voltages and stale model tags. It runs on every push.
+  - Layer 2 (`--ops --pvt`): every committed deck as an operating point at 5 corners × 3
+    temperatures, flagging nodes outside the deck's source range.
+  - A self-test runs first: the v2.2 degenerate mirror must be flagged and v3.0 must be clean.
+  - Explained findings live in `pdk_validation/scan/accepted.json`, each with its reason.
+- **Monthly CI run** (1st of each month, 06:00 UTC): full B1–B12 plus the PVT operating-point
+  scan.
+- **Literature check of the statistics**, recorded in the decision. Two items are possibly
+  optimistic: 5 V A_VT and global σ(VTH). Both are put to Chris.
+
+### 2026-12-28 -- Scorecard hard-fails 24 → 5 (D-2026-12-28-1)
+
+- **BSIM3 `nqsmod=0` on all 8 MOS cards.** ngspice-45's NQS rolled Cgg off about 100× too
+  early (PMOS12V 10/10: −12 % at 1 MHz).
+  - Transient numbers rise: comparator tpd by up to +36 %, async trise max by up to +41 %
+    (mostly gate-drain feedthrough at the 10 % point), and TG on-state C by +11 %. DC is
+    unchanged.
+- **BJT avalanche rebuilt.** Breakdown was at 0.841·BVCBO, and both PNPs had none. Now
+  BVCBO is on target and BVCEO is the sustaining voltage, consistent with β.
+- **Zener `cjo`** is now per 100 µm² junction, not per discrete part (360–575× smaller).
+- **Harness:** D4 vclass rename bug; theta from D4's isolated copy; zener BV at I_ZT; diode
+  C per 100 µm²; BVCEO not interpolated across snapback.
+- **Anchor P4-1:** 12 V `cox` target 1.1139 fF/µm².
+- **`delay_cells_voltage_ramp` 100 µA window 200 → 400 ns (Chris).** MIR_CS settles 28 ns
+  later and its slope is 50.26 V/µs (was 52.72).
+- **Open:** five VDMOS capacitance rows are put to Chris.
+
 ### 2026-12-27 -- B12: every published number regenerated under a model fingerprint (D-2026-12-27-2)
 
 - **New `tools/regenerate_all.py`.** It reruns every published number in dependency order (no
