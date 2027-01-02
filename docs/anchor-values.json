@@ -1093,30 +1093,30 @@
    "tag": "physics"
   },
   "cgs_per_cell": {
-   "target": 10.4,
-   "lo": 3.5,
-   "hi": 31.0,
+   "target": 28.25,
+   "lo": 9.42,
+   "hi": 84.76,
    "units": "fF",
    "sigma_convention": "n/a",
-   "basis": "Cox*W_REF*(L_ch+L_ov_s), tox 20-50nm, L_ch=0.6u, L_ov_s=0.3u",
+   "basis": "Cox*W_REF*(L_ch+L_ov_s), L_ch=0.6u, L_ov_s=0.3u; Cox=eps_ox/tox at the ruled 11 nm 5 V gate oxide (Z2, TOX_50) = 3.1391 fF/um^2; band +-3x kept for the geometry assumptions. Was target 10.4 from an assumed 20-50 nm oxide (amended 2027-01-01, P4-2, D-2027-01-01-1)",
    "tag": "physics"
   },
   "cgdmax_per_cell": {
-   "target": 11.5,
-   "lo": 3.8,
-   "hi": 34.5,
+   "target": 31.39,
+   "lo": 10.46,
+   "hi": 94.17,
    "units": "fF",
    "sigma_convention": "n/a",
-   "basis": "Cox*W_REF*L_gd, L_gd=1.0 um",
+   "basis": "Cox*W_REF*L_gd, L_gd=1.0 um; Cox=eps_ox/tox at the ruled 11 nm 5 V gate oxide (Z2, TOX_50) = 3.1391 fF/um^2; band +-3x kept for the geometry assumptions. Was target 11.5 from an assumed 20-50 nm oxide (amended 2027-01-01, P4-2, D-2027-01-01-1)",
    "tag": "physics"
   },
   "cgdmin_per_cell": {
-   "target": 2.9,
-   "lo": 1.0,
-   "hi": 8.6,
+   "target": 7.85,
+   "lo": 2.62,
+   "hi": 23.54,
    "units": "fF",
    "sigma_convention": "n/a",
-   "basis": "Cox_fieldplate*W_REF*L_gd, fp oxide ~4x gate oxide",
+   "basis": "Cox_fieldplate*W_REF*L_gd, fp oxide ~4x gate oxide; Cox=eps_ox/tox at the ruled 11 nm 5 V gate oxide (Z2, TOX_50) = 3.1391 fF/um^2; band +-3x kept for the geometry assumptions. Was target 2.9 from an assumed 20-50 nm oxide (amended 2027-01-01, P4-2, D-2027-01-01-1)",
    "tag": "physics"
   },
   "cjo_per_cell": {
@@ -1246,30 +1246,30 @@
    "tag": "physics"
   },
   "cgs_per_cell": {
-   "target": 10.4,
-   "lo": 3.5,
-   "hi": 31.0,
+   "target": 28.25,
+   "lo": 9.42,
+   "hi": 84.76,
    "units": "fF",
    "sigma_convention": "n/a",
-   "basis": "Cox*W_REF*(L_ch+L_ov_s), tox 20-50nm, L_ch=0.6u, L_ov_s=0.3u",
+   "basis": "Cox*W_REF*(L_ch+L_ov_s), L_ch=0.6u, L_ov_s=0.3u; Cox=eps_ox/tox at the ruled 11 nm 5 V gate oxide (Z2, TOX_50) = 3.1391 fF/um^2; band +-3x kept for the geometry assumptions. Was target 10.4 from an assumed 20-50 nm oxide (amended 2027-01-01, P4-2, D-2027-01-01-1)",
    "tag": "physics"
   },
   "cgdmax_per_cell": {
-   "target": 11.5,
-   "lo": 3.8,
-   "hi": 34.5,
+   "target": 31.39,
+   "lo": 10.46,
+   "hi": 94.17,
    "units": "fF",
    "sigma_convention": "n/a",
-   "basis": "Cox*W_REF*L_gd, L_gd=1.0 um",
+   "basis": "Cox*W_REF*L_gd, L_gd=1.0 um; Cox=eps_ox/tox at the ruled 11 nm 5 V gate oxide (Z2, TOX_50) = 3.1391 fF/um^2; band +-3x kept for the geometry assumptions. Was target 11.5 from an assumed 20-50 nm oxide (amended 2027-01-01, P4-2, D-2027-01-01-1)",
    "tag": "physics"
   },
   "cgdmin_per_cell": {
-   "target": 2.9,
-   "lo": 1.0,
-   "hi": 8.6,
+   "target": 7.85,
+   "lo": 2.62,
+   "hi": 23.54,
    "units": "fF",
    "sigma_convention": "n/a",
-   "basis": "Cox_fieldplate*W_REF*L_gd, fp oxide ~4x gate oxide",
+   "basis": "Cox_fieldplate*W_REF*L_gd, fp oxide ~4x gate oxide; Cox=eps_ox/tox at the ruled 11 nm 5 V gate oxide (Z2, TOX_50) = 3.1391 fF/um^2; band +-3x kept for the geometry assumptions. Was target 2.9 from an assumed 20-50 nm oxide (amended 2027-01-01, P4-2, D-2027-01-01-1)",
    "tag": "physics"
   },
   "cjo_per_cell": {
@@ -1399,30 +1399,30 @@
    "tag": "physics"
   },
   "cgs_per_cell": {
-   "target": 10.4,
-   "lo": 3.5,
-   "hi": 31.0,
+   "target": 28.25,
+   "lo": 9.42,
+   "hi": 84.76,
    "units": "fF",
    "sigma_convention": "n/a",
-   "basis": "Cox*W_REF*(L_ch+L_ov_s), tox 20-50nm, L_ch=0.6u, L_ov_s=0.3u",
+   "basis": "Cox*W_REF*(L_ch+L_ov_s), L_ch=0.6u, L_ov_s=0.3u; Cox=eps_ox/tox at the ruled 11 nm 5 V gate oxide (Z2, TOX_50) = 3.1391 fF/um^2; band +-3x kept for the geometry assumptions. Was target 10.4 from an assumed 20-50 nm oxide (amended 2027-01-01, P4-2, D-2027-01-01-1)",
    "tag": "physics"
   },
   "cgdmax_per_cell": {
-   "target": 11.5,
-   "lo": 3.8,
-   "hi": 34.5,
+   "target": 31.39,
+   "lo": 10.46,
+   "hi": 94.17,
    "units": "fF",
    "sigma_convention": "n/a",
-   "basis": "Cox*W_REF*L_gd, L_gd=1.0 um",
+   "basis": "Cox*W_REF*L_gd, L_gd=1.0 um; Cox=eps_ox/tox at the ruled 11 nm 5 V gate oxide (Z2, TOX_50) = 3.1391 fF/um^2; band +-3x kept for the geometry assumptions. Was target 11.5 from an assumed 20-50 nm oxide (amended 2027-01-01, P4-2, D-2027-01-01-1)",
    "tag": "physics"
   },
   "cgdmin_per_cell": {
-   "target": 2.9,
-   "lo": 1.0,
-   "hi": 8.6,
+   "target": 7.85,
+   "lo": 2.62,
+   "hi": 23.54,
    "units": "fF",
    "sigma_convention": "n/a",
-   "basis": "Cox_fieldplate*W_REF*L_gd, fp oxide ~4x gate oxide",
+   "basis": "Cox_fieldplate*W_REF*L_gd, fp oxide ~4x gate oxide; Cox=eps_ox/tox at the ruled 11 nm 5 V gate oxide (Z2, TOX_50) = 3.1391 fF/um^2; band +-3x kept for the geometry assumptions. Was target 2.9 from an assumed 20-50 nm oxide (amended 2027-01-01, P4-2, D-2027-01-01-1)",
    "tag": "physics"
   },
   "cjo_per_cell": {
@@ -1566,30 +1566,30 @@
    "tag": "physics"
   },
   "cgs_per_cell": {
-   "target": 10.4,
-   "lo": 3.5,
-   "hi": 31.0,
+   "target": 28.25,
+   "lo": 9.42,
+   "hi": 84.76,
    "units": "fF",
    "sigma_convention": "n/a",
-   "basis": "Cox*W_REF*(L_ch+L_ov_s), tox 20-50nm, L_ch=0.6u, L_ov_s=0.3u",
+   "basis": "Cox*W_REF*(L_ch+L_ov_s), L_ch=0.6u, L_ov_s=0.3u; Cox=eps_ox/tox at the ruled 11 nm 5 V gate oxide (Z2, TOX_50) = 3.1391 fF/um^2; band +-3x kept for the geometry assumptions. Was target 10.4 from an assumed 20-50 nm oxide (amended 2027-01-01, P4-2, D-2027-01-01-1)",
    "tag": "physics"
   },
   "cgdmax_per_cell": {
-   "target": 11.5,
-   "lo": 3.8,
-   "hi": 34.5,
+   "target": 31.39,
+   "lo": 10.46,
+   "hi": 94.17,
    "units": "fF",
    "sigma_convention": "n/a",
-   "basis": "Cox*W_REF*L_gd, L_gd=1.0 um",
+   "basis": "Cox*W_REF*L_gd, L_gd=1.0 um; Cox=eps_ox/tox at the ruled 11 nm 5 V gate oxide (Z2, TOX_50) = 3.1391 fF/um^2; band +-3x kept for the geometry assumptions. Was target 11.5 from an assumed 20-50 nm oxide (amended 2027-01-01, P4-2, D-2027-01-01-1)",
    "tag": "physics"
   },
   "cgdmin_per_cell": {
-   "target": 2.9,
-   "lo": 1.0,
-   "hi": 8.6,
+   "target": 7.85,
+   "lo": 2.62,
+   "hi": 23.54,
    "units": "fF",
    "sigma_convention": "n/a",
-   "basis": "Cox_fieldplate*W_REF*L_gd, fp oxide ~4x gate oxide",
+   "basis": "Cox_fieldplate*W_REF*L_gd, fp oxide ~4x gate oxide; Cox=eps_ox/tox at the ruled 11 nm 5 V gate oxide (Z2, TOX_50) = 3.1391 fF/um^2; band +-3x kept for the geometry assumptions. Was target 2.9 from an assumed 20-50 nm oxide (amended 2027-01-01, P4-2, D-2027-01-01-1)",
    "tag": "physics"
   },
   "cjo_per_cell": {
@@ -1719,30 +1719,30 @@
    "tag": "physics"
   },
   "cgs_per_cell": {
-   "target": 10.4,
-   "lo": 3.5,
-   "hi": 31.0,
+   "target": 28.25,
+   "lo": 9.42,
+   "hi": 84.76,
    "units": "fF",
    "sigma_convention": "n/a",
-   "basis": "Cox*W_REF*(L_ch+L_ov_s), tox 20-50nm, L_ch=0.6u, L_ov_s=0.3u",
+   "basis": "Cox*W_REF*(L_ch+L_ov_s), L_ch=0.6u, L_ov_s=0.3u; Cox=eps_ox/tox at the ruled 11 nm 5 V gate oxide (Z2, TOX_50) = 3.1391 fF/um^2; band +-3x kept for the geometry assumptions. Was target 10.4 from an assumed 20-50 nm oxide (amended 2027-01-01, P4-2, D-2027-01-01-1)",
    "tag": "physics"
   },
   "cgdmax_per_cell": {
-   "target": 11.5,
-   "lo": 3.8,
-   "hi": 34.5,
+   "target": 31.39,
+   "lo": 10.46,
+   "hi": 94.17,
    "units": "fF",
    "sigma_convention": "n/a",
-   "basis": "Cox*W_REF*L_gd, L_gd=1.0 um",
+   "basis": "Cox*W_REF*L_gd, L_gd=1.0 um; Cox=eps_ox/tox at the ruled 11 nm 5 V gate oxide (Z2, TOX_50) = 3.1391 fF/um^2; band +-3x kept for the geometry assumptions. Was target 11.5 from an assumed 20-50 nm oxide (amended 2027-01-01, P4-2, D-2027-01-01-1)",
    "tag": "physics"
   },
   "cgdmin_per_cell": {
-   "target": 2.9,
-   "lo": 1.0,
-   "hi": 8.6,
+   "target": 7.85,
+   "lo": 2.62,
+   "hi": 23.54,
    "units": "fF",
    "sigma_convention": "n/a",
-   "basis": "Cox_fieldplate*W_REF*L_gd, fp oxide ~4x gate oxide",
+   "basis": "Cox_fieldplate*W_REF*L_gd, fp oxide ~4x gate oxide; Cox=eps_ox/tox at the ruled 11 nm 5 V gate oxide (Z2, TOX_50) = 3.1391 fF/um^2; band +-3x kept for the geometry assumptions. Was target 2.9 from an assumed 20-50 nm oxide (amended 2027-01-01, P4-2, D-2027-01-01-1)",
    "tag": "physics"
   },
   "cjo_per_cell": {
@@ -1872,30 +1872,30 @@
    "tag": "physics"
   },
   "cgs_per_cell": {
-   "target": 10.4,
-   "lo": 3.5,
-   "hi": 31.0,
+   "target": 28.25,
+   "lo": 9.42,
+   "hi": 84.76,
    "units": "fF",
    "sigma_convention": "n/a",
-   "basis": "Cox*W_REF*(L_ch+L_ov_s), tox 20-50nm, L_ch=0.6u, L_ov_s=0.3u",
+   "basis": "Cox*W_REF*(L_ch+L_ov_s), L_ch=0.6u, L_ov_s=0.3u; Cox=eps_ox/tox at the ruled 11 nm 5 V gate oxide (Z2, TOX_50) = 3.1391 fF/um^2; band +-3x kept for the geometry assumptions. Was target 10.4 from an assumed 20-50 nm oxide (amended 2027-01-01, P4-2, D-2027-01-01-1)",
    "tag": "physics"
   },
   "cgdmax_per_cell": {
-   "target": 11.5,
-   "lo": 3.8,
-   "hi": 34.5,
+   "target": 31.39,
+   "lo": 10.46,
+   "hi": 94.17,
    "units": "fF",
    "sigma_convention": "n/a",
-   "basis": "Cox*W_REF*L_gd, L_gd=1.0 um",
+   "basis": "Cox*W_REF*L_gd, L_gd=1.0 um; Cox=eps_ox/tox at the ruled 11 nm 5 V gate oxide (Z2, TOX_50) = 3.1391 fF/um^2; band +-3x kept for the geometry assumptions. Was target 11.5 from an assumed 20-50 nm oxide (amended 2027-01-01, P4-2, D-2027-01-01-1)",
    "tag": "physics"
   },
   "cgdmin_per_cell": {
-   "target": 2.9,
-   "lo": 1.0,
-   "hi": 8.6,
+   "target": 7.85,
+   "lo": 2.62,
+   "hi": 23.54,
    "units": "fF",
    "sigma_convention": "n/a",
-   "basis": "Cox_fieldplate*W_REF*L_gd, fp oxide ~4x gate oxide",
+   "basis": "Cox_fieldplate*W_REF*L_gd, fp oxide ~4x gate oxide; Cox=eps_ox/tox at the ruled 11 nm 5 V gate oxide (Z2, TOX_50) = 3.1391 fF/um^2; band +-3x kept for the geometry assumptions. Was target 2.9 from an assumed 20-50 nm oxide (amended 2027-01-01, P4-2, D-2027-01-01-1)",
    "tag": "physics"
   },
   "cjo_per_cell": {
@@ -2025,30 +2025,30 @@
    "tag": "physics"
   },
   "cgs_per_cell": {
-   "target": 10.4,
-   "lo": 3.5,
-   "hi": 31.0,
+   "target": 28.25,
+   "lo": 9.42,
+   "hi": 84.76,
    "units": "fF",
    "sigma_convention": "n/a",
-   "basis": "Cox*W_REF*(L_ch+L_ov_s), tox 20-50nm, L_ch=0.6u, L_ov_s=0.3u",
+   "basis": "Cox*W_REF*(L_ch+L_ov_s), L_ch=0.6u, L_ov_s=0.3u; Cox=eps_ox/tox at the ruled 11 nm 5 V gate oxide (Z2, TOX_50) = 3.1391 fF/um^2; band +-3x kept for the geometry assumptions. Was target 10.4 from an assumed 20-50 nm oxide (amended 2027-01-01, P4-2, D-2027-01-01-1)",
    "tag": "physics"
   },
   "cgdmax_per_cell": {
-   "target": 11.5,
-   "lo": 3.8,
-   "hi": 34.5,
+   "target": 31.39,
+   "lo": 10.46,
+   "hi": 94.17,
    "units": "fF",
    "sigma_convention": "n/a",
-   "basis": "Cox*W_REF*L_gd, L_gd=1.0 um",
+   "basis": "Cox*W_REF*L_gd, L_gd=1.0 um; Cox=eps_ox/tox at the ruled 11 nm 5 V gate oxide (Z2, TOX_50) = 3.1391 fF/um^2; band +-3x kept for the geometry assumptions. Was target 11.5 from an assumed 20-50 nm oxide (amended 2027-01-01, P4-2, D-2027-01-01-1)",
    "tag": "physics"
   },
   "cgdmin_per_cell": {
-   "target": 2.9,
-   "lo": 1.0,
-   "hi": 8.6,
+   "target": 7.85,
+   "lo": 2.62,
+   "hi": 23.54,
    "units": "fF",
    "sigma_convention": "n/a",
-   "basis": "Cox_fieldplate*W_REF*L_gd, fp oxide ~4x gate oxide",
+   "basis": "Cox_fieldplate*W_REF*L_gd, fp oxide ~4x gate oxide; Cox=eps_ox/tox at the ruled 11 nm 5 V gate oxide (Z2, TOX_50) = 3.1391 fF/um^2; band +-3x kept for the geometry assumptions. Was target 2.9 from an assumed 20-50 nm oxide (amended 2027-01-01, P4-2, D-2027-01-01-1)",
    "tag": "physics"
   },
   "cjo_per_cell": {
@@ -2178,30 +2178,30 @@
    "tag": "physics"
   },
   "cgs_per_cell": {
-   "target": 10.4,
-   "lo": 3.5,
-   "hi": 31.0,
+   "target": 28.25,
+   "lo": 9.42,
+   "hi": 84.76,
    "units": "fF",
    "sigma_convention": "n/a",
-   "basis": "Cox*W_REF*(L_ch+L_ov_s), tox 20-50nm, L_ch=0.6u, L_ov_s=0.3u",
+   "basis": "Cox*W_REF*(L_ch+L_ov_s), L_ch=0.6u, L_ov_s=0.3u; Cox=eps_ox/tox at the ruled 11 nm 5 V gate oxide (Z2, TOX_50) = 3.1391 fF/um^2; band +-3x kept for the geometry assumptions. Was target 10.4 from an assumed 20-50 nm oxide (amended 2027-01-01, P4-2, D-2027-01-01-1)",
    "tag": "physics"
   },
   "cgdmax_per_cell": {
-   "target": 11.5,
-   "lo": 3.8,
-   "hi": 34.5,
+   "target": 31.39,
+   "lo": 10.46,
+   "hi": 94.17,
    "units": "fF",
    "sigma_convention": "n/a",
-   "basis": "Cox*W_REF*L_gd, L_gd=1.0 um",
+   "basis": "Cox*W_REF*L_gd, L_gd=1.0 um; Cox=eps_ox/tox at the ruled 11 nm 5 V gate oxide (Z2, TOX_50) = 3.1391 fF/um^2; band +-3x kept for the geometry assumptions. Was target 11.5 from an assumed 20-50 nm oxide (amended 2027-01-01, P4-2, D-2027-01-01-1)",
    "tag": "physics"
   },
   "cgdmin_per_cell": {
-   "target": 2.9,
-   "lo": 1.0,
-   "hi": 8.6,
+   "target": 7.85,
+   "lo": 2.62,
+   "hi": 23.54,
    "units": "fF",
    "sigma_convention": "n/a",
-   "basis": "Cox_fieldplate*W_REF*L_gd, fp oxide ~4x gate oxide",
+   "basis": "Cox_fieldplate*W_REF*L_gd, fp oxide ~4x gate oxide; Cox=eps_ox/tox at the ruled 11 nm 5 V gate oxide (Z2, TOX_50) = 3.1391 fF/um^2; band +-3x kept for the geometry assumptions. Was target 2.9 from an assumed 20-50 nm oxide (amended 2027-01-01, P4-2, D-2027-01-01-1)",
    "tag": "physics"
   },
   "cjo_per_cell": {
@@ -2331,30 +2331,30 @@
    "tag": "physics"
   },
   "cgs_per_cell": {
-   "target": 10.4,
-   "lo": 3.5,
-   "hi": 31.0,
+   "target": 28.25,
+   "lo": 9.42,
+   "hi": 84.76,
    "units": "fF",
    "sigma_convention": "n/a",
-   "basis": "Cox*W_REF*(L_ch+L_ov_s), tox 20-50nm, L_ch=0.6u, L_ov_s=0.3u",
+   "basis": "Cox*W_REF*(L_ch+L_ov_s), L_ch=0.6u, L_ov_s=0.3u; Cox=eps_ox/tox at the ruled 11 nm 5 V gate oxide (Z2, TOX_50) = 3.1391 fF/um^2; band +-3x kept for the geometry assumptions. Was target 10.4 from an assumed 20-50 nm oxide (amended 2027-01-01, P4-2, D-2027-01-01-1)",
    "tag": "physics"
   },
   "cgdmax_per_cell": {
-   "target": 11.5,
-   "lo": 3.8,
-   "hi": 34.5,
+   "target": 31.39,
+   "lo": 10.46,
+   "hi": 94.17,
    "units": "fF",
    "sigma_convention": "n/a",
-   "basis": "Cox*W_REF*L_gd, L_gd=1.0 um",
+   "basis": "Cox*W_REF*L_gd, L_gd=1.0 um; Cox=eps_ox/tox at the ruled 11 nm 5 V gate oxide (Z2, TOX_50) = 3.1391 fF/um^2; band +-3x kept for the geometry assumptions. Was target 11.5 from an assumed 20-50 nm oxide (amended 2027-01-01, P4-2, D-2027-01-01-1)",
    "tag": "physics"
   },
   "cgdmin_per_cell": {
-   "target": 2.9,
-   "lo": 1.0,
-   "hi": 8.6,
+   "target": 7.85,
+   "lo": 2.62,
+   "hi": 23.54,
    "units": "fF",
    "sigma_convention": "n/a",
-   "basis": "Cox_fieldplate*W_REF*L_gd, fp oxide ~4x gate oxide",
+   "basis": "Cox_fieldplate*W_REF*L_gd, fp oxide ~4x gate oxide; Cox=eps_ox/tox at the ruled 11 nm 5 V gate oxide (Z2, TOX_50) = 3.1391 fF/um^2; band +-3x kept for the geometry assumptions. Was target 2.9 from an assumed 20-50 nm oxide (amended 2027-01-01, P4-2, D-2027-01-01-1)",
    "tag": "physics"
   },
   "cjo_per_cell": {
@@ -2484,30 +2484,30 @@
    "tag": "physics"
   },
   "cgs_per_cell": {
-   "target": 10.4,
-   "lo": 3.5,
-   "hi": 31.0,
+   "target": 28.25,
+   "lo": 9.42,
+   "hi": 84.76,
    "units": "fF",
    "sigma_convention": "n/a",
-   "basis": "Cox*W_REF*(L_ch+L_ov_s), tox 20-50nm, L_ch=0.6u, L_ov_s=0.3u",
+   "basis": "Cox*W_REF*(L_ch+L_ov_s), L_ch=0.6u, L_ov_s=0.3u; Cox=eps_ox/tox at the ruled 11 nm 5 V gate oxide (Z2, TOX_50) = 3.1391 fF/um^2; band +-3x kept for the geometry assumptions. Was target 10.4 from an assumed 20-50 nm oxide (amended 2027-01-01, P4-2, D-2027-01-01-1)",
    "tag": "physics"
   },
   "cgdmax_per_cell": {
-   "target": 11.5,
-   "lo": 3.8,
-   "hi": 34.5,
+   "target": 31.39,
+   "lo": 10.46,
+   "hi": 94.17,
    "units": "fF",
    "sigma_convention": "n/a",
-   "basis": "Cox*W_REF*L_gd, L_gd=1.0 um",
+   "basis": "Cox*W_REF*L_gd, L_gd=1.0 um; Cox=eps_ox/tox at the ruled 11 nm 5 V gate oxide (Z2, TOX_50) = 3.1391 fF/um^2; band +-3x kept for the geometry assumptions. Was target 11.5 from an assumed 20-50 nm oxide (amended 2027-01-01, P4-2, D-2027-01-01-1)",
    "tag": "physics"
   },
   "cgdmin_per_cell": {
-   "target": 2.9,
-   "lo": 1.0,
-   "hi": 8.6,
+   "target": 7.85,
+   "lo": 2.62,
+   "hi": 23.54,
    "units": "fF",
    "sigma_convention": "n/a",
-   "basis": "Cox_fieldplate*W_REF*L_gd, fp oxide ~4x gate oxide",
+   "basis": "Cox_fieldplate*W_REF*L_gd, fp oxide ~4x gate oxide; Cox=eps_ox/tox at the ruled 11 nm 5 V gate oxide (Z2, TOX_50) = 3.1391 fF/um^2; band +-3x kept for the geometry assumptions. Was target 2.9 from an assumed 20-50 nm oxide (amended 2027-01-01, P4-2, D-2027-01-01-1)",
    "tag": "physics"
   },
   "cjo_per_cell": {
@@ -2637,30 +2637,30 @@
    "tag": "physics"
   },
   "cgs_per_cell": {
-   "target": 10.4,
-   "lo": 3.5,
-   "hi": 31.0,
+   "target": 28.25,
+   "lo": 9.42,
+   "hi": 84.76,
    "units": "fF",
    "sigma_convention": "n/a",
-   "basis": "Cox*W_REF*(L_ch+L_ov_s), tox 20-50nm, L_ch=0.6u, L_ov_s=0.3u",
+   "basis": "Cox*W_REF*(L_ch+L_ov_s), L_ch=0.6u, L_ov_s=0.3u; Cox=eps_ox/tox at the ruled 11 nm 5 V gate oxide (Z2, TOX_50) = 3.1391 fF/um^2; band +-3x kept for the geometry assumptions. Was target 10.4 from an assumed 20-50 nm oxide (amended 2027-01-01, P4-2, D-2027-01-01-1)",
    "tag": "physics"
   },
   "cgdmax_per_cell": {
-   "target": 11.5,
-   "lo": 3.8,
-   "hi": 34.5,
+   "target": 31.39,
+   "lo": 10.46,
+   "hi": 94.17,
    "units": "fF",
    "sigma_convention": "n/a",
-   "basis": "Cox*W_REF*L_gd, L_gd=1.0 um",
+   "basis": "Cox*W_REF*L_gd, L_gd=1.0 um; Cox=eps_ox/tox at the ruled 11 nm 5 V gate oxide (Z2, TOX_50) = 3.1391 fF/um^2; band +-3x kept for the geometry assumptions. Was target 11.5 from an assumed 20-50 nm oxide (amended 2027-01-01, P4-2, D-2027-01-01-1)",
    "tag": "physics"
   },
   "cgdmin_per_cell": {
-   "target": 2.9,
-   "lo": 1.0,
-   "hi": 8.6,
+   "target": 7.85,
+   "lo": 2.62,
+   "hi": 23.54,
    "units": "fF",
    "sigma_convention": "n/a",
-   "basis": "Cox_fieldplate*W_REF*L_gd, fp oxide ~4x gate oxide",
+   "basis": "Cox_fieldplate*W_REF*L_gd, fp oxide ~4x gate oxide; Cox=eps_ox/tox at the ruled 11 nm 5 V gate oxide (Z2, TOX_50) = 3.1391 fF/um^2; band +-3x kept for the geometry assumptions. Was target 2.9 from an assumed 20-50 nm oxide (amended 2027-01-01, P4-2, D-2027-01-01-1)",
    "tag": "physics"
   },
   "cjo_per_cell": {
@@ -2790,30 +2790,30 @@
    "tag": "physics"
   },
   "cgs_per_cell": {
-   "target": 10.4,
-   "lo": 3.5,
-   "hi": 31.0,
+   "target": 28.25,
+   "lo": 9.42,
+   "hi": 84.76,
    "units": "fF",
    "sigma_convention": "n/a",
-   "basis": "Cox*W_REF*(L_ch+L_ov_s), tox 20-50nm, L_ch=0.6u, L_ov_s=0.3u",
+   "basis": "Cox*W_REF*(L_ch+L_ov_s), L_ch=0.6u, L_ov_s=0.3u; Cox=eps_ox/tox at the ruled 11 nm 5 V gate oxide (Z2, TOX_50) = 3.1391 fF/um^2; band +-3x kept for the geometry assumptions. Was target 10.4 from an assumed 20-50 nm oxide (amended 2027-01-01, P4-2, D-2027-01-01-1)",
    "tag": "physics"
   },
   "cgdmax_per_cell": {
-   "target": 11.5,
-   "lo": 3.8,
-   "hi": 34.5,
+   "target": 31.39,
+   "lo": 10.46,
+   "hi": 94.17,
    "units": "fF",
    "sigma_convention": "n/a",
-   "basis": "Cox*W_REF*L_gd, L_gd=1.0 um",
+   "basis": "Cox*W_REF*L_gd, L_gd=1.0 um; Cox=eps_ox/tox at the ruled 11 nm 5 V gate oxide (Z2, TOX_50) = 3.1391 fF/um^2; band +-3x kept for the geometry assumptions. Was target 11.5 from an assumed 20-50 nm oxide (amended 2027-01-01, P4-2, D-2027-01-01-1)",
    "tag": "physics"
   },
   "cgdmin_per_cell": {
-   "target": 2.9,
-   "lo": 1.0,
-   "hi": 8.6,
+   "target": 7.85,
+   "lo": 2.62,
+   "hi": 23.54,
    "units": "fF",
    "sigma_convention": "n/a",
-   "basis": "Cox_fieldplate*W_REF*L_gd, fp oxide ~4x gate oxide",
+   "basis": "Cox_fieldplate*W_REF*L_gd, fp oxide ~4x gate oxide; Cox=eps_ox/tox at the ruled 11 nm 5 V gate oxide (Z2, TOX_50) = 3.1391 fF/um^2; band +-3x kept for the geometry assumptions. Was target 2.9 from an assumed 20-50 nm oxide (amended 2027-01-01, P4-2, D-2027-01-01-1)",
    "tag": "physics"
   },
   "cjo_per_cell": {
@@ -2943,30 +2943,30 @@
    "tag": "physics"
   },
   "cgs_per_cell": {
-   "target": 10.4,
-   "lo": 3.5,
-   "hi": 31.0,
+   "target": 28.25,
+   "lo": 9.42,
+   "hi": 84.76,
    "units": "fF",
    "sigma_convention": "n/a",
-   "basis": "Cox*W_REF*(L_ch+L_ov_s), tox 20-50nm, L_ch=0.6u, L_ov_s=0.3u",
+   "basis": "Cox*W_REF*(L_ch+L_ov_s), L_ch=0.6u, L_ov_s=0.3u; Cox=eps_ox/tox at the ruled 11 nm 5 V gate oxide (Z2, TOX_50) = 3.1391 fF/um^2; band +-3x kept for the geometry assumptions. Was target 10.4 from an assumed 20-50 nm oxide (amended 2027-01-01, P4-2, D-2027-01-01-1)",
    "tag": "physics"
   },
   "cgdmax_per_cell": {
-   "target": 11.5,
-   "lo": 3.8,
-   "hi": 34.5,
+   "target": 31.39,
+   "lo": 10.46,
+   "hi": 94.17,
    "units": "fF",
    "sigma_convention": "n/a",
-   "basis": "Cox*W_REF*L_gd, L_gd=1.0 um",
+   "basis": "Cox*W_REF*L_gd, L_gd=1.0 um; Cox=eps_ox/tox at the ruled 11 nm 5 V gate oxide (Z2, TOX_50) = 3.1391 fF/um^2; band +-3x kept for the geometry assumptions. Was target 11.5 from an assumed 20-50 nm oxide (amended 2027-01-01, P4-2, D-2027-01-01-1)",
    "tag": "physics"
   },
   "cgdmin_per_cell": {
-   "target": 2.9,
-   "lo": 1.0,
-   "hi": 8.6,
+   "target": 7.85,
+   "lo": 2.62,
+   "hi": 23.54,
    "units": "fF",
    "sigma_convention": "n/a",
-   "basis": "Cox_fieldplate*W_REF*L_gd, fp oxide ~4x gate oxide",
+   "basis": "Cox_fieldplate*W_REF*L_gd, fp oxide ~4x gate oxide; Cox=eps_ox/tox at the ruled 11 nm 5 V gate oxide (Z2, TOX_50) = 3.1391 fF/um^2; band +-3x kept for the geometry assumptions. Was target 2.9 from an assumed 20-50 nm oxide (amended 2027-01-01, P4-2, D-2027-01-01-1)",
    "tag": "physics"
   },
   "cjo_per_cell": {

@@ -1,5 +1,54 @@
 ## [unreleased] -- corners set shared variables; process MC through the driver; every declared term reaches its card
 
+### 2027-01-02 -- Layout program opened (D-2027-01-02-3, Chris)
+
+- **Rulings:** open-source flow (KLayout, Magic, Netgen, xschem, FasterCap); bulk silicon
+  with DTI over NBL; 3 AlCu metals plus a 5 µm Cu RDL (conventional thicknesses); explicit
+  `sub`/`tub` pins on every device in every isolation variant.
+- **New `docs/layout/process-stack.md`**, the phase-L1 draft:
+  - the cross-section, the back-end stack, and device construction and pins in DTI;
+  - what the stack says about the models: the `cgdmin` field-plate oxide (44 nm vs STI),
+    DTI-confined self-heating, and MOM density with metal count;
+  - the reuse estimates for metal and isolation variants.
+- **New `docs/backlog/FUTURE_soi_pdk.md`:** SOI is a separate future PDK.
+- **Open for Chris:** the pin migration of all decks and symbols; the field-plate
+  construction.
+
+### 2027-01-02 -- Overstress / SOA checker (D-2027-01-02-1, Chris)
+
+- **New `tools/soa_check.py`.** Every PDK instance in a deck, including those inside
+  subcircuits, is checked against `device_limits.csv`:
+  - ERROR for an abs-max excursion or a Tj outside its range;
+  - WARN for more than 100 ns past dc-max.
+  - Covers MOS gate oxide, VDMOS Vds/Vgs/Vgd, BJT, diode and R/C.
+  - Currents are not checked yet. `--selftest` is included.
+- **All 276 committed decks:** only the 200 V level shifter flags anything (observations,
+  no design change):
+  - 5 V devices in the 12 V BOOT–SW domain;
+  - 16–23 V on the 5 V delay cell's inputs;
+  - HV gate-source voltages of −18 / −12 V against ±7 V.
+
+### 2027-01-01 -- Thick-oxide A_VT, σ(VTH) ×1.5, VDMOS cjo per cell (D-2027-01-01-1, Chris)
+
+- **A_VT on one thick-oxide rule,** A_VT = √(A_RDF² + (c_ox·t_ox)²):
+  - NMOS5V0 5.96 → 8.00, PMOS5V0 6.41 → 8.34, NMOS12V 15.02 → 21.26, PMOS12V 15.84 → 21.84
+    mV·µm;
+  - the MC-implied values are within 1.5 % of these;
+  - 1.8/3.3 V are unchanged.
+- **All 21 `VTH_*` global σ ×1.5 (Chris).** The FF/SS windows widen, e.g. NMOS1V8
+  ±55–66 → ±71–82 mV and NMOS5V0 ±85–88 → ±110–113 mV.
+- **VDMOS `cjo` per W_REF cell from the junction area:** 49.8–71.6 fF, growing with BV. The
+  old hand ladder ran 140 → 18 fF.
+- **Anchor P4-2:** the VDMOS cgs/cgdmax/cgdmin anchors moved to the 11 nm oxide.
+- **Movers:**
+  - 5 V comparator offset σ +31–32 %;
+  - PVT windows wider everywhere;
+  - level shifter set 35 → 45 ns, reset 22 → 26 ns.
+- **Results:** scorecard 340 pass / 59 warn / 0 hard-fail; scan clean; B12 regenerated.
+- **Corner directions re-measured** (`models/stat_directions.json`, `corners.json`
+  `z_direction`). The file was stale after σ ×1.5 and failed B11 L3. Preset z-vectors are
+  unchanged.
+
 ### 2026-12-28 -- Results scan and monthly audit (D-2026-12-28-2, Chris)
 
 - **New `tools/scan_results.py`.** It scans every committed result for warning signs.

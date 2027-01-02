@@ -29,14 +29,14 @@ All ranges are min..max **across the full 45-point PVT matrix**. Widths in um.
 
 | Cell | Wn/Wp (um) | Cin (fF) | V_M (V) | V_M (%Vdd) | t_rise (ps) | t_fall (ps) | Active (um^2) | Layout est (um^2) |
 |---|---|---|---|---|---|---|---|---|
-| Inverter | 0.76 / 3.54 | 6.24 | 0.736..1.073 | 45..54% | 21..63 | 31..87 | 0.77 | 2.90 |
-| Buffer | 0.76/3.54 -> 2.29/10.62 | 6.24 | 0.741..1.066 | 46..54% | 33..97 | 30..87 | 3.10 | 14.41 |
-| NAND2 | 1.87 / 2.44 | 6.22 | 0.754..1.094 | 47..55% | 36..114 | 31..93 | 1.55 | 5.81 |
-| NOR2 | 0.22 / 4.08 | 6.26 | 0.729..1.061 | 45..54% | 43..138 | 191..581 | 1.55 | 5.80 |
-| AND2 | 1.87/2.44 + 0.76/3.54 | 6.22 | 0.757..1.088 | 47..55% | 27..85 | 37..109 | 2.32 | 10.36 |
-| OR2 | 0.22/4.08 + 0.76/3.54 | 6.26 | 0.733..1.056 | 45..53% | 64..181 | 39..117 | 2.32 | 9.52 |
-| XOR2 | 0.37/1.87 + 0.37/1.70 | 6.51 | 0.742..1.099 | 46..56% | 88..290 | 164..518 | 2.35 | 11.20 |
-| XNOR2 | 0.37/1.87 + 0.37/1.70 | 6.38 | 0.742..1.099 | 46..56% | 88..290 | 164..518 | 2.35 | 11.20 |
+| Inverter | 0.76 / 3.54 | 6.24 | 0.719..1.092 | 44..55% | 20..65 | 30..89 | 0.77 | 2.90 |
+| Buffer | 0.76/3.54 -> 2.29/10.62 | 6.24 | 0.725..1.083 | 45..55% | 33..99 | 30..89 | 3.10 | 14.41 |
+| NAND2 | 1.87 / 2.44 | 6.22 | 0.737..1.112 | 45..56% | 35..118 | 30..95 | 1.55 | 5.81 |
+| NOR2 | 0.22 / 4.08 | 6.26 | 0.712..1.080 | 44..55% | 41..142 | 189..590 | 1.55 | 5.80 |
+| AND2 | 1.87/2.44 + 0.76/3.54 | 6.22 | 0.740..1.105 | 46..56% | 27..87 | 37..111 | 2.32 | 10.36 |
+| OR2 | 0.22/4.08 + 0.76/3.54 | 6.26 | 0.716..1.073 | 44..54% | 64..183 | 38..120 | 2.32 | 9.52 |
+| XOR2 | 0.37/1.87 + 0.37/1.70 | 6.51 | 0.725..1.119 | 45..57% | 86..298 | 161..529 | 2.35 | 11.20 |
+| XNOR2 | 0.37/1.87 + 0.37/1.70 | 6.38 | 0.725..1.119 | 45..57% | 86..298 | 161..529 | 2.35 | 11.20 |
 
 <sub>`*` = capacitance-limited (see notes). Wn/Wp for multi-stage cells: BUF = stage1 -> stage2; AND2/OR2 = input gate + output inverter; XOR2/XNOR2 = core + input inverter.</sub>
 
@@ -44,14 +44,14 @@ All ranges are min..max **across the full 45-point PVT matrix**. Widths in um.
 
 | Cell | Wn/Wp (um) | Cin (fF) | V_M (V) | V_M (%Vdd) | t_rise (ps) | t_fall (ps) | Active (um^2) | Layout est (um^2) |
 |---|---|---|---|---|---|---|---|---|
-| Inverter | 0.87 / 2.85 | 6.38 | 1.380..1.929 | 46..53% | 48..132 | 54..142 | 1.30 | 4.01 |
-| Buffer | 0.87/2.85 -> 2.61/8.55 | 6.38 | 1.386..1.923 | 47..53% | 65..174 | 57..154 | 5.21 | 18.43 |
-| NAND2 | 1.91 / 1.83 | 6.36 | 1.408..1.963 | 47..54% | 86..241 | 58..163 | 2.62 | 8.03 |
-| NOR2 | 0.30 / 3.59 | 6.71 | 1.370..1.925 | 46..53% | 97..277 | 326..884 | 2.72 | 8.24 |
-| AND2 | 1.91/1.83 + 0.87/2.85 | 6.36 | 1.412..1.957 | 48..54% | 60..170 | 70..191 | 3.92 | 14.19 |
-| OR2 | 0.30/3.59 + 0.87/2.85 | 6.71 | 1.375..1.918 | 46..53% | 126..343 | 72..201 | 4.02 | 13.57 |
-| XOR2 | 0.40/1.63 + 0.40/1.30 | 6.66 | 1.389..2.050 | 47..56% | 198..803 | 368..1049 | 4.03 | 16.92 |
-| XNOR2 | 0.40/1.63 + 0.40/1.30 | 6.64 | 1.389..2.050 | 47..56% | 198..803 | 368..1049 | 4.03 | 16.92 |
+| Inverter | 0.87 / 2.85 | 6.38 | 1.357..1.953 | 46..54% | 47..134 | 54..144 | 1.30 | 4.01 |
+| Buffer | 0.87/2.85 -> 2.61/8.55 | 6.38 | 1.364..1.945 | 46..54% | 65..176 | 56..156 | 5.21 | 18.43 |
+| NAND2 | 1.91 / 1.83 | 6.36 | 1.385..1.987 | 47..55% | 84..245 | 58..165 | 2.62 | 8.03 |
+| NOR2 | 0.30 / 3.59 | 6.71 | 1.347..1.949 | 45..54% | 96..281 | 323..892 | 2.72 | 8.24 |
+| AND2 | 1.91/1.83 + 0.87/2.85 | 6.36 | 1.390..1.981 | 47..55% | 59..172 | 70..194 | 3.92 | 14.19 |
+| OR2 | 0.30/3.59 + 0.87/2.85 | 6.71 | 1.351..1.942 | 45..54% | 126..342 | 71..204 | 4.02 | 13.57 |
+| XOR2 | 0.40/1.63 + 0.40/1.30 | 6.66 | 1.368..2.075 | 46..57% | 195..817 | 363..1063 | 4.03 | 16.92 |
+| XNOR2 | 0.40/1.63 + 0.40/1.30 | 6.64 | 1.368..2.075 | 46..57% | 195..817 | 363..1062 | 4.03 | 16.92 |
 
 <sub>`*` = capacitance-limited (see notes). Wn/Wp for multi-stage cells: BUF = stage1 -> stage2; AND2/OR2 = input gate + output inverter; XOR2/XNOR2 = core + input inverter.</sub>
 
@@ -59,14 +59,14 @@ All ranges are min..max **across the full 45-point PVT matrix**. Widths in um.
 
 | Cell | Wn/Wp (um) | Cin (fF) | V_M (V) | V_M (%Vdd) | t_rise (ps) | t_fall (ps) | Active (um^2) | Layout est (um^2) |
 |---|---|---|---|---|---|---|---|---|
-| Inverter | 1.12 / 3.04 | 6.61 | 1.443..2.905 | 45..53% | 86..369 | 93..360 | 2.08 | 6.00 |
-| Buffer | 1.12/3.04 -> 3.36/9.13 | 6.61 | 1.451..2.895 | 45..53% | 119..443 | 102..398 | 8.33 | 26.98 |
-| NAND2 | 2.29 / 1.88 | 6.59 | 1.486..2.948 | 46..54% | 159..698 | 105..439 | 4.17 | 12.00 |
-| NOR2 | 0.40 / 3.83 | 6.77 | 1.429..2.906 | 45..53% | 173..748 | 582..2053 | 4.23 | 12.12 |
-| AND2 | 2.29/1.88 + 1.12/3.04 | 6.59 | 1.494..2.941 | 47..53% | 109..464 | 125..502 | 6.25 | 21.16 |
-| OR2 | 0.40/3.83 + 1.12/3.04 | 6.77 | 1.435..2.897 | 45..53% | 246..786 | 127..516 | 6.31 | 20.12 |
-| XOR2 | 0.53/1.64 + 0.53/1.45 | 6.99 | 1.455..3.029 | 45..55% | 525..2306 | 623..2538 | 6.34 | 25.25 |
-| XNOR2 | 0.53/1.64 + 0.53/1.45 | 6.95 | 1.455..3.029 | 45..55% | 524..2306 | 623..2537 | 6.34 | 25.25 |
+| Inverter | 1.12 / 3.04 | 6.61 | 1.414..2.939 | 44..53% | 85..377 | 92..367 | 2.08 | 6.00 |
+| Buffer | 1.12/3.04 -> 3.36/9.13 | 6.61 | 1.424..2.927 | 45..53% | 119..451 | 102..405 | 8.33 | 26.98 |
+| NAND2 | 2.29 / 1.88 | 6.59 | 1.457..2.981 | 46..54% | 157..714 | 104..447 | 4.17 | 12.00 |
+| NOR2 | 0.40 / 3.83 | 6.77 | 1.400..2.939 | 44..53% | 171..763 | 578..2080 | 4.23 | 12.12 |
+| AND2 | 2.29/1.88 + 1.12/3.04 | 6.59 | 1.465..2.972 | 46..54% | 107..473 | 124..511 | 6.25 | 21.16 |
+| OR2 | 0.40/3.83 + 1.12/3.04 | 6.77 | 1.405..2.929 | 44..53% | 247..792 | 126..525 | 6.31 | 20.12 |
+| XOR2 | 0.53/1.64 + 0.53/1.45 | 6.99 | 1.426..3.064 | 45..56% | 518..2355 | 617..2584 | 6.34 | 25.25 |
+| XNOR2 | 0.53/1.64 + 0.53/1.45 | 6.95 | 1.426..3.064 | 45..56% | 518..2356 | 617..2583 | 6.34 | 25.25 |
 
 <sub>`*` = capacitance-limited (see notes). Wn/Wp for multi-stage cells: BUF = stage1 -> stage2; AND2/OR2 = input gate + output inverter; XOR2/XNOR2 = core + input inverter.</sub>
 
@@ -74,15 +74,15 @@ All ranges are min..max **across the full 45-point PVT matrix**. Widths in um.
 
 | Metric | 1.8 V | 3.3 V | 5.0 V |
 |---|---|---|---|
-| Fastest edge, INV (t_r min, ps) | 21 | 48 | 86 |
-| Slowest edge, any cell (ps) | 581 | 1049 | 2538 |
+| Fastest edge, INV (t_r min, ps) | 20 | 47 | 85 |
+| Slowest edge, any cell (ps) | 590 | 1063 | 2584 |
 | Worst input-pin Cin (fF) | 6.51 | 6.71 | 6.99 |
-| V_M window across all cells/PVT (%Vdd) | 45-56% | 46-56% | 45-55% |
+| V_M window across all cells/PVT (%Vdd) | 44-57% | 45-57% | 44-56% |
 | Cell area range, INV..XOR (um^2 est) | 2.9-14.4 | 4.0-18.4 | 6.0-27.0 |
 
 ## 4. Key results and trade-offs
 
-- **Threshold centering:** V_M holds within ~0.45-0.56 of the instantaneous supply for every cell across all 45 PVT points, and within a few percent of 0.50 Vdd at nominal. Temperature drift of V_M is small (devices sit near the zero-temperature-coefficient bias).
+- **Threshold centering:** V_M holds within ~0.44-0.57 of the instantaneous supply for every cell across all 45 PVT points, and within a few percent of 0.50 Vdd at nominal. Temperature drift of V_M is small (devices sit near the zero-temperature-coefficient bias).
 - **Input load:** every input pin is <=6.5 fF (worst case 6.2-7.0 fF). Input-pin cap is a gate load and is essentially unmoved by the F6 junction caps (which load drain/source, not the gate); the 6.5 fF budget (up from 5.0 fF) just lets each cell use proportionally wider devices.
 - **No cell is capacitance-limited under the 6.5 fF contract.** Under the old 5.0 fF limit NOR2/OR2 had to back off their series PMOS (V_M off-centre); the relaxed budget lets them reach their ideal P/N ratio and centre V_M.
 - **Speed ranking** (fastest to slowest): INV ~ BUF ~ AND2 < NAND2 < OR2 < NOR2 << XOR2 ~ XNOR2. NOR/OR (series PMOS) and especially XOR/XNOR (small cap-budgeted core driving a 2-high stack) are the slow cells - inherent to a light-input-load, mid-supply static design rather than a sizing deficiency. (History: at the July 2026 re-qualification on v2-grounded, the NOR2/OR2/XOR/XNOR fall edges slowed ~45-60% vs the pre-F6 numbers as junction caps began loading the output; simpler cells stayed within ~+/-10%. On v3.0-stats the same netlists are 6-20% faster at the slow corner, because the v3 MOS corners are narrower.)

@@ -18,7 +18,9 @@
 + cgdmin=7.84803e-15
 + a=0.3
 + cgs=2.82529e-14
-+ cjo=1.5e-13
+* cjo per W_REF=10 um cell (D-2027-01-01-1): A = W_REF*pitch (5 um), one-sided abrupt
+* C = A*sqrt(q*eps*N_d/(2*V_bi)), N_d = 1e17*(20/BV) cm^-3 RESURF (BV 22 V), V_bi 0.7 V: 1.0401 fF/um^2. Was 1.5e-13 (hand ladder).
++ cjo=5.201e-14
 + is=8e-13
 + rb=0.08
 + bv={22*exp(0.0167*Z_BV_PDMOS20V)}

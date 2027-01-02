@@ -27,22 +27,22 @@
   "results": [
     {
       "vdd": 1.62,
-      "always_on_min": 2.27,
-      "active_pair_min": 0.56,
+      "always_on_min": 2.2,
+      "active_pair_min": 0.34,
       "binding_corner": "SS / -40 C",
       "pass": true
     },
     {
       "vdd": 1.8,
-      "always_on_min": 3.2,
-      "active_pair_min": 0.81,
+      "always_on_min": 2.92,
+      "active_pair_min": 0.53,
       "binding_corner": "SS / -40 C",
       "pass": true
     },
     {
       "vdd": 1.98,
-      "always_on_min": 3.21,
-      "active_pair_min": 1.09,
+      "always_on_min": 3.1,
+      "active_pair_min": 0.76,
       "binding_corner": "FF / +125 C",
       "pass": true
     }

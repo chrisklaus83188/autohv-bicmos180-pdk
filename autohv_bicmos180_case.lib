@@ -163,7 +163,7 @@ BJBS b s I={(8.617e-5*(temper+273.15))*JPER/7.551e+04*(max(((V(b,s)-(JBV*(1+0.00
 * Phase 3b. Coefficients are 1 sigma in foundry units, from local_mismatch.NMOS5V0
 * in models/stat_model.json. AGAUSS's third argument is a sigma SCALE, not a clip.
 .param AUM2={(W/1u)*(L/1u)*M}
-.param DVTH_MM={MM_ON*AGAUSS(0, 0.00596/sqrt(AUM2+1e-12), 1) + Z_VT*0.00596/sqrt(AUM2+1e-12)}
+.param DVTH_MM={MM_ON*AGAUSS(0, 0.008/sqrt(AUM2+1e-12), 1) + Z_VT*0.008/sqrt(AUM2+1e-12)}
 .param DBETA_MM={MM_ON*AGAUSS(0, 0.015/sqrt(AUM2+1e-12), 1) + Z_BETA*0.015/sqrt(AUM2+1e-12)}
 .param DWREL_MM={MM_ON*AGAUSS(0, 0.0025/sqrt(AUM2+1e-12), 1) + Z_W*0.0025/sqrt(AUM2+1e-12)}
 .param DLREL_MM={MM_ON*AGAUSS(0, 0.0015/sqrt(AUM2+1e-12), 1) + Z_L*0.0015/sqrt(AUM2+1e-12)}
@@ -194,7 +194,7 @@ BJBS s b I={(8.617e-5*(temper+273.15))*JPER/1.385e+05*(max(((V(s,b)-(JBV*(1+0.00
 * Phase 3b. Coefficients are 1 sigma in foundry units, from local_mismatch.PMOS5V0
 * in models/stat_model.json. AGAUSS's third argument is a sigma SCALE, not a clip.
 .param AUM2={(W/1u)*(L/1u)*M}
-.param DVTH_MM={MM_ON*AGAUSS(0, 0.00641/sqrt(AUM2+1e-12), 1) + Z_VT*0.00641/sqrt(AUM2+1e-12)}
+.param DVTH_MM={MM_ON*AGAUSS(0, 0.00834/sqrt(AUM2+1e-12), 1) + Z_VT*0.00834/sqrt(AUM2+1e-12)}
 .param DBETA_MM={MM_ON*AGAUSS(0, 0.015/sqrt(AUM2+1e-12), 1) + Z_BETA*0.015/sqrt(AUM2+1e-12)}
 .param DWREL_MM={MM_ON*AGAUSS(0, 0.0025/sqrt(AUM2+1e-12), 1) + Z_W*0.0025/sqrt(AUM2+1e-12)}
 .param DLREL_MM={MM_ON*AGAUSS(0, 0.0015/sqrt(AUM2+1e-12), 1) + Z_L*0.0015/sqrt(AUM2+1e-12)}
@@ -225,7 +225,7 @@ BJBS b s I={(8.617e-5*(temper+273.15))*JPER/9.827e+04*(max(((V(b,s)-(JBV*(1+0.00
 * Phase 3b. Coefficients are 1 sigma in foundry units, from local_mismatch.NMOS12V
 * in models/stat_model.json. AGAUSS's third argument is a sigma SCALE, not a clip.
 .param AUM2={(W/1u)*(L/1u)*M}
-.param DVTH_MM={MM_ON*AGAUSS(0, 0.01502/sqrt(AUM2+1e-12), 1) + Z_VT*0.01502/sqrt(AUM2+1e-12)}
+.param DVTH_MM={MM_ON*AGAUSS(0, 0.02126/sqrt(AUM2+1e-12), 1) + Z_VT*0.02126/sqrt(AUM2+1e-12)}
 .param DBETA_MM={MM_ON*AGAUSS(0, 0.015/sqrt(AUM2+1e-12), 1) + Z_BETA*0.015/sqrt(AUM2+1e-12)}
 .param DWREL_MM={MM_ON*AGAUSS(0, 0.0025/sqrt(AUM2+1e-12), 1) + Z_W*0.0025/sqrt(AUM2+1e-12)}
 .param DLREL_MM={MM_ON*AGAUSS(0, 0.0015/sqrt(AUM2+1e-12), 1) + Z_L*0.0015/sqrt(AUM2+1e-12)}
@@ -256,7 +256,7 @@ BJBS s b I={(8.617e-5*(temper+273.15))*JPER/1.297e+05*(max(((V(s,b)-(JBV*(1+0.00
 * Phase 3b. Coefficients are 1 sigma in foundry units, from local_mismatch.PMOS12V
 * in models/stat_model.json. AGAUSS's third argument is a sigma SCALE, not a clip.
 .param AUM2={(W/1u)*(L/1u)*M}
-.param DVTH_MM={MM_ON*AGAUSS(0, 0.01584/sqrt(AUM2+1e-12), 1) + Z_VT*0.01584/sqrt(AUM2+1e-12)}
+.param DVTH_MM={MM_ON*AGAUSS(0, 0.02184/sqrt(AUM2+1e-12), 1) + Z_VT*0.02184/sqrt(AUM2+1e-12)}
 .param DBETA_MM={MM_ON*AGAUSS(0, 0.015/sqrt(AUM2+1e-12), 1) + Z_BETA*0.015/sqrt(AUM2+1e-12)}
 .param DWREL_MM={MM_ON*AGAUSS(0, 0.0025/sqrt(AUM2+1e-12), 1) + Z_W*0.0025/sqrt(AUM2+1e-12)}
 .param DLREL_MM={MM_ON*AGAUSS(0, 0.0015/sqrt(AUM2+1e-12), 1) + Z_L*0.0015/sqrt(AUM2+1e-12)}

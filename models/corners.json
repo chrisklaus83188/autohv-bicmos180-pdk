@@ -1490,12 +1490,12 @@
    },
    "mahalanobis_corner": 7.3485,
    "z_direction": {
-    "DL_POLY": -1.79766,
-    "DW_ACT_LV": 0.3362,
-    "RDSW_NMOS1V8": -0.285286,
-    "TOX_18": -1.43288,
-    "VTH_NMOS1V8": -1.133239,
-    "U0_NMOS1V8": 1.495535
+    "DL_POLY": -1.656014,
+    "DW_ACT_LV": 0.309709,
+    "RDSW_NMOS1V8": -0.262807,
+    "TOX_18": -1.319978,
+    "VTH_NMOS1V8": -1.565964,
+    "U0_NMOS1V8": 1.377695
    },
    "mahalanobis_direction": 3.0,
    "terms": 6,
@@ -1534,12 +1534,12 @@
    },
    "mahalanobis_corner": 7.3485,
    "z_direction": {
-    "DL_POLY": -1.744206,
-    "DW_ACT_LV": 0.09361,
-    "RDSW_PMOS1V8": -0.087933,
-    "TOX_18": -1.320882,
-    "VTH_PMOS1V8": 1.285278,
-    "U0_PMOS1V8": 1.595175
+    "DL_POLY": -1.573039,
+    "DW_ACT_LV": 0.084424,
+    "RDSW_PMOS1V8": -0.079304,
+    "TOX_18": -1.191258,
+    "VTH_PMOS1V8": 1.738784,
+    "U0_PMOS1V8": 1.438633
    },
    "mahalanobis_direction": 3.0,
    "terms": 6,
@@ -1578,12 +1578,12 @@
    },
    "mahalanobis_corner": 7.3485,
    "z_direction": {
-    "DL_POLY": -1.073916,
-    "DW_ACT_LV": 0.263352,
-    "RDSW_NMOS3V3": -0.22854,
-    "TOX_33": -1.455339,
-    "VTH_NMOS3V3": -1.02214,
-    "U0_NMOS3V3": 2.135963
+    "DL_POLY": -1.003567,
+    "DW_ACT_LV": 0.2461,
+    "RDSW_NMOS3V3": -0.213569,
+    "TOX_33": -1.360004,
+    "VTH_NMOS3V3": -1.432787,
+    "U0_NMOS3V3": 1.996043
    },
    "mahalanobis_direction": 3.0,
    "terms": 6,
@@ -1622,12 +1622,12 @@
    },
    "mahalanobis_corner": 7.3485,
    "z_direction": {
-    "DL_POLY": -1.048322,
-    "DW_ACT_LV": 0.078629,
-    "RDSW_PMOS3V3": -0.084884,
-    "TOX_33": -1.262607,
-    "VTH_PMOS3V3": 1.121018,
-    "U0_PMOS3V3": 2.244276
+    "DL_POLY": -0.967296,
+    "DW_ACT_LV": 0.072551,
+    "RDSW_PMOS3V3": -0.078324,
+    "TOX_33": -1.16502,
+    "VTH_PMOS3V3": 1.551577,
+    "U0_PMOS3V3": 2.070815
    },
    "mahalanobis_direction": 3.0,
    "terms": 6,
@@ -1666,12 +1666,12 @@
    },
    "mahalanobis_corner": 7.3485,
    "z_direction": {
-    "DL_POLY": -0.801637,
-    "DW_ACT_LV": 0.132315,
-    "RDSW_NMOS5V0": -0.196083,
-    "TOX_50": -1.376746,
-    "VTH_NMOS5V0": -0.942747,
-    "U0_NMOS5V0": 2.348877
+    "DL_POLY": -0.756314,
+    "DW_ACT_LV": 0.124834,
+    "RDSW_NMOS5V0": -0.184997,
+    "TOX_50": -1.298908,
+    "VTH_NMOS5V0": -1.334177,
+    "U0_NMOS5V0": 2.216076
    },
    "mahalanobis_direction": 3.0,
    "terms": 6,
@@ -1710,12 +1710,12 @@
    },
    "mahalanobis_corner": 7.3485,
    "z_direction": {
-    "DL_POLY": -0.791572,
-    "DW_ACT_LV": 0.03904,
-    "RDSW_PMOS5V0": -0.077246,
-    "TOX_50": -1.176085,
-    "VTH_PMOS5V0": 1.010976,
-    "U0_PMOS5V0": 2.441449
+    "DL_POLY": -0.740736,
+    "DW_ACT_LV": 0.036533,
+    "RDSW_PMOS5V0": -0.072285,
+    "TOX_50": -1.100555,
+    "VTH_PMOS5V0": 1.419111,
+    "U0_PMOS5V0": 2.284656
    },
    "mahalanobis_direction": 3.0,
    "terms": 6,
@@ -1754,12 +1754,12 @@
    },
    "mahalanobis_corner": 7.3485,
    "z_direction": {
-    "DL_POLY": -0.762076,
-    "DW_ACT_HV": 0.036321,
-    "RDSW_NMOS12V": -0.109896,
-    "TOX_12": -1.425433,
-    "VTH_NMOS12V": -0.934139,
-    "U0_NMOS12V": 2.3455
+    "DL_POLY": -0.719709,
+    "DW_ACT_HV": 0.034301,
+    "RDSW_NMOS12V": -0.103786,
+    "TOX_12": -1.346187,
+    "VTH_NMOS12V": -1.323318,
+    "U0_NMOS12V": 2.215103
    },
    "mahalanobis_direction": 3.0,
    "terms": 6,
@@ -1798,12 +1798,12 @@
    },
    "mahalanobis_corner": 7.3485,
    "z_direction": {
-    "DL_POLY": -0.756742,
-    "DW_ACT_HV": 0.011196,
-    "RDSW_PMOS12V": -0.049031,
-    "TOX_12": -1.245748,
-    "VTH_PMOS12V": 0.985522,
-    "U0_PMOS12V": 2.429335
+    "DL_POLY": -0.710343,
+    "DW_ACT_HV": 0.01051,
+    "RDSW_PMOS12V": -0.046024,
+    "TOX_12": -1.169367,
+    "VTH_PMOS12V": 1.387664,
+    "U0_PMOS12V": 2.280385
    },
    "mahalanobis_direction": 3.0,
    "terms": 6,
@@ -1840,10 +1840,10 @@
    },
    "mahalanobis_corner": 6.0,
    "z_direction": {
-    "RDSW_NDMOS20V": -1.57673,
-    "TOX_50": -1.437298,
-    "VTH_NDMOS20V": -0.733354,
-    "U0_NDMOS20V": 1.977445
+    "RDSW_NDMOS20V": -1.52096,
+    "TOX_50": -1.386461,
+    "VTH_NDMOS20V": -1.061057,
+    "U0_NDMOS20V": 1.907502
    },
    "mahalanobis_direction": 3.0,
    "terms": 4,
@@ -1879,10 +1879,10 @@
    },
    "mahalanobis_corner": 6.0,
    "z_direction": {
-    "RDSW_PDMOS20V": -0.171629,
-    "TOX_50": -1.651948,
-    "VTH_PDMOS20V": 0.732569,
-    "U0_PDMOS20V": 2.388505
+    "RDSW_PDMOS20V": -0.165569,
+    "TOX_50": -1.593621,
+    "VTH_PDMOS20V": 1.06007,
+    "U0_PDMOS20V": 2.304172
    },
    "mahalanobis_direction": 3.0,
    "terms": 4,
@@ -1917,10 +1917,10 @@
    },
    "mahalanobis_corner": 6.0,
    "z_direction": {
-    "RDSW_NDMOS40V": -2.213583,
-    "TOX_50": -1.180105,
-    "VTH_NDMOS40V": -0.699271,
-    "U0_NDMOS40V": 1.489437
+    "RDSW_NDMOS40V": -2.142077,
+    "TOX_50": -1.141984,
+    "VTH_NDMOS40V": -1.014873,
+    "U0_NDMOS40V": 1.441323
    },
    "mahalanobis_direction": 3.0,
    "terms": 4,
@@ -1956,10 +1956,10 @@
    },
    "mahalanobis_corner": 6.0,
    "z_direction": {
-    "RDSW_PDMOS40V": -0.649775,
-    "TOX_50": -1.648082,
-    "VTH_PDMOS40V": 0.797823,
-    "U0_PDMOS40V": 2.285847
+    "RDSW_PDMOS40V": -0.622825,
+    "TOX_50": -1.579728,
+    "VTH_PDMOS40V": 1.147119,
+    "U0_PDMOS40V": 2.191042
    },
    "mahalanobis_direction": 3.0,
    "terms": 4,
@@ -1994,10 +1994,10 @@
    },
    "mahalanobis_corner": 6.0,
    "z_direction": {
-    "RDSW_NDMOS60V": -2.518853,
-    "TOX_50": -0.964317,
-    "VTH_NDMOS60V": -0.632413,
-    "U0_NDMOS60V": 1.151315
+    "RDSW_NDMOS60V": -2.451639,
+    "TOX_50": -0.938585,
+    "VTH_NDMOS60V": -0.923471,
+    "U0_NDMOS60V": 1.120592
    },
    "mahalanobis_direction": 3.0,
    "terms": 4,
@@ -2033,10 +2033,10 @@
    },
    "mahalanobis_corner": 6.0,
    "z_direction": {
-    "RDSW_PDMOS60V": -2.311069,
-    "TOX_50": -1.127513,
-    "VTH_PDMOS60V": 0.705102,
-    "U0_PDMOS60V": 1.374956
+    "RDSW_PDMOS60V": -2.23514,
+    "TOX_50": -1.090469,
+    "VTH_PDMOS60V": 1.023085,
+    "U0_PDMOS60V": 1.329782
    },
    "mahalanobis_direction": 3.0,
    "terms": 4,
@@ -2070,9 +2070,9 @@
    },
    "mahalanobis_corner": 5.1962,
    "z_direction": {
-    "RDSW_NDMOS80V": -2.842876,
-    "TOX_50": -0.787633,
-    "VTH_NDMOS80V": -0.545608
+    "RDSW_NDMOS80V": -2.785829,
+    "TOX_50": -0.771828,
+    "VTH_NDMOS80V": -0.802146
    },
    "mahalanobis_direction": 3.0,
    "terms": 3,
@@ -2109,10 +2109,10 @@
    },
    "mahalanobis_corner": 6.0,
    "z_direction": {
-    "RDSW_PDMOS80V": -2.627745,
-    "TOX_50": -0.870267,
-    "VTH_PDMOS80V": 0.583,
-    "U0_PDMOS80V": 0.998852
+    "RDSW_PDMOS80V": -2.567771,
+    "TOX_50": -0.850405,
+    "VTH_PDMOS80V": 0.854797,
+    "U0_PDMOS80V": 0.976055
    },
    "mahalanobis_direction": 3.0,
    "terms": 4,
@@ -2146,9 +2146,9 @@
    },
    "mahalanobis_corner": 5.1962,
    "z_direction": {
-    "RDSW_NDMOS120V": -2.92543,
-    "TOX_50": -0.537617,
-    "VTH_NDMOS120V": -0.390933
+    "RDSW_NDMOS120V": -2.894847,
+    "TOX_50": -0.531997,
+    "VTH_NDMOS120V": -0.580378
    },
    "mahalanobis_direction": 3.0,
    "terms": 3,
@@ -2184,9 +2184,9 @@
    },
    "mahalanobis_corner": 5.1962,
    "z_direction": {
-    "RDSW_PDMOS120V": -2.918521,
-    "TOX_50": -0.571285,
-    "VTH_PDMOS120V": 0.394798
+    "RDSW_PDMOS120V": -2.887402,
+    "TOX_50": -0.565194,
+    "VTH_PDMOS120V": 0.58606
    },
    "mahalanobis_direction": 3.0,
    "terms": 3,
@@ -2221,9 +2221,9 @@
    },
    "mahalanobis_corner": 5.1962,
    "z_direction": {
-    "RDSW_NDMOS200V": -2.95359,
-    "TOX_50": -0.419121,
-    "VTH_NDMOS200V": -0.317242
+    "RDSW_NDMOS200V": -2.933138,
+    "TOX_50": -0.416219,
+    "VTH_NDMOS200V": -0.47272
    },
    "mahalanobis_direction": 3.0,
    "terms": 3,
@@ -2259,9 +2259,9 @@
    },
    "mahalanobis_corner": 5.1962,
    "z_direction": {
-    "RDSW_PDMOS200V": -2.952903,
-    "TOX_50": -0.427191,
-    "VTH_PDMOS200V": 0.312845
+    "RDSW_PDMOS200V": -2.933022,
+    "TOX_50": -0.424315,
+    "VTH_PDMOS200V": 0.466196
    },
    "mahalanobis_direction": 3.0,
    "terms": 3,
@@ -2297,10 +2297,10 @@
    },
    "mahalanobis_corner": 6.0,
    "z_direction": {
-    "RDSW_DNMOS20V": -0.598983,
-    "TOX_50": -1.816814,
-    "VTH_DNMOS20V": -1.560576,
-    "U0_DNMOS20V": 1.704409
+    "RDSW_DNMOS20V": -0.517762,
+    "TOX_50": -1.570458,
+    "VTH_DNMOS20V": -2.023607,
+    "U0_DNMOS20V": 1.473295
    },
    "mahalanobis_direction": 3.0,
    "terms": 4,
@@ -2513,9 +2513,9 @@
    },
    "mahalanobis_corner": 5.1962,
    "z_direction": {
-    "BF_NPN_LV": 1.456224,
+    "BF_NPN_LV": 1.456223,
     "RPAR_NPN_LV": -0.000919,
-    "VBE_NPN_LV": 2.622863
+    "VBE_NPN_LV": 2.622864
    },
    "mahalanobis_direction": 3.0,
    "terms": 3,
@@ -2538,9 +2538,9 @@
    },
    "mahalanobis_corner": 5.1962,
    "z_direction": {
-    "BF_PNP_LAT": 2.092283,
-    "RPAR_PNP_LAT": -0.002318,
-    "VBE_PNP_LAT": 2.149965
+    "BF_PNP_LAT": 2.094499,
+    "RPAR_PNP_LAT": -0.002316,
+    "VBE_PNP_LAT": 2.147805
    },
    "mahalanobis_direction": 3.0,
    "terms": 3,
@@ -2588,9 +2588,9 @@
    },
    "mahalanobis_corner": 5.1962,
    "z_direction": {
-    "BF_PNP_HV": 2.161894,
+    "BF_PNP_HV": 2.161989,
     "RPAR_PNP_HV": -0.003258,
-    "VBE_PNP_HV": 2.079953
+    "VBE_PNP_HV": 2.079854
    },
    "mahalanobis_direction": 3.0,
    "terms": 3,
@@ -2755,7 +2755,7 @@
     "RDSW_NMOS1V8": "no lever on this metric (measured |g| = 2.9e-11 per sigma, floor 0.0001)",
     "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
     "TOX_18": "no lever on this metric (measured |g| = 1.8e-09 per sigma, floor 0.0001)",
-    "VTH_NMOS1V8": "no lever on this metric (measured |g| = 3.1e-09 per sigma, floor 0.0001)",
+    "VTH_NMOS1V8": "no lever on this metric (measured |g| = 4.7e-09 per sigma, floor 0.0001)",
     "U0_NMOS1V8": "no lever on this metric (measured |g| = 3.6e-10 per sigma, floor 0.0001)"
    },
    "bench": {
@@ -2783,7 +2783,7 @@
     "RDSW_NMOS3V3": "no lever on this metric (measured |g| = 7.9e-13 per sigma, floor 0.0001)",
     "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
     "TOX_33": "no lever on this metric (measured |g| = 2.7e-11 per sigma, floor 0.0001)",
-    "VTH_NMOS3V3": "no lever on this metric (measured |g| = 5.7e-11 per sigma, floor 0.0001)",
+    "VTH_NMOS3V3": "no lever on this metric (measured |g| = 8.7e-11 per sigma, floor 0.0001)",
     "U0_NMOS3V3": "no lever on this metric (measured |g| = 5.9e-12 per sigma, floor 0.0001)"
    },
    "bench": {
@@ -2811,7 +2811,7 @@
     "RDSW_NMOS5V0": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
     "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
     "TOX_50": "no lever on this metric (measured |g| = 9.2e-13 per sigma, floor 0.0001)",
-    "VTH_NMOS5V0": "no lever on this metric (measured |g| = 3.4e-12 per sigma, floor 0.0001)",
+    "VTH_NMOS5V0": "no lever on this metric (measured |g| = 5.5e-12 per sigma, floor 0.0001)",
     "U0_NMOS5V0": "no lever on this metric (measured |g| = 3.1e-13 per sigma, floor 0.0001)"
    },
    "bench": {
@@ -2839,7 +2839,7 @@
     "RDSW_NMOS12V": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
     "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
     "TOX_12": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
-    "VTH_NMOS12V": "no lever on this metric (measured |g| = 6.7e-13 per sigma, floor 0.0001)",
+    "VTH_NMOS12V": "no lever on this metric (measured |g| = 1.3e-12 per sigma, floor 0.0001)",
     "U0_NMOS12V": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)"
    },
    "bench": {
@@ -2867,7 +2867,7 @@
     "RDSW_PMOS1V8": "no lever on this metric (measured |g| = 6.5e-12 per sigma, floor 0.0001)",
     "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
     "TOX_18": "no lever on this metric (measured |g| = 4.7e-10 per sigma, floor 0.0001)",
-    "VTH_PMOS1V8": "no lever on this metric (measured |g| = 8.6e-10 per sigma, floor 0.0001)",
+    "VTH_PMOS1V8": "no lever on this metric (measured |g| = 1.3e-09 per sigma, floor 0.0001)",
     "U0_PMOS1V8": "no lever on this metric (measured |g| = 8.7e-11 per sigma, floor 0.0001)"
    },
    "bench": {
@@ -2895,7 +2895,7 @@
     "RDSW_PMOS3V3": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
     "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
     "TOX_33": "no lever on this metric (measured |g| = 9.9e-11 per sigma, floor 0.0001)",
-    "VTH_PMOS3V3": "no lever on this metric (measured |g| = 1.7e-11 per sigma, floor 0.0001)",
+    "VTH_PMOS3V3": "no lever on this metric (measured |g| = 3.7e-11 per sigma, floor 0.0001)",
     "U0_PMOS3V3": "no lever on this metric (measured |g| = 4.1e-12 per sigma, floor 0.0001)"
    },
    "bench": {
@@ -2923,7 +2923,7 @@
     "RDSW_PMOS5V0": "no lever on this metric (measured |g| = 3.7e-08 per sigma, floor 0.0001)",
     "RSH_GATE": "no lever on this metric (measured |g| = 0 per sigma, floor 0.0001)",
     "TOX_50": "no lever on this metric (measured |g| = 5.6e-10 per sigma, floor 0.0001)",
-    "VTH_PMOS5V0": "no lever on this metric (measured |g| = 7.5e-06 per sigma, floor 0.0001)",
+    "VTH_PMOS5V0": "no lever on this metric (measured |g| = 5.4e-10 per sigma, floor 0.0001)",
     "U0_PMOS5V0": "no lever on this metric (measured |g| = 1.7e-06 per sigma, floor 0.0001)"
    },
    "bench": {

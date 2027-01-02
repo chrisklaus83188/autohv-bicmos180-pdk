@@ -441,55 +441,55 @@
 * mentions temper to runtime per-temperature evaluation, where agauss is
 * unresolvable; isolating the statistical product here keeps it parse-time.
 * Each card line then reads e.g. vto={VTO_<dev>_STAT + TC_VTO_<dev>*(temper-27)}.
-.param VTO_NDMOS20V_STAT={1 + 0.020025*Z_VTH_NDMOS20V + 0.012316*Z_TOX_50}
+.param VTO_NDMOS20V_STAT={1 + 0.030038*Z_VTH_NDMOS20V + 0.012316*Z_TOX_50}
 .param KP_NDMOS20V_STAT={0.00209281*exp(0.026667*Z_U0_NDMOS20V - 0.0133*Z_TOX_50)}
 .param RD_NDMOS20V_STAT={302.067*exp(0.05*Z_RDSW_NDMOS20V)}
 .param RS_NDMOS20V_STAT={129.457*exp(0.05*Z_RDSW_NDMOS20V)}
-.param VTO_PDMOS20V_STAT={-1.05 + 0.020723*Z_VTH_PDMOS20V - 0.013031*Z_TOX_50}
+.param VTO_PDMOS20V_STAT={-1.05 + 0.031084*Z_VTH_PDMOS20V - 0.013031*Z_TOX_50}
 .param KP_PDMOS20V_STAT={0.000680162*exp(0.026667*Z_U0_PDMOS20V - 0.0133*Z_TOX_50)}
 .param RD_PDMOS20V_STAT={83.4057*exp(0.05*Z_RDSW_PDMOS20V)}
 .param RS_PDMOS20V_STAT={32.4356*exp(0.05*Z_RDSW_PDMOS20V)}
-.param VTO_NDMOS60V_STAT={1.1 + 0.020111*Z_VTH_NDMOS60V + 0.012405*Z_TOX_50}
+.param VTO_NDMOS60V_STAT={1.1 + 0.030166*Z_VTH_NDMOS60V + 0.012405*Z_TOX_50}
 .param KP_NDMOS60V_STAT={0.00209281*exp(0.026667*Z_U0_NDMOS60V - 0.0133*Z_TOX_50)}
 .param RD_NDMOS60V_STAT={918.239*exp(0.05*Z_RDSW_NDMOS60V)}
 .param RS_NDMOS60V_STAT={393.531*exp(0.05*Z_RDSW_NDMOS60V)}
-.param VTO_PDMOS60V_STAT={-1.15 + 0.020591*Z_VTH_PDMOS60V - 0.012897*Z_TOX_50}
+.param VTO_PDMOS60V_STAT={-1.15 + 0.030887*Z_VTH_PDMOS60V - 0.012897*Z_TOX_50}
 .param KP_PDMOS60V_STAT={0.000680162*exp(0.026667*Z_U0_PDMOS60V - 0.0133*Z_TOX_50)}
 .param RD_PDMOS60V_STAT={2282.98*exp(0.05*Z_RDSW_PDMOS60V)}
 .param RS_PDMOS60V_STAT={887.827*exp(0.05*Z_RDSW_PDMOS60V)}
-.param VTO_NDMOS120V_STAT={1.2 + 0.021486*Z_VTH_NDMOS120V + 0.013795*Z_TOX_50}
+.param VTO_NDMOS120V_STAT={1.2 + 0.032229*Z_VTH_NDMOS120V + 0.013795*Z_TOX_50}
 .param KP_NDMOS120V_STAT={0.00209281*exp(-0.0133*Z_TOX_50)}
 .param RD_NDMOS120V_STAT={2108.24*exp(0.05*Z_RDSW_NDMOS120V)}
 .param RS_NDMOS120V_STAT={903.532*exp(0.05*Z_RDSW_NDMOS120V)}
-.param VTO_PDMOS120V_STAT={-1.25 + 0.02199*Z_VTH_PDMOS120V - 0.014292*Z_TOX_50}
+.param VTO_PDMOS120V_STAT={-1.25 + 0.032985*Z_VTH_PDMOS120V - 0.014292*Z_TOX_50}
 .param KP_PDMOS120V_STAT={0.000680162*exp(-0.0133*Z_TOX_50)}
 .param RD_PDMOS120V_STAT={6034.29*exp(0.05*Z_RDSW_PDMOS120V)}
 .param RS_PDMOS120V_STAT={2346.68*exp(0.05*Z_RDSW_PDMOS120V)}
-.param VTO_NDMOS40V_STAT={1.05 + 0.020547*Z_VTH_NDMOS40V + 0.012852*Z_TOX_50}
+.param VTO_NDMOS40V_STAT={1.05 + 0.030821*Z_VTH_NDMOS40V + 0.012852*Z_TOX_50}
 .param KP_NDMOS40V_STAT={0.00209281*exp(0.026667*Z_U0_NDMOS40V - 0.0133*Z_TOX_50)}
 .param RD_NDMOS40V_STAT={597.842*exp(0.05*Z_RDSW_NDMOS40V)}
 .param RS_NDMOS40V_STAT={256.218*exp(0.05*Z_RDSW_NDMOS40V)}
-.param VTO_PDMOS40V_STAT={-1.1 + 0.02117*Z_VTH_PDMOS40V - 0.01348*Z_TOX_50}
+.param VTO_PDMOS40V_STAT={-1.1 + 0.031755*Z_VTH_PDMOS40V - 0.01348*Z_TOX_50}
 .param KP_PDMOS40V_STAT={0.000680162*exp(0.026667*Z_U0_PDMOS40V - 0.0133*Z_TOX_50)}
 .param RD_PDMOS40V_STAT={333.411*exp(0.05*Z_RDSW_PDMOS40V)}
 .param RS_PDMOS40V_STAT={129.66*exp(0.05*Z_RDSW_PDMOS40V)}
-.param VTO_NDMOS80V_STAT={1.15 + 0.020768*Z_VTH_NDMOS80V + 0.013076*Z_TOX_50}
+.param VTO_NDMOS80V_STAT={1.15 + 0.031152*Z_VTH_NDMOS80V + 0.013076*Z_TOX_50}
 .param KP_NDMOS80V_STAT={0.00209281*exp(-0.0133*Z_TOX_50)}
 .param RD_NDMOS80V_STAT={1338.23*exp(0.05*Z_RDSW_NDMOS80V)}
 .param RS_NDMOS80V_STAT={573.531*exp(0.05*Z_RDSW_NDMOS80V)}
-.param VTO_PDMOS80V_STAT={-1.2 + 0.02126*Z_VTH_PDMOS80V - 0.01357*Z_TOX_50}
+.param VTO_PDMOS80V_STAT={-1.2 + 0.03189*Z_VTH_PDMOS80V - 0.01357*Z_TOX_50}
 .param KP_PDMOS80V_STAT={0.000680162*exp(0.026667*Z_U0_PDMOS80V - 0.0133*Z_TOX_50)}
 .param RD_PDMOS80V_STAT={3589.76*exp(0.05*Z_RDSW_PDMOS80V)}
 .param RS_PDMOS80V_STAT={1396.02*exp(0.05*Z_RDSW_PDMOS80V)}
-.param VTO_NDMOS200V_STAT={1.25 + 0.021623*Z_VTH_NDMOS200V + 0.013931*Z_TOX_50}
+.param VTO_NDMOS200V_STAT={1.25 + 0.032434*Z_VTH_NDMOS200V + 0.013931*Z_TOX_50}
 .param KP_NDMOS200V_STAT={0.00209281*exp(-0.0133*Z_TOX_50)}
 .param RD_NDMOS200V_STAT={3018.24*exp(0.05*Z_RDSW_NDMOS200V)}
 .param RS_NDMOS200V_STAT={1293.53*exp(0.05*Z_RDSW_NDMOS200V)}
-.param VTO_PDMOS200V_STAT={-1.31 + 0.023068*Z_VTH_PDMOS200V - 0.015336*Z_TOX_50}
+.param VTO_PDMOS200V_STAT={-1.31 + 0.034602*Z_VTH_PDMOS200V - 0.015336*Z_TOX_50}
 .param KP_PDMOS200V_STAT={0.000680162*exp(-0.0133*Z_TOX_50)}
 .param RD_PDMOS200V_STAT={9303.12*exp(0.05*Z_RDSW_PDMOS200V)}
 .param RS_PDMOS200V_STAT={3617.87*exp(0.05*Z_RDSW_PDMOS200V)}
-.param VTO_DNMOS20V_STAT={-1.6 + 0.020241*Z_VTH_DNMOS20V + 0.012539*Z_TOX_50}
+.param VTO_DNMOS20V_STAT={-1.6 + 0.030361*Z_VTH_DNMOS20V + 0.012539*Z_TOX_50}
 .param KP_DNMOS20V_STAT={0.00145115*exp(0.026667*Z_U0_DNMOS20V - 0.0133*Z_TOX_50)}
 .param RD_DNMOS20V_STAT={302.067*exp(0.05*Z_RDSW_DNMOS20V)}
 .param RS_DNMOS20V_STAT={129.457*exp(0.05*Z_RDSW_DNMOS20V)}
@@ -508,7 +508,7 @@
 + xj=1.4e-07
 + nch=2.2e+17
 + nsub=5.5e+16
-+ vth0={0.48 + 0.010256*Z_VTH_NMOS1V8 + 0.006384*Z_TOX_18}
++ vth0={0.48 + 0.015384*Z_VTH_NMOS1V8 + 0.006384*Z_TOX_18}
 + k1={0.56*exp(0.0133*Z_TOX_18)}
 + k2=-0.045
 + u0={420*exp(0.026667*Z_U0_NMOS1V8)}
@@ -542,8 +542,8 @@
 + cgso=2.2e-10
 + cgdo=2.2e-10
 + cgbo=5e-10
-+ cj={0.0018*exp(0.00641*Z_VTH_NMOS1V8)}
-+ cjsw={1e-10*exp(0.00641*Z_VTH_NMOS1V8)}
++ cj={0.0018*exp(0.009615*Z_VTH_NMOS1V8)}
++ cjsw={1e-10*exp(0.009615*Z_VTH_NMOS1V8)}
 + pb=0.92
 + pbsw=0.92
 + mj=0.46
@@ -577,7 +577,7 @@
 + xj=1.5e-07
 + nch=2.5e+17
 + nsub=6e+16
-+ vth0={-0.52 + 0.011314*Z_VTH_PMOS1V8 - 0.006755*Z_TOX_18}
++ vth0={-0.52 + 0.016971*Z_VTH_PMOS1V8 - 0.006755*Z_TOX_18}
 + k1={0.63*exp(0.0133*Z_TOX_18)}
 + k2=-0.055
 + u0={145*exp(0.026667*Z_U0_PMOS1V8)}
@@ -611,8 +611,8 @@
 + cgso=2.4e-10
 + cgdo=2.4e-10
 + cgbo=5.2e-10
-+ cj={0.0019*exp(-0.00652731*Z_VTH_PMOS1V8)}
-+ cjsw={1e-10*exp(-0.00652731*Z_VTH_PMOS1V8)}
++ cj={0.0019*exp(-0.00979096*Z_VTH_PMOS1V8)}
++ cjsw={1e-10*exp(-0.00979096*Z_VTH_PMOS1V8)}
 + pb=0.9
 + pbsw=0.9
 + mj=0.45
@@ -646,7 +646,7 @@
 + xj=1.8e-07
 + nch=1.7e+17
 + nsub=4e+16
-+ vth0={0.66 + 0.012508*Z_VTH_NMOS3V3 + 0.007621*Z_TOX_33}
++ vth0={0.66 + 0.018762*Z_VTH_NMOS3V3 + 0.007621*Z_TOX_33}
 + k1={0.62*exp(0.0133*Z_TOX_33)}
 + k2=-0.04
 + u0={300*exp(0.026667*Z_U0_NMOS3V3)}
@@ -680,8 +680,8 @@
 + cgso=2e-10
 + cgdo=2e-10
 + cgbo=4.5e-10
-+ cj={0.0016*exp(0.00568545*Z_VTH_NMOS3V3)}
-+ cjsw={1e-10*exp(0.00568545*Z_VTH_NMOS3V3)}
++ cj={0.0016*exp(0.00852818*Z_VTH_NMOS3V3)}
++ cjsw={1e-10*exp(0.00852818*Z_VTH_NMOS3V3)}
 + pb=0.95
 + pbsw=0.95
 + mj=0.45
@@ -715,7 +715,7 @@
 + xj=2e-07
 + nch=1.9e+17
 + nsub=4.6e+16
-+ vth0={-0.74 + 0.013576*Z_VTH_PMOS3V3 - 0.008305*Z_TOX_33}
++ vth0={-0.74 + 0.020364*Z_VTH_PMOS3V3 - 0.008305*Z_TOX_33}
 + k1={0.7*exp(0.0133*Z_TOX_33)}
 + k2=-0.05
 + u0={115*exp(0.026667*Z_U0_PMOS3V3)}
@@ -749,8 +749,8 @@
 + cgso=2.2e-10
 + cgdo=2.2e-10
 + cgbo=4.8e-10
-+ cj={0.0017*exp(-0.00550378*Z_VTH_PMOS3V3)}
-+ cjsw={1e-10*exp(-0.00550378*Z_VTH_PMOS3V3)}
++ cj={0.0017*exp(-0.00825568*Z_VTH_PMOS3V3)}
++ cjsw={1e-10*exp(-0.00825568*Z_VTH_PMOS3V3)}
 + pb=0.93
 + pbsw=0.93
 + mj=0.44
@@ -784,7 +784,7 @@
 + xj=2.6e-07
 + nch=1.2e+17
 + nsub=2.8e+16
-+ vth0={0.88 + 0.016492*Z_VTH_NMOS5V0 + 0.008938*Z_TOX_50}
++ vth0={0.88 + 0.024738*Z_VTH_NMOS5V0 + 0.008938*Z_TOX_50}
 + k1={0.68*exp(0.0133*Z_TOX_50)}
 + k2=-0.03
 + u0={190*exp(0.026667*Z_U0_NMOS5V0)}
@@ -818,8 +818,8 @@
 + cgso=1.8e-10
 + cgdo=1.8e-10
 + cgbo=4.2e-10
-+ cj={0.0014*exp(0.00562227*Z_VTH_NMOS5V0)}
-+ cjsw={1e-10*exp(0.00562227*Z_VTH_NMOS5V0)}
++ cj={0.0014*exp(0.00843341*Z_VTH_NMOS5V0)}
++ cjsw={1e-10*exp(0.00843341*Z_VTH_NMOS5V0)}
 + pb=0.97
 + pbsw=0.97
 + mj=0.43
@@ -853,7 +853,7 @@
 + xj=2.9e-07
 + nch=1.4e+17
 + nsub=3.2e+16
-+ vth0={-0.98 + 0.017575*Z_VTH_PMOS5V0 - 0.009917*Z_TOX_50}
++ vth0={-0.98 + 0.026363*Z_VTH_PMOS5V0 - 0.009917*Z_TOX_50}
 + k1={0.78*exp(0.0133*Z_TOX_50)}
 + k2=-0.04
 + u0={80*exp(0.026667*Z_U0_PMOS5V0)}
@@ -887,8 +887,8 @@
 + cgso=1.9e-10
 + cgdo=1.9e-10
 + cgbo=4.3e-10
-+ cj={0.0015*exp(-0.0053801*Z_VTH_PMOS5V0)}
-+ cjsw={1e-10*exp(-0.0053801*Z_VTH_PMOS5V0)}
++ cj={0.0015*exp(-0.00807031*Z_VTH_PMOS5V0)}
++ cjsw={1e-10*exp(-0.00807031*Z_VTH_PMOS5V0)}
 + pb=0.95
 + pbsw=0.95
 + mj=0.42
@@ -921,7 +921,7 @@
 + xj=5e-07
 + nch=9e+16
 + nsub=2e+16
-+ vth0={1.35 + 0.04298*Z_VTH_NMOS12V + 0.019787*Z_TOX_12}
++ vth0={1.35 + 0.06447*Z_VTH_NMOS12V + 0.019787*Z_TOX_12}
 + k1={1.552*exp(0.0133*Z_TOX_12)}
 + k2=-0.03
 + u0={80*exp(0.026667*Z_U0_NMOS12V)}
@@ -955,8 +955,8 @@
 + cgso=1.5e-10
 + cgdo=1.5e-10
 + cgbo=5e-11
-+ cj={0.0012124*exp(0.00955111*Z_VTH_NMOS12V)}
-+ cjsw={8.66e-11*exp(0.00955111*Z_VTH_NMOS12V)}
++ cj={0.0012124*exp(0.0143267*Z_VTH_NMOS12V)}
++ cjsw={8.66e-11*exp(0.0143267*Z_VTH_NMOS12V)}
 + pb=0.98
 + pbsw=0.98
 + mj=0.4
@@ -989,7 +989,7 @@
 + xj=5.5e-07
 + nch=1.1e+17
 + nsub=2.4e+16
-+ vth0={-1.55 + 0.044477*Z_VTH_PMOS12V - 0.022122*Z_TOX_12}
++ vth0={-1.55 + 0.066716*Z_VTH_PMOS12V - 0.022122*Z_TOX_12}
 + k1={1.715*exp(0.0133*Z_TOX_12)}
 + k2=-0.03
 + u0={40*exp(0.026667*Z_U0_PMOS12V)}
@@ -1023,8 +1023,8 @@
 + cgso=1.6e-10
 + cgdo=1.6e-10
 + cgbo=5.2e-11
-+ cj={0.001329*exp(-0.00860845*Z_VTH_PMOS12V)}
-+ cjsw={8.86e-11*exp(-0.00860845*Z_VTH_PMOS12V)}
++ cj={0.001329*exp(-0.0129128*Z_VTH_PMOS12V)}
++ cjsw={8.86e-11*exp(-0.0129128*Z_VTH_PMOS12V)}
 + pb=0.97
 + pbsw=0.97
 + mj=0.39
@@ -1059,7 +1059,9 @@
 + cgdmin=7.84803e-15
 + a=0.32
 + cgs=2.82529e-14
-+ cjo=1.4e-13
+* cjo per W_REF=10 um cell (D-2027-01-01-1): A = W_REF*pitch (5 um), one-sided abrupt
+* C = A*sqrt(q*eps*N_d/(2*V_bi)), N_d = 1e17*(20/BV) cm^-3 RESURF (BV 24 V), V_bi 0.7 V: 0.9958 fF/um^2. Was 1.4e-13 (hand ladder).
++ cjo=4.979e-14
 + is=5e-13
 + rb=0.06
 + bv={24*exp(0.0167*Z_BV_NDMOS20V)}
@@ -1085,7 +1087,9 @@
 + cgdmin=7.84803e-15
 + a=0.3
 + cgs=2.82529e-14
-+ cjo=1.5e-13
+* cjo per W_REF=10 um cell (D-2027-01-01-1): A = W_REF*pitch (5 um), one-sided abrupt
+* C = A*sqrt(q*eps*N_d/(2*V_bi)), N_d = 1e17*(20/BV) cm^-3 RESURF (BV 22 V), V_bi 0.7 V: 1.0401 fF/um^2. Was 1.5e-13 (hand ladder).
++ cjo=5.201e-14
 + is=8e-13
 + rb=0.08
 + bv={22*exp(0.0167*Z_BV_PDMOS20V)}
@@ -1111,7 +1115,9 @@
 + cgdmin=7.84803e-15
 + a=0.28
 + cgs=2.82529e-14
-+ cjo=7.5e-14
+* cjo per W_REF=10 um cell (D-2027-01-01-1): A = W_REF*pitch (9 um), one-sided abrupt
+* C = A*sqrt(q*eps*N_d/(2*V_bi)), N_d = 1e17*(20/BV) cm^-3 RESURF (BV 75 V), V_bi 0.7 V: 0.5633 fF/um^2. Was 7.5e-14 (hand ladder).
++ cjo=5.07e-14
 + is=1.2e-13
 + rb=0.15
 + bv={75*exp(0.0167*Z_BV_NDMOS60V)}
@@ -1137,7 +1143,9 @@
 + cgdmin=7.84803e-15
 + a=0.26
 + cgs=2.82529e-14
-+ cjo=6.5e-14
+* cjo per W_REF=10 um cell (D-2027-01-01-1): A = W_REF*pitch (9 um), one-sided abrupt
+* C = A*sqrt(q*eps*N_d/(2*V_bi)), N_d = 1e17*(20/BV) cm^-3 RESURF (BV 70 V), V_bi 0.7 V: 0.5831 fF/um^2. Was 6.5e-14 (hand ladder).
++ cjo=5.248e-14
 + is=1.8e-13
 + rb=0.2
 + bv={70*exp(0.0167*Z_BV_PDMOS60V)}
@@ -1163,7 +1171,9 @@
 + cgdmin=7.84803e-15
 + a=0.24
 + cgs=2.82529e-14
-+ cjo=3.5e-14
+* cjo per W_REF=10 um cell (D-2027-01-01-1): A = W_REF*pitch (15 um), one-sided abrupt
+* C = A*sqrt(q*eps*N_d/(2*V_bi)), N_d = 1e17*(20/BV) cm^-3 RESURF (BV 135 V), V_bi 0.7 V: 0.4199 fF/um^2. Was 3.5e-14 (hand ladder).
++ cjo=6.298e-14
 + is=5e-14
 + rb=0.35
 + bv={135*exp(0.0167*Z_BV_NDMOS120V)}
@@ -1189,7 +1199,9 @@
 + cgdmin=7.84803e-15
 + a=0.225
 + cgs=2.82529e-14
-+ cjo=2.9e-14
+* cjo per W_REF=10 um cell (D-2027-01-01-1): A = W_REF*pitch (15 um), one-sided abrupt
+* C = A*sqrt(q*eps*N_d/(2*V_bi)), N_d = 1e17*(20/BV) cm^-3 RESURF (BV 128 V), V_bi 0.7 V: 0.4312 fF/um^2. Was 2.9e-14 (hand ladder).
++ cjo=6.468e-14
 + is=7e-14
 + rb=0.45
 + bv={128*exp(0.0167*Z_BV_PDMOS120V)}
@@ -1215,7 +1227,9 @@
 + cgdmin=7.84803e-15
 + a=0.30
 + cgs=2.82529e-14
-+ cjo=1e-13
+* cjo per W_REF=10 um cell (D-2027-01-01-1): A = W_REF*pitch (7 um), one-sided abrupt
+* C = A*sqrt(q*eps*N_d/(2*V_bi)), N_d = 1e17*(20/BV) cm^-3 RESURF (BV 48 V), V_bi 0.7 V: 0.7042 fF/um^2. Was 1e-13 (hand ladder).
++ cjo=4.929e-14
 + is=2.5e-13
 + rb=0.10
 + bv={48*exp(0.0167*Z_BV_NDMOS40V)}
@@ -1241,7 +1255,9 @@
 + cgdmin=7.84803e-15
 + a=0.285
 + cgs=2.82529e-14
-+ cjo=1.05e-13
+* cjo per W_REF=10 um cell (D-2027-01-01-1): A = W_REF*pitch (7 um), one-sided abrupt
+* C = A*sqrt(q*eps*N_d/(2*V_bi)), N_d = 1e17*(20/BV) cm^-3 RESURF (BV 45 V), V_bi 0.7 V: 0.7273 fF/um^2. Was 1.05e-13 (hand ladder).
++ cjo=5.091e-14
 + is=3.3e-13
 + rb=0.13
 + bv={45*exp(0.0167*Z_BV_PDMOS40V)}
@@ -1267,7 +1283,9 @@
 + cgdmin=7.84803e-15
 + a=0.26
 + cgs=2.82529e-14
-+ cjo=5.5e-14
+* cjo per W_REF=10 um cell (D-2027-01-01-1): A = W_REF*pitch (11 um), one-sided abrupt
+* C = A*sqrt(q*eps*N_d/(2*V_bi)), N_d = 1e17*(20/BV) cm^-3 RESURF (BV 95 V), V_bi 0.7 V: 0.5005 fF/um^2. Was 5.5e-14 (hand ladder).
++ cjo=5.506e-14
 + is=9e-14
 + rb=0.22
 + bv={95*exp(0.0167*Z_BV_NDMOS80V)}
@@ -1293,7 +1311,9 @@
 + cgdmin=7.84803e-15
 + a=0.245
 + cgs=2.82529e-14
-+ cjo=4.5e-14
+* cjo per W_REF=10 um cell (D-2027-01-01-1): A = W_REF*pitch (11 um), one-sided abrupt
+* C = A*sqrt(q*eps*N_d/(2*V_bi)), N_d = 1e17*(20/BV) cm^-3 RESURF (BV 90 V), V_bi 0.7 V: 0.5143 fF/um^2. Was 4.5e-14 (hand ladder).
++ cjo=5.657e-14
 + is=1.3e-13
 + rb=0.28
 + bv={90*exp(0.0167*Z_BV_PDMOS80V)}
@@ -1319,7 +1339,9 @@
 + cgdmin=7.84803e-15
 + a=0.22
 + cgs=2.82529e-14
-+ cjo=2.2e-14
+* cjo per W_REF=10 um cell (D-2027-01-01-1): A = W_REF*pitch (22 um), one-sided abrupt
+* C = A*sqrt(q*eps*N_d/(2*V_bi)), N_d = 1e17*(20/BV) cm^-3 RESURF (BV 225 V), V_bi 0.7 V: 0.3252 fF/um^2. Was 2.2e-14 (hand ladder).
++ cjo=7.155e-14
 + is=1e-13
 + rb=0.65
 + bv={225*exp(0.0167*Z_BV_NDMOS200V)}
@@ -1345,7 +1367,9 @@
 + cgdmin=7.84803e-15
 + a=0.21
 + cgs=2.82529e-14
-+ cjo=1.8e-14
+* cjo per W_REF=10 um cell (D-2027-01-01-1): A = W_REF*pitch (22 um), one-sided abrupt
+* C = A*sqrt(q*eps*N_d/(2*V_bi)), N_d = 1e17*(20/BV) cm^-3 RESURF (BV 230 V), V_bi 0.7 V: 0.3217 fF/um^2. Was 1.8e-14 (hand ladder).
++ cjo=7.077e-14
 + is=1e-13
 + rb=0.82
 + bv={230*exp(0.0167*Z_BV_PDMOS200V)}
@@ -1371,7 +1395,9 @@
 + cgdmin=7.84803e-15
 + a=0.3
 + cgs=2.82529e-14
-+ cjo=7e-14
+* cjo per W_REF=10 um cell (D-2027-01-01-1): A = W_REF*pitch (5 um), one-sided abrupt
+* C = A*sqrt(q*eps*N_d/(2*V_bi)), N_d = 1e17*(20/BV) cm^-3 RESURF (BV 24 V), V_bi 0.7 V: 0.9958 fF/um^2. Was 7e-14 (hand ladder).
++ cjo=4.979e-14
 + is=2e-13
 + rb=0.1
 + bv={24*exp(0.0167*Z_BV_DNMOS20V)}

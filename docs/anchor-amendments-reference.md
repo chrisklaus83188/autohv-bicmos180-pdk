@@ -368,3 +368,22 @@ the low side relaxed for the capmod=3 inversion capacitance. Measured after the 
 the same decision: NMOS12V 1.1403, PMOS12V 1.1418 (1.024×). The PMOS read 1.007 before
 that fix; the 9 % deficit was the broken NQS roll-off at the 1 MHz measurement frequency,
 not the oxide.
+
+## P4-2. VDMOS `cgs` / `cgdmax` / `cgdmin` per cell at the 11 nm gate oxide (2027-01-01, D-2027-01-01-1) `[physics]`
+
+The three anchors were computed in the phase-1 audit (§2.4) for an assumed 30 nm gate oxide
+(band "tox 20–50 nm"), Cox = 1.151 fF/µm². The 5 V gate oxide that all 13 VDMOS sit on was
+later ruled 11 nm (Z2, `TOX_50`), Cox = ε_ox/11 nm = 3.1391 fF/µm². The formulas are kept; only
+the oxide moves:
+
+| anchor | formula | was | now (band ±3×) |
+|---|---|---|---|
+| `cgs_per_cell` | Cox·W_REF·(L_ch + L_ov_s), 10 µm × 0.9 µm | 10.4 | **28.25** (9.42–84.76) fF |
+| `cgdmax_per_cell` | Cox·W_REF·L_gd, 10 µm × 1.0 µm | 11.5 | **31.39** (10.46–94.17) fF |
+| `cgdmin_per_cell` | Cox_fp·W_REF·L_gd, field-plate oxide 4× gate | 2.9 | **7.85** (2.62–23.54) fF |
+
+The cards (`cgs` 28.2529, `cgdmax` 31.3922, `cgdmin` 7.84803 fF on all 13) already equal these
+formulas at 11 nm to four digits, which is how they were set in Z2. The four `cgdmin` hard-fails
+were therefore a stale anchor, not a model error. Caveat: card and anchor now share one
+derivation, so this row checks consistency with the formula, not independent physics; the
+independent content is in the assumptions (L_gd = 1.0 µm, the 4× field-plate ratio).

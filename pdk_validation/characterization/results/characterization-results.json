@@ -242,7 +242,7 @@
       "idsat_corner_spread": {
         "device": "NMOS1V8",
         "fom": "idsat_corner_spread",
-        "value": 23.697406511196625,
+        "value": 25.97314857611398,
         "units": "percent",
         "tag": "derived",
         "conditions": {
@@ -270,10 +270,10 @@
           "vds_V": 1.8,
           "idsat_A": {
             "TT": 0.005590616,
-            "FF": 0.006915447,
-            "SS": 0.004490354,
-            "FS": 0.006178113,
-            "SF": 0.005040194
+            "FF": 0.007042675,
+            "SS": 0.004395087,
+            "FS": 0.006296319,
+            "SF": 0.004937119
           }
         },
         "deck": "pdk_validation/characterization/decks/bsim3_mos/NMOS1V8_corner_TT.cir",
@@ -284,7 +284,7 @@
       "vth_corner_spread": {
         "device": "NMOS1V8",
         "fom": "vth_corner_spread",
-        "value": 57.900400000000076,
+        "value": 73.28440000000003,
         "units": "mV",
         "tag": "derived",
         "conditions": {
@@ -313,10 +313,10 @@
           "basis": "vth_model_internal",
           "vth_V": {
             "TT": 0.5814759,
-            "FF": 0.5235755,
-            "SS": 0.6386275,
-            "FS": 0.5507079,
-            "SF": 0.6122439
+            "FF": 0.5081915,
+            "SS": 0.6540115,
+            "FS": 0.5353239,
+            "SF": 0.6276279
           }
         },
         "deck": "pdk_validation/characterization/decks/bsim3_mos/NMOS1V8_corner_TT.cir",
@@ -728,7 +728,7 @@
       "idsat_corner_spread": {
         "device": "PMOS1V8",
         "fom": "idsat_corner_spread",
-        "value": 30.091513745935288,
+        "value": 33.534131418757276,
         "units": "percent",
         "tag": "derived",
         "conditions": {
@@ -756,10 +756,10 @@
           "vds_V": 1.8,
           "idsat_A": {
             "TT": 0.001801478,
-            "FF": 0.00234357,
-            "SS": 0.001378999,
-            "FS": 0.001579925,
-            "SF": 0.002047859
+            "FF": 0.002405588,
+            "SS": 0.001337993,
+            "FS": 0.001534353,
+            "SF": 0.002103806
           }
         },
         "deck": "pdk_validation/characterization/decks/bsim3_mos/PMOS1V8_corner_TT.cir",
@@ -770,7 +770,7 @@
       "vth_corner_spread": {
         "device": "PMOS1V8",
         "fom": "vth_corner_spread",
-        "value": 61.3842,
+        "value": 78.35519999999995,
         "units": "mV",
         "tag": "derived",
         "conditions": {
@@ -799,10 +799,10 @@
           "basis": "vth_model_internal",
           "vth_V": {
             "TT": 0.6692608,
-            "FF": 0.6078766,
-            "SS": 0.7299676,
-            "FS": 0.7032028,
-            "SF": 0.6353188
+            "FF": 0.5909056,
+            "SS": 0.7469386,
+            "FS": 0.7201738,
+            "SF": 0.6183478
           }
         },
         "deck": "pdk_validation/characterization/decks/bsim3_mos/PMOS1V8_corner_TT.cir",
@@ -1214,7 +1214,7 @@
       "idsat_corner_spread": {
         "device": "NMOS3V3",
         "fom": "idsat_corner_spread",
-        "value": 16.909492935805012,
+        "value": 18.441952068489478,
         "units": "percent",
         "tag": "derived",
         "conditions": {
@@ -1242,10 +1242,10 @@
           "vds_V": 3.3,
           "idsat_A": {
             "TT": 0.004601232,
-            "FF": 0.005379277,
-            "SS": 0.003921332,
-            "FS": 0.005026373,
-            "SF": 0.004201076
+            "FF": 0.005449789,
+            "SS": 0.00386635,
+            "FS": 0.005093018,
+            "SF": 0.004142837
           }
         },
         "deck": "pdk_validation/characterization/decks/bsim3_mos/NMOS3V3_corner_TT.cir",
@@ -1256,7 +1256,7 @@
       "vth_corner_spread": {
         "device": "NMOS3V3",
         "fom": "vth_corner_spread",
-        "value": 63.87960000000004,
+        "value": 82.64159999999998,
         "units": "mV",
         "tag": "derived",
         "conditions": {
@@ -1285,10 +1285,10 @@
           "basis": "vth_model_internal",
           "vth_V": {
             "TT": 0.7342725,
-            "FF": 0.6703929,
-            "SS": 0.7980978,
-            "FS": 0.6967485,
-            "SF": 0.7717965
+            "FF": 0.6516309,
+            "SS": 0.8168598,
+            "FS": 0.6779865,
+            "SF": 0.7905585
           }
         },
         "deck": "pdk_validation/characterization/decks/bsim3_mos/NMOS3V3_corner_TT.cir",
@@ -1700,7 +1700,7 @@
       "idsat_corner_spread": {
         "device": "PMOS3V3",
         "fom": "idsat_corner_spread",
-        "value": 19.97972272901671,
+        "value": 22.05168665252653,
         "units": "percent",
         "tag": "derived",
         "conditions": {
@@ -1728,10 +1728,10 @@
           "vds_V": 3.3,
           "idsat_A": {
             "TT": 0.001618561,
-            "FF": 0.001941945,
-            "SS": 0.00134557,
-            "FS": 0.001450297,
-            "SF": 0.001803392
+            "FF": 0.001975481,
+            "SS": 0.001321144,
+            "FS": 0.001424226,
+            "SF": 0.001834832
           }
         },
         "deck": "pdk_validation/characterization/decks/bsim3_mos/PMOS3V3_corner_TT.cir",
@@ -1742,7 +1742,7 @@
       "vth_corner_spread": {
         "device": "PMOS3V3",
         "fom": "vth_corner_spread",
-        "value": 69.25559999999997,
+        "value": 89.61960000000002,
         "units": "mV",
         "tag": "derived",
         "conditions": {
@@ -1771,10 +1771,10 @@
           "basis": "vth_model_internal",
           "vth_V": {
             "TT": 0.8410615,
-            "FF": 0.7718059,
-            "SS": 0.9102872,
-            "FS": 0.8817895,
-            "SF": 0.8003335
+            "FF": 0.7514419,
+            "SS": 0.9306512,
+            "FS": 0.9021535,
+            "SF": 0.7799695
           }
         },
         "deck": "pdk_validation/characterization/decks/bsim3_mos/PMOS3V3_corner_TT.cir",
@@ -2186,7 +2186,7 @@
       "idsat_corner_spread": {
         "device": "NMOS5V0",
         "fom": "idsat_corner_spread",
-        "value": 14.981980709491038,
+        "value": 16.286358617518843,
         "units": "percent",
         "tag": "derived",
         "conditions": {
@@ -2214,10 +2214,10 @@
           "vds_V": 5.0,
           "idsat_A": {
             "TT": 0.003136361,
-            "FF": 0.00360625,
-            "SS": 0.002719547,
-            "FS": 0.003413815,
-            "SF": 0.002874707
+            "FF": 0.00364716,
+            "SS": 0.002687077,
+            "FS": 0.003452756,
+            "SF": 0.002840581
           }
         },
         "deck": "pdk_validation/characterization/decks/bsim3_mos/NMOS5V0_corner_TT.cir",
@@ -2228,7 +2228,7 @@
       "vth_corner_spread": {
         "device": "NMOS5V0",
         "fom": "vth_corner_spread",
-        "value": 78.89769999999996,
+        "value": 103.6357,
         "units": "mV",
         "tag": "derived",
         "conditions": {
@@ -2257,10 +2257,10 @@
           "basis": "vth_model_internal",
           "vth_V": {
             "TT": 0.9034903,
-            "FF": 0.8245926,
-            "SS": 0.9823878,
-            "FS": 0.8540143,
-            "SF": 0.9529663
+            "FF": 0.7998546,
+            "SS": 1.007126,
+            "FS": 0.8292763,
+            "SF": 0.9777043
           }
         },
         "deck": "pdk_validation/characterization/decks/bsim3_mos/NMOS5V0_corner_TT.cir",
@@ -2304,7 +2304,7 @@
       "mc_sigma_dvth_1sigma": {
         "device": "NMOS5V0",
         "fom": "mc_sigma_dvth_1sigma",
-        "value": 2.6312567860816687,
+        "value": 3.5319029283498264,
         "units": "mV",
         "tag": "measured",
         "conditions": {
@@ -2317,15 +2317,15 @@
           "MM_ON": 0,
           "vgs_V": 2.5,
           "vds_V": 2.5,
-          "stat_model_A_VT_1sigma_mV_um": 5.96,
-          "wrapper_implied_per_device_1sigma_mV": 1.884717485460354,
+          "stat_model_A_VT_1sigma_mV_um": 8.0,
+          "wrapper_implied_per_device_1sigma_mV": 2.5298221281347035,
           "anchor_avt_1sigma_mV_um": 5.96,
           "pelgrom_prediction_per_device_1sigma_mV": 1.884717485460354,
           "pair_note": "two identical subckt instances, identically biased",
           "n_samples_returned": 200,
           "seed_note": "tools/mc_driver.py --deck pdk_validation/characterization/decks/bsim3_mos_mc/NMOS5V0_mc.cir --mode mismatch --n 200 --seed 0 --scheme sobol (byte-reproducible)",
-          "delvto_per_device_1sigma_mV": 1.8606120926680716,
-          "delvto_over_wrapper_prediction": 0.9872100763227151,
+          "delvto_per_device_1sigma_mV": 2.497465896187986,
+          "delvto_over_wrapper_prediction": 0.9872100763184586,
           "quantity": "stdev(vth1-vth2)"
         },
         "deck": "pdk_validation/characterization/decks/bsim3_mos_mc/NMOS5V0_mc.cir",
@@ -2336,7 +2336,7 @@
       "mc_sigma_vth_per_device_1sigma": {
         "device": "NMOS5V0",
         "fom": "mc_sigma_vth_per_device_1sigma",
-        "value": 1.8605795164814687,
+        "value": 2.497432511128787,
         "units": "mV",
         "tag": "measured",
         "conditions": {
@@ -2349,15 +2349,15 @@
           "MM_ON": 0,
           "vgs_V": 2.5,
           "vds_V": 2.5,
-          "stat_model_A_VT_1sigma_mV_um": 5.96,
-          "wrapper_implied_per_device_1sigma_mV": 1.884717485460354,
+          "stat_model_A_VT_1sigma_mV_um": 8.0,
+          "wrapper_implied_per_device_1sigma_mV": 2.5298221281347035,
           "anchor_avt_1sigma_mV_um": 5.96,
           "pelgrom_prediction_per_device_1sigma_mV": 1.884717485460354,
           "pair_note": "two identical subckt instances, identically biased",
           "n_samples_returned": 200,
           "seed_note": "tools/mc_driver.py --deck pdk_validation/characterization/decks/bsim3_mos_mc/NMOS5V0_mc.cir --mode mismatch --n 200 --seed 0 --scheme sobol (byte-reproducible)",
-          "delvto_per_device_1sigma_mV": 1.8606120926680716,
-          "delvto_over_wrapper_prediction": 0.9872100763227151,
+          "delvto_per_device_1sigma_mV": 2.497465896187986,
+          "delvto_over_wrapper_prediction": 0.9872100763184586,
           "quantity": "stdev(vth1-vth2)/sqrt(2)"
         },
         "deck": "pdk_validation/characterization/decks/bsim3_mos_mc/NMOS5V0_mc.cir",
@@ -2368,7 +2368,7 @@
       "mc_sigma_di_over_i": {
         "device": "NMOS5V0",
         "fom": "mc_sigma_di_over_i",
-        "value": 0.7264489364549617,
+        "value": 0.7887856713599414,
         "units": "percent",
         "tag": "measured",
         "conditions": {
@@ -2381,15 +2381,15 @@
           "MM_ON": 0,
           "vgs_V": 2.5,
           "vds_V": 2.5,
-          "stat_model_A_VT_1sigma_mV_um": 5.96,
-          "wrapper_implied_per_device_1sigma_mV": 1.884717485460354,
+          "stat_model_A_VT_1sigma_mV_um": 8.0,
+          "wrapper_implied_per_device_1sigma_mV": 2.5298221281347035,
           "anchor_avt_1sigma_mV_um": 5.96,
           "pelgrom_prediction_per_device_1sigma_mV": 1.884717485460354,
           "pair_note": "two identical subckt instances, identically biased",
           "n_samples_returned": 200,
           "seed_note": "tools/mc_driver.py --deck pdk_validation/characterization/decks/bsim3_mos_mc/NMOS5V0_mc.cir --mode mismatch --n 200 --seed 0 --scheme sobol (byte-reproducible)",
-          "delvto_per_device_1sigma_mV": 1.8606120926680716,
-          "delvto_over_wrapper_prediction": 0.9872100763227151,
+          "delvto_per_device_1sigma_mV": 2.497465896187986,
+          "delvto_over_wrapper_prediction": 0.9872100763184586,
           "quantity": "stdev((I1-I2)/mean(I))"
         },
         "deck": "pdk_validation/characterization/decks/bsim3_mos_mc/NMOS5V0_mc.cir",
@@ -2400,7 +2400,7 @@
       "mc_avt_implied_1sigma": {
         "device": "NMOS5V0",
         "fom": "mc_avt_implied_1sigma",
-        "value": 5.883669039936234,
+        "value": 7.897575037720782,
         "units": "mV.um",
         "tag": "derived",
         "conditions": {
@@ -2413,15 +2413,15 @@
           "MM_ON": 0,
           "vgs_V": 2.5,
           "vds_V": 2.5,
-          "stat_model_A_VT_1sigma_mV_um": 5.96,
-          "wrapper_implied_per_device_1sigma_mV": 1.884717485460354,
+          "stat_model_A_VT_1sigma_mV_um": 8.0,
+          "wrapper_implied_per_device_1sigma_mV": 2.5298221281347035,
           "anchor_avt_1sigma_mV_um": 5.96,
           "pelgrom_prediction_per_device_1sigma_mV": 1.884717485460354,
           "pair_note": "two identical subckt instances, identically biased",
           "n_samples_returned": 200,
           "seed_note": "tools/mc_driver.py --deck pdk_validation/characterization/decks/bsim3_mos_mc/NMOS5V0_mc.cir --mode mismatch --n 200 --seed 0 --scheme sobol (byte-reproducible)",
-          "delvto_per_device_1sigma_mV": 1.8606120926680716,
-          "delvto_over_wrapper_prediction": 0.9872100763227151,
+          "delvto_per_device_1sigma_mV": 2.497465896187986,
+          "delvto_over_wrapper_prediction": 0.9872100763184586,
           "quantity": "per-device sigma * sqrt(W*L)"
         },
         "deck": "pdk_validation/characterization/decks/bsim3_mos_mc/NMOS5V0_mc.cir",
@@ -2672,7 +2672,7 @@
       "idsat_corner_spread": {
         "device": "PMOS5V0",
         "fom": "idsat_corner_spread",
-        "value": 17.270384635813596,
+        "value": 18.951083956097722,
         "units": "percent",
         "tag": "derived",
         "conditions": {
@@ -2700,10 +2700,10 @@
           "vds_V": 5.0,
           "idsat_A": {
             "TT": 0.001242578,
-            "FF": 0.001457176,
-            "SS": 0.001057261,
-            "FS": 0.001121277,
-            "SF": 0.001375028
+            "FF": 0.00147806,
+            "SS": 0.001041534,
+            "FS": 0.001104688,
+            "SF": 0.001394835
           }
         },
         "deck": "pdk_validation/characterization/decks/bsim3_mos/PMOS5V0_corner_TT.cir",
@@ -2714,7 +2714,7 @@
       "vth_corner_spread": {
         "device": "PMOS5V0",
         "fom": "vth_corner_spread",
-        "value": 85.4379999999999,
+        "value": 111.80199999999996,
         "units": "mV",
         "tag": "derived",
         "conditions": {
@@ -2743,10 +2743,10 @@
           "basis": "vth_model_internal",
           "vth_V": {
             "TT": 1.0319,
-            "FF": 0.9464789,
-            "SS": 1.117338,
-            "FS": 1.084625,
-            "SF": 0.9791747
+            "FF": 0.9201149,
+            "SS": 1.143702,
+            "FS": 1.110989,
+            "SF": 0.9528107
           }
         },
         "deck": "pdk_validation/characterization/decks/bsim3_mos/PMOS5V0_corner_TT.cir",
@@ -2790,7 +2790,7 @@
       "mc_sigma_dvth_1sigma": {
         "device": "PMOS5V0",
         "fom": "mc_sigma_dvth_1sigma",
-        "value": 2.829559806282634,
+        "value": 3.6816381096646715,
         "units": "mV",
         "tag": "measured",
         "conditions": {
@@ -2803,15 +2803,15 @@
           "MM_ON": 0,
           "vgs_V": 2.5,
           "vds_V": 2.5,
-          "stat_model_A_VT_1sigma_mV_um": 6.41,
-          "wrapper_implied_per_device_1sigma_mV": 2.027019980167931,
+          "stat_model_A_VT_1sigma_mV_um": 8.34,
+          "wrapper_implied_per_device_1sigma_mV": 2.637339568580428,
           "anchor_avt_1sigma_mV_um": 6.41,
           "pelgrom_prediction_per_device_1sigma_mV": 2.027019980167931,
           "pair_note": "two identical subckt instances, identically biased",
           "n_samples_returned": 200,
           "seed_note": "tools/mc_driver.py --deck pdk_validation/characterization/decks/bsim3_mos_mc/PMOS5V0_mc.cir --mode mismatch --n 200 --seed 0 --scheme sobol (byte-reproducible)",
-          "delvto_per_device_1sigma_mV": 2.0010945493220453,
-          "delvto_over_wrapper_prediction": 0.98721007631916,
+          "delvto_per_device_1sigma_mV": 2.6036081967954523,
+          "delvto_over_wrapper_prediction": 0.9872100763258438,
           "quantity": "stdev(vth1-vth2)"
         },
         "deck": "pdk_validation/characterization/decks/bsim3_mos_mc/PMOS5V0_mc.cir",
@@ -2822,7 +2822,7 @@
       "mc_sigma_vth_per_device_1sigma": {
         "device": "PMOS5V0",
         "fom": "mc_sigma_vth_per_device_1sigma",
-        "value": 2.0008009267953444,
+        "value": 2.6033112732187114,
         "units": "mV",
         "tag": "measured",
         "conditions": {
@@ -2835,15 +2835,15 @@
           "MM_ON": 0,
           "vgs_V": 2.5,
           "vds_V": 2.5,
-          "stat_model_A_VT_1sigma_mV_um": 6.41,
-          "wrapper_implied_per_device_1sigma_mV": 2.027019980167931,
+          "stat_model_A_VT_1sigma_mV_um": 8.34,
+          "wrapper_implied_per_device_1sigma_mV": 2.637339568580428,
           "anchor_avt_1sigma_mV_um": 6.41,
           "pelgrom_prediction_per_device_1sigma_mV": 2.027019980167931,
           "pair_note": "two identical subckt instances, identically biased",
           "n_samples_returned": 200,
           "seed_note": "tools/mc_driver.py --deck pdk_validation/characterization/decks/bsim3_mos_mc/PMOS5V0_mc.cir --mode mismatch --n 200 --seed 0 --scheme sobol (byte-reproducible)",
-          "delvto_per_device_1sigma_mV": 2.0010945493220453,
-          "delvto_over_wrapper_prediction": 0.98721007631916,
+          "delvto_per_device_1sigma_mV": 2.6036081967954523,
+          "delvto_over_wrapper_prediction": 0.9872100763258438,
           "quantity": "stdev(vth1-vth2)/sqrt(2)"
         },
         "deck": "pdk_validation/characterization/decks/bsim3_mos_mc/PMOS5V0_mc.cir",
@@ -2854,7 +2854,7 @@
       "mc_sigma_di_over_i": {
         "device": "PMOS5V0",
         "fom": "mc_sigma_di_over_i",
-        "value": 0.797560033581464,
+        "value": 0.8706965032634127,
         "units": "percent",
         "tag": "measured",
         "conditions": {
@@ -2867,15 +2867,15 @@
           "MM_ON": 0,
           "vgs_V": 2.5,
           "vds_V": 2.5,
-          "stat_model_A_VT_1sigma_mV_um": 6.41,
-          "wrapper_implied_per_device_1sigma_mV": 2.027019980167931,
+          "stat_model_A_VT_1sigma_mV_um": 8.34,
+          "wrapper_implied_per_device_1sigma_mV": 2.637339568580428,
           "anchor_avt_1sigma_mV_um": 6.41,
           "pelgrom_prediction_per_device_1sigma_mV": 2.027019980167931,
           "pair_note": "two identical subckt instances, identically biased",
           "n_samples_returned": 200,
           "seed_note": "tools/mc_driver.py --deck pdk_validation/characterization/decks/bsim3_mos_mc/PMOS5V0_mc.cir --mode mismatch --n 200 --seed 0 --scheme sobol (byte-reproducible)",
-          "delvto_per_device_1sigma_mV": 2.0010945493220453,
-          "delvto_over_wrapper_prediction": 0.98721007631916,
+          "delvto_per_device_1sigma_mV": 2.6036081967954523,
+          "delvto_over_wrapper_prediction": 0.9872100763258438,
           "quantity": "stdev((I1-I2)/mean(I))"
         },
         "deck": "pdk_validation/characterization/decks/bsim3_mos_mc/PMOS5V0_mc.cir",
@@ -2886,7 +2886,7 @@
       "mc_avt_implied_1sigma": {
         "device": "PMOS5V0",
         "fom": "mc_avt_implied_1sigma",
-        "value": 6.327088073249107,
+        "value": 8.232393081764032,
         "units": "mV.um",
         "tag": "derived",
         "conditions": {
@@ -2899,15 +2899,15 @@
           "MM_ON": 0,
           "vgs_V": 2.5,
           "vds_V": 2.5,
-          "stat_model_A_VT_1sigma_mV_um": 6.41,
-          "wrapper_implied_per_device_1sigma_mV": 2.027019980167931,
+          "stat_model_A_VT_1sigma_mV_um": 8.34,
+          "wrapper_implied_per_device_1sigma_mV": 2.637339568580428,
           "anchor_avt_1sigma_mV_um": 6.41,
           "pelgrom_prediction_per_device_1sigma_mV": 2.027019980167931,
           "pair_note": "two identical subckt instances, identically biased",
           "n_samples_returned": 200,
           "seed_note": "tools/mc_driver.py --deck pdk_validation/characterization/decks/bsim3_mos_mc/PMOS5V0_mc.cir --mode mismatch --n 200 --seed 0 --scheme sobol (byte-reproducible)",
-          "delvto_per_device_1sigma_mV": 2.0010945493220453,
-          "delvto_over_wrapper_prediction": 0.98721007631916,
+          "delvto_per_device_1sigma_mV": 2.6036081967954523,
+          "delvto_over_wrapper_prediction": 0.9872100763258438,
           "quantity": "per-device sigma * sqrt(W*L)"
         },
         "deck": "pdk_validation/characterization/decks/bsim3_mos_mc/PMOS5V0_mc.cir",
@@ -3178,7 +3178,7 @@
       "idsat_corner_spread": {
         "device": "NMOS12V",
         "fom": "idsat_corner_spread",
-        "value": 14.901848008277016,
+        "value": 16.18958563827418,
         "units": "percent",
         "tag": "derived",
         "conditions": {
@@ -3206,10 +3206,10 @@
           "vds_V": 12.0,
           "idsat_A": {
             "TT": 0.003345169,
-            "FF": 0.003843661,
-            "SS": 0.00290151,
-            "FS": 0.003634235,
-            "SF": 0.003071248
+            "FF": 0.003886738,
+            "SS": 0.002867002,
+            "FS": 0.003675223,
+            "SF": 0.003034959
           }
         },
         "deck": "pdk_validation/characterization/decks/bsim3_mos/NMOS12V_corner_TT.cir",
@@ -3220,7 +3220,7 @@
       "vth_corner_spread": {
         "device": "NMOS12V",
         "fom": "vth_corner_spread",
-        "value": 194.1329999999999,
+        "value": 258.6029999999999,
         "units": "mV",
         "tag": "derived",
         "conditions": {
@@ -3249,10 +3249,10 @@
           "basis": "vth_model_internal",
           "vth_V": {
             "TT": 1.369806,
-            "FF": 1.175735,
-            "SS": 1.563939,
-            "FS": 1.240866,
-            "SF": 1.498746
+            "FF": 1.111265,
+            "SS": 1.628409,
+            "FS": 1.176396,
+            "SF": 1.563216
           }
         },
         "deck": "pdk_validation/characterization/decks/bsim3_mos/NMOS12V_corner_TT.cir",
@@ -3296,7 +3296,7 @@
       "mc_sigma_dvth_1sigma": {
         "device": "NMOS12V",
         "fom": "mc_sigma_dvth_1sigma",
-        "value": 6.6289907339337075,
+        "value": 9.383685574352922,
         "units": "mV",
         "tag": "measured",
         "conditions": {
@@ -3309,15 +3309,15 @@
           "MM_ON": 0,
           "vgs_V": 6.0,
           "vds_V": 6.0,
-          "stat_model_A_VT_1sigma_mV_um": 15.02,
-          "wrapper_implied_per_device_1sigma_mV": 4.749741045572906,
+          "stat_model_A_VT_1sigma_mV_um": 21.26,
+          "wrapper_implied_per_device_1sigma_mV": 6.723002305517975,
           "anchor_avt_1sigma_mV_um": 15.02,
           "pelgrom_prediction_per_device_1sigma_mV": 4.749741045572906,
           "pair_note": "two identical subckt instances, identically biased",
           "n_samples_returned": 200,
           "seed_note": "tools/mc_driver.py --deck pdk_validation/characterization/decks/bsim3_mos_mc/NMOS12V_mc.cir --mode mismatch --n 200 --seed 0 --scheme sobol (byte-reproducible)",
-          "delvto_per_device_1sigma_mV": 4.688992220153522,
-          "delvto_over_wrapper_prediction": 0.9872100763312126,
+          "delvto_per_device_1sigma_mV": 6.637015619259852,
+          "delvto_over_wrapper_prediction": 0.9872100763393242,
           "quantity": "stdev(vth1-vth2)"
         },
         "deck": "pdk_validation/characterization/decks/bsim3_mos_mc/NMOS12V_mc.cir",
@@ -3328,7 +3328,7 @@
       "mc_sigma_vth_per_device_1sigma": {
         "device": "NMOS12V",
         "fom": "mc_sigma_vth_per_device_1sigma",
-        "value": 4.687404300387313,
+        "value": 6.635267702147334,
         "units": "mV",
         "tag": "measured",
         "conditions": {
@@ -3341,15 +3341,15 @@
           "MM_ON": 0,
           "vgs_V": 6.0,
           "vds_V": 6.0,
-          "stat_model_A_VT_1sigma_mV_um": 15.02,
-          "wrapper_implied_per_device_1sigma_mV": 4.749741045572906,
+          "stat_model_A_VT_1sigma_mV_um": 21.26,
+          "wrapper_implied_per_device_1sigma_mV": 6.723002305517975,
           "anchor_avt_1sigma_mV_um": 15.02,
           "pelgrom_prediction_per_device_1sigma_mV": 4.749741045572906,
           "pair_note": "two identical subckt instances, identically biased",
           "n_samples_returned": 200,
           "seed_note": "tools/mc_driver.py --deck pdk_validation/characterization/decks/bsim3_mos_mc/NMOS12V_mc.cir --mode mismatch --n 200 --seed 0 --scheme sobol (byte-reproducible)",
-          "delvto_per_device_1sigma_mV": 4.688992220153522,
-          "delvto_over_wrapper_prediction": 0.9872100763312126,
+          "delvto_per_device_1sigma_mV": 6.637015619259852,
+          "delvto_over_wrapper_prediction": 0.9872100763393242,
           "quantity": "stdev(vth1-vth2)/sqrt(2)"
         },
         "deck": "pdk_validation/characterization/decks/bsim3_mos_mc/NMOS12V_mc.cir",
@@ -3360,7 +3360,7 @@
       "mc_sigma_di_over_i": {
         "device": "NMOS12V",
         "fom": "mc_sigma_di_over_i",
-        "value": 0.7127498496446328,
+        "value": 0.7768446542854925,
         "units": "percent",
         "tag": "measured",
         "conditions": {
@@ -3373,15 +3373,15 @@
           "MM_ON": 0,
           "vgs_V": 6.0,
           "vds_V": 6.0,
-          "stat_model_A_VT_1sigma_mV_um": 15.02,
-          "wrapper_implied_per_device_1sigma_mV": 4.749741045572906,
+          "stat_model_A_VT_1sigma_mV_um": 21.26,
+          "wrapper_implied_per_device_1sigma_mV": 6.723002305517975,
           "anchor_avt_1sigma_mV_um": 15.02,
           "pelgrom_prediction_per_device_1sigma_mV": 4.749741045572906,
           "pair_note": "two identical subckt instances, identically biased",
           "n_samples_returned": 200,
           "seed_note": "tools/mc_driver.py --deck pdk_validation/characterization/decks/bsim3_mos_mc/NMOS12V_mc.cir --mode mismatch --n 200 --seed 0 --scheme sobol (byte-reproducible)",
-          "delvto_per_device_1sigma_mV": 4.688992220153522,
-          "delvto_over_wrapper_prediction": 0.9872100763312126,
+          "delvto_per_device_1sigma_mV": 6.637015619259852,
+          "delvto_over_wrapper_prediction": 0.9872100763393242,
           "quantity": "stdev((I1-I2)/mean(I))"
         },
         "deck": "pdk_validation/characterization/decks/bsim3_mos_mc/NMOS12V_mc.cir",
@@ -3392,7 +3392,7 @@
       "mc_avt_implied_1sigma": {
         "device": "NMOS12V",
         "fom": "mc_avt_implied_1sigma",
-        "value": 14.822873903291992,
+        "value": 20.982558823737293,
         "units": "mV.um",
         "tag": "derived",
         "conditions": {
@@ -3405,15 +3405,15 @@
           "MM_ON": 0,
           "vgs_V": 6.0,
           "vds_V": 6.0,
-          "stat_model_A_VT_1sigma_mV_um": 15.02,
-          "wrapper_implied_per_device_1sigma_mV": 4.749741045572906,
+          "stat_model_A_VT_1sigma_mV_um": 21.26,
+          "wrapper_implied_per_device_1sigma_mV": 6.723002305517975,
           "anchor_avt_1sigma_mV_um": 15.02,
           "pelgrom_prediction_per_device_1sigma_mV": 4.749741045572906,
           "pair_note": "two identical subckt instances, identically biased",
           "n_samples_returned": 200,
           "seed_note": "tools/mc_driver.py --deck pdk_validation/characterization/decks/bsim3_mos_mc/NMOS12V_mc.cir --mode mismatch --n 200 --seed 0 --scheme sobol (byte-reproducible)",
-          "delvto_per_device_1sigma_mV": 4.688992220153522,
-          "delvto_over_wrapper_prediction": 0.9872100763312126,
+          "delvto_per_device_1sigma_mV": 6.637015619259852,
+          "delvto_over_wrapper_prediction": 0.9872100763393242,
           "quantity": "per-device sigma * sqrt(W*L)"
         },
         "deck": "pdk_validation/characterization/decks/bsim3_mos_mc/NMOS12V_mc.cir",
@@ -3684,7 +3684,7 @@
       "idsat_corner_spread": {
         "device": "PMOS12V",
         "fom": "idsat_corner_spread",
-        "value": 16.84990432396443,
+        "value": 18.43403536897135,
         "units": "percent",
         "tag": "derived",
         "conditions": {
@@ -3712,10 +3712,10 @@
           "vds_V": 12.0,
           "idsat_A": {
             "TT": 0.001620573,
-            "FF": 0.001893638,
-            "SS": 0.001383379,
-            "FS": 0.001467874,
-            "SF": 0.001786168
+            "FF": 0.00191931,
+            "SS": 0.001363736,
+            "FS": 0.001447172,
+            "SF": 0.001810538
           }
         },
         "deck": "pdk_validation/characterization/decks/bsim3_mos/PMOS12V_corner_TT.cir",
@@ -3726,7 +3726,7 @@
       "vth_corner_spread": {
         "device": "PMOS12V",
         "fom": "vth_corner_spread",
-        "value": 206.23199999999997,
+        "value": 272.9490000000001,
         "units": "mV",
         "tag": "derived",
         "conditions": {
@@ -3755,10 +3755,10 @@
           "basis": "vth_model_internal",
           "vth_V": {
             "TT": 1.61893,
-            "FF": 1.412782,
-            "SS": 1.825162,
-            "FS": 1.752361,
-            "SF": 1.485499
+            "FF": 1.346065,
+            "SS": 1.891879,
+            "FS": 1.819078,
+            "SF": 1.418782
           }
         },
         "deck": "pdk_validation/characterization/decks/bsim3_mos/PMOS12V_corner_TT.cir",
@@ -3802,7 +3802,7 @@
       "mc_sigma_dvth_1sigma": {
         "device": "PMOS12V",
         "fom": "mc_sigma_dvth_1sigma",
-        "value": 6.996007635327455,
+        "value": 9.64484733400605,
         "units": "mV",
         "tag": "measured",
         "conditions": {
@@ -3815,15 +3815,15 @@
           "MM_ON": 0,
           "vgs_V": 6.0,
           "vds_V": 6.0,
-          "stat_model_A_VT_1sigma_mV_um": 15.84,
-          "wrapper_implied_per_device_1sigma_mV": 5.0090478137067125,
+          "stat_model_A_VT_1sigma_mV_um": 21.84,
+          "wrapper_implied_per_device_1sigma_mV": 6.90641440980774,
           "anchor_avt_1sigma_mV_um": 15.84,
           "pelgrom_prediction_per_device_1sigma_mV": 5.0090478137067125,
           "pair_note": "two identical subckt instances, identically biased",
           "n_samples_returned": 200,
           "seed_note": "tools/mc_driver.py --deck pdk_validation/characterization/decks/bsim3_mos_mc/PMOS12V_mc.cir --mode mismatch --n 200 --seed 0 --scheme sobol (byte-reproducible)",
-          "delvto_per_device_1sigma_mV": 4.944982474459238,
-          "delvto_over_wrapper_prediction": 0.9872100763198612,
+          "delvto_per_device_1sigma_mV": 6.818081896594706,
+          "delvto_over_wrapper_prediction": 0.9872100763186766,
           "quantity": "stdev(vth1-vth2)"
         },
         "deck": "pdk_validation/characterization/decks/bsim3_mos_mc/PMOS12V_mc.cir",
@@ -3834,7 +3834,7 @@
       "mc_sigma_vth_per_device_1sigma": {
         "device": "PMOS12V",
         "fom": "mc_sigma_vth_per_device_1sigma",
-        "value": 4.946924440172906,
+        "value": 6.819936953384672,
         "units": "mV",
         "tag": "measured",
         "conditions": {
@@ -3847,15 +3847,15 @@
           "MM_ON": 0,
           "vgs_V": 6.0,
           "vds_V": 6.0,
-          "stat_model_A_VT_1sigma_mV_um": 15.84,
-          "wrapper_implied_per_device_1sigma_mV": 5.0090478137067125,
+          "stat_model_A_VT_1sigma_mV_um": 21.84,
+          "wrapper_implied_per_device_1sigma_mV": 6.90641440980774,
           "anchor_avt_1sigma_mV_um": 15.84,
           "pelgrom_prediction_per_device_1sigma_mV": 5.0090478137067125,
           "pair_note": "two identical subckt instances, identically biased",
           "n_samples_returned": 200,
           "seed_note": "tools/mc_driver.py --deck pdk_validation/characterization/decks/bsim3_mos_mc/PMOS12V_mc.cir --mode mismatch --n 200 --seed 0 --scheme sobol (byte-reproducible)",
-          "delvto_per_device_1sigma_mV": 4.944982474459238,
-          "delvto_over_wrapper_prediction": 0.9872100763198612,
+          "delvto_per_device_1sigma_mV": 6.818081896594706,
+          "delvto_over_wrapper_prediction": 0.9872100763186766,
           "quantity": "stdev(vth1-vth2)/sqrt(2)"
         },
         "deck": "pdk_validation/characterization/decks/bsim3_mos_mc/PMOS12V_mc.cir",
@@ -3866,7 +3866,7 @@
       "mc_sigma_di_over_i": {
         "device": "PMOS12V",
         "fom": "mc_sigma_di_over_i",
-        "value": 0.7684870395873868,
+        "value": 0.8437945180490858,
         "units": "percent",
         "tag": "measured",
         "conditions": {
@@ -3879,15 +3879,15 @@
           "MM_ON": 0,
           "vgs_V": 6.0,
           "vds_V": 6.0,
-          "stat_model_A_VT_1sigma_mV_um": 15.84,
-          "wrapper_implied_per_device_1sigma_mV": 5.0090478137067125,
+          "stat_model_A_VT_1sigma_mV_um": 21.84,
+          "wrapper_implied_per_device_1sigma_mV": 6.90641440980774,
           "anchor_avt_1sigma_mV_um": 15.84,
           "pelgrom_prediction_per_device_1sigma_mV": 5.0090478137067125,
           "pair_note": "two identical subckt instances, identically biased",
           "n_samples_returned": 200,
           "seed_note": "tools/mc_driver.py --deck pdk_validation/characterization/decks/bsim3_mos_mc/PMOS12V_mc.cir --mode mismatch --n 200 --seed 0 --scheme sobol (byte-reproducible)",
-          "delvto_per_device_1sigma_mV": 4.944982474459238,
-          "delvto_over_wrapper_prediction": 0.9872100763198612,
+          "delvto_per_device_1sigma_mV": 6.818081896594706,
+          "delvto_over_wrapper_prediction": 0.9872100763186766,
           "quantity": "stdev((I1-I2)/mean(I))"
         },
         "deck": "pdk_validation/characterization/decks/bsim3_mos_mc/PMOS12V_mc.cir",
@@ -3898,7 +3898,7 @@
       "mc_avt_implied_1sigma": {
         "device": "PMOS12V",
         "fom": "mc_avt_implied_1sigma",
-        "value": 15.643548643699749,
+        "value": 21.566534271445146,
         "units": "mV.um",
         "tag": "derived",
         "conditions": {
@@ -3911,15 +3911,15 @@
           "MM_ON": 0,
           "vgs_V": 6.0,
           "vds_V": 6.0,
-          "stat_model_A_VT_1sigma_mV_um": 15.84,
-          "wrapper_implied_per_device_1sigma_mV": 5.0090478137067125,
+          "stat_model_A_VT_1sigma_mV_um": 21.84,
+          "wrapper_implied_per_device_1sigma_mV": 6.90641440980774,
           "anchor_avt_1sigma_mV_um": 15.84,
           "pelgrom_prediction_per_device_1sigma_mV": 5.0090478137067125,
           "pair_note": "two identical subckt instances, identically biased",
           "n_samples_returned": 200,
           "seed_note": "tools/mc_driver.py --deck pdk_validation/characterization/decks/bsim3_mos_mc/PMOS12V_mc.cir --mode mismatch --n 200 --seed 0 --scheme sobol (byte-reproducible)",
-          "delvto_per_device_1sigma_mV": 4.944982474459238,
-          "delvto_over_wrapper_prediction": 0.9872100763198612,
+          "delvto_per_device_1sigma_mV": 6.818081896594706,
+          "delvto_over_wrapper_prediction": 0.9872100763186766,
           "quantity": "per-device sigma * sqrt(W*L)"
         },
         "deck": "pdk_validation/characterization/decks/bsim3_mos_mc/PMOS12V_mc.cir",
@@ -4520,28 +4520,28 @@
               "vds_V": 0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.193808487492674,
-              "coss_fF": 153.93426307112344,
+              "coss_fF": 68.8834530322455,
               "crss_cgd_fF": 21.94090946871698,
               "cgs_fF": 28.252899018775693,
-              "cds_fF": 131.99335360240647
+              "cds_fF": 46.94254356352852
             },
             {
               "vds_V": 12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 38.434088474847165,
-              "coss_fF": 45.18119172382482,
+              "coss_fF": 22.628681639794298,
               "crss_cgd_fF": 10.181187864522041,
               "cgs_fF": 28.252900610325124,
-              "cds_fF": 35.00000385930277
+              "cds_fF": 12.447493775272259
             },
             {
               "vds_V": 21.6,
               "vds_mag_V": 21.6,
               "ciss_fF": 37.416785994098085,
-              "coss_fF": 35.62140682756134,
+              "coss_fF": 18.573318196846948,
               "crss_cgd_fF": 9.163888566871817,
               "cgs_fF": 28.25289742722627,
-              "cds_fF": 26.45751826068952
+              "cds_fF": 9.409429629975133
             }
           ],
           "decks": {
@@ -4555,7 +4555,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 140.0
+            "cjo": 49.79
           },
           "at_vds_V": 0.1,
           "quantity": "Ciss - Crss"
@@ -4590,28 +4590,28 @@
               "vds_V": 0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.193808487492674,
-              "coss_fF": 153.93426307112344,
+              "coss_fF": 68.8834530322455,
               "crss_cgd_fF": 21.94090946871698,
               "cgs_fF": 28.252899018775693,
-              "cds_fF": 131.99335360240647
+              "cds_fF": 46.94254356352852
             },
             {
               "vds_V": 12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 38.434088474847165,
-              "coss_fF": 45.18119172382482,
+              "coss_fF": 22.628681639794298,
               "crss_cgd_fF": 10.181187864522041,
               "cgs_fF": 28.252900610325124,
-              "cds_fF": 35.00000385930277
+              "cds_fF": 12.447493775272259
             },
             {
               "vds_V": 21.6,
               "vds_mag_V": 21.6,
               "ciss_fF": 37.416785994098085,
-              "coss_fF": 35.62140682756134,
+              "coss_fF": 18.573318196846948,
               "crss_cgd_fF": 9.163888566871817,
               "cgs_fF": 28.25289742722627,
-              "cds_fF": 26.45751826068952
+              "cds_fF": 9.409429629975133
             }
           ],
           "decks": {
@@ -4625,7 +4625,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 140.0
+            "cjo": 49.79
           },
           "at_vds_V": 0.1,
           "quantity": "Crss"
@@ -4660,28 +4660,28 @@
               "vds_V": 0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.193808487492674,
-              "coss_fF": 153.93426307112344,
+              "coss_fF": 68.8834530322455,
               "crss_cgd_fF": 21.94090946871698,
               "cgs_fF": 28.252899018775693,
-              "cds_fF": 131.99335360240647
+              "cds_fF": 46.94254356352852
             },
             {
               "vds_V": 12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 38.434088474847165,
-              "coss_fF": 45.18119172382482,
+              "coss_fF": 22.628681639794298,
               "crss_cgd_fF": 10.181187864522041,
               "cgs_fF": 28.252900610325124,
-              "cds_fF": 35.00000385930277
+              "cds_fF": 12.447493775272259
             },
             {
               "vds_V": 21.6,
               "vds_mag_V": 21.6,
               "ciss_fF": 37.416785994098085,
-              "coss_fF": 35.62140682756134,
+              "coss_fF": 18.573318196846948,
               "crss_cgd_fF": 9.163888566871817,
               "cgs_fF": 28.25289742722627,
-              "cds_fF": 26.45751826068952
+              "cds_fF": 9.409429629975133
             }
           ],
           "decks": {
@@ -4695,7 +4695,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 140.0
+            "cjo": 49.79
           },
           "at_vds_V": 21.6,
           "quantity": "Crss"
@@ -4708,7 +4708,7 @@
       "cjo_per_cell": {
         "device": "NDMOS20V",
         "fom": "cjo_per_cell",
-        "value": 131.99335360240647,
+        "value": 46.94254356352852,
         "units": "fF",
         "tag": "measured",
         "conditions": {
@@ -4730,28 +4730,28 @@
               "vds_V": 0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.193808487492674,
-              "coss_fF": 153.93426307112344,
+              "coss_fF": 68.8834530322455,
               "crss_cgd_fF": 21.94090946871698,
               "cgs_fF": 28.252899018775693,
-              "cds_fF": 131.99335360240647
+              "cds_fF": 46.94254356352852
             },
             {
               "vds_V": 12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 38.434088474847165,
-              "coss_fF": 45.18119172382482,
+              "coss_fF": 22.628681639794298,
               "crss_cgd_fF": 10.181187864522041,
               "cgs_fF": 28.252900610325124,
-              "cds_fF": 35.00000385930277
+              "cds_fF": 12.447493775272259
             },
             {
               "vds_V": 21.6,
               "vds_mag_V": 21.6,
               "ciss_fF": 37.416785994098085,
-              "coss_fF": 35.62140682756134,
+              "coss_fF": 18.573318196846948,
               "crss_cgd_fF": 9.163888566871817,
               "cgs_fF": 28.25289742722627,
-              "cds_fF": 26.45751826068952
+              "cds_fF": 9.409429629975133
             }
           ],
           "decks": {
@@ -4765,7 +4765,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 140.0
+            "cjo": 49.79
           },
           "at_vds_V": 0.1,
           "quantity": "Coss - Crss"
@@ -5683,37 +5683,37 @@
               "vds_V": -0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.21211130594824,
-              "coss_fF": 163.38066598592826,
+              "coss_fF": 70.9948661692798,
               "crss_cgd_fF": 21.95921228717255,
               "cgs_fF": 28.252899018775686,
-              "cds_fF": 141.4214536987557
+              "cds_fF": 49.035653882107255
             },
             {
               "vds_V": -11.0,
               "vds_mag_V": 11.0,
               "ciss_fF": 38.79562484357472,
-              "coss_fF": 49.59939660603307,
+              "coss_fF": 24.084981200073756,
               "crss_cgd_fF": 10.54272423324959,
               "cgs_fF": 28.252900610325128,
-              "cds_fF": 39.056672372783474
+              "cds_fF": 13.542256966824166
             },
             {
               "vds_V": -12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 38.58234130433727,
-              "coss_fF": 47.829450399402404,
+              "coss_fF": 23.331939586834455,
               "crss_cgd_fF": 10.329447060209866,
               "cgs_fF": 28.252894244127404,
-              "cds_fF": 37.50000333919254
+              "cds_fF": 13.002492526624591
             },
             {
               "vds_V": -19.8,
               "vds_mag_V": 19.8,
               "ciss_fF": 37.62841432192737,
-              "coss_fF": 38.93539471459802,
+              "coss_fF": 19.624902652338026,
               "crss_cgd_fF": 9.375510528503387,
               "cgs_fF": 28.252903793423986,
-              "cds_fF": 29.55988418609463
+              "cds_fF": 10.249392123834639
             }
           ],
           "decks": {
@@ -5728,7 +5728,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 149.99999999999997
+            "cjo": 52.00999999999999
           },
           "at_vds_V": -0.1,
           "quantity": "Ciss - Crss"
@@ -5764,37 +5764,37 @@
               "vds_V": -0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.21211130594824,
-              "coss_fF": 163.38066598592826,
+              "coss_fF": 70.9948661692798,
               "crss_cgd_fF": 21.95921228717255,
               "cgs_fF": 28.252899018775686,
-              "cds_fF": 141.4214536987557
+              "cds_fF": 49.035653882107255
             },
             {
               "vds_V": -11.0,
               "vds_mag_V": 11.0,
               "ciss_fF": 38.79562484357472,
-              "coss_fF": 49.59939660603307,
+              "coss_fF": 24.084981200073756,
               "crss_cgd_fF": 10.54272423324959,
               "cgs_fF": 28.252900610325128,
-              "cds_fF": 39.056672372783474
+              "cds_fF": 13.542256966824166
             },
             {
               "vds_V": -12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 38.58234130433727,
-              "coss_fF": 47.829450399402404,
+              "coss_fF": 23.331939586834455,
               "crss_cgd_fF": 10.329447060209866,
               "cgs_fF": 28.252894244127404,
-              "cds_fF": 37.50000333919254
+              "cds_fF": 13.002492526624591
             },
             {
               "vds_V": -19.8,
               "vds_mag_V": 19.8,
               "ciss_fF": 37.62841432192737,
-              "coss_fF": 38.93539471459802,
+              "coss_fF": 19.624902652338026,
               "crss_cgd_fF": 9.375510528503387,
               "cgs_fF": 28.252903793423986,
-              "cds_fF": 29.55988418609463
+              "cds_fF": 10.249392123834639
             }
           ],
           "decks": {
@@ -5809,7 +5809,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 149.99999999999997
+            "cjo": 52.00999999999999
           },
           "at_vds_V": -0.1,
           "quantity": "Crss"
@@ -5845,37 +5845,37 @@
               "vds_V": -0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.21211130594824,
-              "coss_fF": 163.38066598592826,
+              "coss_fF": 70.9948661692798,
               "crss_cgd_fF": 21.95921228717255,
               "cgs_fF": 28.252899018775686,
-              "cds_fF": 141.4214536987557
+              "cds_fF": 49.035653882107255
             },
             {
               "vds_V": -11.0,
               "vds_mag_V": 11.0,
               "ciss_fF": 38.79562484357472,
-              "coss_fF": 49.59939660603307,
+              "coss_fF": 24.084981200073756,
               "crss_cgd_fF": 10.54272423324959,
               "cgs_fF": 28.252900610325128,
-              "cds_fF": 39.056672372783474
+              "cds_fF": 13.542256966824166
             },
             {
               "vds_V": -12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 38.58234130433727,
-              "coss_fF": 47.829450399402404,
+              "coss_fF": 23.331939586834455,
               "crss_cgd_fF": 10.329447060209866,
               "cgs_fF": 28.252894244127404,
-              "cds_fF": 37.50000333919254
+              "cds_fF": 13.002492526624591
             },
             {
               "vds_V": -19.8,
               "vds_mag_V": 19.8,
               "ciss_fF": 37.62841432192737,
-              "coss_fF": 38.93539471459802,
+              "coss_fF": 19.624902652338026,
               "crss_cgd_fF": 9.375510528503387,
               "cgs_fF": 28.252903793423986,
-              "cds_fF": 29.55988418609463
+              "cds_fF": 10.249392123834639
             }
           ],
           "decks": {
@@ -5890,7 +5890,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 149.99999999999997
+            "cjo": 52.00999999999999
           },
           "at_vds_V": -19.8,
           "quantity": "Crss"
@@ -5903,7 +5903,7 @@
       "cjo_per_cell": {
         "device": "PDMOS20V",
         "fom": "cjo_per_cell",
-        "value": 141.4214536987557,
+        "value": 49.035653882107255,
         "units": "fF",
         "tag": "measured",
         "conditions": {
@@ -5926,37 +5926,37 @@
               "vds_V": -0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.21211130594824,
-              "coss_fF": 163.38066598592826,
+              "coss_fF": 70.9948661692798,
               "crss_cgd_fF": 21.95921228717255,
               "cgs_fF": 28.252899018775686,
-              "cds_fF": 141.4214536987557
+              "cds_fF": 49.035653882107255
             },
             {
               "vds_V": -11.0,
               "vds_mag_V": 11.0,
               "ciss_fF": 38.79562484357472,
-              "coss_fF": 49.59939660603307,
+              "coss_fF": 24.084981200073756,
               "crss_cgd_fF": 10.54272423324959,
               "cgs_fF": 28.252900610325128,
-              "cds_fF": 39.056672372783474
+              "cds_fF": 13.542256966824166
             },
             {
               "vds_V": -12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 38.58234130433727,
-              "coss_fF": 47.829450399402404,
+              "coss_fF": 23.331939586834455,
               "crss_cgd_fF": 10.329447060209866,
               "cgs_fF": 28.252894244127404,
-              "cds_fF": 37.50000333919254
+              "cds_fF": 13.002492526624591
             },
             {
               "vds_V": -19.8,
               "vds_mag_V": 19.8,
               "ciss_fF": 37.62841432192737,
-              "coss_fF": 38.93539471459802,
+              "coss_fF": 19.624902652338026,
               "crss_cgd_fF": 9.375510528503387,
               "cgs_fF": 28.252903793423986,
-              "cds_fF": 29.55988418609463
+              "cds_fF": 10.249392123834639
             }
           ],
           "decks": {
@@ -5971,7 +5971,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 149.99999999999997
+            "cjo": 52.00999999999999
           },
           "at_vds_V": -0.1,
           "quantity": "Coss - Crss"
@@ -6888,28 +6888,28 @@
               "vds_V": 0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 44.25171094067383,
-              "coss_fF": 81.99548076535422,
+              "coss_fF": 62.94130773894372,
               "crss_cgd_fF": 15.99881192189814,
               "cgs_fF": 28.252899018775693,
-              "cds_fF": 65.99666884345608
+              "cds_fF": 46.942495817045575
             },
             {
               "vds_V": 12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 38.156633662555066,
-              "coss_fF": 27.403727819908887,
+              "coss_fF": 22.351242742996508,
               "crss_cgd_fF": 9.903734643779373,
               "cgs_fF": 28.252899018775697,
-              "cds_fF": 17.499993176129514
+              "cds_fF": 12.447508099217133
             },
             {
               "vds_V": 21.6,
               "vds_mag_V": 21.6,
               "ciss_fF": 37.35452458036053,
-              "coss_fF": 22.330377529957158,
+              "coss_fF": 18.51104086761509,
               "crss_cgd_fF": 9.101617603837683,
               "cgs_fF": 28.252906976522855,
-              "cds_fF": 13.228759926119475
+              "cds_fF": 9.40942326377741
             }
           ],
           "decks": {
@@ -6923,7 +6923,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 70.0
+            "cjo": 49.79
           },
           "at_vds_V": 0.1,
           "quantity": "Ciss - Crss"
@@ -6958,28 +6958,28 @@
               "vds_V": 0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 44.25171094067383,
-              "coss_fF": 81.99548076535422,
+              "coss_fF": 62.94130773894372,
               "crss_cgd_fF": 15.99881192189814,
               "cgs_fF": 28.252899018775693,
-              "cds_fF": 65.99666884345608
+              "cds_fF": 46.942495817045575
             },
             {
               "vds_V": 12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 38.156633662555066,
-              "coss_fF": 27.403727819908887,
+              "coss_fF": 22.351242742996508,
               "crss_cgd_fF": 9.903734643779373,
               "cgs_fF": 28.252899018775697,
-              "cds_fF": 17.499993176129514
+              "cds_fF": 12.447508099217133
             },
             {
               "vds_V": 21.6,
               "vds_mag_V": 21.6,
               "ciss_fF": 37.35452458036053,
-              "coss_fF": 22.330377529957158,
+              "coss_fF": 18.51104086761509,
               "crss_cgd_fF": 9.101617603837683,
               "cgs_fF": 28.252906976522855,
-              "cds_fF": 13.228759926119475
+              "cds_fF": 9.40942326377741
             }
           ],
           "decks": {
@@ -6993,7 +6993,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 70.0
+            "cjo": 49.79
           },
           "at_vds_V": 0.1,
           "quantity": "Crss"
@@ -7028,28 +7028,28 @@
               "vds_V": 0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 44.25171094067383,
-              "coss_fF": 81.99548076535422,
+              "coss_fF": 62.94130773894372,
               "crss_cgd_fF": 15.99881192189814,
               "cgs_fF": 28.252899018775693,
-              "cds_fF": 65.99666884345608
+              "cds_fF": 46.942495817045575
             },
             {
               "vds_V": 12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 38.156633662555066,
-              "coss_fF": 27.403727819908887,
+              "coss_fF": 22.351242742996508,
               "crss_cgd_fF": 9.903734643779373,
               "cgs_fF": 28.252899018775697,
-              "cds_fF": 17.499993176129514
+              "cds_fF": 12.447508099217133
             },
             {
               "vds_V": 21.6,
               "vds_mag_V": 21.6,
               "ciss_fF": 37.35452458036053,
-              "coss_fF": 22.330377529957158,
+              "coss_fF": 18.51104086761509,
               "crss_cgd_fF": 9.101617603837683,
               "cgs_fF": 28.252906976522855,
-              "cds_fF": 13.228759926119475
+              "cds_fF": 9.40942326377741
             }
           ],
           "decks": {
@@ -7063,7 +7063,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 70.0
+            "cjo": 49.79
           },
           "at_vds_V": 21.6,
           "quantity": "Crss"
@@ -7076,7 +7076,7 @@
       "cjo_per_cell": {
         "device": "DNMOS20V",
         "fom": "cjo_per_cell",
-        "value": 65.99666884345608,
+        "value": 46.942495817045575,
         "units": "fF",
         "tag": "measured",
         "conditions": {
@@ -7098,28 +7098,28 @@
               "vds_V": 0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 44.25171094067383,
-              "coss_fF": 81.99548076535422,
+              "coss_fF": 62.94130773894372,
               "crss_cgd_fF": 15.99881192189814,
               "cgs_fF": 28.252899018775693,
-              "cds_fF": 65.99666884345608
+              "cds_fF": 46.942495817045575
             },
             {
               "vds_V": 12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 38.156633662555066,
-              "coss_fF": 27.403727819908887,
+              "coss_fF": 22.351242742996508,
               "crss_cgd_fF": 9.903734643779373,
               "cgs_fF": 28.252899018775697,
-              "cds_fF": 17.499993176129514
+              "cds_fF": 12.447508099217133
             },
             {
               "vds_V": 21.6,
               "vds_mag_V": 21.6,
               "ciss_fF": 37.35452458036053,
-              "coss_fF": 22.330377529957158,
+              "coss_fF": 18.51104086761509,
               "crss_cgd_fF": 9.101617603837683,
               "cgs_fF": 28.252906976522855,
-              "cds_fF": 13.228759926119475
+              "cds_fF": 9.40942326377741
             }
           ],
           "decks": {
@@ -7133,7 +7133,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 70.0
+            "cjo": 49.79
           },
           "at_vds_V": 0.1,
           "quantity": "Coss - Crss"
@@ -8051,37 +8051,37 @@
               "vds_V": 0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.21211130594824,
-              "coss_fF": 116.24018141967635,
+              "coss_fF": 68.43033890926287,
               "crss_cgd_fF": 21.95921228717255,
               "cgs_fF": 28.252899018775686,
-              "cds_fF": 94.2809691325038
+              "cds_fF": 46.47112662209032
             },
             {
               "vds_V": 12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 38.58234130433727,
-              "coss_fF": 35.32945299995357,
+              "coss_fF": 22.65195009247433,
               "crss_cgd_fF": 10.329447060209866,
               "cgs_fF": 28.252894244127404,
-              "cds_fF": 25.0000059397437
+              "cds_fF": 12.322503032264466
             },
             {
               "vds_V": 24.0,
               "vds_mag_V": 24.0,
               "ciss_fF": 37.36483782067288,
-              "coss_fF": 27.072462721357414,
+              "coss_fF": 17.964677863474925,
               "crss_cgd_fF": 9.111932435699469,
               "cgs_fF": 28.252905384973417,
-              "cds_fF": 17.96053028565795
+              "cds_fF": 8.852745427775456
             },
             {
               "vds_V": 43.2,
               "vds_mag_V": 43.2,
               "ciss_fF": 36.80618805492603,
-              "coss_fF": 22.037293702253436,
+              "coss_fF": 15.199554896283813,
               "crss_cgd_fF": 8.553292219249192,
               "cgs_fF": 28.25289583567684,
-              "cds_fF": 13.484001483004242
+              "cds_fF": 6.6462626770346205
             }
           ],
           "decks": {
@@ -8096,7 +8096,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 100.0
+            "cjo": 49.28999999999999
           },
           "at_vds_V": 0.1,
           "quantity": "Ciss - Crss"
@@ -8132,37 +8132,37 @@
               "vds_V": 0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.21211130594824,
-              "coss_fF": 116.24018141967635,
+              "coss_fF": 68.43033890926287,
               "crss_cgd_fF": 21.95921228717255,
               "cgs_fF": 28.252899018775686,
-              "cds_fF": 94.2809691325038
+              "cds_fF": 46.47112662209032
             },
             {
               "vds_V": 12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 38.58234130433727,
-              "coss_fF": 35.32945299995357,
+              "coss_fF": 22.65195009247433,
               "crss_cgd_fF": 10.329447060209866,
               "cgs_fF": 28.252894244127404,
-              "cds_fF": 25.0000059397437
+              "cds_fF": 12.322503032264466
             },
             {
               "vds_V": 24.0,
               "vds_mag_V": 24.0,
               "ciss_fF": 37.36483782067288,
-              "coss_fF": 27.072462721357414,
+              "coss_fF": 17.964677863474925,
               "crss_cgd_fF": 9.111932435699469,
               "cgs_fF": 28.252905384973417,
-              "cds_fF": 17.96053028565795
+              "cds_fF": 8.852745427775456
             },
             {
               "vds_V": 43.2,
               "vds_mag_V": 43.2,
               "ciss_fF": 36.80618805492603,
-              "coss_fF": 22.037293702253436,
+              "coss_fF": 15.199554896283813,
               "crss_cgd_fF": 8.553292219249192,
               "cgs_fF": 28.25289583567684,
-              "cds_fF": 13.484001483004242
+              "cds_fF": 6.6462626770346205
             }
           ],
           "decks": {
@@ -8177,7 +8177,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 100.0
+            "cjo": 49.28999999999999
           },
           "at_vds_V": 0.1,
           "quantity": "Crss"
@@ -8213,37 +8213,37 @@
               "vds_V": 0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.21211130594824,
-              "coss_fF": 116.24018141967635,
+              "coss_fF": 68.43033890926287,
               "crss_cgd_fF": 21.95921228717255,
               "cgs_fF": 28.252899018775686,
-              "cds_fF": 94.2809691325038
+              "cds_fF": 46.47112662209032
             },
             {
               "vds_V": 12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 38.58234130433727,
-              "coss_fF": 35.32945299995357,
+              "coss_fF": 22.65195009247433,
               "crss_cgd_fF": 10.329447060209866,
               "cgs_fF": 28.252894244127404,
-              "cds_fF": 25.0000059397437
+              "cds_fF": 12.322503032264466
             },
             {
               "vds_V": 24.0,
               "vds_mag_V": 24.0,
               "ciss_fF": 37.36483782067288,
-              "coss_fF": 27.072462721357414,
+              "coss_fF": 17.964677863474925,
               "crss_cgd_fF": 9.111932435699469,
               "cgs_fF": 28.252905384973417,
-              "cds_fF": 17.96053028565795
+              "cds_fF": 8.852745427775456
             },
             {
               "vds_V": 43.2,
               "vds_mag_V": 43.2,
               "ciss_fF": 36.80618805492603,
-              "coss_fF": 22.037293702253436,
+              "coss_fF": 15.199554896283813,
               "crss_cgd_fF": 8.553292219249192,
               "cgs_fF": 28.25289583567684,
-              "cds_fF": 13.484001483004242
+              "cds_fF": 6.6462626770346205
             }
           ],
           "decks": {
@@ -8258,7 +8258,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 100.0
+            "cjo": 49.28999999999999
           },
           "at_vds_V": 43.2,
           "quantity": "Crss"
@@ -8271,7 +8271,7 @@
       "cjo_per_cell": {
         "device": "NDMOS40V",
         "fom": "cjo_per_cell",
-        "value": 94.2809691325038,
+        "value": 46.47112662209032,
         "units": "fF",
         "tag": "measured",
         "conditions": {
@@ -8294,37 +8294,37 @@
               "vds_V": 0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.21211130594824,
-              "coss_fF": 116.24018141967635,
+              "coss_fF": 68.43033890926287,
               "crss_cgd_fF": 21.95921228717255,
               "cgs_fF": 28.252899018775686,
-              "cds_fF": 94.2809691325038
+              "cds_fF": 46.47112662209032
             },
             {
               "vds_V": 12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 38.58234130433727,
-              "coss_fF": 35.32945299995357,
+              "coss_fF": 22.65195009247433,
               "crss_cgd_fF": 10.329447060209866,
               "cgs_fF": 28.252894244127404,
-              "cds_fF": 25.0000059397437
+              "cds_fF": 12.322503032264466
             },
             {
               "vds_V": 24.0,
               "vds_mag_V": 24.0,
               "ciss_fF": 37.36483782067288,
-              "coss_fF": 27.072462721357414,
+              "coss_fF": 17.964677863474925,
               "crss_cgd_fF": 9.111932435699469,
               "cgs_fF": 28.252905384973417,
-              "cds_fF": 17.96053028565795
+              "cds_fF": 8.852745427775456
             },
             {
               "vds_V": 43.2,
               "vds_mag_V": 43.2,
               "ciss_fF": 36.80618805492603,
-              "coss_fF": 22.037293702253436,
+              "coss_fF": 15.199554896283813,
               "crss_cgd_fF": 8.553292219249192,
               "cgs_fF": 28.25289583567684,
-              "cds_fF": 13.484001483004242
+              "cds_fF": 6.6462626770346205
             }
           ],
           "decks": {
@@ -8339,7 +8339,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 100.0
+            "cjo": 49.28999999999999
           },
           "at_vds_V": 0.1,
           "quantity": "Coss - Crss"
@@ -9257,37 +9257,37 @@
               "vds_V": -0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.225846377537074,
-              "coss_fF": 120.96799041268126,
+              "coss_fF": 69.971452138716,
               "crss_cgd_fF": 21.972947358761378,
               "cgs_fF": 28.252899018775697,
-              "cds_fF": 98.99504305391989
+              "cds_fF": 47.99850477995462
             },
             {
               "vds_V": -12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 38.70617976555707,
-              "coss_fF": 36.7032784687228,
+              "coss_fF": 23.180774221885773,
               "crss_cgd_fF": 10.453275972133083,
               "cgs_fF": 28.252903793423986,
-              "cds_fF": 26.25000249658972
+              "cds_fF": 12.727498249752689
             },
             {
               "vds_V": -22.5,
               "vds_mag_V": 22.5,
               "ciss_fF": 37.51772205900696,
-              "coss_fF": 28.720941875420337,
+              "coss_fF": 18.698254827174086,
               "crss_cgd_fF": 9.264816674033542,
               "cgs_fF": 28.252905384973417,
-              "cds_fF": 19.456125201386794
+              "cds_fF": 9.433438153140544
             },
             {
               "vds_V": -40.5,
               "vds_mag_V": 40.5,
               "ciss_fF": 36.892402287598905,
-              "coss_fF": 23.253173805498275,
+              "coss_fF": 15.725038363439754,
               "crss_cgd_fF": 8.639496902625485,
               "cgs_fF": 28.252905384973417,
-              "cds_fF": 14.613676902872788
+              "cds_fF": 7.085541460814269
             }
           ],
           "decks": {
@@ -9302,7 +9302,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 104.99999999999999
+            "cjo": 50.91
           },
           "at_vds_V": -0.1,
           "quantity": "Ciss - Crss"
@@ -9338,37 +9338,37 @@
               "vds_V": -0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.225846377537074,
-              "coss_fF": 120.96799041268126,
+              "coss_fF": 69.971452138716,
               "crss_cgd_fF": 21.972947358761378,
               "cgs_fF": 28.252899018775697,
-              "cds_fF": 98.99504305391989
+              "cds_fF": 47.99850477995462
             },
             {
               "vds_V": -12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 38.70617976555707,
-              "coss_fF": 36.7032784687228,
+              "coss_fF": 23.180774221885773,
               "crss_cgd_fF": 10.453275972133083,
               "cgs_fF": 28.252903793423986,
-              "cds_fF": 26.25000249658972
+              "cds_fF": 12.727498249752689
             },
             {
               "vds_V": -22.5,
               "vds_mag_V": 22.5,
               "ciss_fF": 37.51772205900696,
-              "coss_fF": 28.720941875420337,
+              "coss_fF": 18.698254827174086,
               "crss_cgd_fF": 9.264816674033542,
               "cgs_fF": 28.252905384973417,
-              "cds_fF": 19.456125201386794
+              "cds_fF": 9.433438153140544
             },
             {
               "vds_V": -40.5,
               "vds_mag_V": 40.5,
               "ciss_fF": 36.892402287598905,
-              "coss_fF": 23.253173805498275,
+              "coss_fF": 15.725038363439754,
               "crss_cgd_fF": 8.639496902625485,
               "cgs_fF": 28.252905384973417,
-              "cds_fF": 14.613676902872788
+              "cds_fF": 7.085541460814269
             }
           ],
           "decks": {
@@ -9383,7 +9383,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 104.99999999999999
+            "cjo": 50.91
           },
           "at_vds_V": -0.1,
           "quantity": "Crss"
@@ -9419,37 +9419,37 @@
               "vds_V": -0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.225846377537074,
-              "coss_fF": 120.96799041268126,
+              "coss_fF": 69.971452138716,
               "crss_cgd_fF": 21.972947358761378,
               "cgs_fF": 28.252899018775697,
-              "cds_fF": 98.99504305391989
+              "cds_fF": 47.99850477995462
             },
             {
               "vds_V": -12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 38.70617976555707,
-              "coss_fF": 36.7032784687228,
+              "coss_fF": 23.180774221885773,
               "crss_cgd_fF": 10.453275972133083,
               "cgs_fF": 28.252903793423986,
-              "cds_fF": 26.25000249658972
+              "cds_fF": 12.727498249752689
             },
             {
               "vds_V": -22.5,
               "vds_mag_V": 22.5,
               "ciss_fF": 37.51772205900696,
-              "coss_fF": 28.720941875420337,
+              "coss_fF": 18.698254827174086,
               "crss_cgd_fF": 9.264816674033542,
               "cgs_fF": 28.252905384973417,
-              "cds_fF": 19.456125201386794
+              "cds_fF": 9.433438153140544
             },
             {
               "vds_V": -40.5,
               "vds_mag_V": 40.5,
               "ciss_fF": 36.892402287598905,
-              "coss_fF": 23.253173805498275,
+              "coss_fF": 15.725038363439754,
               "crss_cgd_fF": 8.639496902625485,
               "cgs_fF": 28.252905384973417,
-              "cds_fF": 14.613676902872788
+              "cds_fF": 7.085541460814269
             }
           ],
           "decks": {
@@ -9464,7 +9464,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 104.99999999999999
+            "cjo": 50.91
           },
           "at_vds_V": -40.5,
           "quantity": "Crss"
@@ -9477,7 +9477,7 @@
       "cjo_per_cell": {
         "device": "PDMOS40V",
         "fom": "cjo_per_cell",
-        "value": 98.99504305391989,
+        "value": 47.99850477995462,
         "units": "fF",
         "tag": "measured",
         "conditions": {
@@ -9500,37 +9500,37 @@
               "vds_V": -0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.225846377537074,
-              "coss_fF": 120.96799041268126,
+              "coss_fF": 69.971452138716,
               "crss_cgd_fF": 21.972947358761378,
               "cgs_fF": 28.252899018775697,
-              "cds_fF": 98.99504305391989
+              "cds_fF": 47.99850477995462
             },
             {
               "vds_V": -12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 38.70617976555707,
-              "coss_fF": 36.7032784687228,
+              "coss_fF": 23.180774221885773,
               "crss_cgd_fF": 10.453275972133083,
               "cgs_fF": 28.252903793423986,
-              "cds_fF": 26.25000249658972
+              "cds_fF": 12.727498249752689
             },
             {
               "vds_V": -22.5,
               "vds_mag_V": 22.5,
               "ciss_fF": 37.51772205900696,
-              "coss_fF": 28.720941875420337,
+              "coss_fF": 18.698254827174086,
               "crss_cgd_fF": 9.264816674033542,
               "cgs_fF": 28.252905384973417,
-              "cds_fF": 19.456125201386794
+              "cds_fF": 9.433438153140544
             },
             {
               "vds_V": -40.5,
               "vds_mag_V": 40.5,
               "ciss_fF": 36.892402287598905,
-              "coss_fF": 23.253173805498275,
+              "coss_fF": 15.725038363439754,
               "crss_cgd_fF": 8.639496902625485,
               "cgs_fF": 28.252905384973417,
-              "cds_fF": 14.613676902872788
+              "cds_fF": 7.085541460814269
             }
           ],
           "decks": {
@@ -9545,7 +9545,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 104.99999999999999
+            "cjo": 50.91
           },
           "at_vds_V": -0.1,
           "quantity": "Coss - Crss"
@@ -10463,37 +10463,37 @@
               "vds_V": 0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.23041412440381,
-              "coss_fF": 92.68824195500596,
+              "coss_fF": 69.77796747439918,
               "crss_cgd_fF": 21.977515105628118,
               "cgs_fF": 28.25289901877569,
-              "cds_fF": 70.71072684937785
+              "cds_fF": 47.80045236877107
             },
             {
               "vds_V": 12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 38.75017019182768,
-              "coss_fF": 29.247267272225237,
+              "coss_fF": 23.17225943243036,
               "crss_cgd_fF": 10.497266398403683,
               "cgs_fF": 28.25290379342399,
-              "cds_fF": 18.750000873821552
+              "cds_fF": 12.674993034026675
             },
             {
               "vds_V": 37.5,
               "vds_mag_V": 37.5,
               "ciss_fF": 36.97053144916271,
-              "coss_fF": 19.55707081559226,
+              "coss_fF": 16.045094179349263,
               "crss_cgd_fF": 8.717627655738728,
               "cgs_fF": 28.252903793423986,
-              "cds_fF": 10.839443159853532
+              "cds_fF": 7.327466523610535
             },
             {
               "vds_V": 67.5,
               "vds_mag_V": 67.5,
               "ciss_fF": 36.585042261499844,
-              "coss_fF": 16.44915674887097,
+              "coss_fF": 13.819242272034147,
               "crss_cgd_fF": 8.332144834273572,
               "cgs_fF": 28.25289742722627,
-              "cds_fF": 8.117011914597397
+              "cds_fF": 5.487097437760574
             }
           ],
           "decks": {
@@ -10508,7 +10508,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 74.99999999999999
+            "cjo": 50.699999999999996
           },
           "at_vds_V": 0.1,
           "quantity": "Ciss - Crss"
@@ -10544,37 +10544,37 @@
               "vds_V": 0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.23041412440381,
-              "coss_fF": 92.68824195500596,
+              "coss_fF": 69.77796747439918,
               "crss_cgd_fF": 21.977515105628118,
               "cgs_fF": 28.25289901877569,
-              "cds_fF": 70.71072684937785
+              "cds_fF": 47.80045236877107
             },
             {
               "vds_V": 12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 38.75017019182768,
-              "coss_fF": 29.247267272225237,
+              "coss_fF": 23.17225943243036,
               "crss_cgd_fF": 10.497266398403683,
               "cgs_fF": 28.25290379342399,
-              "cds_fF": 18.750000873821552
+              "cds_fF": 12.674993034026675
             },
             {
               "vds_V": 37.5,
               "vds_mag_V": 37.5,
               "ciss_fF": 36.97053144916271,
-              "coss_fF": 19.55707081559226,
+              "coss_fF": 16.045094179349263,
               "crss_cgd_fF": 8.717627655738728,
               "cgs_fF": 28.252903793423986,
-              "cds_fF": 10.839443159853532
+              "cds_fF": 7.327466523610535
             },
             {
               "vds_V": 67.5,
               "vds_mag_V": 67.5,
               "ciss_fF": 36.585042261499844,
-              "coss_fF": 16.44915674887097,
+              "coss_fF": 13.819242272034147,
               "crss_cgd_fF": 8.332144834273572,
               "cgs_fF": 28.25289742722627,
-              "cds_fF": 8.117011914597397
+              "cds_fF": 5.487097437760574
             }
           ],
           "decks": {
@@ -10589,7 +10589,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 74.99999999999999
+            "cjo": 50.699999999999996
           },
           "at_vds_V": 0.1,
           "quantity": "Crss"
@@ -10625,37 +10625,37 @@
               "vds_V": 0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.23041412440381,
-              "coss_fF": 92.68824195500596,
+              "coss_fF": 69.77796747439918,
               "crss_cgd_fF": 21.977515105628118,
               "cgs_fF": 28.25289901877569,
-              "cds_fF": 70.71072684937785
+              "cds_fF": 47.80045236877107
             },
             {
               "vds_V": 12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 38.75017019182768,
-              "coss_fF": 29.247267272225237,
+              "coss_fF": 23.17225943243036,
               "crss_cgd_fF": 10.497266398403683,
               "cgs_fF": 28.25290379342399,
-              "cds_fF": 18.750000873821552
+              "cds_fF": 12.674993034026675
             },
             {
               "vds_V": 37.5,
               "vds_mag_V": 37.5,
               "ciss_fF": 36.97053144916271,
-              "coss_fF": 19.55707081559226,
+              "coss_fF": 16.045094179349263,
               "crss_cgd_fF": 8.717627655738728,
               "cgs_fF": 28.252903793423986,
-              "cds_fF": 10.839443159853532
+              "cds_fF": 7.327466523610535
             },
             {
               "vds_V": 67.5,
               "vds_mag_V": 67.5,
               "ciss_fF": 36.585042261499844,
-              "coss_fF": 16.44915674887097,
+              "coss_fF": 13.819242272034147,
               "crss_cgd_fF": 8.332144834273572,
               "cgs_fF": 28.25289742722627,
-              "cds_fF": 8.117011914597397
+              "cds_fF": 5.487097437760574
             }
           ],
           "decks": {
@@ -10670,7 +10670,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 74.99999999999999
+            "cjo": 50.699999999999996
           },
           "at_vds_V": 67.5,
           "quantity": "Crss"
@@ -10683,7 +10683,7 @@
       "cjo_per_cell": {
         "device": "NDMOS60V",
         "fom": "cjo_per_cell",
-        "value": 70.71072684937785,
+        "value": 47.80045236877107,
         "units": "fF",
         "tag": "measured",
         "conditions": {
@@ -10706,37 +10706,37 @@
               "vds_V": 0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.23041412440381,
-              "coss_fF": 92.68824195500596,
+              "coss_fF": 69.77796747439918,
               "crss_cgd_fF": 21.977515105628118,
               "cgs_fF": 28.25289901877569,
-              "cds_fF": 70.71072684937785
+              "cds_fF": 47.80045236877107
             },
             {
               "vds_V": 12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 38.75017019182768,
-              "coss_fF": 29.247267272225237,
+              "coss_fF": 23.17225943243036,
               "crss_cgd_fF": 10.497266398403683,
               "cgs_fF": 28.25290379342399,
-              "cds_fF": 18.750000873821552
+              "cds_fF": 12.674993034026675
             },
             {
               "vds_V": 37.5,
               "vds_mag_V": 37.5,
               "ciss_fF": 36.97053144916271,
-              "coss_fF": 19.55707081559226,
+              "coss_fF": 16.045094179349263,
               "crss_cgd_fF": 8.717627655738728,
               "cgs_fF": 28.252903793423986,
-              "cds_fF": 10.839443159853532
+              "cds_fF": 7.327466523610535
             },
             {
               "vds_V": 67.5,
               "vds_mag_V": 67.5,
               "ciss_fF": 36.585042261499844,
-              "coss_fF": 16.44915674887097,
+              "coss_fF": 13.819242272034147,
               "crss_cgd_fF": 8.332144834273572,
               "cgs_fF": 28.25289742722627,
-              "cds_fF": 8.117011914597397
+              "cds_fF": 5.487097437760574
             }
           ],
           "decks": {
@@ -10751,7 +10751,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 74.99999999999999
+            "cjo": 50.699999999999996
           },
           "at_vds_V": 0.1,
           "quantity": "Coss - Crss"
@@ -11669,37 +11669,37 @@
               "vds_V": -0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.24871694285938,
-              "coss_fF": 83.27847650810091,
+              "coss_fF": 71.47451142127585,
               "crss_cgd_fF": 21.995817924083685,
               "cgs_fF": 28.2528990187757,
-              "cds_fF": 61.28265858401722
+              "cds_fF": 49.47869349719216
             },
             {
               "vds_V": -12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 38.94155401089567,
-              "coss_fF": 26.938645245205752,
+              "coss_fF": 23.8086404723833,
               "crss_cgd_fF": 10.688647034372826,
               "cgs_fF": 28.252906976522848,
-              "cds_fF": 16.249998210832928
+              "cds_fF": 13.119993438010475
             },
             {
               "vds_V": -35.0,
               "vds_mag_V": 35.0,
               "ciss_fF": 37.10331441818428,
-              "coss_fF": 18.567079323077746,
+              "coss_fF": 16.695496769788605,
               "crss_cgd_fF": 8.850416990958019,
               "cgs_fF": 28.25289742722626,
-              "cds_fF": 9.716662332119725
+              "cds_fF": 7.845079778830586
             },
             {
               "vds_V": -63.0,
               "vds_mag_V": 63.0,
               "ciss_fF": 36.65935170442944,
-              "coss_fF": 15.685055458636208,
+              "coss_fF": 14.283085029730598,
               "crss_cgd_fF": 8.406452685653747,
               "cgs_fF": 28.252899018775697,
-              "cds_fF": 7.2786027729824605
+              "cds_fF": 5.876632344076851
             }
           ],
           "decks": {
@@ -11714,7 +11714,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 65.0
+            "cjo": 52.48
           },
           "at_vds_V": -0.1,
           "quantity": "Ciss - Crss"
@@ -11750,37 +11750,37 @@
               "vds_V": -0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.24871694285938,
-              "coss_fF": 83.27847650810091,
+              "coss_fF": 71.47451142127585,
               "crss_cgd_fF": 21.995817924083685,
               "cgs_fF": 28.2528990187757,
-              "cds_fF": 61.28265858401722
+              "cds_fF": 49.47869349719216
             },
             {
               "vds_V": -12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 38.94155401089567,
-              "coss_fF": 26.938645245205752,
+              "coss_fF": 23.8086404723833,
               "crss_cgd_fF": 10.688647034372826,
               "cgs_fF": 28.252906976522848,
-              "cds_fF": 16.249998210832928
+              "cds_fF": 13.119993438010475
             },
             {
               "vds_V": -35.0,
               "vds_mag_V": 35.0,
               "ciss_fF": 37.10331441818428,
-              "coss_fF": 18.567079323077746,
+              "coss_fF": 16.695496769788605,
               "crss_cgd_fF": 8.850416990958019,
               "cgs_fF": 28.25289742722626,
-              "cds_fF": 9.716662332119725
+              "cds_fF": 7.845079778830586
             },
             {
               "vds_V": -63.0,
               "vds_mag_V": 63.0,
               "ciss_fF": 36.65935170442944,
-              "coss_fF": 15.685055458636208,
+              "coss_fF": 14.283085029730598,
               "crss_cgd_fF": 8.406452685653747,
               "cgs_fF": 28.252899018775697,
-              "cds_fF": 7.2786027729824605
+              "cds_fF": 5.876632344076851
             }
           ],
           "decks": {
@@ -11795,7 +11795,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 65.0
+            "cjo": 52.48
           },
           "at_vds_V": -0.1,
           "quantity": "Crss"
@@ -11831,37 +11831,37 @@
               "vds_V": -0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.24871694285938,
-              "coss_fF": 83.27847650810091,
+              "coss_fF": 71.47451142127585,
               "crss_cgd_fF": 21.995817924083685,
               "cgs_fF": 28.2528990187757,
-              "cds_fF": 61.28265858401722
+              "cds_fF": 49.47869349719216
             },
             {
               "vds_V": -12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 38.94155401089567,
-              "coss_fF": 26.938645245205752,
+              "coss_fF": 23.8086404723833,
               "crss_cgd_fF": 10.688647034372826,
               "cgs_fF": 28.252906976522848,
-              "cds_fF": 16.249998210832928
+              "cds_fF": 13.119993438010475
             },
             {
               "vds_V": -35.0,
               "vds_mag_V": 35.0,
               "ciss_fF": 37.10331441818428,
-              "coss_fF": 18.567079323077746,
+              "coss_fF": 16.695496769788605,
               "crss_cgd_fF": 8.850416990958019,
               "cgs_fF": 28.25289742722626,
-              "cds_fF": 9.716662332119725
+              "cds_fF": 7.845079778830586
             },
             {
               "vds_V": -63.0,
               "vds_mag_V": 63.0,
               "ciss_fF": 36.65935170442944,
-              "coss_fF": 15.685055458636208,
+              "coss_fF": 14.283085029730598,
               "crss_cgd_fF": 8.406452685653747,
               "cgs_fF": 28.252899018775697,
-              "cds_fF": 7.2786027729824605
+              "cds_fF": 5.876632344076851
             }
           ],
           "decks": {
@@ -11876,7 +11876,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 65.0
+            "cjo": 52.48
           },
           "at_vds_V": -63.0,
           "quantity": "Crss"
@@ -11889,7 +11889,7 @@
       "cjo_per_cell": {
         "device": "PDMOS60V",
         "fom": "cjo_per_cell",
-        "value": 61.28265858401722,
+        "value": 49.47869349719216,
         "units": "fF",
         "tag": "measured",
         "conditions": {
@@ -11912,37 +11912,37 @@
               "vds_V": -0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.24871694285938,
-              "coss_fF": 83.27847650810091,
+              "coss_fF": 71.47451142127585,
               "crss_cgd_fF": 21.995817924083685,
               "cgs_fF": 28.2528990187757,
-              "cds_fF": 61.28265858401722
+              "cds_fF": 49.47869349719216
             },
             {
               "vds_V": -12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 38.94155401089567,
-              "coss_fF": 26.938645245205752,
+              "coss_fF": 23.8086404723833,
               "crss_cgd_fF": 10.688647034372826,
               "cgs_fF": 28.252906976522848,
-              "cds_fF": 16.249998210832928
+              "cds_fF": 13.119993438010475
             },
             {
               "vds_V": -35.0,
               "vds_mag_V": 35.0,
               "ciss_fF": 37.10331441818428,
-              "coss_fF": 18.567079323077746,
+              "coss_fF": 16.695496769788605,
               "crss_cgd_fF": 8.850416990958019,
               "cgs_fF": 28.25289742722626,
-              "cds_fF": 9.716662332119725
+              "cds_fF": 7.845079778830586
             },
             {
               "vds_V": -63.0,
               "vds_mag_V": 63.0,
               "ciss_fF": 36.65935170442944,
-              "coss_fF": 15.685055458636208,
+              "coss_fF": 14.283085029730598,
               "crss_cgd_fF": 8.406452685653747,
               "cgs_fF": 28.252899018775697,
-              "cds_fF": 7.2786027729824605
+              "cds_fF": 5.876632344076851
             }
           ],
           "decks": {
@@ -11957,7 +11957,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 65.0
+            "cjo": 52.48
           },
           "at_vds_V": -0.1,
           "quantity": "Coss - Crss"
@@ -12875,37 +12875,37 @@
               "vds_V": 0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.24871694285938,
-              "coss_fF": 73.85036049625735,
+              "coss_fF": 73.90692416303222,
               "crss_cgd_fF": 21.995817924083685,
               "cgs_fF": 28.2528990187757,
-              "cds_fF": 51.85454257217366
+              "cds_fF": 51.911106238948534
             },
             {
               "vds_V": 12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 38.94155401089567,
-              "coss_fF": 24.438655314612568,
+              "coss_fF": 24.453647710251822,
               "crss_cgd_fF": 10.688647034372826,
               "cgs_fF": 28.252906976522848,
-              "cds_fF": 13.750008280239742
+              "cds_fF": 13.765000675878996
             },
             {
               "vds_V": 47.5,
               "vds_mag_V": 47.5,
               "ciss_fF": 36.840883832520056,
-              "coss_fF": 15.666364302119497,
+              "coss_fF": 15.674084908408885,
               "crss_cgd_fF": 8.58798003909607,
               "cgs_fF": 28.252903793423986,
-              "cds_fF": 7.078384263023426
+              "cds_fF": 7.0861048693128135
             },
             {
               "vds_V": 85.5,
               "vds_mag_V": 85.5,
               "ciss_fF": 36.512626762393026,
-              "coss_fF": 13.555175573554937,
+              "coss_fF": 13.560952897989171,
               "crss_cgd_fF": 8.259732518265622,
               "cgs_fF": 28.252894244127404,
-              "cds_fF": 5.295443055289314
+              "cds_fF": 5.301220379723549
             }
           ],
           "decks": {
@@ -12920,7 +12920,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 54.99999999999999
+            "cjo": 55.059999999999995
           },
           "at_vds_V": 0.1,
           "quantity": "Ciss - Crss"
@@ -12956,37 +12956,37 @@
               "vds_V": 0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.24871694285938,
-              "coss_fF": 73.85036049625735,
+              "coss_fF": 73.90692416303222,
               "crss_cgd_fF": 21.995817924083685,
               "cgs_fF": 28.2528990187757,
-              "cds_fF": 51.85454257217366
+              "cds_fF": 51.911106238948534
             },
             {
               "vds_V": 12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 38.94155401089567,
-              "coss_fF": 24.438655314612568,
+              "coss_fF": 24.453647710251822,
               "crss_cgd_fF": 10.688647034372826,
               "cgs_fF": 28.252906976522848,
-              "cds_fF": 13.750008280239742
+              "cds_fF": 13.765000675878996
             },
             {
               "vds_V": 47.5,
               "vds_mag_V": 47.5,
               "ciss_fF": 36.840883832520056,
-              "coss_fF": 15.666364302119497,
+              "coss_fF": 15.674084908408885,
               "crss_cgd_fF": 8.58798003909607,
               "cgs_fF": 28.252903793423986,
-              "cds_fF": 7.078384263023426
+              "cds_fF": 7.0861048693128135
             },
             {
               "vds_V": 85.5,
               "vds_mag_V": 85.5,
               "ciss_fF": 36.512626762393026,
-              "coss_fF": 13.555175573554937,
+              "coss_fF": 13.560952897989171,
               "crss_cgd_fF": 8.259732518265622,
               "cgs_fF": 28.252894244127404,
-              "cds_fF": 5.295443055289314
+              "cds_fF": 5.301220379723549
             }
           ],
           "decks": {
@@ -13001,7 +13001,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 54.99999999999999
+            "cjo": 55.059999999999995
           },
           "at_vds_V": 0.1,
           "quantity": "Crss"
@@ -13037,37 +13037,37 @@
               "vds_V": 0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.24871694285938,
-              "coss_fF": 73.85036049625735,
+              "coss_fF": 73.90692416303222,
               "crss_cgd_fF": 21.995817924083685,
               "cgs_fF": 28.2528990187757,
-              "cds_fF": 51.85454257217366
+              "cds_fF": 51.911106238948534
             },
             {
               "vds_V": 12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 38.94155401089567,
-              "coss_fF": 24.438655314612568,
+              "coss_fF": 24.453647710251822,
               "crss_cgd_fF": 10.688647034372826,
               "cgs_fF": 28.252906976522848,
-              "cds_fF": 13.750008280239742
+              "cds_fF": 13.765000675878996
             },
             {
               "vds_V": 47.5,
               "vds_mag_V": 47.5,
               "ciss_fF": 36.840883832520056,
-              "coss_fF": 15.666364302119497,
+              "coss_fF": 15.674084908408885,
               "crss_cgd_fF": 8.58798003909607,
               "cgs_fF": 28.252903793423986,
-              "cds_fF": 7.078384263023426
+              "cds_fF": 7.0861048693128135
             },
             {
               "vds_V": 85.5,
               "vds_mag_V": 85.5,
               "ciss_fF": 36.512626762393026,
-              "coss_fF": 13.555175573554937,
+              "coss_fF": 13.560952897989171,
               "crss_cgd_fF": 8.259732518265622,
               "cgs_fF": 28.252894244127404,
-              "cds_fF": 5.295443055289314
+              "cds_fF": 5.301220379723549
             }
           ],
           "decks": {
@@ -13082,7 +13082,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 54.99999999999999
+            "cjo": 55.059999999999995
           },
           "at_vds_V": 85.5,
           "quantity": "Crss"
@@ -13095,7 +13095,7 @@
       "cjo_per_cell": {
         "device": "NDMOS80V",
         "fom": "cjo_per_cell",
-        "value": 51.85454257217366,
+        "value": 51.911106238948534,
         "units": "fF",
         "tag": "measured",
         "conditions": {
@@ -13118,37 +13118,37 @@
               "vds_V": 0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.24871694285938,
-              "coss_fF": 73.85036049625735,
+              "coss_fF": 73.90692416303222,
               "crss_cgd_fF": 21.995817924083685,
               "cgs_fF": 28.2528990187757,
-              "cds_fF": 51.85454257217366
+              "cds_fF": 51.911106238948534
             },
             {
               "vds_V": 12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 38.94155401089567,
-              "coss_fF": 24.438655314612568,
+              "coss_fF": 24.453647710251822,
               "crss_cgd_fF": 10.688647034372826,
               "cgs_fF": 28.252906976522848,
-              "cds_fF": 13.750008280239742
+              "cds_fF": 13.765000675878996
             },
             {
               "vds_V": 47.5,
               "vds_mag_V": 47.5,
               "ciss_fF": 36.840883832520056,
-              "coss_fF": 15.666364302119497,
+              "coss_fF": 15.674084908408885,
               "crss_cgd_fF": 8.58798003909607,
               "cgs_fF": 28.252903793423986,
-              "cds_fF": 7.078384263023426
+              "cds_fF": 7.0861048693128135
             },
             {
               "vds_V": 85.5,
               "vds_mag_V": 85.5,
               "ciss_fF": 36.512626762393026,
-              "coss_fF": 13.555175573554937,
+              "coss_fF": 13.560952897989171,
               "crss_cgd_fF": 8.259732518265622,
               "cgs_fF": 28.252894244127404,
-              "cds_fF": 5.295443055289314
+              "cds_fF": 5.301220379723549
             }
           ],
           "decks": {
@@ -13163,7 +13163,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 54.99999999999999
+            "cjo": 55.059999999999995
           },
           "at_vds_V": 0.1,
           "quantity": "Coss - Crss"
@@ -14081,37 +14081,37 @@
               "vds_V": -0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.262436098953906,
-              "coss_fF": 64.43602730248557,
+              "coss_fF": 75.34431611607238,
               "crss_cgd_fF": 22.009537080178205,
               "cgs_fF": 28.252899018775697,
-              "cds_fF": 42.426490222307365
+              "cds_fF": 53.334779035894165
             },
             {
               "vds_V": -12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 39.10357374296323,
-              "coss_fF": 22.100685116086932,
+              "coss_fF": 24.993182967333347,
               "crss_cgd_fF": 10.850679498835822,
               "cgs_fF": 28.252894244127404,
-              "cds_fF": 11.250005617251109
+              "cds_fF": 14.142503468497525
             },
             {
               "vds_V": -45.0,
               "vds_mag_V": 45.0,
               "ciss_fF": 36.92934214989054,
-              "coss_fF": 14.623816664297175,
+              "coss_fF": 16.152953484282644,
               "crss_cgd_fF": 8.676449497312563,
               "cgs_fF": 28.25289265257797,
-              "cds_fF": 5.9473671669846135
+              "cds_fF": 7.476503986970081
             },
             {
               "vds_V": -81.0,
               "vds_mag_V": 81.0,
               "ciss_fF": 36.56202845672875,
-              "coss_fF": 12.759345153865379,
+              "coss_fF": 13.903545053840494,
               "crss_cgd_fF": 8.309132621051916,
               "cgs_fF": 28.252895835676835,
-              "cds_fF": 4.450212532813463
+              "cds_fF": 5.594412432788579
             }
           ],
           "decks": {
@@ -14126,7 +14126,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 44.99999999999999
+            "cjo": 56.56999999999999
           },
           "at_vds_V": -0.1,
           "quantity": "Ciss - Crss"
@@ -14162,37 +14162,37 @@
               "vds_V": -0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.262436098953906,
-              "coss_fF": 64.43602730248557,
+              "coss_fF": 75.34431611607238,
               "crss_cgd_fF": 22.009537080178205,
               "cgs_fF": 28.252899018775697,
-              "cds_fF": 42.426490222307365
+              "cds_fF": 53.334779035894165
             },
             {
               "vds_V": -12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 39.10357374296323,
-              "coss_fF": 22.100685116086932,
+              "coss_fF": 24.993182967333347,
               "crss_cgd_fF": 10.850679498835822,
               "cgs_fF": 28.252894244127404,
-              "cds_fF": 11.250005617251109
+              "cds_fF": 14.142503468497525
             },
             {
               "vds_V": -45.0,
               "vds_mag_V": 45.0,
               "ciss_fF": 36.92934214989054,
-              "coss_fF": 14.623816664297175,
+              "coss_fF": 16.152953484282644,
               "crss_cgd_fF": 8.676449497312563,
               "cgs_fF": 28.25289265257797,
-              "cds_fF": 5.9473671669846135
+              "cds_fF": 7.476503986970081
             },
             {
               "vds_V": -81.0,
               "vds_mag_V": 81.0,
               "ciss_fF": 36.56202845672875,
-              "coss_fF": 12.759345153865379,
+              "coss_fF": 13.903545053840494,
               "crss_cgd_fF": 8.309132621051916,
               "cgs_fF": 28.252895835676835,
-              "cds_fF": 4.450212532813463
+              "cds_fF": 5.594412432788579
             }
           ],
           "decks": {
@@ -14207,7 +14207,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 44.99999999999999
+            "cjo": 56.56999999999999
           },
           "at_vds_V": -0.1,
           "quantity": "Crss"
@@ -14243,37 +14243,37 @@
               "vds_V": -0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.262436098953906,
-              "coss_fF": 64.43602730248557,
+              "coss_fF": 75.34431611607238,
               "crss_cgd_fF": 22.009537080178205,
               "cgs_fF": 28.252899018775697,
-              "cds_fF": 42.426490222307365
+              "cds_fF": 53.334779035894165
             },
             {
               "vds_V": -12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 39.10357374296323,
-              "coss_fF": 22.100685116086932,
+              "coss_fF": 24.993182967333347,
               "crss_cgd_fF": 10.850679498835822,
               "cgs_fF": 28.252894244127404,
-              "cds_fF": 11.250005617251109
+              "cds_fF": 14.142503468497525
             },
             {
               "vds_V": -45.0,
               "vds_mag_V": 45.0,
               "ciss_fF": 36.92934214989054,
-              "coss_fF": 14.623816664297175,
+              "coss_fF": 16.152953484282644,
               "crss_cgd_fF": 8.676449497312563,
               "cgs_fF": 28.25289265257797,
-              "cds_fF": 5.9473671669846135
+              "cds_fF": 7.476503986970081
             },
             {
               "vds_V": -81.0,
               "vds_mag_V": 81.0,
               "ciss_fF": 36.56202845672875,
-              "coss_fF": 12.759345153865379,
+              "coss_fF": 13.903545053840494,
               "crss_cgd_fF": 8.309132621051916,
               "cgs_fF": 28.252895835676835,
-              "cds_fF": 4.450212532813463
+              "cds_fF": 5.594412432788579
             }
           ],
           "decks": {
@@ -14288,7 +14288,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 44.99999999999999
+            "cjo": 56.56999999999999
           },
           "at_vds_V": -81.0,
           "quantity": "Crss"
@@ -14301,7 +14301,7 @@
       "cjo_per_cell": {
         "device": "PDMOS80V",
         "fom": "cjo_per_cell",
-        "value": 42.426490222307365,
+        "value": 53.334779035894165,
         "units": "fF",
         "tag": "measured",
         "conditions": {
@@ -14324,37 +14324,37 @@
               "vds_V": -0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.262436098953906,
-              "coss_fF": 64.43602730248557,
+              "coss_fF": 75.34431611607238,
               "crss_cgd_fF": 22.009537080178205,
               "cgs_fF": 28.252899018775697,
-              "cds_fF": 42.426490222307365
+              "cds_fF": 53.334779035894165
             },
             {
               "vds_V": -12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 39.10357374296323,
-              "coss_fF": 22.100685116086932,
+              "coss_fF": 24.993182967333347,
               "crss_cgd_fF": 10.850679498835822,
               "cgs_fF": 28.252894244127404,
-              "cds_fF": 11.250005617251109
+              "cds_fF": 14.142503468497525
             },
             {
               "vds_V": -45.0,
               "vds_mag_V": 45.0,
               "ciss_fF": 36.92934214989054,
-              "coss_fF": 14.623816664297175,
+              "coss_fF": 16.152953484282644,
               "crss_cgd_fF": 8.676449497312563,
               "cgs_fF": 28.25289265257797,
-              "cds_fF": 5.9473671669846135
+              "cds_fF": 7.476503986970081
             },
             {
               "vds_V": -81.0,
               "vds_mag_V": 81.0,
               "ciss_fF": 36.56202845672875,
-              "coss_fF": 12.759345153865379,
+              "coss_fF": 13.903545053840494,
               "crss_cgd_fF": 8.309132621051916,
               "cgs_fF": 28.252895835676835,
-              "cds_fF": 4.450212532813463
+              "cds_fF": 5.594412432788579
             }
           ],
           "decks": {
@@ -14369,7 +14369,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 44.99999999999999
+            "cjo": 56.56999999999999
           },
           "at_vds_V": -0.1,
           "quantity": "Coss - Crss"
@@ -15287,37 +15287,37 @@
               "vds_V": 0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.26701976131495,
-              "coss_fF": 55.012479037508754,
+              "coss_fF": 81.39226761554163,
               "crss_cgd_fF": 22.01412074253925,
               "cgs_fF": 28.252899018775697,
-              "cds_fF": 32.9983582949695
+              "cds_fF": 59.378146873002386
             },
             {
               "vds_V": 12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 39.16161755070884,
-              "coss_fF": 19.658723077745055,
+              "coss_fF": 26.65372606608264,
               "crss_cgd_fF": 10.908721715032007,
               "cgs_fF": 28.25289583567683,
-              "cds_fF": 8.75000136271305
+              "cds_fF": 15.745004351050634
             },
             {
               "vds_V": 67.5,
               "vds_mag_V": 67.5,
               "ciss_fF": 36.66554283171571,
-              "coss_fF": 12.200577613460627,
+              "coss_fF": 15.228763011440037,
               "crss_cgd_fF": 8.412642221390591,
               "cgs_fF": 28.25290061032512,
-              "cds_fF": 3.787935392070037
+              "cds_fF": 6.816120790049448
             },
             {
               "vds_V": 121.5,
               "vds_mag_V": 121.5,
               "ciss_fF": 36.41487379634598,
-              "coss_fF": 10.992717327798184,
+              "coss_fF": 13.255690534040054,
               "crss_cgd_fF": 8.161977960669148,
               "cgs_fF": 28.252895835676835,
-              "cds_fF": 2.830739367129037
+              "cds_fF": 5.093712573370907
             }
           ],
           "decks": {
@@ -15332,7 +15332,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 35.0
+            "cjo": 62.98
           },
           "at_vds_V": 0.1,
           "quantity": "Ciss - Crss"
@@ -15368,37 +15368,37 @@
               "vds_V": 0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.26701976131495,
-              "coss_fF": 55.012479037508754,
+              "coss_fF": 81.39226761554163,
               "crss_cgd_fF": 22.01412074253925,
               "cgs_fF": 28.252899018775697,
-              "cds_fF": 32.9983582949695
+              "cds_fF": 59.378146873002386
             },
             {
               "vds_V": 12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 39.16161755070884,
-              "coss_fF": 19.658723077745055,
+              "coss_fF": 26.65372606608264,
               "crss_cgd_fF": 10.908721715032007,
               "cgs_fF": 28.25289583567683,
-              "cds_fF": 8.75000136271305
+              "cds_fF": 15.745004351050634
             },
             {
               "vds_V": 67.5,
               "vds_mag_V": 67.5,
               "ciss_fF": 36.66554283171571,
-              "coss_fF": 12.200577613460627,
+              "coss_fF": 15.228763011440037,
               "crss_cgd_fF": 8.412642221390591,
               "cgs_fF": 28.25290061032512,
-              "cds_fF": 3.787935392070037
+              "cds_fF": 6.816120790049448
             },
             {
               "vds_V": 121.5,
               "vds_mag_V": 121.5,
               "ciss_fF": 36.41487379634598,
-              "coss_fF": 10.992717327798184,
+              "coss_fF": 13.255690534040054,
               "crss_cgd_fF": 8.161977960669148,
               "cgs_fF": 28.252895835676835,
-              "cds_fF": 2.830739367129037
+              "cds_fF": 5.093712573370907
             }
           ],
           "decks": {
@@ -15413,7 +15413,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 35.0
+            "cjo": 62.98
           },
           "at_vds_V": 0.1,
           "quantity": "Crss"
@@ -15449,37 +15449,37 @@
               "vds_V": 0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.26701976131495,
-              "coss_fF": 55.012479037508754,
+              "coss_fF": 81.39226761554163,
               "crss_cgd_fF": 22.01412074253925,
               "cgs_fF": 28.252899018775697,
-              "cds_fF": 32.9983582949695
+              "cds_fF": 59.378146873002386
             },
             {
               "vds_V": 12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 39.16161755070884,
-              "coss_fF": 19.658723077745055,
+              "coss_fF": 26.65372606608264,
               "crss_cgd_fF": 10.908721715032007,
               "cgs_fF": 28.25289583567683,
-              "cds_fF": 8.75000136271305
+              "cds_fF": 15.745004351050634
             },
             {
               "vds_V": 67.5,
               "vds_mag_V": 67.5,
               "ciss_fF": 36.66554283171571,
-              "coss_fF": 12.200577613460627,
+              "coss_fF": 15.228763011440037,
               "crss_cgd_fF": 8.412642221390591,
               "cgs_fF": 28.25290061032512,
-              "cds_fF": 3.787935392070037
+              "cds_fF": 6.816120790049448
             },
             {
               "vds_V": 121.5,
               "vds_mag_V": 121.5,
               "ciss_fF": 36.41487379634598,
-              "coss_fF": 10.992717327798184,
+              "coss_fF": 13.255690534040054,
               "crss_cgd_fF": 8.161977960669148,
               "cgs_fF": 28.252895835676835,
-              "cds_fF": 2.830739367129037
+              "cds_fF": 5.093712573370907
             }
           ],
           "decks": {
@@ -15494,7 +15494,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 35.0
+            "cjo": 62.98
           },
           "at_vds_V": 121.5,
           "quantity": "Crss"
@@ -15507,7 +15507,7 @@
       "cjo_per_cell": {
         "device": "NDMOS120V",
         "fom": "cjo_per_cell",
-        "value": 32.9983582949695,
+        "value": 59.378146873002386,
         "units": "fF",
         "tag": "measured",
         "conditions": {
@@ -15530,37 +15530,37 @@
               "vds_V": 0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.26701976131495,
-              "coss_fF": 55.012479037508754,
+              "coss_fF": 81.39226761554163,
               "crss_cgd_fF": 22.01412074253925,
               "cgs_fF": 28.252899018775697,
-              "cds_fF": 32.9983582949695
+              "cds_fF": 59.378146873002386
             },
             {
               "vds_V": 12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 39.16161755070884,
-              "coss_fF": 19.658723077745055,
+              "coss_fF": 26.65372606608264,
               "crss_cgd_fF": 10.908721715032007,
               "cgs_fF": 28.25289583567683,
-              "cds_fF": 8.75000136271305
+              "cds_fF": 15.745004351050634
             },
             {
               "vds_V": 67.5,
               "vds_mag_V": 67.5,
               "ciss_fF": 36.66554283171571,
-              "coss_fF": 12.200577613460627,
+              "coss_fF": 15.228763011440037,
               "crss_cgd_fF": 8.412642221390591,
               "cgs_fF": 28.25290061032512,
-              "cds_fF": 3.787935392070037
+              "cds_fF": 6.816120790049448
             },
             {
               "vds_V": 121.5,
               "vds_mag_V": 121.5,
               "ciss_fF": 36.41487379634598,
-              "coss_fF": 10.992717327798184,
+              "coss_fF": 13.255690534040054,
               "crss_cgd_fF": 8.161977960669148,
               "cgs_fF": 28.252895835676835,
-              "cds_fF": 2.830739367129037
+              "cds_fF": 5.093712573370907
             }
           ],
           "decks": {
@@ -15575,7 +15575,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 35.0
+            "cjo": 62.98
           },
           "at_vds_V": 0.1,
           "quantity": "Coss - Crss"
@@ -16493,37 +16493,37 @@
               "vds_V": -0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.280738917409465,
-              "coss_fF": 49.36935405128804,
+              "coss_fF": 83.00878845703168,
               "crss_cgd_fF": 22.027839898633772,
               "cgs_fF": 28.252899018775693,
-              "cds_fF": 27.341514152654266
+              "cds_fF": 60.98094855839791
             },
             {
               "vds_V": -12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 39.34943629905158,
-              "coss_fF": 18.346538318435307,
+              "coss_fF": 27.266536258963672,
               "crss_cgd_fF": 11.096535688726458,
               "cgs_fF": 28.252900610325128,
-              "cds_fF": 7.250002629708847
+              "cds_fF": 16.170000570237214
             },
             {
               "vds_V": -64.0,
               "vds_mag_V": 64.0,
               "ciss_fF": 36.735905232056645,
-              "coss_fF": 11.705225360130843,
+              "coss_fF": 15.669669950287515,
               "crss_cgd_fF": 8.483003030182086,
               "cgs_fF": 28.252902201874555,
-              "cds_fF": 3.2222223299487553
+              "cds_fF": 7.186666920105429
             },
             {
               "vds_V": -115.2,
               "vds_mag_V": 115.2,
               "ciss_fF": 36.454073658829515,
-              "coss_fF": 10.609502464272088,
+              "coss_fF": 13.572564842637156,
               "crss_cgd_fF": 8.201184189350405,
               "cgs_fF": 28.25288946947911,
-              "cds_fF": 2.408318274921682
+              "cds_fF": 5.37138065328675
             }
           ],
           "decks": {
@@ -16538,7 +16538,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 29.0
+            "cjo": 64.67999999999999
           },
           "at_vds_V": -0.1,
           "quantity": "Ciss - Crss"
@@ -16574,37 +16574,37 @@
               "vds_V": -0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.280738917409465,
-              "coss_fF": 49.36935405128804,
+              "coss_fF": 83.00878845703168,
               "crss_cgd_fF": 22.027839898633772,
               "cgs_fF": 28.252899018775693,
-              "cds_fF": 27.341514152654266
+              "cds_fF": 60.98094855839791
             },
             {
               "vds_V": -12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 39.34943629905158,
-              "coss_fF": 18.346538318435307,
+              "coss_fF": 27.266536258963672,
               "crss_cgd_fF": 11.096535688726458,
               "cgs_fF": 28.252900610325128,
-              "cds_fF": 7.250002629708847
+              "cds_fF": 16.170000570237214
             },
             {
               "vds_V": -64.0,
               "vds_mag_V": 64.0,
               "ciss_fF": 36.735905232056645,
-              "coss_fF": 11.705225360130843,
+              "coss_fF": 15.669669950287515,
               "crss_cgd_fF": 8.483003030182086,
               "cgs_fF": 28.252902201874555,
-              "cds_fF": 3.2222223299487553
+              "cds_fF": 7.186666920105429
             },
             {
               "vds_V": -115.2,
               "vds_mag_V": 115.2,
               "ciss_fF": 36.454073658829515,
-              "coss_fF": 10.609502464272088,
+              "coss_fF": 13.572564842637156,
               "crss_cgd_fF": 8.201184189350405,
               "cgs_fF": 28.25288946947911,
-              "cds_fF": 2.408318274921682
+              "cds_fF": 5.37138065328675
             }
           ],
           "decks": {
@@ -16619,7 +16619,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 29.0
+            "cjo": 64.67999999999999
           },
           "at_vds_V": -0.1,
           "quantity": "Crss"
@@ -16655,37 +16655,37 @@
               "vds_V": -0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.280738917409465,
-              "coss_fF": 49.36935405128804,
+              "coss_fF": 83.00878845703168,
               "crss_cgd_fF": 22.027839898633772,
               "cgs_fF": 28.252899018775693,
-              "cds_fF": 27.341514152654266
+              "cds_fF": 60.98094855839791
             },
             {
               "vds_V": -12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 39.34943629905158,
-              "coss_fF": 18.346538318435307,
+              "coss_fF": 27.266536258963672,
               "crss_cgd_fF": 11.096535688726458,
               "cgs_fF": 28.252900610325128,
-              "cds_fF": 7.250002629708847
+              "cds_fF": 16.170000570237214
             },
             {
               "vds_V": -64.0,
               "vds_mag_V": 64.0,
               "ciss_fF": 36.735905232056645,
-              "coss_fF": 11.705225360130843,
+              "coss_fF": 15.669669950287515,
               "crss_cgd_fF": 8.483003030182086,
               "cgs_fF": 28.252902201874555,
-              "cds_fF": 3.2222223299487553
+              "cds_fF": 7.186666920105429
             },
             {
               "vds_V": -115.2,
               "vds_mag_V": 115.2,
               "ciss_fF": 36.454073658829515,
-              "coss_fF": 10.609502464272088,
+              "coss_fF": 13.572564842637156,
               "crss_cgd_fF": 8.201184189350405,
               "cgs_fF": 28.25288946947911,
-              "cds_fF": 2.408318274921682
+              "cds_fF": 5.37138065328675
             }
           ],
           "decks": {
@@ -16700,7 +16700,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 29.0
+            "cjo": 64.67999999999999
           },
           "at_vds_V": -115.2,
           "quantity": "Crss"
@@ -16713,7 +16713,7 @@
       "cjo_per_cell": {
         "device": "PDMOS120V",
         "fom": "cjo_per_cell",
-        "value": 27.341514152654266,
+        "value": 60.98094855839791,
         "units": "fF",
         "tag": "measured",
         "conditions": {
@@ -16736,37 +16736,37 @@
               "vds_V": -0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.280738917409465,
-              "coss_fF": 49.36935405128804,
+              "coss_fF": 83.00878845703168,
               "crss_cgd_fF": 22.027839898633772,
               "cgs_fF": 28.252899018775693,
-              "cds_fF": 27.341514152654266
+              "cds_fF": 60.98094855839791
             },
             {
               "vds_V": -12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 39.34943629905158,
-              "coss_fF": 18.346538318435307,
+              "coss_fF": 27.266536258963672,
               "crss_cgd_fF": 11.096535688726458,
               "cgs_fF": 28.252900610325128,
-              "cds_fF": 7.250002629708847
+              "cds_fF": 16.170000570237214
             },
             {
               "vds_V": -64.0,
               "vds_mag_V": 64.0,
               "ciss_fF": 36.735905232056645,
-              "coss_fF": 11.705225360130843,
+              "coss_fF": 15.669669950287515,
               "crss_cgd_fF": 8.483003030182086,
               "cgs_fF": 28.252902201874555,
-              "cds_fF": 3.2222223299487553
+              "cds_fF": 7.186666920105429
             },
             {
               "vds_V": -115.2,
               "vds_mag_V": 115.2,
               "ciss_fF": 36.454073658829515,
-              "coss_fF": 10.609502464272088,
+              "coss_fF": 13.572564842637156,
               "crss_cgd_fF": 8.201184189350405,
               "cgs_fF": 28.25288946947911,
-              "cds_fF": 2.408318274921682
+              "cds_fF": 5.37138065328675
             }
           ],
           "decks": {
@@ -16781,7 +16781,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 29.0
+            "cjo": 64.67999999999999
           },
           "at_vds_V": -0.1,
           "quantity": "Coss - Crss"
@@ -17708,37 +17708,37 @@
               "vds_V": 0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.28532257977052,
-              "coss_fF": 42.77433926592901,
+              "coss_fF": 89.49053266939221,
               "crss_cgd_fF": 22.03242356099482,
               "cgs_fF": 28.2528990187757,
-              "cds_fF": 20.74191570493419
+              "cds_fF": 67.4581091083974
             },
             {
               "vds_V": 12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 39.417045318877015,
-              "coss_fF": 16.6641432459995,
+              "coss_fF": 29.051634016176678,
               "crss_cgd_fF": 11.164141525453035,
               "cgs_fF": 28.252903793423986,
-              "cds_fF": 5.500001720546465
+              "cds_fF": 17.887492490723645
             },
             {
               "vds_V": 112.5,
               "vds_mag_V": 112.5,
               "ciss_fF": 36.47075309686554,
-              "coss_fF": 10.066502404079452,
+              "coss_fF": 14.230148504108804,
               "crss_cgd_fF": 8.217862035837005,
               "cgs_fF": 28.25289106102854,
-              "cds_fF": 1.8486403682424462
+              "cds_fF": 6.012286468271799
             },
             {
               "vds_V": 202.5,
               "vds_mag_V": 202.5,
               "ciss_fF": 36.3064733646061,
-              "coss_fF": 9.433632322171116,
+              "coss_fF": 12.541910853712091,
               "crss_cgd_fF": 8.053569571182106,
               "cgs_fF": 28.25290379342399,
-              "cds_fF": 1.3800627509890115
+              "cds_fF": 4.488341282529986
             }
           ],
           "decks": {
@@ -17753,7 +17753,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 22.0
+            "cjo": 71.54999999999998
           },
           "L_um": 8.0,
           "at_vds_V": 0.1,
@@ -17790,37 +17790,37 @@
               "vds_V": 0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.28532257977052,
-              "coss_fF": 42.77433926592901,
+              "coss_fF": 89.49053266939221,
               "crss_cgd_fF": 22.03242356099482,
               "cgs_fF": 28.2528990187757,
-              "cds_fF": 20.74191570493419
+              "cds_fF": 67.4581091083974
             },
             {
               "vds_V": 12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 39.417045318877015,
-              "coss_fF": 16.6641432459995,
+              "coss_fF": 29.051634016176678,
               "crss_cgd_fF": 11.164141525453035,
               "cgs_fF": 28.252903793423986,
-              "cds_fF": 5.500001720546465
+              "cds_fF": 17.887492490723645
             },
             {
               "vds_V": 112.5,
               "vds_mag_V": 112.5,
               "ciss_fF": 36.47075309686554,
-              "coss_fF": 10.066502404079452,
+              "coss_fF": 14.230148504108804,
               "crss_cgd_fF": 8.217862035837005,
               "cgs_fF": 28.25289106102854,
-              "cds_fF": 1.8486403682424462
+              "cds_fF": 6.012286468271799
             },
             {
               "vds_V": 202.5,
               "vds_mag_V": 202.5,
               "ciss_fF": 36.3064733646061,
-              "coss_fF": 9.433632322171116,
+              "coss_fF": 12.541910853712091,
               "crss_cgd_fF": 8.053569571182106,
               "cgs_fF": 28.25290379342399,
-              "cds_fF": 1.3800627509890115
+              "cds_fF": 4.488341282529986
             }
           ],
           "decks": {
@@ -17835,7 +17835,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 22.0
+            "cjo": 71.54999999999998
           },
           "L_um": 8.0,
           "at_vds_V": 0.1,
@@ -17872,37 +17872,37 @@
               "vds_V": 0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.28532257977052,
-              "coss_fF": 42.77433926592901,
+              "coss_fF": 89.49053266939221,
               "crss_cgd_fF": 22.03242356099482,
               "cgs_fF": 28.2528990187757,
-              "cds_fF": 20.74191570493419
+              "cds_fF": 67.4581091083974
             },
             {
               "vds_V": 12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 39.417045318877015,
-              "coss_fF": 16.6641432459995,
+              "coss_fF": 29.051634016176678,
               "crss_cgd_fF": 11.164141525453035,
               "cgs_fF": 28.252903793423986,
-              "cds_fF": 5.500001720546465
+              "cds_fF": 17.887492490723645
             },
             {
               "vds_V": 112.5,
               "vds_mag_V": 112.5,
               "ciss_fF": 36.47075309686554,
-              "coss_fF": 10.066502404079452,
+              "coss_fF": 14.230148504108804,
               "crss_cgd_fF": 8.217862035837005,
               "cgs_fF": 28.25289106102854,
-              "cds_fF": 1.8486403682424462
+              "cds_fF": 6.012286468271799
             },
             {
               "vds_V": 202.5,
               "vds_mag_V": 202.5,
               "ciss_fF": 36.3064733646061,
-              "coss_fF": 9.433632322171116,
+              "coss_fF": 12.541910853712091,
               "crss_cgd_fF": 8.053569571182106,
               "cgs_fF": 28.25290379342399,
-              "cds_fF": 1.3800627509890115
+              "cds_fF": 4.488341282529986
             }
           ],
           "decks": {
@@ -17917,7 +17917,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 22.0
+            "cjo": 71.54999999999998
           },
           "L_um": 8.0,
           "at_vds_V": 202.5,
@@ -17931,7 +17931,7 @@
       "cjo_per_cell": {
         "device": "NDMOS200V",
         "fom": "cjo_per_cell",
-        "value": 20.74191570493419,
+        "value": 67.4581091083974,
         "units": "fF",
         "tag": "measured",
         "conditions": {
@@ -17954,37 +17954,37 @@
               "vds_V": 0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.28532257977052,
-              "coss_fF": 42.77433926592901,
+              "coss_fF": 89.49053266939221,
               "crss_cgd_fF": 22.03242356099482,
               "cgs_fF": 28.2528990187757,
-              "cds_fF": 20.74191570493419
+              "cds_fF": 67.4581091083974
             },
             {
               "vds_V": 12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 39.417045318877015,
-              "coss_fF": 16.6641432459995,
+              "coss_fF": 29.051634016176678,
               "crss_cgd_fF": 11.164141525453035,
               "cgs_fF": 28.252903793423986,
-              "cds_fF": 5.500001720546465
+              "cds_fF": 17.887492490723645
             },
             {
               "vds_V": 112.5,
               "vds_mag_V": 112.5,
               "ciss_fF": 36.47075309686554,
-              "coss_fF": 10.066502404079452,
+              "coss_fF": 14.230148504108804,
               "crss_cgd_fF": 8.217862035837005,
               "cgs_fF": 28.25289106102854,
-              "cds_fF": 1.8486403682424462
+              "cds_fF": 6.012286468271799
             },
             {
               "vds_V": 202.5,
               "vds_mag_V": 202.5,
               "ciss_fF": 36.3064733646061,
-              "coss_fF": 9.433632322171116,
+              "coss_fF": 12.541910853712091,
               "crss_cgd_fF": 8.053569571182106,
               "cgs_fF": 28.25290379342399,
-              "cds_fF": 1.3800627509890115
+              "cds_fF": 4.488341282529986
             }
           ],
           "decks": {
@@ -17999,7 +17999,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 22.0
+            "cjo": 71.54999999999998
           },
           "L_um": 8.0,
           "at_vds_V": 0.1,
@@ -18461,16 +18461,16 @@
           "repro1_verbatim_cdrain_prints": {},
           "repro1_verbatim_emitted_any_capacitance": false,
           "repro1_fixed_measured_F": {
-            "0.1": 1.050001e-13,
-            "12": 3.316414e-14,
-            "100": 1.610369e-14,
-            "200": 1.361065e-14
+            "0.1": 2.918648e-13,
+            "12": 8.271414e-14,
+            "100": 3.376075e-14,
+            "200": 2.612092e-14
           },
           "changelog_variant_measured_F": {
-            "0.1": 1.050001e-13,
-            "12": 3.316414e-14,
-            "100": 1.610369e-14,
-            "200": 1.361065e-14
+            "0.1": 2.918648e-13,
+            "12": 8.271414e-14,
+            "100": 3.376075e-14,
+            "200": 2.612092e-14
           },
           "method_a_over_method_b_ratio": {
             "0.1": 1.0,
@@ -19112,37 +19112,37 @@
               "vds_V": -0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.29444215800967,
-              "coss_fF": 39.0122506366171,
+              "coss_fF": 88.7642768330753,
               "crss_cgd_fF": 22.04154313923399,
               "cgs_fF": 28.252899018775686,
-              "cds_fF": 16.97070749738311
+              "cds_fF": 66.7227336938413
             },
             {
               "vds_V": -12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 39.560618993040215,
-              "coss_fF": 15.807732088771443,
+              "coss_fF": 29.000226969558,
               "crss_cgd_fF": 11.307732706659975,
               "cgs_fF": 28.252886286380246,
-              "cds_fF": 4.499999382111469
+              "cds_fF": 17.692494262898027
             },
             {
               "vds_V": -115.0,
               "vds_mag_V": 115.0,
               "ciss_fF": 36.479920421587636,
-              "coss_fF": 9.723146304501288,
+              "coss_fF": 14.109238493841891,
               "crss_cgd_fF": 8.227037318306254,
               "cgs_fF": 28.252883103281384,
-              "cds_fF": 1.496108986195035
+              "cds_fF": 5.882201175535638
             },
             {
               "vds_V": -207.0,
               "vds_mag_V": 207.0,
               "ciss_fF": 36.31156632278503,
-              "coss_fF": 9.175521201662404,
+              "coss_fF": 12.44975218391473,
               "crss_cgd_fF": 8.05867207865763,
               "cgs_fF": 28.252894244127404,
-              "cds_fF": 1.1168491230047743
+              "cds_fF": 4.391080105257101
             }
           ],
           "decks": {
@@ -19157,7 +19157,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 17.999999999999996
+            "cjo": 70.77
           },
           "L_um": 8.0,
           "at_vds_V": -0.1,
@@ -19194,37 +19194,37 @@
               "vds_V": -0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.29444215800967,
-              "coss_fF": 39.0122506366171,
+              "coss_fF": 88.7642768330753,
               "crss_cgd_fF": 22.04154313923399,
               "cgs_fF": 28.252899018775686,
-              "cds_fF": 16.97070749738311
+              "cds_fF": 66.7227336938413
             },
             {
               "vds_V": -12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 39.560618993040215,
-              "coss_fF": 15.807732088771443,
+              "coss_fF": 29.000226969558,
               "crss_cgd_fF": 11.307732706659975,
               "cgs_fF": 28.252886286380246,
-              "cds_fF": 4.499999382111469
+              "cds_fF": 17.692494262898027
             },
             {
               "vds_V": -115.0,
               "vds_mag_V": 115.0,
               "ciss_fF": 36.479920421587636,
-              "coss_fF": 9.723146304501288,
+              "coss_fF": 14.109238493841891,
               "crss_cgd_fF": 8.227037318306254,
               "cgs_fF": 28.252883103281384,
-              "cds_fF": 1.496108986195035
+              "cds_fF": 5.882201175535638
             },
             {
               "vds_V": -207.0,
               "vds_mag_V": 207.0,
               "ciss_fF": 36.31156632278503,
-              "coss_fF": 9.175521201662404,
+              "coss_fF": 12.44975218391473,
               "crss_cgd_fF": 8.05867207865763,
               "cgs_fF": 28.252894244127404,
-              "cds_fF": 1.1168491230047743
+              "cds_fF": 4.391080105257101
             }
           ],
           "decks": {
@@ -19239,7 +19239,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 17.999999999999996
+            "cjo": 70.77
           },
           "L_um": 8.0,
           "at_vds_V": -0.1,
@@ -19276,37 +19276,37 @@
               "vds_V": -0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.29444215800967,
-              "coss_fF": 39.0122506366171,
+              "coss_fF": 88.7642768330753,
               "crss_cgd_fF": 22.04154313923399,
               "cgs_fF": 28.252899018775686,
-              "cds_fF": 16.97070749738311
+              "cds_fF": 66.7227336938413
             },
             {
               "vds_V": -12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 39.560618993040215,
-              "coss_fF": 15.807732088771443,
+              "coss_fF": 29.000226969558,
               "crss_cgd_fF": 11.307732706659975,
               "cgs_fF": 28.252886286380246,
-              "cds_fF": 4.499999382111469
+              "cds_fF": 17.692494262898027
             },
             {
               "vds_V": -115.0,
               "vds_mag_V": 115.0,
               "ciss_fF": 36.479920421587636,
-              "coss_fF": 9.723146304501288,
+              "coss_fF": 14.109238493841891,
               "crss_cgd_fF": 8.227037318306254,
               "cgs_fF": 28.252883103281384,
-              "cds_fF": 1.496108986195035
+              "cds_fF": 5.882201175535638
             },
             {
               "vds_V": -207.0,
               "vds_mag_V": 207.0,
               "ciss_fF": 36.31156632278503,
-              "coss_fF": 9.175521201662404,
+              "coss_fF": 12.44975218391473,
               "crss_cgd_fF": 8.05867207865763,
               "cgs_fF": 28.252894244127404,
-              "cds_fF": 1.1168491230047743
+              "cds_fF": 4.391080105257101
             }
           ],
           "decks": {
@@ -19321,7 +19321,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 17.999999999999996
+            "cjo": 70.77
           },
           "L_um": 8.0,
           "at_vds_V": -207.0,
@@ -19335,7 +19335,7 @@
       "cjo_per_cell": {
         "device": "PDMOS200V",
         "fom": "cjo_per_cell",
-        "value": 16.97070749738311,
+        "value": 66.7227336938413,
         "units": "fF",
         "tag": "measured",
         "conditions": {
@@ -19358,37 +19358,37 @@
               "vds_V": -0.1,
               "vds_mag_V": 0.1,
               "ciss_fF": 50.29444215800967,
-              "coss_fF": 39.0122506366171,
+              "coss_fF": 88.7642768330753,
               "crss_cgd_fF": 22.04154313923399,
               "cgs_fF": 28.252899018775686,
-              "cds_fF": 16.97070749738311
+              "cds_fF": 66.7227336938413
             },
             {
               "vds_V": -12.0,
               "vds_mag_V": 12.0,
               "ciss_fF": 39.560618993040215,
-              "coss_fF": 15.807732088771443,
+              "coss_fF": 29.000226969558,
               "crss_cgd_fF": 11.307732706659975,
               "cgs_fF": 28.252886286380246,
-              "cds_fF": 4.499999382111469
+              "cds_fF": 17.692494262898027
             },
             {
               "vds_V": -115.0,
               "vds_mag_V": 115.0,
               "ciss_fF": 36.479920421587636,
-              "coss_fF": 9.723146304501288,
+              "coss_fF": 14.109238493841891,
               "crss_cgd_fF": 8.227037318306254,
               "cgs_fF": 28.252883103281384,
-              "cds_fF": 1.496108986195035
+              "cds_fF": 5.882201175535638
             },
             {
               "vds_V": -207.0,
               "vds_mag_V": 207.0,
               "ciss_fF": 36.31156632278503,
-              "coss_fF": 9.175521201662404,
+              "coss_fF": 12.44975218391473,
               "crss_cgd_fF": 8.05867207865763,
               "cgs_fF": 28.252894244127404,
-              "cds_fF": 1.1168491230047743
+              "cds_fF": 4.391080105257101
             }
           ],
           "decks": {
@@ -19403,7 +19403,7 @@
             "cgs": 28.2529,
             "cgdmax": 31.3922,
             "cgdmin": 7.84803,
-            "cjo": 17.999999999999996
+            "cjo": 70.77
           },
           "L_um": 8.0,
           "at_vds_V": -0.1,
@@ -26363,18 +26363,18 @@
     "ngspice_version": "ngspice-45 : Circuit level simulation program",
     "ngspice_binary": "ngspice_con.exe",
     "pdk_lib": "autohv_bicmos180_case.lib",
-    "generated": "2026-12-29T00:12:09+00:00",
-    "wall_seconds": 169.4,
+    "generated": "2027-01-02T08:41:48+00:00",
+    "wall_seconds": 115.6,
     "timings_seconds": {
-      "bsim3_mos": 57.1,
-      "vdmos": 83.5,
-      "bjt": 4.3,
-      "diodes": 3.6,
-      "passives": 11.0,
-      "exp:d1_kp_convention": 0.9,
-      "exp:d2_ksubthres": 2.7,
-      "exp:d3_rdrs_isolation": 1.9,
-      "exp:d4_kp_ladder_shape": 3.1
+      "bsim3_mos": 38.4,
+      "vdmos": 59.7,
+      "bjt": 2.4,
+      "diodes": 2.1,
+      "passives": 6.6,
+      "exp:d1_kp_convention": 0.6,
+      "exp:d2_ksubthres": 1.9,
+      "exp:d3_rdrs_isolation": 1.2,
+      "exp:d4_kp_ladder_shape": 2.1
     },
     "module_failures": {},
     "measurement_count": 574,

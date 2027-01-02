@@ -80,10 +80,10 @@ below shows the structure and gives NDMOS20V / NDMOS200V as worked endpoints.
 | `idsat_density` | 0.15 (0.05–0.30) | same | mA/µm | `[industry]` | HV LDMOS at rated Vgs |
 | `bv` | 24 (22.1–26.4) | 225 (207–247.5) | V | `[model]` | worst corner must clear the class name |
 | `l_drift_for_bv` | 1.20 (0.96–1.60) | **11.25 (9.00–15.00)** | µm | `[physics]` | 15–25 V/µm lateral sustaining field |
-| `cgs_per_cell` | 10.4 (3.5–31.0) | same | fF | `[physics]` | Cox·W_REF·(L_ch + L_ov_s) |
-| `cgdmax_per_cell` | 11.5 (3.8–34.5) | same | fF | `[physics]` | Cox·W_REF·L_gd |
-| `cgdmin_per_cell` | 2.9 (1.0–8.6) | same | fF | `[physics]` | field-plate oxide ≈ 4× gate oxide |
-| **`cjo_per_cell`** | **49.7 (19.9–124)** | **71.4 (28.6–179)** | fF | `[physics]` | **PDK already in band — no action** |
+| `cgs_per_cell` | 28.25 (9.42–84.76) | same | fF | `[physics]` | Cox·W_REF·(L_ch + L_ov_s), Cox at 11 nm (P4-2; was 10.4 at an assumed 30 nm) |
+| `cgdmax_per_cell` | 31.39 (10.46–94.17) | same | fF | `[physics]` | Cox·W_REF·L_gd, Cox at 11 nm (P4-2; was 11.5) |
+| `cgdmin_per_cell` | 7.85 (2.62–23.54) | same | fF | `[physics]` | field-plate oxide ≈ 4× gate oxide, Cox at 11 nm (P4-2; was 2.9) |
+| **`cjo_per_cell`** | **49.7 (19.9–124)** | **71.4 (28.6–179)** | fF | `[physics]` | cards now derived from this formula (D-2027-01-01-1; the hand ladder fell 140 → 18 fF) |
 | `sigma_vth_1sigma_at_wref` | 8.00 (4.80–12.80) | 11.00 (6.60–17.60) | mV | `[physics]` | proposed unified ladder (below) |
 | `subthreshold_swing` | 85 (72–100) | same | mV/dec | `[industry]` | must **rise** with class; PDK ladder falls to n = 1.01 |
 | `theta` | 0.06 (0.02–0.15) | same | 1/V | `[physics]` | (1–3)e-7/tox[cm], band spans tox 20–50 nm |

@@ -904,7 +904,9 @@
 + cgdmin=7.84803e-15
 + a=0.32
 + cgs=2.82529e-14
-+ cjo=1.4e-13
+* cjo per W_REF=10 um cell (D-2027-01-01-1): A = W_REF*pitch (5 um), one-sided abrupt
+* C = A*sqrt(q*eps*N_d/(2*V_bi)), N_d = 1e17*(20/BV) cm^-3 RESURF (BV 24 V), V_bi 0.7 V: 0.9958 fF/um^2. Was 1.4e-13 (hand ladder).
++ cjo=4.979e-14
 + is=5e-13
 + rb=0.06
 + bv={((24*_isTT + 23.4*_isFF + 24.6*_isSS + 23.4*_isFS + 24.6*_isSF))*(1+P_DBV_NDMOS20V)}
@@ -930,7 +932,9 @@
 + cgdmin=7.84803e-15
 + a=0.3
 + cgs=2.82529e-14
-+ cjo=1.5e-13
+* cjo per W_REF=10 um cell (D-2027-01-01-1): A = W_REF*pitch (5 um), one-sided abrupt
+* C = A*sqrt(q*eps*N_d/(2*V_bi)), N_d = 1e17*(20/BV) cm^-3 RESURF (BV 22 V), V_bi 0.7 V: 1.0401 fF/um^2. Was 1.5e-13 (hand ladder).
++ cjo=5.201e-14
 + is=8e-13
 + rb=0.08
 + bv={((22*_isTT + 21.45*_isFF + 22.55*_isSS + 22.55*_isFS + 21.45*_isSF))*(1+P_DBV_PDMOS20V)}
@@ -956,7 +960,9 @@
 + cgdmin=7.84803e-15
 + a=0.28
 + cgs=2.82529e-14
-+ cjo=7.5e-14
+* cjo per W_REF=10 um cell (D-2027-01-01-1): A = W_REF*pitch (9 um), one-sided abrupt
+* C = A*sqrt(q*eps*N_d/(2*V_bi)), N_d = 1e17*(20/BV) cm^-3 RESURF (BV 75 V), V_bi 0.7 V: 0.5633 fF/um^2. Was 7.5e-14 (hand ladder).
++ cjo=5.07e-14
 + is=1.2e-13
 + rb=0.15
 + bv={((75*_isTT + 72.375*_isFF + 77.625*_isSS + 72.375*_isFS + 77.625*_isSF))*(1+P_DBV_NDMOS60V)}
@@ -982,7 +988,9 @@
 + cgdmin=7.84803e-15
 + a=0.26
 + cgs=2.82529e-14
-+ cjo=6.5e-14
+* cjo per W_REF=10 um cell (D-2027-01-01-1): A = W_REF*pitch (9 um), one-sided abrupt
+* C = A*sqrt(q*eps*N_d/(2*V_bi)), N_d = 1e17*(20/BV) cm^-3 RESURF (BV 70 V), V_bi 0.7 V: 0.5831 fF/um^2. Was 6.5e-14 (hand ladder).
++ cjo=5.248e-14
 + is=1.8e-13
 + rb=0.2
 + bv={((70*_isTT + 67.55*_isFF + 72.45*_isSS + 72.45*_isFS + 67.55*_isSF))*(1+P_DBV_PDMOS60V)}
@@ -1008,7 +1016,9 @@
 + cgdmin=7.84803e-15
 + a=0.24
 + cgs=2.82529e-14
-+ cjo=3.5e-14
+* cjo per W_REF=10 um cell (D-2027-01-01-1): A = W_REF*pitch (15 um), one-sided abrupt
+* C = A*sqrt(q*eps*N_d/(2*V_bi)), N_d = 1e17*(20/BV) cm^-3 RESURF (BV 135 V), V_bi 0.7 V: 0.4199 fF/um^2. Was 3.5e-14 (hand ladder).
++ cjo=6.298e-14
 + is=5e-14
 + rb=0.35
 + bv={((135*_isTT + 128.25*_isFF + 141.75*_isSS + 128.25*_isFS + 141.75*_isSF))*(1+P_DBV_NDMOS120V)}
@@ -1034,7 +1044,9 @@
 + cgdmin=7.84803e-15
 + a=0.225
 + cgs=2.82529e-14
-+ cjo=2.9e-14
+* cjo per W_REF=10 um cell (D-2027-01-01-1): A = W_REF*pitch (15 um), one-sided abrupt
+* C = A*sqrt(q*eps*N_d/(2*V_bi)), N_d = 1e17*(20/BV) cm^-3 RESURF (BV 128 V), V_bi 0.7 V: 0.4312 fF/um^2. Was 2.9e-14 (hand ladder).
++ cjo=6.468e-14
 + is=7e-14
 + rb=0.45
 + bv={((128*_isTT + 122.88*_isFF + 133.12*_isSS + 133.12*_isFS + 122.88*_isSF))*(1+P_DBV_PDMOS120V)}
@@ -1060,7 +1072,9 @@
 + cgdmin=7.84803e-15
 + a=0.30
 + cgs=2.82529e-14
-+ cjo=1e-13
+* cjo per W_REF=10 um cell (D-2027-01-01-1): A = W_REF*pitch (7 um), one-sided abrupt
+* C = A*sqrt(q*eps*N_d/(2*V_bi)), N_d = 1e17*(20/BV) cm^-3 RESURF (BV 48 V), V_bi 0.7 V: 0.7042 fF/um^2. Was 1e-13 (hand ladder).
++ cjo=4.929e-14
 + is=2.5e-13
 + rb=0.10
 + bv={((48*_isTT + 46.56*_isFF + 49.44*_isSS + 46.56*_isFS + 49.44*_isSF))*(1+P_DBV_NDMOS40V)}
@@ -1086,7 +1100,9 @@
 + cgdmin=7.84803e-15
 + a=0.285
 + cgs=2.82529e-14
-+ cjo=1.05e-13
+* cjo per W_REF=10 um cell (D-2027-01-01-1): A = W_REF*pitch (7 um), one-sided abrupt
+* C = A*sqrt(q*eps*N_d/(2*V_bi)), N_d = 1e17*(20/BV) cm^-3 RESURF (BV 45 V), V_bi 0.7 V: 0.7273 fF/um^2. Was 1.05e-13 (hand ladder).
++ cjo=5.091e-14
 + is=3.3e-13
 + rb=0.13
 + bv={((45*_isTT + 43.65*_isFF + 46.35*_isSS + 46.35*_isFS + 43.65*_isSF))*(1+P_DBV_PDMOS40V)}
@@ -1112,7 +1128,9 @@
 + cgdmin=7.84803e-15
 + a=0.26
 + cgs=2.82529e-14
-+ cjo=5.5e-14
+* cjo per W_REF=10 um cell (D-2027-01-01-1): A = W_REF*pitch (11 um), one-sided abrupt
+* C = A*sqrt(q*eps*N_d/(2*V_bi)), N_d = 1e17*(20/BV) cm^-3 RESURF (BV 95 V), V_bi 0.7 V: 0.5005 fF/um^2. Was 5.5e-14 (hand ladder).
++ cjo=5.506e-14
 + is=9e-14
 + rb=0.22
 + bv={((95*_isTT + 91.2*_isFF + 98.8*_isSS + 91.2*_isFS + 98.8*_isSF))*(1+P_DBV_NDMOS80V)}
@@ -1138,7 +1156,9 @@
 + cgdmin=7.84803e-15
 + a=0.245
 + cgs=2.82529e-14
-+ cjo=4.5e-14
+* cjo per W_REF=10 um cell (D-2027-01-01-1): A = W_REF*pitch (11 um), one-sided abrupt
+* C = A*sqrt(q*eps*N_d/(2*V_bi)), N_d = 1e17*(20/BV) cm^-3 RESURF (BV 90 V), V_bi 0.7 V: 0.5143 fF/um^2. Was 4.5e-14 (hand ladder).
++ cjo=5.657e-14
 + is=1.3e-13
 + rb=0.28
 + bv={((90*_isTT + 86.4*_isFF + 93.6*_isSS + 93.6*_isFS + 86.4*_isSF))*(1+P_DBV_PDMOS80V)}
@@ -1164,7 +1184,9 @@
 + cgdmin=7.84803e-15
 + a=0.22
 + cgs=2.82529e-14
-+ cjo=2.2e-14
+* cjo per W_REF=10 um cell (D-2027-01-01-1): A = W_REF*pitch (22 um), one-sided abrupt
+* C = A*sqrt(q*eps*N_d/(2*V_bi)), N_d = 1e17*(20/BV) cm^-3 RESURF (BV 225 V), V_bi 0.7 V: 0.3252 fF/um^2. Was 2.2e-14 (hand ladder).
++ cjo=7.155e-14
 + is=1e-13
 + rb=0.65
 + bv={((225*_isTT + 211.5*_isFF + 238.5*_isSS + 211.5*_isFS + 238.5*_isSF))*(1+P_DBV_NDMOS200V)}
@@ -1190,7 +1212,9 @@
 + cgdmin=7.84803e-15
 + a=0.21
 + cgs=2.82529e-14
-+ cjo=1.8e-14
+* cjo per W_REF=10 um cell (D-2027-01-01-1): A = W_REF*pitch (22 um), one-sided abrupt
+* C = A*sqrt(q*eps*N_d/(2*V_bi)), N_d = 1e17*(20/BV) cm^-3 RESURF (BV 230 V), V_bi 0.7 V: 0.3217 fF/um^2. Was 1.8e-14 (hand ladder).
++ cjo=7.077e-14
 + is=1e-13
 + rb=0.82
 + bv={((230*_isTT + 216.2*_isFF + 243.8*_isSS + 243.8*_isFS + 216.2*_isSF))*(1+P_DBV_PDMOS200V)}
@@ -1216,7 +1240,9 @@
 + cgdmin=7.84803e-15
 + a=0.3
 + cgs=2.82529e-14
-+ cjo=7e-14
+* cjo per W_REF=10 um cell (D-2027-01-01-1): A = W_REF*pitch (5 um), one-sided abrupt
+* C = A*sqrt(q*eps*N_d/(2*V_bi)), N_d = 1e17*(20/BV) cm^-3 RESURF (BV 24 V), V_bi 0.7 V: 0.9958 fF/um^2. Was 7e-14 (hand ladder).
++ cjo=4.979e-14
 + is=2e-13
 + rb=0.1
 + bv={((24*_isTT + 23.4*_isFF + 24.6*_isSS + 23.4*_isFS + 24.6*_isSF))*(1+P_DBV_DNMOS20V)}

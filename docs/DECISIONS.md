@@ -9,6 +9,187 @@ Each entry: the decision, the evidence, and what it replaces. Newest first.
 
 ---
 
+## D-2027-01-02-3 — Layout program: open-source flow, bulk DTI, 3LM + thick Cu RDL, explicit substrate/tub pins (Chris)
+
+Chris opened a layout track: "design needs to consider the layout too, and what's realistic
+and what's not." His rulings:
+
+- **Tools: open source.** KLayout (layout, DRC, LVS, p-cells); Magic and Netgen (extraction,
+  second LVS); xschem (schematics; the PDK already ships symbols); FasterCap (3-D field
+  solver, to calibrate HV-to-LV coupling capacitance); ngspice (simulation).
+- **Isolation: bulk silicon with deep-trench isolation** for AutoHV, as in Chris's automotive
+  work. A junction-isolated variant comes later, as a separate process option. SOI is a
+  different PDK, recorded in `docs/backlog/FUTURE_soi_pdk.md` and out of scope here.
+- **Metal: three AlCu layers plus a thick Cu RDL.** Chris doesn't recall the real thicknesses,
+  so conventional values are used (`docs/layout/process-stack.md`).
+- **Terminals: every device carries explicit substrate (and tub, where it is not hard-wired)
+  pins, in every isolation variant**, so one schematic netlists into either process. Chris:
+  "it's better to just have more details ... be explicit across everything."
+
+**Reuse, as stated to Chris.**
+- A metal option is a back-end change: layer map, metal rules, extraction tech, via stacks,
+  pad/RDL and EM rules. Reuse is about 90–95 %. The device models exclude metal; MIM/MOM
+  density and power-device metal Ron come from extraction.
+- Junction isolation reuses most of the intrinsic device physics (about 70–80 %) and most of
+  the tooling (about 90 %). It needs new wrappers with tub/substrate parasitics (substrate
+  PNP, lateral NPN, substrate injection, voltage-dependent tub capacitance) and new
+  voltage-scaled spacing rules. Rules, p-cells and LVS reuse about 40–50 %.
+
+**Not yet decided:** the pin migration. Adding pins changes every wrapper's interface, and
+therefore every committed deck and xschem symbol. That is put to Chris before any wrapper
+changes.
+
+---
+
+## D-2027-01-02-1 — Overstress / SOA checker, `tools/soa_check.py` (Chris)
+
+Chris asked for an overstress check ("the overstress/SOA checker"). ngspice has no SOA flow,
+and `pdk_validation/device_limits.csv` (v2 schema) was read by nothing.
+
+**What it does.** The checker runs a deck, or reads a raw file, and compares every PDK
+instance's terminal-pair voltages with the device's limits over the whole analysis. That
+includes instances inside the deck's own subcircuits, expanded to ngspice's hierarchical
+node names. The rules are in the tool's docstring:
+- **ERROR:** the abs-max window is exceeded at any time point, or Tj is outside its range.
+- **WARN:** the dc-max window is exceeded for more than 100 ns of continuous time, or at
+  all in a DC or OP analysis.
+- **Per-device-class pairs:**
+  - MOS gate oxide checks Vgs, Vgd and Vgb.
+  - VDMOS checks Vds with a 1.0 V body-diode allowance, plus Vgs and Vgd.
+  - BJT checks Vce, Vcb and reverse Vbe.
+  - Diode checks Vr; a zener sitting in breakdown is a NOTE.
+  - R/C checks Vop and Vabs.
+
+Currents are not checked yet. The exit code is the ERROR count. `--selftest` covers the
+pass, gate-oxide and Vds/Vgd cases.
+
+**Sanity checks done while building it.**
+- Two of my self-test expectations were wrong; the tool was right: an 8 V gate fails
+  NMOS5V0 Vgs and Vgb plus NDMOS200V Vgs (3 errors), and 240 V fails Vds and Vgd (2).
+- The first VDMOS Vgd rule flagged a normally-on NDMOS (Vgd = −5 V). Vgd's negative side is
+  now the gate-oxide window, because the gate can legitimately sit above the drain.
+- AC-only and `$`-loop decks fall back to `.op`, with a printed note.
+
+**Result over the 276 committed circuit decks.** Only the two level-shifter decks report
+errors: `tb_levelshifter.cir` has 88 and its op deck 52. Everything else is clean. The 33
+comparator decks with HYSK=0 note a node that is absent from the raw file; that is the
+disabled hysteresis branch, checked, and not a gap. What the level shifter shows, reported
+as observations, not changes:
+- 5 V devices in the 12 V BOOT–SW domain: the buffers see 12 V Vds and Vgs, and the latch
+  devices up to about 23 V.
+- The VDD = 5 V delay cell receives S5/S6 inputs at about 16–23 V.
+- NDMOS200V Vgs reaches −18 V and PDMOS200V −12 V, against ±7 V.
+
+---
+
+## D-2027-01-01-1 — Thick-oxide A_VT rule (5 V 8.0, 12 V 21.3 mV·µm); VDMOS cjo derived per cell; VDMOS gate-cap anchors at 11 nm (Chris)
+
+Chris accepted the three recommendations on the open statistics and DMOS-capacitance
+questions ("1-3 sound good to me, please do them"). Working them through changed two of
+them, as recorded here.
+
+**1a. Thick-oxide A_VT: one rule for the 5 V and 12 V oxides.** `models/stat_model.json`
+`local_mismatch`. A_VT = √(A_RDF² + (c_ox·t_ox)²). A_RDF is the existing random-dopant
+derivation (f_RDF = 0.30), kept in each entry as `rdf_derived`. The second term is
+oxide/interface charge, which grows with t_ox and is not in the fixed-f_RDF form.
+- c_ox = 0.4851 mV·µm/nm, calibrated once: NMOS5V0 = 8.0 mV·µm. Measured 0.18 µm thick-oxide
+  single-device data read about 8–10 (D-2026-12-28-2). The origin mirror's σ/µ had landed at
+  2.48 % against a pre-registered 4.3–5.0 %, and that drop traces to this coefficient.
+- Results (mV·µm): NMOS5V0 5.96 → 8.00; PMOS5V0 6.41 → 8.34; NMOS12V 15.02 → 21.26;
+  PMOS12V 15.84 → 21.84.
+- Cross-check: the 1 mV·µm-per-nm pair rule, converted to single-device (÷√2), gives 7.8 at
+  11 nm and 21.9 at 31 nm.
+- PMOS5V0 was briefly 8.6 by NMOS-ratio scaling. It is now on the rule, as Chris asked for
+  the 12 V to be consistent with the 5 V.
+- Not applied to the thin oxides (1.8 V, 3.3 V): the literature check puts them inside the
+  published range. The same rule would give 4.01/4.20 (1.8 V) and 5.57/5.82 (3.3 V), +17 to
+  +24 %. Reported to Chris.
+
+**1b. Global σ(VTH) widened 1.5× on all 21 VTH variables (Chris, 2027-01-02).** I had first
+recommended widening σ so the FF/SS corners land near 4σ. That premise was wrong, and the
+question went back to Chris.
+- The FF/SS presets are box corners: every variable sits at 3σ at once. For one device's
+  Idsat that is 3·Σ|g|/‖g‖ σ, 5–7σ for 4–6 levers, and B9 confirms this within ±15 %. So the
+  distance comes from how the corners are built, and widening σ widens the corners too.
+- The basis that remains: our FF/SS VTH windows were ±55–88 mV against published 0.18 µm
+  windows of ±100–130 mV. Chris chose 1.5×, which keeps D-2026-12-22-9's corner construction.
+- `sigma` and `sigma_3` are ×1.5. The physics value is kept as `sigma_derived`, and each entry
+  records the reason in `sigma_scale`.
+- MOS and VDMOS are widened together because they share the Q_f + channel-charge
+  construction.
+- `corners.json` is unchanged: the corners are stored in σ units and widen through σ.
+- Measured FF/SS windows after the change (constant current, 100 nA·W/L, V_DS 0.1 V):
+  - NMOS1V8: −82/+81 mV (L 0.18 µm), −71/+71 mV (10 µm).
+  - PMOS1V8: ±89 mV (0.18 µm).
+  - NMOS5V0: ±113 mV (0.5 µm), ±110 mV (10 µm).
+  - NMOS12V: −280/+283 mV (2 µm).
+- The 12 V window is the widest. Its private VTH term is already 43 mV (1σ) before the
+  widening; no published 12 V window was found to compare it against.
+
+**2. VDMOS `cgdmin`: anchor amended (P4-2), card unchanged.** The recommendation was to move
+the cards to the field-plate basis. They are already on it: `cgdmin` = `cgdmax`/4 on all 13
+cards.
+- The anchor's 2.9 fF came from an assumed 30 nm gate oxide (audit §2.4, "tox 20–50 nm").
+  The 5 V gate oxide was ruled 11 nm in Z2.
+- At ε_ox/11 nm = 3.1391 fF/µm² the anchor's own formulas give `cgs` 28.25, `cgdmax` 31.39
+  and `cgdmin` 7.85 fF. The cards hold these to four digits.
+- All three anchors were amended; the ±3× band is kept for the geometry assumptions. Card and
+  anchor now share one derivation, so the row checks consistency, not independent physics.
+
+**3. VDMOS `cjo` derived per W_REF cell.** The hand ladder fell 140 → 18 fF from 20 to 200 V.
+Each card is now C = W_REF·pitch·√(qε_si·N_d/(2·V_bi)), with:
+- N_d = 1e17·(20/BV) cm⁻³ (RESURF), the card's TT BV, V_bi = 0.7 V;
+- the pitch ladder of audit §2.2: 5/7/9/11/15/22 µm.
+
+The new values run 49.3–71.6 fF: NDMOS20V 140 → 49.8, NDMOS200V 22 → 71.6, PDMOS200V
+18 → 70.8. They reproduce the anchors to 0.3 %. Same caveat as item 2: it is the anchor's
+formula. The independent content is the pitch ladder and the RESURF doping, which is why the
+band stays ±3×.
+
+**Result.** Scorecard: 339 pass, 60 warn, **0 hard-fail** (was 5). The measured `cjo` at 0.1 V
+reverse bias reads 46.9–67.5 fF. The 200 V level shifter converges and switches: set 35 → 45 ns,
+reset 22 → 26 ns, from the 3× larger drain junction capacitance on the 200 V devices.
+
+**Regeneration.** `tools/regenerate_all.py` ran 45/45 steps with rc 0, and the B12 manifest
+was rewritten. `scan_results.py` found 10 findings: 10 accepted, 0 new, 0 stale. Scorecard: 340
+pass, 59 warn, 0 hard-fail. What moved against fd440d2, and why:
+- **Mismatch (A_VT, item 1a).**
+  - The 5 V comparators' offset σ rose 31–32 %, against a 34 % rise in A_VT. For example,
+    general_purpose `nin_gp` went 2.32 → 3.05 mV, `pin_gp` 2.89 → 3.79, and `rail_to_rail_5v0`
+    `gp` 2.29 → 3.01.
+  - The mirror MC clouds widened on 5 V/12 V devices only.
+  - 1.8/3.3 V MC figures are unchanged. Nominal delays and gain are unchanged (TT, same
+    draws).
+- **Global σ ×1.5 (item 1b).** Every PVT window widens because the FF/SS box corners scale
+  with σ:
+  - async V_M 45–56 % → 44–57 % of Vdd;
+  - the slowest async edge 581/1049/2538 → 590/1063/2584 ps;
+  - comparator saturation margins and ICMR move slightly (e.g. the 3.2 V worst case
+    2.70 → 2.53, still > 1.4);
+  - the TG PVT and limits tables, and the delay_pulse PVT characterization, move for the same
+    reason.
+- **VDMOS cjo (item 3).** The 200 V level shifter's set delay went 35 → 45 ns and its reset
+  delay 22 → 26 ns: the cjo ladder now grows with BV instead of shrinking. The latch still
+  powers up reset.
+- **Anchors (item 2)** moved no simulated number. They change only the scorecard rows.
+
+**Corner directions re-measured.** The first acceptance run after the regen failed B11
+liveness L3 (driver = JSON): `models/stat_directions.json` held per-σ gradients measured
+before σ(VTH) ×1.5, and these disagreed with the driver by up to 9.4e-3 per σ (PMOS1V8;
+limit 2e-6). `tools/measure_stat_directions.py` was re-run (40/40 groups, 2 min 42 s), and
+`tools/build_corners.py` was rebuilt. Now the worst |dg| is 1.7e-11.
+- As expected, VTH's share of each 3σ direction grew. NMOS5V0 went −0.94 → −1.33,
+  PMOS1V8 +1.29 → +1.74 and NDMOS200V −0.32 → −0.47. The other components shrank, so the
+  direction length stays at 3. PNP_LAT and the passives did not move.
+- Only the informational `z_direction`/`excluded` fields of `corners.json` changed. The preset
+  z-vectors are ±3 per variable (ruling Q1) and were not touched. `gen_models --check` still
+  passes, so no simulated number depends on this and the regeneration above stands.
+- `measure_stat_directions.py` is not part of `regenerate_all.py`. That gap is how this went
+  stale. Recommendation: rerun it, or at least run liveness, whenever `stat_model.json` σ
+  values change.
+
+---
+
 ## D-2026-12-28-2 — How we know the PDK stays good: results scan and a monthly audit (Chris)
 
 Chris asked how we would know the work is good enough, since the Monte Carlo problem was

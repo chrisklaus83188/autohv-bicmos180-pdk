@@ -105,34 +105,34 @@ level as well as over PVT. Bodies at the rails — the shipping configuration.
 
 | cell | Ron typ | Ron min | Ron max | max/typ | worst-case point |
 |---|---|---|---|---|---|
-| `TG_1K_1V8` | 970.3 Ω | 145.4 Ω | 6.043e+04 Ω | 62.3× | SS 1.62V -55C level=0.8586V |
-| `TG_100R_1V8` | 96.11 Ω | 14.52 Ω | 5788 Ω | 60.2× | SS 1.62V -55C level=0.8586V |
-| `TG_10R_1V8` | 9.607 Ω | 1.452 Ω | 577.5 Ω | 60.1× | SS 1.62V -55C level=0.8586V |
-| `TG_1K_3V3` | 1002 Ω | 294.6 Ω | 1929 Ω | 1.9× | SS 2.97V 150C level=1.9305V |
-| `TG_100R_3V3` | 99.66 Ω | 29.27 Ω | 191.7 Ω | 1.9× | SS 2.97V 150C level=1.9305V |
-| `TG_10R_3V3` | 9.962 Ω | 2.926 Ω | 19.16 Ω | 1.9× | SS 2.97V 150C level=1.9305V |
-| `TG_1K_5V0` | 993.1 Ω | 355.9 Ω | 1952 Ω | 2.0× | SS 4.5V 150C level=3.06V |
-| `TG_100R_5V0` | 98.97 Ω | 35.29 Ω | 194.3 Ω | 2.0× | SS 4.5V 150C level=3.06V |
-| `TG_10R_5V0` | 9.893 Ω | 3.529 Ω | 19.42 Ω | 2.0× | SS 4.5V 150C level=3.06V |
+| `TG_1K_1V8` | 970.3 Ω | 143.5 Ω | 1.079e+05 Ω | 111.2× | SS 1.62V -55C level=0.8586V |
+| `TG_100R_1V8` | 96.11 Ω | 14.32 Ω | 1.031e+04 Ω | 107.3× | SS 1.62V -55C level=0.8586V |
+| `TG_10R_1V8` | 9.607 Ω | 1.432 Ω | 1029 Ω | 107.1× | SS 1.62V -55C level=0.8586V |
+| `TG_1K_3V3` | 1002 Ω | 291.7 Ω | 2010 Ω | 2.0× | SS 2.97V 150C level=1.9008V |
+| `TG_100R_3V3` | 99.66 Ω | 28.99 Ω | 199.6 Ω | 2.0× | SS 2.97V 150C level=1.9008V |
+| `TG_10R_3V3` | 9.962 Ω | 2.898 Ω | 19.95 Ω | 2.0× | SS 2.97V 150C level=1.9008V |
+| `TG_1K_5V0` | 993.1 Ω | 353 Ω | 2011 Ω | 2.0× | SS 4.5V 150C level=3.06V |
+| `TG_100R_5V0` | 98.97 Ω | 35 Ω | 200.2 Ω | 2.0× | SS 4.5V 150C level=3.06V |
+| `TG_10R_5V0` | 9.893 Ω | 3.5 Ω | 20.02 Ω | 2.0× | SS 4.5V 150C level=3.06V |
 
-The 3.3 V and 5 V families hold a **1.9–2.0× max-over-typical** spread and a
-5–7× total spread, which is an ordinary switch specification. The 1.8 V family
-does not (62× max-over-typical), and that is the main finding of this work.
+The 3.3 V and 5 V families hold a **2.0–2.0× max-over-typical** spread and a
+6–7× total spread, which is an ordinary switch specification. The 1.8 V family
+does not (111× max-over-typical), and that is the main finding of this work.
 
 With the bodies driven to the signal node instead (the `TGB` cells wired that
 way), the same matrix gives:
 
 | cell | Ron typ | Ron max | max/typ |
 |---|---|---|---|
-| `TGB_1K_1V8` | 502 Ω | 1810 Ω | 3.6× |
-| `TGB_100R_1V8` | 49.93 Ω | 177.3 Ω | 3.6× |
-| `TGB_10R_1V8` | 4.992 Ω | 17.71 Ω | 3.5× |
-| `TGB_1K_3V3` | 676.7 Ω | 1263 Ω | 1.9× |
-| `TGB_100R_3V3` | 67.39 Ω | 125.6 Ω | 1.9× |
-| `TGB_10R_3V3` | 6.737 Ω | 12.55 Ω | 1.9× |
-| `TGB_1K_5V0` | 707.1 Ω | 1342 Ω | 1.9× |
-| `TGB_100R_5V0` | 70.48 Ω | 133.6 Ω | 1.9× |
-| `TGB_10R_5V0` | 7.045 Ω | 13.36 Ω | 1.9× |
+| `TGB_1K_1V8` | 502 Ω | 2347 Ω | 4.7× |
+| `TGB_100R_1V8` | 49.93 Ω | 229.5 Ω | 4.6× |
+| `TGB_10R_1V8` | 4.992 Ω | 22.92 Ω | 4.6× |
+| `TGB_1K_3V3` | 676.7 Ω | 1295 Ω | 1.9× |
+| `TGB_100R_3V3` | 67.39 Ω | 128.8 Ω | 1.9× |
+| `TGB_10R_3V3` | 6.737 Ω | 12.88 Ω | 1.9× |
+| `TGB_1K_5V0` | 707.1 Ω | 1367 Ω | 1.9× |
+| `TGB_100R_5V0` | 70.48 Ω | 136.1 Ω | 1.9× |
+| `TGB_10R_5V0` | 7.045 Ω | 13.61 Ω | 1.9× |
 
 ## 6. The 1.8 V dead zone
 
@@ -140,18 +140,18 @@ At the slow corner with the supply 10 % low and the die cold, the 1.8 V
 rail-tied gate very nearly opens near mid-rail. Both devices are simultaneously
 marginal: the NMOS gate overdrive is under 0.8 V while its body effect is at
 full strength, and the PMOS is in the same state mirrored. Resistance rises by
-more than an order of magnitude.
+two orders of magnitude.
 
 | supply | corner | temp | peak Ron, TG_100R_1V8 | / typical |
 |---|---|---|---|---|
 | 1.80 V | TT | 27 °C | 96.1 Ω | 1.0× |
-| 1.80 V | SS | −55 °C | 633 Ω | 6.6× |
-| 1.62 V | SS | 150 °C | 240 Ω | 2.5× |
-| 1.62 V | SS | 27 °C | 707 Ω | 7.4× |
-| 1.62 V | SS | −55 °C | 5.79 kΩ | 60.2× |
+| 1.80 V | SS | −55 °C | 950 Ω | 9.9× |
+| 1.62 V | SS | 150 °C | 281 Ω | 2.9× |
+| 1.62 V | SS | 27 °C | 983 Ω | 10.2× |
+| 1.62 V | SS | −55 °C | 10.3 kΩ | 107.3× |
 
 Supply droop is the dominant term, not temperature: at the nominal 1.8 V rail
-the same cold slow corner costs only 7×. Below about 1.7 V the two threshold
+the same cold slow corner costs only 10×. Below about 1.7 V the two threshold
 voltages stop overlapping and the gate has no input level at which either
 device is strongly on.
 
@@ -160,9 +160,9 @@ worst point is:
 
 | cell | bodies at rails | bodies at the signal |
 |---|---|---|
-| `1K_1V8` | 0..0.729 and 0.988..1.620 | full 0..vdd |
-| `100R_1V8` | 0..0.729 and 0.988..1.620 | full 0..vdd |
-| `10R_1V8` | 0..0.729 and 0.988..1.620 | full 0..vdd |
+| `1K_1V8` | 0..0.713 and 1.004..1.620 | full 0..vdd |
+| `100R_1V8` | 0..0.729 and 1.004..1.620 | full 0..vdd |
+| `10R_1V8` | 0..0.729 and 1.004..1.620 | full 0..vdd |
 | `1K_3V3` | full 0..vdd | full 0..vdd |
 | `100R_3V3` | full 0..vdd | full 0..vdd |
 | `10R_3V3` | full 0..vdd | full 0..vdd |
@@ -182,7 +182,7 @@ Three ways to live with it, in order of preference:
 ## 7. Narrow-width threshold and the class scaling
 
 Between the 1 kΩ and 100 Ω classes the ten-to-one width step buys a
-10.4× resistance step at the worst dead-zone point (SS, 1.62 V, −55 °C).
+10.5× resistance step at the worst dead-zone point (SS, 1.62 V, −55 °C).
 BSIM3's narrow-width term raises Vth as width shrinks,
 
 ```
@@ -214,15 +214,15 @@ everything. The useful limit is almost always the voltage drop instead.
 
 | cell | device Idc limit | current at 100 mV drop, typ | at 100 mV, worst case |
 |---|---|---|---|
-| `TG_1K_1V8` | 8 mA | 0.103 mA | 0.00165 mA |
-| `TG_100R_1V8` | 80 mA | 1.04 mA | 0.0173 mA |
-| `TG_10R_1V8` | 800 mA | 10.4 mA | 0.173 mA |
-| `TG_1K_3V3` | 7.36 mA | 0.0998 mA | 0.0518 mA |
-| `TG_100R_3V3` | 73.6 mA | 1 mA | 0.522 mA |
-| `TG_10R_3V3` | 736 mA | 10 mA | 5.22 mA |
-| `TG_1K_5V0` | 10.08 mA | 0.101 mA | 0.0512 mA |
-| `TG_100R_5V0` | 100.8 mA | 1.01 mA | 0.515 mA |
-| `TG_10R_5V0` | 1008 mA | 10.1 mA | 5.15 mA |
+| `TG_1K_1V8` | 8 mA | 0.103 mA | 0.000927 mA |
+| `TG_100R_1V8` | 80 mA | 1.04 mA | 0.0097 mA |
+| `TG_10R_1V8` | 800 mA | 10.4 mA | 0.0972 mA |
+| `TG_1K_3V3` | 7.36 mA | 0.0998 mA | 0.0497 mA |
+| `TG_100R_3V3` | 73.6 mA | 1 mA | 0.501 mA |
+| `TG_10R_3V3` | 736 mA | 10 mA | 5.01 mA |
+| `TG_1K_5V0` | 10.08 mA | 0.101 mA | 0.0497 mA |
+| `TG_100R_5V0` | 100.8 mA | 1.01 mA | 0.499 mA |
+| `TG_10R_5V0` | 1008 mA | 10.1 mA | 5 mA |
 
 The device rating is never the binding constraint at these sizes: reaching it
 would put volts across the switch.
@@ -272,8 +272,8 @@ bash ../../xschem/gen_tg_syms.sh     # the 18 Xschem symbols
 - **−55 °C is outside the model's stated window.** `device_limits.csv` gives
   `Tj_max` as −40 to +150 °C and the library header declares a −40 to +150 °C
   qualification range. The −55 °C column is an extrapolation, and it is the
-  worst column for the 1.8 V dead zone (TG_100R_1V8 at SS 1.62 V: 5.79 kΩ at −55 °C
-  against 707 Ω at 27 °C), so it matters. The
+  worst column for the 1.8 V dead zone (TG_100R_1V8 at SS 1.62 V: 10.3 kΩ at −55 °C
+  against 983 Ω at 27 °C), so it matters. The
   repository's delay-cell characterization already runs at −55 °C, so this
   follows existing practice rather than setting it.
 - **±10 % on the 3.3 V rail exceeds a device rating.** 3.63 V is above the

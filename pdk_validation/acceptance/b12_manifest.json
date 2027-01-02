@@ -1,51 +1,51 @@
 {
  "_about": "Written by tools/regenerate_all.py after a full run; checked by pdk_validation/acceptance/b12_published.py. Do not edit.",
  "model_fingerprint": {
-  "autohv_bicmos180_case.lib": "3ab1c4e4554eb34f126414b231557ad54c2f564c09c49e5b7536e20a5222c071",
-  "autohv_bicmos180_case_models.inc": "50b31c0dbecbbc0a1f23ebbf5e11f0a03aecdc2c0ebb0d848f8e632fc644c6df"
+  "autohv_bicmos180_case.lib": "3e16784c15165ea4a4526d801a1472605a3c8e819973497d8f8bae87c8c602b5",
+  "autohv_bicmos180_case_models.inc": "b59880280e3a956e7d72167f714d359c749c339191a1abd816bfdec260c4b30d"
  },
  "outputs": {
-  "circuits/async_logic_design/REPORT.md": "a787baad867691136c486f45c96e6de341f1067b522087e07cee24d9ef773b83",
-  "circuits/async_logic_design/SUMMARY.md": "2b697c7e6d480c5f106668c622572fd87aef262028e06efed453d3bf01581653",
-  "circuits/async_logic_design/results.json": "c9c83a6a11eae739e9d08c1b43b14863613cd514d87ccd0b7f94d7ae044c08c4",
-  "circuits/comparators/general_purpose/comparator_results.json": "fe057233c38ee453cc6c65e4b7d6b4ab26f87775c2c46fdab5cedf210a1e2dc4",
-  "circuits/comparators/general_purpose/saturation_icmr.json": "713caeaa0d5fa0ca52b96e0f8b4a002a727e740b12edbb03bb1379d2df47f0fe",
-  "circuits/comparators/general_purpose/saturation_margin.json": "d68b13374103007535fa4df8e3f3acdf70ef91361819e66e55f763e638953117",
+  "circuits/async_logic_design/REPORT.md": "d956901cc777bb323c911eb18f4dec672df45c4f918ed85f34e1a3e01528abf0",
+  "circuits/async_logic_design/SUMMARY.md": "1969e832bd9ae71b5edeb96eb5aa285a0bd258e8b25efd14189fa5b8f98c7260",
+  "circuits/async_logic_design/results.json": "0313cfb34a85a6e361c58e478f59648e98fb56b5055e9f05f1e150c86e2addea",
+  "circuits/comparators/general_purpose/comparator_results.json": "54a37baf74bd47d5bcc7068584874089e54cd12b100cc8ecc5cdee80c58125fd",
+  "circuits/comparators/general_purpose/saturation_icmr.json": "2b8813064c98a0ac7f8ef017fcfac718daa9294667cb7cbd8f4e14912eddd062",
+  "circuits/comparators/general_purpose/saturation_margin.json": "acf2290cb69892d45607bce67bb37f32f37241a61ec0ce73db0f22a055336bdc",
   "circuits/comparators/general_purpose_1v8/comparator_results.json": "e7e849167d943b73824fb9d424a3f8555410b20379f6415ef9ffbc919d734d92",
-  "circuits/comparators/general_purpose_1v8/saturation_icmr.json": "ca17d0d6073ddcdc507b3c24bb270b103485f7f03d6efc1cd50b9d018098025a",
-  "circuits/comparators/general_purpose_1v8/saturation_margin.json": "5734fbe5b8482a2cd053a855f87a4a49e37e7a4f6a44c27ce60d15ac7de16e57",
+  "circuits/comparators/general_purpose_1v8/saturation_icmr.json": "df58170e512cb62b44d64c1144b8dab655f14ce5e7be0acab4e1bbc7987ce9e1",
+  "circuits/comparators/general_purpose_1v8/saturation_margin.json": "df9d207403b22120a0fda698125491d2b56a2a0d574553077d223a630e7bb9c9",
   "circuits/comparators/general_purpose_3v3/comparator_results.json": "cfe2809dab07b617f786d8e62f85a961c71f7a77f04ff64d7355dd38dcafad85",
-  "circuits/comparators/general_purpose_3v3/saturation_icmr.json": "0e903a8c0477b4337d08916a9a58879175055fa9e93fe1c8088950716929109f",
-  "circuits/comparators/general_purpose_3v3/saturation_margin.json": "eebe39b205ff2923c37bc6a9c2482e9224945f8a6a33d9c09016343f2a18ee3a",
+  "circuits/comparators/general_purpose_3v3/saturation_icmr.json": "8128e3af5276c49cd93c93c5b76aea6c59d5f174cd501de12ed8fb9797230350",
+  "circuits/comparators/general_purpose_3v3/saturation_margin.json": "a8f6a180b2717488abd585d57bcde0aa19bb02fd2ab23526d4033e0eb96b3dac",
   "circuits/comparators/rail_to_rail_1v8/comparator_results.json": "8f8c7edbd6c706ee963a02d721f03183cacd949c9364625f9af5bd63538c8deb",
-  "circuits/comparators/rail_to_rail_1v8/saturation_margin.json": "fa6139eb90be2a82e9fff20c75010b0fc0e61f871b6136b11759f73aa23bb156",
+  "circuits/comparators/rail_to_rail_1v8/saturation_margin.json": "184dde5ec58aa555ce5715d2695e350e5aafc7b471307cb4519f88c000dc7623",
   "circuits/comparators/rail_to_rail_3v3/comparator_results.json": "21876f8dc1bf9696314ca2ab94ed93a293db848ff57d47c4eeb4dbe34b63bff3",
-  "circuits/comparators/rail_to_rail_3v3/saturation_margin.json": "623a5078770bdfc2e0d42d4e8d75d4dd43d8822865711bb67d24446cd9248be9",
-  "circuits/comparators/rail_to_rail_5v0/comparator_results.json": "5751c7852ff5c99aa1e00912b29bfbbabc5a90ebd161fd03ad6039dd4b9ad643",
-  "circuits/comparators/rail_to_rail_5v0/saturation_margin.json": "2f291f9b64ecf03bbbf3898819823060cc777b14f125d6b94a504066ea38c484",
+  "circuits/comparators/rail_to_rail_3v3/saturation_margin.json": "2c4475248350d0192a32b37813a9f480c668c955a5165e45757533431bb34422",
+  "circuits/comparators/rail_to_rail_5v0/comparator_results.json": "0c178e223f7d4bc6a43006c9ee46bb8069be70bf305716a543b069b90d834f88",
+  "circuits/comparators/rail_to_rail_5v0/saturation_margin.json": "bbbd765ba9a5273994c3d8dd66a30093fcfa53b59d865f768601bc64a4ddeb0b",
   "circuits/current_mirror_char/crosscheck.json": "e9b85cd97aac3b54d964dba93e1f856b4a29b15d6cca9653fef526028510b238",
-  "circuits/current_mirror_char/mc_results.json": "7008d40d60419b83cba8caa1cb69944dd4543cf1d3575e91ad3cceb7b668c6c0",
-  "circuits/current_mirror_char/metrics.csv": "6f4dfd05ff700d59c44c4261c167883f9872fcc9fe2bfc46fec1d6ef47db1c55",
+  "circuits/current_mirror_char/mc_results.json": "199ffd7c0104627118c20ee563ffe45082fcaa8e391c8f503dc5734934f22392",
+  "circuits/current_mirror_char/metrics.csv": "b7501322f758801f848715174e2824fea08fa10b31de4ea62c5c306e4aeca6a4",
   "circuits/current_mirror_char/phase0.json": "e1a7efbd7c0b032ce5f3adbf9d1ddf3454e4af18bebc3e87d8519cf429ccff12",
-  "circuits/current_mirror_char/results.json": "0d1c8ed7b4e2b8205e6a7957ffa84b2907e943758845d114a744c9cc38b7a6fa",
+  "circuits/current_mirror_char/results.json": "8207509a27cf666b4cf2b70e27dbc1e6748606079190f08c1370c97b2d1beafd",
   "circuits/current_mirror_char/sb_check.json": "a16e2605a45dc69ea8a2098184a8db0e66122d9db6f25430dcc31be3d8293bba",
   "circuits/delay_cells_voltage_ramp/results.json": "91242c69ccf385baab6e8a9084136cfe69b20e6b2f565d591c148aa85fbfe708",
-  "circuits/delay_pulse_design/CHARACTERIZATION.md": "69078216bbaf7238b8f0fa1f9f7010a12e63a2e84fdf0a4922465c3df10574e9",
-  "circuits/delay_pulse_design/char.json": "d656ba75b5c0ce09528c93849529a21682038c79099696017384d238da663454",
-  "circuits/hv_charge_pump/hv_up_lvlsh/REPORT.md": "89396697053fde012beebe76cac97caf9cb05466593c4bdd30a05cad2c99cbdc",
-  "circuits/hv_charge_pump/hv_up_lvlsh/lvlsh_results.json": "c99f6a8908a876966cc0e7fb6e6d270cfa81dfe95bdb31418601b9e433ca765f",
-  "circuits/transmission_gates/REPORT.md": "8c5a35fbe0a0904f5b1ed3b4c42c7875908cf8a9925b5f0481a20df21a4f3a96",
+  "circuits/delay_pulse_design/CHARACTERIZATION.md": "f7f6b16fbb595df2bafde0e29347984de2f83c99573a2943cf7225d3459eb6e3",
+  "circuits/delay_pulse_design/char.json": "4841a36b8fc37b542b3a424764521cd5570587d54a154af52646aea1472d6882",
+  "circuits/hv_charge_pump/hv_up_lvlsh/REPORT.md": "360eac42429e4c17e6bdef4488cdf51bc973d4d0d99502d364db44f1adedd9eb",
+  "circuits/hv_charge_pump/hv_up_lvlsh/lvlsh_results.json": "be1e82fc7d6f713cd04f96ebb6659431a1354243a53b602826b2aa2fb24f5208",
+  "circuits/transmission_gates/REPORT.md": "f0daf3925499c6b86171e6a377a3484c059c7e57ae0bd98cd2abe2cd20f588fe",
   "circuits/transmission_gates/results/01_level.json": "cf562cda6ae3ab8a03f1e9bdba93988872e5b367cba115f3a5cb765d3b6e29b8",
   "circuits/transmission_gates/results/02_ratio.json": "00ac6895c95390ee84cf6c0baef5788253828c2bbe7739c44516358c3d7785fd",
   "circuits/transmission_gates/results/03_ladder.json": "c1cae01effa3873bad0308a306fca888553755a50545eacb00f208cb322c2c35",
-  "circuits/transmission_gates/results/04_pvt.json": "9feff4f065c5d956a6f08e9223dea26545e23c5f44bb889f2f2af7e76ab5b8d9",
-  "circuits/transmission_gates/results/05_limits.json": "cbb7c6fb7297b73f5e821f0d7931d860624c6ca95ad000f23e17a344f2dc2c38",
+  "circuits/transmission_gates/results/04_pvt.json": "0800466d54384a4ed45e81ceafad1d6a8330a307fbd18f68787c026eb2745ef9",
+  "circuits/transmission_gates/results/05_limits.json": "a3a1a8353a7f9f5fa8d714f5e4f0dbcf400eea2487c11ef1bf5d6435bb069be4",
   "circuits/transmission_gates/results/06_verify.json": "01cb5a040120de0e76196d8d81bb415554ca1706327a43c2e47cb473f35cd904",
-  "docs/characterization-scorecard.md": "a4e839139e9fb8d2d13028af1e6b89abe46d5b022a9a762c31c7ce381cd124cc",
-  "docs/sizing-guide.json": "88654ed00ad4fe8745015b5190bb976f13f8f608db7fa28c840ea6f409881799",
-  "docs/sizing-guide.md": "71b66c66fa69469bbf3da3e1833aef59d534906cecfcd8630a3ce3a96b9febec",
-  "pdk_validation/characterization/results/characterization-results.json": "ebc2a24f65e6df2d2580b305c9a0edfa4169f30c82a2412359ec57686f5d6447",
-  "pdk_validation/characterization/results/sizing_bsim.json": "ae11bee3c9872da7532c006fd38570c769ade8a189e63fc9658c7c8a30df6dc3",
+  "docs/characterization-scorecard.md": "8609a4be1fe51d76ce4af89fe84f0df3c368337874163226617025fda2cc98e4",
+  "docs/sizing-guide.json": "f628287038a0d2cd30b1d7406466edd30fa121d8b1f3df24c8948f6a951ab3c0",
+  "docs/sizing-guide.md": "4e899dafdcbcd858a1a5bb0c272b84b8e9ecc04c6fcfcef93909dfef9275ec0b",
+  "pdk_validation/characterization/results/characterization-results.json": "0fab0bcde213c3b1d40d45480442a250897f2e88636cde38de17b0137fae78ff",
+  "pdk_validation/characterization/results/sizing_bsim.json": "3ffb41803d4201384bbf4cbcd88d02f1f67035b11bdab5d80d96a4abfc150dca",
   "pdk_validation/characterization/results/sizing_depletion.json": "93b7f5e99ba9f8676c76f50169eb622e3b879cf2a34e7c61046eb0247b4224fc",
   "pdk_validation/characterization/results/sizing_vdmos.json": "df2caf8b08d045e187485133c272313f4a5bf137db7dc2f5a8dbcda120b8d7f5"
  },
@@ -58,7 +58,7 @@
     "--no-score"
    ],
    "rc": 0,
-   "wall_s": 170
+   "wall_s": 116
   },
   {
    "group": "characterization",
@@ -78,7 +78,7 @@
     "vdmos"
    ],
    "rc": 0,
-   "wall_s": 160
+   "wall_s": 133
   },
   {
    "group": "sizing",
@@ -88,7 +88,7 @@
     "bsim"
    ],
    "rc": 0,
-   "wall_s": 131
+   "wall_s": 116
   },
   {
    "group": "sizing",
@@ -98,7 +98,7 @@
     "depletion"
    ],
    "rc": 0,
-   "wall_s": 12
+   "wall_s": 10
   },
   {
    "group": "sizing",
@@ -116,7 +116,7 @@
     "run_comparators.py"
    ],
    "rc": 0,
-   "wall_s": 55
+   "wall_s": 38
   },
   {
    "group": "comparators",
@@ -125,7 +125,7 @@
     "run_comparators.py"
    ],
    "rc": 0,
-   "wall_s": 74
+   "wall_s": 1193
   },
   {
    "group": "comparators",
@@ -134,7 +134,7 @@
     "run_comparators.py"
    ],
    "rc": 0,
-   "wall_s": 44
+   "wall_s": 1597
   },
   {
    "group": "comparators",
@@ -152,7 +152,7 @@
     "run_saturation.py"
    ],
    "rc": 0,
-   "wall_s": 24
+   "wall_s": 23
   },
   {
    "group": "comparators",
@@ -161,7 +161,7 @@
     "run_saturation.py"
    ],
    "rc": 0,
-   "wall_s": 30
+   "wall_s": 24
   },
   {
    "group": "comparators",
@@ -171,7 +171,7 @@
     "--pvt"
    ],
    "rc": 0,
-   "wall_s": 1761
+   "wall_s": 875
   },
   {
    "group": "comparators",
@@ -181,7 +181,7 @@
     "--pvt"
    ],
    "rc": 0,
-   "wall_s": 1805
+   "wall_s": 855
   },
   {
    "group": "comparators",
@@ -191,7 +191,7 @@
     "--pvt"
    ],
    "rc": 0,
-   "wall_s": 2097
+   "wall_s": 857
   },
   {
    "group": "comparators",
@@ -200,7 +200,7 @@
     "run_rr.py"
    ],
    "rc": 0,
-   "wall_s": 52
+   "wall_s": 520
   },
   {
    "group": "comparators",
@@ -209,7 +209,7 @@
     "run_rr.py"
    ],
    "rc": 0,
-   "wall_s": 51
+   "wall_s": 518
   },
   {
    "group": "comparators",
@@ -218,7 +218,7 @@
     "run_rr.py"
    ],
    "rc": 0,
-   "wall_s": 53
+   "wall_s": 524
   },
   {
    "group": "comparators",
@@ -227,7 +227,7 @@
     "run_saturation.py"
    ],
    "rc": 0,
-   "wall_s": 71
+   "wall_s": 34
   },
   {
    "group": "comparators",
@@ -236,7 +236,7 @@
     "run_saturation.py"
    ],
    "rc": 0,
-   "wall_s": 72
+   "wall_s": 36
   },
   {
    "group": "comparators",
@@ -245,7 +245,7 @@
     "run_saturation.py"
    ],
    "rc": 0,
-   "wall_s": 73
+   "wall_s": 37
   },
   {
    "group": "mirror",
@@ -254,7 +254,7 @@
     "run_phase0.py"
    ],
    "rc": 0,
-   "wall_s": 11
+   "wall_s": 6
   },
   {
    "group": "mirror",
@@ -263,7 +263,7 @@
     "run_dc.py"
    ],
    "rc": 0,
-   "wall_s": 236
+   "wall_s": 100
   },
   {
    "group": "mirror",
@@ -272,7 +272,7 @@
     "run_mc.py"
    ],
    "rc": 0,
-   "wall_s": 108
+   "wall_s": 39
   },
   {
    "group": "mirror",
@@ -281,7 +281,7 @@
     "run_sb_check.py"
    ],
    "rc": 0,
-   "wall_s": 2
+   "wall_s": 1
   },
   {
    "group": "mirror",
@@ -290,7 +290,7 @@
     "compute_metrics.py"
    ],
    "rc": 0,
-   "wall_s": 1
+   "wall_s": 0
   },
   {
    "group": "mirror",
@@ -299,7 +299,7 @@
     "make_plots.py"
    ],
    "rc": 0,
-   "wall_s": 9
+   "wall_s": 3
   },
   {
    "group": "delay_pulse",
@@ -308,7 +308,7 @@
     "dp_char.py"
    ],
    "rc": 0,
-   "wall_s": 670
+   "wall_s": 886
   },
   {
    "group": "delay_pulse",
@@ -317,7 +317,7 @@
     "dp_char_dly.py"
    ],
    "rc": 0,
-   "wall_s": 156
+   "wall_s": 342
   },
   {
    "group": "delay_pulse",
@@ -335,7 +335,7 @@
     "verify.py"
    ],
    "rc": 0,
-   "wall_s": 104
+   "wall_s": 50
   },
   {
    "group": "ramp",
@@ -344,7 +344,7 @@
     "run_ramp.py"
    ],
    "rc": 0,
-   "wall_s": 20
+   "wall_s": 6
   },
   {
    "group": "async",
@@ -353,7 +353,7 @@
     "async_char.py"
    ],
    "rc": 0,
-   "wall_s": 2755
+   "wall_s": 610
   },
   {
    "group": "async",
@@ -380,7 +380,7 @@
     "01_ron_vs_level.py"
    ],
    "rc": 0,
-   "wall_s": 2
+   "wall_s": 1
   },
   {
    "group": "tg",
@@ -389,7 +389,7 @@
     "02_ratio.py"
    ],
    "rc": 0,
-   "wall_s": 4
+   "wall_s": 2
   },
   {
    "group": "tg",
@@ -398,7 +398,7 @@
     "03_size_ladder.py"
    ],
    "rc": 0,
-   "wall_s": 3
+   "wall_s": 2
   },
   {
    "group": "tg",
@@ -407,7 +407,7 @@
     "04_pvt.py"
    ],
    "rc": 0,
-   "wall_s": 14
+   "wall_s": 7
   },
   {
    "group": "tg",
@@ -416,7 +416,7 @@
     "05_limits.py"
    ],
    "rc": 0,
-   "wall_s": 5
+   "wall_s": 4
   },
   {
    "group": "tg",
@@ -434,7 +434,7 @@
     "06_verify.py"
    ],
    "rc": 0,
-   "wall_s": 259
+   "wall_s": 148
   },
   {
    "group": "tg",
@@ -452,7 +452,7 @@
     "run_lvlsh.py"
    ],
    "rc": 0,
-   "wall_s": 5
+   "wall_s": 3
   },
   {
    "group": "refresh",

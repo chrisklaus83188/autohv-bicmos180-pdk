@@ -29,9 +29,9 @@ SW held at 200 V, BOOT 12 V above it. Voltages relative to SW.
 SW ramps 0 → 200 V in 10 µs; ON pulses at 20 µs, OFF at 30 µs.
 
 - Completes to 40 µs.
-- **Power-up state:** the ramp leaves the latch reset (`ON_HS` − SW = +0.00 V at 19.9 µs).
-- **Set delay:** `ON_HS` − SW crosses +6 V 35 ns after ON rises.
-- **Reset delay:** `OFF_HS` − SW crosses +6 V 22 ns after OFF rises.
+- **Power-up state:** the ramp leaves the latch reset (`ON_HS` − SW = -0.00 V at 19.9 µs).
+- **Set delay:** `ON_HS` − SW crosses +6 V 45 ns after ON rises.
+- **Reset delay:** `OFF_HS` − SW crosses +6 V 26 ns after OFF rises.
 - ON_HS − SW after set (29 µs): +12.00 V.
 - Q − SW after set: -3.39 V.
 - OFF_HS − SW after reset (39 µs): +12.00 V.

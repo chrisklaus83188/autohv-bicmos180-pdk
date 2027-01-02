@@ -45,14 +45,14 @@ Static CMOS standard-cell set (8 cells x 3 voltage domains = 24 cells), each siz
 
 | Cell | V_M min..max (V) | V_M (%Vdd) | t_rise min..max (ps) | t_fall min..max (ps) | Active area (um^2) | Layout est (um^2) |
 |---|---|---|---|---|---|---|
-| Inverter | 0.736..1.073 | 45..54% | 21..63 | 31..87 | 0.77 | 2.90 |
-| Buffer | 0.741..1.066 | 46..54% | 33..97 | 30..87 | 3.10 | 14.41 |
-| NAND2 | 0.754..1.094 | 47..55% | 36..114 | 31..93 | 1.55 | 5.81 |
-| NOR2 | 0.729..1.061 | 45..54% | 43..138 | 191..581 | 1.55 | 5.80 |
-| AND2 | 0.757..1.088 | 47..55% | 27..85 | 37..109 | 2.32 | 10.36 |
-| OR2 | 0.733..1.056 | 45..53% | 64..181 | 39..117 | 2.32 | 9.52 |
-| XOR2 | 0.742..1.099 | 46..56% | 88..290 | 164..518 | 2.35 | 11.20 |
-| XNOR2 | 0.742..1.099 | 46..56% | 88..290 | 164..518 | 2.35 | 11.20 |
+| Inverter | 0.719..1.092 | 44..55% | 20..65 | 30..89 | 0.77 | 2.90 |
+| Buffer | 0.725..1.083 | 45..55% | 33..99 | 30..89 | 3.10 | 14.41 |
+| NAND2 | 0.737..1.112 | 45..56% | 35..118 | 30..95 | 1.55 | 5.81 |
+| NOR2 | 0.712..1.080 | 44..55% | 41..142 | 189..590 | 1.55 | 5.80 |
+| AND2 | 0.740..1.105 | 46..56% | 27..87 | 37..111 | 2.32 | 10.36 |
+| OR2 | 0.716..1.073 | 44..54% | 64..183 | 38..120 | 2.32 | 9.52 |
+| XOR2 | 0.725..1.119 | 45..57% | 86..298 | 161..529 | 2.35 | 11.20 |
+| XNOR2 | 0.725..1.119 | 45..57% | 86..298 | 161..529 | 2.35 | 11.20 |
 
 <sub>V_M %Vdd = V_M as a fraction of the supply at that PVT point. XOR2/XNOR2 V_M spans both input conditions (other input = 0 and = Vdd).</sub>
 
@@ -75,14 +75,14 @@ Static CMOS standard-cell set (8 cells x 3 voltage domains = 24 cells), each siz
 
 | Cell | V_M min..max (V) | V_M (%Vdd) | t_rise min..max (ps) | t_fall min..max (ps) | Active area (um^2) | Layout est (um^2) |
 |---|---|---|---|---|---|---|
-| Inverter | 1.380..1.929 | 46..53% | 48..132 | 54..142 | 1.30 | 4.01 |
-| Buffer | 1.386..1.923 | 47..53% | 65..174 | 57..154 | 5.21 | 18.43 |
-| NAND2 | 1.408..1.963 | 47..54% | 86..241 | 58..163 | 2.62 | 8.03 |
-| NOR2 | 1.370..1.925 | 46..53% | 97..277 | 326..884 | 2.72 | 8.24 |
-| AND2 | 1.412..1.957 | 48..54% | 60..170 | 70..191 | 3.92 | 14.19 |
-| OR2 | 1.375..1.918 | 46..53% | 126..343 | 72..201 | 4.02 | 13.57 |
-| XOR2 | 1.389..2.050 | 47..56% | 198..803 | 368..1049 | 4.03 | 16.92 |
-| XNOR2 | 1.389..2.050 | 47..56% | 198..803 | 368..1049 | 4.03 | 16.92 |
+| Inverter | 1.357..1.953 | 46..54% | 47..134 | 54..144 | 1.30 | 4.01 |
+| Buffer | 1.364..1.945 | 46..54% | 65..176 | 56..156 | 5.21 | 18.43 |
+| NAND2 | 1.385..1.987 | 47..55% | 84..245 | 58..165 | 2.62 | 8.03 |
+| NOR2 | 1.347..1.949 | 45..54% | 96..281 | 323..892 | 2.72 | 8.24 |
+| AND2 | 1.390..1.981 | 47..55% | 59..172 | 70..194 | 3.92 | 14.19 |
+| OR2 | 1.351..1.942 | 45..54% | 126..342 | 71..204 | 4.02 | 13.57 |
+| XOR2 | 1.368..2.075 | 46..57% | 195..817 | 363..1063 | 4.03 | 16.92 |
+| XNOR2 | 1.368..2.075 | 46..57% | 195..817 | 363..1062 | 4.03 | 16.92 |
 
 <sub>V_M %Vdd = V_M as a fraction of the supply at that PVT point. XOR2/XNOR2 V_M spans both input conditions (other input = 0 and = Vdd).</sub>
 
@@ -105,14 +105,14 @@ Static CMOS standard-cell set (8 cells x 3 voltage domains = 24 cells), each siz
 
 | Cell | V_M min..max (V) | V_M (%Vdd) | t_rise min..max (ps) | t_fall min..max (ps) | Active area (um^2) | Layout est (um^2) |
 |---|---|---|---|---|---|---|
-| Inverter | 1.443..2.905 | 45..53% | 86..369 | 93..360 | 2.08 | 6.00 |
-| Buffer | 1.451..2.895 | 45..53% | 119..443 | 102..398 | 8.33 | 26.98 |
-| NAND2 | 1.486..2.948 | 46..54% | 159..698 | 105..439 | 4.17 | 12.00 |
-| NOR2 | 1.429..2.906 | 45..53% | 173..748 | 582..2053 | 4.23 | 12.12 |
-| AND2 | 1.494..2.941 | 47..53% | 109..464 | 125..502 | 6.25 | 21.16 |
-| OR2 | 1.435..2.897 | 45..53% | 246..786 | 127..516 | 6.31 | 20.12 |
-| XOR2 | 1.455..3.029 | 45..55% | 525..2306 | 623..2538 | 6.34 | 25.25 |
-| XNOR2 | 1.455..3.029 | 45..55% | 524..2306 | 623..2537 | 6.34 | 25.25 |
+| Inverter | 1.414..2.939 | 44..53% | 85..377 | 92..367 | 2.08 | 6.00 |
+| Buffer | 1.424..2.927 | 45..53% | 119..451 | 102..405 | 8.33 | 26.98 |
+| NAND2 | 1.457..2.981 | 46..54% | 157..714 | 104..447 | 4.17 | 12.00 |
+| NOR2 | 1.400..2.939 | 44..53% | 171..763 | 578..2080 | 4.23 | 12.12 |
+| AND2 | 1.465..2.972 | 46..54% | 107..473 | 124..511 | 6.25 | 21.16 |
+| OR2 | 1.405..2.929 | 44..53% | 247..792 | 126..525 | 6.31 | 20.12 |
+| XOR2 | 1.426..3.064 | 45..56% | 518..2355 | 617..2584 | 6.34 | 25.25 |
+| XNOR2 | 1.426..3.064 | 45..56% | 518..2356 | 617..2583 | 6.34 | 25.25 |
 
 <sub>V_M %Vdd = V_M as a fraction of the supply at that PVT point. XOR2/XNOR2 V_M spans both input conditions (other input = 0 and = Vdd).</sub>
 
@@ -121,7 +121,7 @@ Static CMOS standard-cell set (8 cells x 3 voltage domains = 24 cells), each siz
 - **All input pins meet the <=6.5 fF target** (worst pin 6.2-7.0 fF). Input-pin cap is a gate load, so it is essentially unchanged by the F6 junction caps (which sit on drain/source diffusions); raising the budget to 6.5 fF simply lets each cell use wider devices for the same relative loading.
 - **No cell is capacitance-limited under the 6.5 fF contract.** Under the old 5.0 fF limit NOR2/OR2 had to back off their series PMOS (V_M off-centre); the relaxed budget lets them reach their ideal P/N ratio and centre V_M at nominal.
 - **NOR2/OR2 and XOR2/XNOR2 are intrinsically slower**: the series-PMOS pull-up (NOR/OR) and the small cap-budgeted core devices feeding a 2-high stack (XOR/XNOR) limit drive. This is fundamental to a light-input-load, mid-supply static design, not a sizing error. At the July 2026 re-qualification (v2-grounded) their fall edge slowed ~45-60% vs the pre-F6 characterization (series-PMOS/2-high pull networks loaded by real drain/source junction caps), while simpler cells stayed roughly flat (+/-~10%). Re-characterized on v3.0-stats without re-sizing, every slow-corner edge is 6-20% faster than on v2, because the v3 MOS corners are narrower.
-- **V_M tracks supply well**: across all corners/temperatures V_M stays ~0.45-0.56 of the instantaneous supply for INV/BUF/NAND/AND/XOR/XNOR; temperature drift of V_M is small (the design is close to the zero-temp-coefficient bias).
+- **V_M tracks supply well**: across all corners/temperatures V_M stays ~0.44-0.57 of the instantaneous supply for INV/BUF/NAND/AND/XOR/XNOR; temperature drift of V_M is small (the design is close to the zero-temp-coefficient bias).
 - Rise/fall asymmetry (t_fall > t_rise on several cells) follows directly from the PMOS-heavy ratio required to center V_M given this PDK's |Vtp| > Vtn and lower hole mobility; the weaker NMOS makes the pull-down edge slower.
 
 ## 4. Files
